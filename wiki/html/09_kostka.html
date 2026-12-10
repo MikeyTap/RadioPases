@@ -1,0 +1,138 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOSTKA: CW y AX.25 9600 · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html" class=act>KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Algoritmos -->
+<h1 id="kostka-cw-y-ax25-9600">KOSTKA: CW y AX.25 9600</h1>
+<p>KOSTKA (OK0KST, NORAD 69935) transmite una baliza en morse y telemetría AX.25 a 9600 baudios con codificación G3RUH.</p>
+<h2 id="analisis-completo-del-pase">Análisis completo del pase</h2>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 512 616" width="512" role="img" aria-label="kostka_pase.analizar" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,50 121,84"/><polyline class="ar" marker-end="url(#fl)" points="121,120 121,154"/><polyline class="ar" marker-end="url(#fl)" points="228,172 391,172 391,232"/><polyline class="ar" marker-end="url(#fl)" points="121,191 121,225"/><polyline class="ar" marker-end="url(#fl)" points="121,286 121,320"/><polyline class="ar" marker-end="url(#fl)" points="391,278 391,343 228,343"/><polyline class="ar" marker-end="url(#fl)" points="121,366 121,400"/><polyline class="ar" marker-end="url(#fl)" points="228,426 391,426 391,486"/><polyline class="ar" marker-end="url(#fl)" points="121,452 121,556"/><polyline class="ar" marker-end="url(#fl)" points="391,522 391,579 228,579"/><polygon class="nd dat" points="28,14 228,14 214,50 14,50"/><text class="tx" x="121" y="36" text-anchor="middle">Audio, IQ (opcional), TLE</text><rect class="nd pas" x="14" y="84" width="214" height="36" rx="5"/><text class="tx" x="121" y="106" text-anchor="middle">CW: decodificar_cw_completo</text><polygon class="nd dec" points="14,172 30,154 212,154 228,172 212,191 30,191"/><text class="tx" x="121" y="176" text-anchor="middle">¿Hay IQ?</text><rect class="nd pas" x="284" y="232" width="214" height="46" rx="5"/><text class="tx" x="391" y="252" text-anchor="middle">Sin IQ: probar con el audio y</text><text class="tx" x="391" y="267" text-anchor="middle">avisar</text><rect class="nd pas" x="14" y="225" width="214" height="61" rx="5"/><text class="tx" x="121" y="244" text-anchor="middle">Medir el ancho que conserva el</text><text class="tx" x="121" y="260" text-anchor="middle">IQ; avisar si es menor de ±7</text><text class="tx" x="121" y="274" text-anchor="middle">kHz</text><rect class="nd pas" x="14" y="320" width="214" height="46" rx="5"/><text class="tx" x="121" y="340" text-anchor="middle">decodificar_g3ruh y</text><text class="tx" x="121" y="354" text-anchor="middle">clasificar_tramas</text><polygon class="nd dec" points="14,426 30,400 212,400 228,426 212,452 30,452"/><text class="tx" x="121" y="422" text-anchor="middle">¿Sin balizas, con IQ y</text><text class="tx" x="121" y="438" text-anchor="middle">ancho suficiente?</text><rect class="nd pas" x="284" y="486" width="214" height="36" rx="5"/><text class="tx" x="391" y="508" text-anchor="middle">Lectura de señal débil</text><rect class="nd fin" x="14" y="556" width="214" height="46" rx="23"/><text class="tx" x="121" y="576" text-anchor="middle">CW, tramas, lecturas débiles y</text><text class="tx" x="121" y="590" text-anchor="middle">avisos</text><text class="et" x="233" y="166" text-anchor="start">no</text><text class="et" x="127" y="205" text-anchor="start">sí</text><text class="et" x="233" y="420" text-anchor="start">sí</text><text class="et" x="127" y="466" text-anchor="start">no</text></svg></div><figcaption>kostka_pase.analizar</figcaption></figure>
+<h2 id="la-baliza-cw">La baliza CW</h2>
+<p>El mensaje esperado es <code>DE OK0KST = U&lt;min&gt; R&lt;n&gt; T&lt;c&gt; P&lt;c&gt; AR</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Letra</th>
+<th>Campo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U</td>
+<td>Tiempo total encendido, en minutos</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Reinicios del radio</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Temperatura del microcontrolador, °C</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Temperatura del amplificador, °C</td>
+</tr>
+</tbody>
+</table>
+<h3 id="lectura-por-votacion">Lectura por votación</h3>
+<p>La señal se desvanece y una sola configuración puede equivocarse. Por eso cada tramo se lee con <strong>16 combinaciones</strong>: 4 anchos de filtro (35, 45, 60 y 80 Hz) × 4 alturas de umbral.</p>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 512 886" width="512" role="img" aria-label="Lectura de la baliza por mayoría" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,50 121,84"/><polyline class="ar" marker-end="url(#fl)" points="121,145 121,179"/><polyline class="ar" marker-end="url(#fl)" points="121,225 121,259"/><polyline class="ar" marker-end="url(#fl)" points="121,305 121,339"/><polyline class="ar" marker-end="url(#fl)" points="228,365 391,365 391,425"/><polyline class="ar" marker-end="url(#fl)" points="121,391 121,495"/><polyline class="ar" marker-end="url(#fl)" points="121,556 121,590"/><polyline class="ar" marker-end="url(#fl)" points="121,636 121,670"/><polyline class="ar" marker-end="url(#fl)" points="228,696 391,696 391,756"/><polyline class="ar" marker-end="url(#fl)" points="121,722 121,826"/><polygon class="nd dat" points="28,14 228,14 214,50 14,50"/><text class="tx" x="121" y="36" text-anchor="middle">Audio</text><rect class="nd pas" x="14" y="84" width="214" height="61" rx="5"/><text class="tx" x="121" y="104" text-anchor="middle">_tonos: tramos con un tono</text><text class="tx" x="121" y="118" text-anchor="middle">estrecho manipulado entre 250 y</text><text class="tx" x="121" y="134" text-anchor="middle">3000 Hz</text><rect class="nd pas" x="14" y="179" width="214" height="46" rx="5"/><text class="tx" x="121" y="198" text-anchor="middle">Para cada tramo, 16 lecturas</text><text class="tx" x="121" y="214" text-anchor="middle">con distinto filtro y umbral</text><rect class="nd pas" x="14" y="259" width="214" height="46" rx="5"/><text class="tx" x="121" y="278" text-anchor="middle">Umbral local con histéresis;</text><text class="tx" x="121" y="294" text-anchor="middle">unir huecos menores de 20 ms</text><polygon class="nd dec" points="14,365 30,339 212,339 228,365 212,391 30,391"/><text class="tx" x="121" y="362" text-anchor="middle">¿La lectura es regular y</text><text class="tx" x="121" y="376" text-anchor="middle">variada?</text><rect class="nd alt" x="284" y="425" width="214" height="36" rx="18"/><text class="tx" x="391" y="447" text-anchor="middle">Esa lectura no vota</text><rect class="nd pas" x="14" y="495" width="214" height="61" rx="5"/><text class="tx" x="121" y="514" text-anchor="middle">Intentar recuperar puntos</text><text class="tx" x="121" y="530" text-anchor="middle">desvanecidos (se rotulan como</text><text class="tx" x="121" y="544" text-anchor="middle">inferencia)</text><rect class="nd pas" x="14" y="590" width="214" height="46" rx="5"/><text class="tx" x="121" y="610" text-anchor="middle">Interpretar el formato y votar</text><text class="tx" x="121" y="624" text-anchor="middle">cada campo</text><polygon class="nd dec" points="14,696 30,670 212,670 228,696 212,722 30,722"/><text class="tx" x="121" y="692" text-anchor="middle">¿2 votos o más y el doble</text><text class="tx" x="121" y="708" text-anchor="middle">que el segundo?</text><rect class="nd alt" x="284" y="756" width="214" height="36" rx="18"/><text class="tx" x="391" y="778" text-anchor="middle">Campo no informado</text><rect class="nd fin" x="14" y="826" width="214" height="46" rx="23"/><text class="tx" x="121" y="846" text-anchor="middle">Campo aceptado, con votos y</text><text class="tx" x="121" y="860" text-anchor="middle">detalle</text><text class="et" x="233" y="359" text-anchor="start">no</text><text class="et" x="127" y="405" text-anchor="start">sí</text><text class="et" x="233" y="690" text-anchor="start">no</text><text class="et" x="127" y="736" text-anchor="start">sí</text></svg></div><figcaption>Lectura de la baliza por mayoría</figcaption></figure>
+<p>Para cada campo se guarda en cuántas lecturas apareció <strong>sin recuperar puntos</strong> (<code>literales</code>). Si es cero, el informe lo marca como dudoso. Si la letra U no se leyó limpia y se dedujo por el formato, queda marcado en <code>u_inferida</code>.</p>
+<p>Si no sale nada con tono estable, <code>decodificar_cw_completo</code> usa <a href="07_cw.html"><code>cwglide</code></a> para fijar el tono a 700 Hz y reintenta. En ese camino añade 8 s de ruido artificial antes y después <strong>solo para estimar el umbral</strong>.</p>
+<blockquote>
+<p>Esta lectura usa el formato conocido de la baliza. Es una lectura <strong>asistida por el formato</strong>, no una copia a ciegas.</p>
+</blockquote>
+<h2 id="decodificador-ax25-g3ruh-propio">Decodificador AX.25 G3RUH propio</h2>
+<h3 id="cadena-de-senal">Cadena de señal</h3>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 512 930" width="512" role="img" aria-label="De la señal a una trama verificada" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,60 121,94"/><polyline class="ar" marker-end="url(#fl)" points="121,140 121,174"/><polyline class="ar" marker-end="url(#fl)" points="121,210 121,244"/><polyline class="ar" marker-end="url(#fl)" points="121,290 121,324"/><polyline class="ar" marker-end="url(#fl)" points="121,370 121,404"/><polyline class="ar" marker-end="url(#fl)" points="121,440 121,474"/><polyline class="ar" marker-end="url(#fl)" points="121,520 121,554"/><polyline class="ar" marker-end="url(#fl)" points="121,600 121,634"/><polyline class="ar" marker-end="url(#fl)" points="121,680 121,714"/><polyline class="ar" marker-end="url(#fl)" points="228,740 391,740 391,800"/><polyline class="ar" marker-end="url(#fl)" points="121,766 121,870"/><polygon class="nd dat" points="28,14 228,14 214,60 14,60"/><text class="tx" x="121" y="34" text-anchor="middle">IQ complejo (o audio de</text><text class="tx" x="121" y="48" text-anchor="middle">discriminador)</text><rect class="nd pas" x="14" y="94" width="214" height="46" rx="5"/><text class="tx" x="121" y="114" text-anchor="middle">Bloques de 20 s con 1,5 s de</text><text class="tx" x="121" y="128" text-anchor="middle">solape</text><rect class="nd pas" x="14" y="174" width="214" height="36" rx="5"/><text class="tx" x="121" y="196" text-anchor="middle">Filtro de canal: 7,5 y 10 kHz</text><rect class="nd pas" x="14" y="244" width="214" height="46" rx="5"/><text class="tx" x="121" y="264" text-anchor="middle">Discriminador FM: ángulo entre</text><text class="tx" x="121" y="278" text-anchor="middle">muestras consecutivas</text><rect class="nd pas" x="14" y="324" width="214" height="46" rx="5"/><text class="tx" x="121" y="344" text-anchor="middle">Quitar la componente continua</text><text class="tx" x="121" y="358" text-anchor="middle">(media móvil de 12 ms)</text><rect class="nd pas" x="14" y="404" width="214" height="36" rx="5"/><text class="tx" x="121" y="426" text-anchor="middle">Filtro paso bajo: 4,8 y 6 kHz</text><rect class="nd pas" x="14" y="474" width="214" height="46" rx="5"/><text class="tx" x="121" y="494" text-anchor="middle">Muestrear símbolos: 10 fases ×</text><text class="tx" x="121" y="508" text-anchor="middle">3 relojes (0 y ±60 ppm)</text><rect class="nd pas" x="14" y="554" width="214" height="46" rx="5"/><text class="tx" x="121" y="574" text-anchor="middle">Deshacer el scrambler G3RUH y</text><text class="tx" x="121" y="588" text-anchor="middle">la codificación NRZI</text><rect class="nd pas" x="14" y="634" width="214" height="46" rx="5"/><text class="tx" x="121" y="654" text-anchor="middle">Buscar banderas 0x7E y quitar</text><text class="tx" x="121" y="668" text-anchor="middle">los bits de relleno</text><polygon class="nd dec" points="14,740 30,714 212,714 228,740 212,766 30,766"/><text class="tx" x="121" y="736" text-anchor="middle">¿Longitud válida y CRC</text><text class="tx" x="121" y="752" text-anchor="middle">correcto?</text><rect class="nd alt" x="284" y="800" width="214" height="36" rx="18"/><text class="tx" x="391" y="822" text-anchor="middle">Se descarta</text><rect class="nd fin" x="14" y="870" width="214" height="46" rx="23"/><text class="tx" x="121" y="890" text-anchor="middle">Trama única (repetidas en menos</text><text class="tx" x="121" y="904" text-anchor="middle">de 1 s se cuentan juntas)</text><text class="et" x="233" y="734" text-anchor="start">no</text><text class="et" x="127" y="780" text-anchor="start">sí</text></svg></div><figcaption>De la señal a una trama verificada</figcaption></figure>
+<p>Con IQ se prueban 2 canales × 2 filtros × 30 muestreos = <strong>120 variantes por bloque</strong>. Con audio no hay filtro de canal: 60 variantes.</p>
+<h3 id="descodificacion-de-bits">Descodificación de bits</h3>
+<pre><code>descrambler G3RUH:  d[n] = r[n]  XOR  r[n−12]  XOR  r[n−17]
+NRZI:               sin cambio de nivel → 1      cambio → 0
+relleno HDLC:       tras cinco unos se elimina el cero insertado
+</code></pre>
+<h3 id="estructura-de-la-trama">Estructura de la trama</h3>
+<figure><div class="trama"><div class="campo c0"><b>Bandera</b><span>1 byte</span></div><div class="campo c1"><b>Destino</b><span>7 bytes</span></div><div class="campo c2"><b>Origen</b><span>7 bytes</span></div><div class="campo c3"><b>Vía</b><span>0 o más de 7 bytes</span></div><div class="campo c4"><b>Control</b><span>1 byte</span></div><div class="campo c0"><b>PID</b><span>1 byte</span></div><div class="campo c1"><b>Información</b><span>variable</span></div><div class="campo c2"><b>FCS</b><span>2 bytes</span></div></div><table><thead><tr><th>Campo</th><th>Tamaño</th><th>Contenido</th></tr></thead><tbody><tr><td><b>Bandera</b></td><td>1 byte</td><td>0x7E, delimita la trama</td></tr><tr><td><b>Destino</b></td><td>7 bytes</td><td>6 caracteres desplazados 1 bit y el SSID</td></tr><tr><td><b>Origen</b></td><td>7 bytes</td><td>Igual que destino</td></tr><tr><td><b>Vía</b></td><td>0 o más de 7 bytes</td><td>Repetidores; hasta 10 direcciones en total</td></tr><tr><td><b>Control</b></td><td>1 byte</td><td>0x03 en tramas UI</td></tr><tr><td><b>PID</b></td><td>1 byte</td><td>0xF0: sin protocolo de capa 3</td></tr><tr><td><b>Información</b></td><td>variable</td><td>Texto; en KOSTKA, campos CSV</td></tr><tr><td><b>FCS</b></td><td>2 bytes</td><td>CRC-16/X.25, byte bajo primero</td></tr></tbody></table><figcaption>Trama AX.25 UI</figcaption></figure>
+<p>El CRC usa el polinomio reflejado 0x8408, valor inicial 0xFFFF e inversión final.</p>
+<h3 id="segunda-barrera-las-direcciones">Segunda barrera: las direcciones</h3>
+<p>Con tantas variantes, un CRC de 16 bits puede acertar por casualidad. <code>clasificar_tramas</code> exige además direcciones legibles. Las que no las tienen se cuentan como <em>descartadas</em>. Una trama solo se atribuye a KOSTKA si <code>OK0KST</code> aparece en sus direcciones:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Condición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>baliza</td>
+<td>OK0KST es origen o destino</td>
+</tr>
+<tr>
+<td>digipeater</td>
+<td>OK0KST está en la ruta «vía»</td>
+</tr>
+<tr>
+<td>otras</td>
+<td>AX.25 legible sin OK0KST</td>
+</tr>
+</tbody>
+</table>
+<h2 id="telemetria-csv">Telemetría CSV</h2>
+<p><code>parsear_telemetria</code> reconoce las balizas por su prefijo (<code>OBC</code>, <code>EPS</code>, <code>SOL</code>, <code>MRG</code> o <code>U</code>, <code>ATR</code>, <code>IMU</code>) y, sin prefijo, por el número de campos de los formatos antiguos. Las definiciones siguen la documentación pública del proyecto y <code>kostka.ksy</code> de satnogs-decoders, según indica el módulo. El RSSI se convierte como <code>valor / 2 − 134</code>. Si el número de campos no coincide, se avisa y se conserva el valor crudo.</p>
+<h2 id="telemetria-completa-traducida-kostka_tmpy">Telemetría completa traducida (<code>kostka_tm.py</code>)</h2>
+<p>Toma lo que ya leyó la app (tramas con CRC o balizas de señal débil) y lo presenta campo por campo: nombre en español e inglés, unidad, qué mide y estado.</p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ok</td>
+<td>Valor creíble</td>
+</tr>
+<tr>
+<td>dudoso</td>
+<td>El decodificador no lo leyó igual en suficientes intentos, o el campo no tiene definición publicada</td>
+</tr>
+<tr>
+<td>inválido</td>
+<td>Imposible físicamente o con texto dañado por el ruido; se muestra en el informe, pero no debe usarse</td>
+</tr>
+</tbody>
+</table>
+<p>Se usa en:</p>
+<ul>
+<li>El informe HTML, PDF y Markdown de la captura.</li>
+<li>El reporte para el equipo: <code>full_telemetry_EN.md</code> dentro del ZIP y <code>telemetria_completa_ES.md</code>.</li>
+<li>La publicación de Instagram: texto, video con una escena por subsistema y carrusel de imágenes en <code>03_instagram/carrusel</code>.</li>
+</ul>
+<p>El material de Instagram solo muestra valores creíbles, sin indicativos de terceros ni datos en hexadecimal.</p>
+<p><strong>Límites:</strong> las lecturas de señal débil no tienen CRC verificado de forma independiente, y el significado de los campos sigue la documentación pública; el equipo de KOSTKA debe confirmarlo.</p>
+<h2 id="reporte-para-el-equipo">Reporte para el equipo</h2>
+<p><code>kostka_pase.crear_reporte</code> crea una carpeta con un borrador en inglés, un LEEME en español, CSV, KISS (si hay tramas) y un ZIP. El asunto y el texto cambian según lo que realmente se obtuvo:</p>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Qué dice el borrador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hay tramas con CRC</td>
+<td>Reporte AX.25; puede pedir la QSL de paquetes</td>
+</tr>
+<tr>
+<td>Solo lecturas débiles</td>
+<td>Declara que <strong>no</strong> hay CRC verificado y pide confirmación</td>
+</tr>
+<tr>
+<td>Solo CW</td>
+<td>Reporte de CW; no pide la QSL de paquetes</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>El borrador de este reporte incluye la <strong>elevación</strong> de cada baliza. Revísalo antes de enviarlo.</p>
+</blockquote><div class="pie"><a href="08_melodias_fm_digital.html">← Melodías, portadoras FM y decodificación digital</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil →</a></div></main><script src="indice.js"></script></body></html>

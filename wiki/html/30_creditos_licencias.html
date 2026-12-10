@@ -1,0 +1,108 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Créditos y licencias · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html" class=act>Créditos y licencias</a></nav><main><!-- grupo: Créditos -->
+<h1 id="creditos-y-licencias">Créditos y licencias</h1>
+<p>RadioPases existe gracias al trabajo de muchas personas y equipos. Esta página dice qué se usa de cada uno, cómo y con qué licencia. Si algo está mal atribuido o falta, abre un reporte y se corrige.</p>
+<h2 id="partes-derivadas-de-otros-trabajos-van-dentro-de-este-repositorio">Partes derivadas de otros trabajos (van dentro de este repositorio)</h2>
+<table>
+<thead>
+<tr>
+<th>Origen</th>
+<th>Qué se tomó y qué se cambió</th>
+<th>Dónde</th>
+<th>Licencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders">satnogs-decoders</a>, Libre Space Foundation y colaboradores</td>
+<td>Nombres, orden y tipos de los campos de telemetría de sputnixusp.ksy, geoscan.ksy, cubebel2.ksy y kostka.ksy, reescritos en Python. optisat.ksy se cita como comparación</td>
+<td><code>radiopases/usp.py</code>, <code>radiopases/geoscan_tm.py</code>, <code>radiopases/cubebel.py</code>, <code>radiopases/kostka.py</code>, <code>radiopases/kostka_tm.py</code>, <code>radiopases/optisat_tm.py</code></td>
+<td>AGPL-3.0 (<a href="https://github.com/MikeyTap/RadioPases/blob/main/LICENCIAS/AGPL-3.0-satnogs-decoders.txt">texto</a>)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/AMSAT-EA/HADES-SA_SpinnyONE">HADES-SA_SpinnyONE</a>, © AMSAT EA</td>
+<td>Formato de paquetes, conversiones de telemetría, revolvedor y clave de la voz; adaptados a Python y <strong>modificados</strong></td>
+<td><code>radiopases/so127.py</code>, <code>radiopases/so127_tm.py</code>, <code>radiopases/so127_voz.py</code>, <code>radiopases/hades.py</code></td>
+<td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, citando a AMSAT EA como fuente</td>
+</tr>
+<tr>
+<td><a href="https://github.com/N6RFM/HADESx-Decoder">HADESx-Decoder</a>, © 2026 N6RFM</td>
+<td>Referencia del formato de SO-127, UNNE-1B y HADES-L</td>
+<td><code>so127*.py</code>, <code>radiopases/hades.py</code></td>
+<td>MIT (<a href="https://github.com/MikeyTap/RadioPases/blob/main/LICENCIAS/MIT-HADESx-Decoder.txt">texto</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>La GPL versión 3 permite combinar este programa con código bajo AGPL versión 3 (sección 13). Las partes derivadas de satnogs-decoders siguen bajo la AGPL: si ofreces una versión modificada como servicio en red, esa licencia te obliga a ofrecer el código a quienes lo usen.</p>
+<h2 id="formatos-y-protocolos-en-los-que-se-basa">Formatos y protocolos en los que se basa</h2>
+<p>Implementaciones propias en Python de formatos publicados por:</p>
+<ul>
+<li><strong>SSDV</strong>, de Philip Heron (fsphil): <a href="https://codeberg.org/fsphil/ssdv">codeberg.org/fsphil/ssdv</a> (GPL-3.0). Su código Reed-Solomon es de Phil Karn, KA9Q; <code>radiopases/rs_ccsds.py</code> implementa el mismo código CCSDS.</li>
+<li><strong>KOSTKA (OK0KST)</strong>: equipo YSpace (VUT, Chequia) y la página <a href="https://cubesat.cz/telemetry-beacons">cubesat.cz/telemetry-beacons</a>. Se usan los datos del formato; no se copia texto de la web.</li>
+<li><strong>AX.25</strong>, <strong>G3RUH</strong>, <strong>KISS</strong>, <strong>SSTV Robot 36</strong>, código morse y Reed-Solomon CCSDS: especificaciones abiertas de la radioafición y del sector espacial.</li>
+<li><strong>Antena Yagi de 10 elementos</strong>: espaciado de tipo DL6WU; simulada con NEC-2 (PyNEC).</li>
+</ul>
+<h2 id="programas-y-bibliotecas-que-usa-no-se-incluyen-los-instalas-tu">Programas y bibliotecas que usa (no se incluyen: los instalas tú)</h2>
+<table>
+<thead>
+<tr>
+<th>Proyecto</th>
+<th>Autores</th>
+<th>Para qué</th>
+<th>Licencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.gnuradio.org">GNU Radio</a></td>
+<td>Proyecto GNU Radio</td>
+<td>Procesado de señal</td>
+<td>GPL-3.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/daniestevez/gr-satellites">gr-satellites</a></td>
+<td>Daniel Estévez (EA4GPZ) y colaboradores</td>
+<td>Decodificadores, corrección de errores y definiciones de telemetría (entre ellas FUNcube)</td>
+<td>GPL-3.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/drowe67/codec2">CODEC2</a></td>
+<td>David Rowe (VK5DGR) y colaboradores</td>
+<td>Voz de SO-127 y HADES</td>
+<td>LGPL-2.1</td>
+</tr>
+<tr>
+<td><a href="https://github.com/brandon-rhodes/pyephem">PyEphem</a></td>
+<td>Brandon Rhodes; XEphem de Elwood Downey</td>
+<td>Cálculo de órbitas</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/radioconda/radioconda-installer">radioconda</a></td>
+<td>Ryan Volz</td>
+<td>Instalador del entorno</td>
+<td>BSD-3-Clause</td>
+</tr>
+<tr>
+<td>NumPy, SciPy, Matplotlib, Pillow, PyYAML, Python-Markdown</td>
+<td>Sus equipos</td>
+<td>Cálculo, figuras, imágenes y wiki</td>
+<td>Licencias libres propias</td>
+</tr>
+<tr>
+<td><a href="https://ffmpeg.org">FFmpeg</a></td>
+<td>Equipo FFmpeg</td>
+<td>Audio y video</td>
+<td>LGPL/GPL</td>
+</tr>
+</tbody>
+</table>
+<h2 id="datos-y-fotografias">Datos y fotografías</h2>
+<ul>
+<li><strong><a href="https://db.satnogs.org">SatNOGS DB</a></strong>, Libre Space Foundation y su comunidad: elementos orbitales, transmisores, datos y fotografías de satélites. Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. La app los descarga al usarse; <strong>si publicas una ficha o una publicación con esa foto o esos datos, conserva el crédito</strong> y comparte bajo la misma licencia lo que adaptes de ellos.</li>
+<li>La <strong>base de satélites</strong> del wiki se compiló en noviembre de 2026 a partir de <a href="https://status.amsat.org">AMSAT</a>, SatNOGS DB (CC BY-SA 4.0), <a href="https://community.libre.space">Libre Space Community</a>, AMSAT EA, PU4ELT, el UVic Propagation Lab y las páginas de los equipos. Las fuentes exactas están al final del PDF de satélites especiales.</li>
+</ul>
+<h2 id="gracias">Gracias</h2>
+<p>A los equipos que construyen y operan estos satélites, a AMSAT y sus organizaciones hermanas, a la red SatNOGS y a quienes publican sus formatos para que cualquiera pueda escuchar.</p>
+<p>Los nombres de satélites, equipos, productos y proyectos pertenecen a sus dueños. RadioPases no está afiliado a ninguno ni cuenta con su aval.</p>
+<h2 id="asistencia-de-inteligencia-artificial">Asistencia de inteligencia artificial</h2>
+<p>El código y la documentación se escribieron con ayuda de una inteligencia artificial, bajo la dirección de HJ8MEC. Léelos con criterio.</p><div class="pie"><a href="29_libros.html">← Libros</a><span></span></div></main><script src="indice.js"></script></body></html>

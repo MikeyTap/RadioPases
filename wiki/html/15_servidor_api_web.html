@@ -1,0 +1,208 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Servidor, API e interfaz web · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html" class=act>Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Referencia -->
+<h1 id="servidor-api-e-interfaz-web">Servidor, API e interfaz web</h1>
+<h2 id="servidor-serverpy">Servidor (<code>server.py</code>)</h2>
+<ul>
+<li>Usa solo la biblioteca estándar: <code>ThreadingHTTPServer</code>.</li>
+<li>Escucha en <strong>127.0.0.1</strong>, puerto 8765. Si está ocupado, prueba los 19 siguientes.</li>
+<li>Sirve la interfaz desde <code>web/</code> y los archivos de resultados bajo <code>/datos/</code>. Admite descargas parciales (cabecera <code>Range</code>) para poder saltar dentro de un audio o video.</li>
+<li>Cada petición pasa por <code>_local</code>: el <code>Host</code> debe ser <code>127.0.0.1</code> o <code>localhost</code>, y si el navegador envía <code>Origin</code>, debe coincidir. Esto impide que <strong>una página web abierta en tu navegador</strong> use la API.</li>
+<li>Sirve este wiki desde <code>wiki/html/</code> bajo <code>/wiki/</code>; la pestaña Wiki lo muestra en un marco. Si la carpeta no existe, la pestaña muestra un aviso de «no existe».</li>
+<li>Además, todo lo que empieza por <code>/api/</code> y <code>/datos/</code> exige la <strong>clave de la sesión</strong> (ver abajo). Los archivos de <code>web/</code> y del wiki no la necesitan.</li>
+</ul>
+<p>Al reanalizar una captura, la hora no se recorta: ver <a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a>.</p>
+<h2 id="clave-de-sesion">Clave de sesión</h2>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 665 330" width="665" role="img" aria-label="Cómo entra el navegador" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><line class="vida" x1="118" y1="40" x2="118" y2="324"/><rect class="nd ini" x="28" y="8" width="180" height="32" rx="5"/><text class="tx" x="118" y="29" text-anchor="middle">server.py</text><line class="vida" x1="332" y1="40" x2="332" y2="324"/><rect class="nd ini" x="242" y="8" width="180" height="32" rx="5"/><text class="tx" x="332" y="29" text-anchor="middle">Ventana negra</text><line class="vida" x1="548" y1="40" x2="548" y2="324"/><rect class="nd ini" x="458" y="8" width="180" height="32" rx="5"/><text class="tx" x="548" y="29" text-anchor="middle">Navegador</text><text class="et" x="225" y="56" text-anchor="middle">imprime el enlace con</text><text class="et" x="225" y="71" text-anchor="middle">?k=clave</text><line class="ar" marker-end="url(#fl2)" x1="118" y1="77" x2="332" y2="77"/><text class="et" x="332" y="105" text-anchor="middle">abre ese enlace</text><line class="ar" marker-end="url(#fl2)" x1="118" y1="111" x2="548" y2="111"/><text class="et" x="332" y="139" text-anchor="middle">GET /?k=clave</text><line class="ar" marker-end="url(#fl2)" x1="548" y1="145" x2="118" y2="145"/><text class="et" x="332" y="173" text-anchor="middle">303 a / con cookie HttpOnly y SameSite=Strict</text><line class="ar punteada" marker-end="url(#fl2)" x1="118" y1="179" x2="548" y2="179"/><text class="et" x="332" y="207" text-anchor="middle">GET /api/... con la cookie</text><line class="ar" marker-end="url(#fl2)" x1="548" y1="213" x2="118" y2="213"/><text class="et" x="332" y="241" text-anchor="middle">datos</text><line class="ar punteada" marker-end="url(#fl2)" x1="118" y1="247" x2="548" y2="247"/><rect class="nd dat" x="4" y="273" width="232" height="27" rx="3"/><text class="tx" x="120" y="289" text-anchor="middle">sin cookie válida responde 401</text></svg></div><figcaption>Cómo entra el navegador</figcaption></figure>
+<p>La clave se genera al arrancar (<code>secrets.token_urlsafe(32)</code>), no se guarda en disco y no aparece dentro de la página: otro programa que descargue la interfaz no la obtiene. La cookie lleva el puerto en el nombre, así que dos copias abiertas no se pisan. Sus límites están en <a href="19_seguridad_privacidad.html">Seguridad</a>.</p>
+<h2 id="rutas-de-consulta-get">Rutas de consulta (GET)</h2>
+<table>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Parámetros</th>
+<th>Devuelve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/perfil</code></td>
+<td>—</td>
+<td>Estación, y si se encontraron ffmpeg y gr_satellites</td>
+</tr>
+<tr>
+<td><code>/api/satelites</code></td>
+<td><code>q</code></td>
+<td>Satélites por nombre o NORAD, con transmisores</td>
+</tr>
+<tr>
+<td><code>/api/capturas</code></td>
+<td>—</td>
+<td>Lista para el diario</td>
+</tr>
+<tr>
+<td><code>/api/captura/&lt;id&gt;</code></td>
+<td>—</td>
+<td>El <code>resultado.json</code> de una captura</td>
+</tr>
+<tr>
+<td><code>/api/trabajo/&lt;id&gt;</code></td>
+<td>—</td>
+<td>Estado, progreso, registro y resultado de un trabajo</td>
+</tr>
+<tr>
+<td><code>/api/inspeccionar</code></td>
+<td><code>archivo</code></td>
+<td>Qué se reconoce del archivo subido (si es ZIP, lo extrae)</td>
+</tr>
+<tr>
+<td><code>/api/pases</code></td>
+<td><code>norads</code>, <code>horas</code>, <code>min_elev</code></td>
+<td>Próximos pases</td>
+</tr>
+<tr>
+<td><code>/api/contactos</code></td>
+<td><code>norad</code>, <code>nombre</code></td>
+<td>Directorio, guardados y enlaces de búsqueda</td>
+</tr>
+<tr>
+<td><code>/api/notas</code></td>
+<td><code>id</code></td>
+<td>El texto de <code>notas.md</code></td>
+</tr>
+<tr>
+<td><code>/datos/&lt;ruta&gt;</code></td>
+<td>—</td>
+<td>Un archivo dentro de la carpeta de datos</td>
+</tr>
+</tbody>
+</table>
+<p>Cualquier otra ruta se busca dentro de <code>web/</code>.</p>
+<h2 id="rutas-de-accion-post">Rutas de acción (POST)</h2>
+<p>El cuerpo es JSON (máximo 2 MB), excepto en <code>/api/subir</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Campos</th>
+<th>Hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/subir</code></td>
+<td><code>nombre</code> en la URL; el cuerpo es el archivo</td>
+<td>Guarda en <code>datos/entrada/</code> con el nombre saneado. Solo audio, video o ZIP, hasta 4 GB; si la carga se corta, no queda nada y no pisa un archivo anterior</td>
+</tr>
+<tr>
+<td><code>/api/perfil</code></td>
+<td>campos de la estación</td>
+<td>Valida locator, tipos de cada campo y diferencia con UTC; guarda solo los campos conocidos</td>
+</tr>
+<tr>
+<td><code>/api/actualizar</code></td>
+<td>—</td>
+<td>Descarga de nuevo los datos de SatNOGS</td>
+</tr>
+<tr>
+<td><code>/api/analizar</code></td>
+<td><code>archivo</code>, <code>norad</code>, <code>freq</code>, <code>nombre</code>, <code>inicio</code>, <code>zona</code>, <code>cw_freq</code>, <code>digital</code></td>
+<td>Crea un trabajo de análisis</td>
+</tr>
+<tr>
+<td><code>/api/reanalizar_cw</code></td>
+<td><code>id</code>, <code>cw_freq</code></td>
+<td>Repite el análisis completo con ese tono (sin decodificación digital genérica)</td>
+</tr>
+<tr>
+<td><code>/api/publicar</code></td>
+<td><code>id</code>, <code>tipo</code>, <code>n</code>, <code>correo_op</code></td>
+<td>Crea un paquete. Tipos: <code>sstv</code>, <code>melodia</code>, <code>pase</code>, <code>cw_deriva</code>, <code>camsat</code>; cualquier otro valor se trata como <code>cw</code></td>
+</tr>
+<tr>
+<td><code>/api/informe</code></td>
+<td><code>id</code>, <code>idioma</code>, <code>elevacion</code></td>
+<td>Crea el informe</td>
+</tr>
+<tr>
+<td><code>/api/correo</code></td>
+<td><code>id</code>, <code>para</code>, <code>idioma</code>, <code>elevacion</code>, <code>adjuntar_datos</code></td>
+<td>Crea el borrador</td>
+</tr>
+<tr>
+<td><code>/api/contactos/buscar</code></td>
+<td><code>norad</code></td>
+<td>Busca direcciones en la web del operador</td>
+</tr>
+<tr>
+<td><code>/api/contactos/guardar</code></td>
+<td><code>norad</code>, <code>correo</code>, <code>uso</code>, <code>fuente</code></td>
+<td>Guarda un contacto</td>
+</tr>
+<tr>
+<td><code>/api/notas</code></td>
+<td><code>id</code>, <code>texto</code></td>
+<td>Guarda <code>notas.md</code>; si cambia, añade antes la versión anterior a <code>notas_historial.md</code></td>
+</tr>
+<tr>
+<td><code>/api/abrir</code></td>
+<td><code>ruta</code></td>
+<td>Abre en Windows una carpeta de <code>datos/</code> o el <code>borrador.eml</code> de una captura; rechaza lo demás</td>
+</tr>
+</tbody>
+</table>
+<p>Las rutas que reciben un <code>id</code> solo aceptan el nombre de una carpeta que esté directamente en <code>datos/capturas/</code> (<code>config.carpeta_captura</code>).</p>
+<p>Códigos de error: 403 si el origen no es local; 401 si falta la clave; en GET, 404 si no existe y 500 ante otros fallos; en POST, 404 para rutas desconocidas y 400 ante errores.</p>
+<h2 id="trabajos-en-segundo-plano">Trabajos en segundo plano</h2>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 880 432" width="880" role="img" aria-label="Análisis de una captura" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><line class="vida" x1="118" y1="40" x2="118" y2="426"/><rect class="nd ini" x="28" y="8" width="180" height="32" rx="5"/><text class="tx" x="118" y="29" text-anchor="middle">Navegador</text><line class="vida" x1="332" y1="40" x2="332" y2="426"/><rect class="nd ini" x="242" y="8" width="180" height="32" rx="5"/><text class="tx" x="332" y="29" text-anchor="middle">server.py</text><line class="vida" x1="548" y1="40" x2="548" y2="426"/><rect class="nd ini" x="458" y="8" width="180" height="32" rx="5"/><text class="tx" x="548" y="29" text-anchor="middle">Hilo de trabajo</text><line class="vida" x1="762" y1="40" x2="762" y2="426"/><rect class="nd ini" x="672" y="8" width="180" height="32" rx="5"/><text class="tx" x="762" y="29" text-anchor="middle">analyze.py</text><text class="et" x="225" y="56" text-anchor="middle">POST /api/analizar</text><line class="ar" marker-end="url(#fl2)" x1="118" y1="62" x2="332" y2="62"/><text class="et" x="440" y="90" text-anchor="middle">crear trabajo</text><line class="ar" marker-end="url(#fl2)" x1="332" y1="96" x2="548" y2="96"/><text class="et" x="225" y="124" text-anchor="middle">identificador</text><line class="ar punteada" marker-end="url(#fl2)" x1="332" y1="130" x2="118" y2="130"/><text class="et" x="655" y="158" text-anchor="middle">analizar(...)</text><line class="ar" marker-end="url(#fl2)" x1="548" y1="164" x2="762" y2="164"/><text class="et" x="225" y="192" text-anchor="middle">GET /api/trabajo/id cada 900</text><text class="et" x="225" y="207" text-anchor="middle">ms</text><line class="ar" marker-end="url(#fl2)" x1="118" y1="213" x2="332" y2="213"/><text class="et" x="225" y="241" text-anchor="middle">progreso y registro</text><line class="ar punteada" marker-end="url(#fl2)" x1="332" y1="247" x2="118" y2="247"/><text class="et" x="655" y="275" text-anchor="middle">resultado o error</text><line class="ar punteada" marker-end="url(#fl2)" x1="762" y1="281" x2="548" y2="281"/><text class="et" x="225" y="309" text-anchor="middle">GET /api/trabajo/id</text><line class="ar" marker-end="url(#fl2)" x1="118" y1="315" x2="332" y2="315"/><text class="et" x="225" y="343" text-anchor="middle">estado listo y resultado</text><line class="ar punteada" marker-end="url(#fl2)" x1="332" y1="349" x2="118" y2="349"/><rect class="nd dat" x="4" y="375" width="232" height="27" rx="3"/><text class="tx" x="120" y="391" text-anchor="middle">muestra la pantalla de resultado</text></svg></div><figcaption>Análisis de una captura</figcaption></figure>
+<p>Los trabajos viven <strong>en memoria</strong>; se conservan los que están corriendo y, al crear uno nuevo, solo los últimos 20 terminados. Si cierras la app, se pierden y no se reanudan. No hay botón para cancelar. Nada impide lanzar dos análisis a la vez.</p>
+<blockquote>
+<p>Si una de las consultas de progreso falla, la interfaz <strong>deja de consultar sin mostrar aviso</strong>. El análisis puede seguir en el servidor: revisa el Diario más tarde.</p>
+</blockquote>
+<h2 id="interfaz-web">Interfaz (<code>web/</code>)</h2>
+<p>HTML, CSS y JavaScript sin librerías ni paso de compilación.</p>
+<table>
+<thead>
+<tr>
+<th>Vista</th>
+<th>Funciones principales de <code>app.js</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estación</td>
+<td><code>cargarPerfil</code>, <code>pintarPerfil</code></td>
+</tr>
+<tr>
+<td>Nueva captura</td>
+<td><code>subirVarios</code>, <code>subir</code>, <code>buscarSat</code>, <code>seguir</code></td>
+</tr>
+<tr>
+<td>Diario</td>
+<td><code>cargarDiario</code>, <code>insignia</code></td>
+</tr>
+<tr>
+<td>Pases</td>
+<td><code>pases</code></td>
+</tr>
+<tr>
+<td>Wiki</td>
+<td><code>ver</code> carga el marco la primera vez que se abre</td>
+</tr>
+<tr>
+<td>Resultado</td>
+<td><code>mostrar</code>, <code>panelFuncube</code>, <code>panelTms</code>, <code>panelKostka</code>, <code>panelDebil</code>, <code>panelContacto</code>, <code>publicar</code>, <code>reCw</code></td>
+</tr>
+</tbody>
+</table>
+<p>Detalles de comportamiento:</p>
+<ul>
+<li>Si subes <strong>varios ZIP</strong>, se envían todos y se inspecciona el último; la extracción reúne las partes del mismo pase.</li>
+<li>El texto pasa por <code>esc()</code> antes de insertarse como HTML en los paneles. Los enlaces externos solo se crean si empiezan por <code>http://</code> o <code>https://</code>.</li>
+<li>El veredicto se pinta en verde si contiene <code>SSTV RECIBIDA</code>, <code>TRAMA</code>, <code>TELEMETRÍA DECODIFICADA</code>, <code>IMAGEN SSDV</code>, <code>CW DECODIFICADA</code> o <code>TELEMETRÍA CW</code>. Por esa regla, «POSIBLE TRAMA DIGITAL: revisar» también sale en verde.</li>
+<li>
+<p>El texto del CW de tono fijo solo se muestra con confianza de 0,5 o más.</p>
+</li>
+<li>
+<p>Notas: <code>cargarNotas</code> pide el texto al abrir el resultado; el cuadro y el botón están desactivados hasta que llega, para que un fallo de carga no pueda borrar nada.</p>
+</li>
+<li>Cargas: <code>enviar</code> muestra el motivo cuando el servidor rechaza un archivo.</li>
+</ul><div class="pie"><a href="14_publicaciones_ficha.html">← Publicaciones y ficha del satélite</a><a href="16_datos.html">Datos y archivos →</a></div></main><script src="indice.js"></script></body></html>

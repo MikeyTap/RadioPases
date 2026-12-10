@@ -1,0 +1,82 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOSTKA: lectura de señal débil · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html" class=act>KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Algoritmos -->
+<h1 id="kostka-lectura-de-senal-debil">KOSTKA: lectura de señal débil</h1>
+<p>Módulo <code>kostka_debil.py</code>. Intenta leer balizas 9600 cuando el <a href="09_kostka.html">decodificador normal</a> no saca ninguna.</p>
+<blockquote>
+<p><strong>Lo más importante:</strong> el FCS (CRC) se <strong>calcula dentro de la búsqueda</strong>, no se recibe y se comprueba. Por eso <strong>no demuestra nada</strong>. Estas lecturas nunca se presentan como tramas válidas.</p>
+</blockquote>
+<h2 id="idea-general">Idea general</h2>
+<p>Se conoce el comienzo de la trama: la cabecera <code>CQ ← OK0KST</code>. Eso permite sincronizarse aunque la señal sea muy débil. Después se prueban posibles textos y se elige el que mejor explica la señal, usando que el scrambler G3RUH encadena los bits y que la baliza es texto CSV.</p>
+<h2 id="flujo-completo">Flujo completo</h2>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 544 862" width="544" role="img" aria-label="kostka_debil.buscar" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,50 121,84"/><polyline class="ar" marker-end="url(#fl)" points="121,130 121,164"/><polyline class="ar" marker-end="url(#fl)" points="121,200 121,234"/><polyline class="ar" marker-end="url(#fl)" points="121,280 121,314"/><polyline class="ar" marker-end="url(#fl)" points="228,332 391,332 391,385"/><polyline class="ar" marker-end="url(#fl)" points="121,351 121,455"/><polyline class="ar" marker-end="url(#fl)" points="121,501 121,535"/><polyline class="ar" marker-end="url(#fl)" points="228,568 520,568 520,403 498,403"/><polyline class="ar" marker-end="url(#fl)" points="121,602 121,636"/><polyline class="ar" marker-end="url(#fl)" points="228,662 520,662 520,403 498,403"/><polyline class="ar" marker-end="url(#fl)" points="121,688 121,722"/><polyline class="ar" marker-end="url(#fl)" points="121,768 121,802"/><polygon class="nd dat" points="28,14 228,14 214,50 14,50"/><text class="tx" x="121" y="36" text-anchor="middle">IQ centrado en el satélite</text><rect class="nd pas" x="14" y="84" width="214" height="46" rx="5"/><text class="tx" x="121" y="104" text-anchor="middle">1. Atenuar interferencias fijas</text><text class="tx" x="121" y="118" text-anchor="middle">en tierra</text><rect class="nd pas" x="14" y="164" width="214" height="36" rx="5"/><text class="tx" x="121" y="186" text-anchor="middle">2. Detectar ráfagas GMSK 9600</text><rect class="nd pas" x="14" y="234" width="214" height="46" rx="5"/><text class="tx" x="121" y="254" text-anchor="middle">3. Buscar la cabecera conocida</text><text class="tx" x="121" y="268" text-anchor="middle">de forma coherente</text><polygon class="nd dec" points="14,332 30,314 212,314 228,332 212,351 30,351"/><text class="tx" x="121" y="336" text-anchor="middle">¿Puntaje de cabecera ≥ 35?</text><rect class="nd alt" x="284" y="385" width="214" height="36" rx="18"/><text class="tx" x="391" y="407" text-anchor="middle">Candidata descartada</text><rect class="nd pas" x="14" y="455" width="214" height="46" rx="5"/><text class="tx" x="121" y="474" text-anchor="middle">4. Decodificar por secuencias</text><text class="tx" x="121" y="490" text-anchor="middle">con 5 configuraciones</text><polygon class="nd dec" points="14,568 30,535 212,535 228,568 212,602 30,602"/><text class="tx" x="121" y="558" text-anchor="middle">¿3 lecturas o más con</text><text class="tx" x="121" y="572" text-anchor="middle">forma de baliza y 3 campos</text><text class="tx" x="121" y="588" text-anchor="middle">de acuerdo?</text><polygon class="nd dec" points="14,662 30,636 212,636 228,662 212,688 30,688"/><text class="tx" x="121" y="658" text-anchor="middle">¿El indicativo real supera</text><text class="tx" x="121" y="674" text-anchor="middle">al falso en 1,15 veces?</text><rect class="nd fin" x="14" y="722" width="214" height="46" rx="23"/><text class="tx" x="121" y="742" text-anchor="middle">Lectura aceptada como «por</text><text class="tx" x="121" y="756" text-anchor="middle">confirmar»</text><rect class="nd pas" x="14" y="802" width="214" height="46" rx="5"/><text class="tx" x="121" y="822" text-anchor="middle">Comparar contadores entre</text><text class="tx" x="121" y="836" text-anchor="middle">balizas U</text><text class="et" x="233" y="326" text-anchor="start">no</text><text class="et" x="127" y="365" text-anchor="start">sí</text><text class="et" x="232" y="562" text-anchor="start">no</text><text class="et" x="127" y="616" text-anchor="start">sí</text><text class="et" x="232" y="656" text-anchor="start">no</text><text class="et" x="127" y="702" text-anchor="start">sí</text></svg></div><figcaption>kostka_debil.buscar</figcaption></figure>
+<h2 id="1-quitar-interferencias-fijas">1. Quitar interferencias fijas</h2>
+<p>Una interferencia generada en tierra está quieta en la frecuencia original, mientras que el satélite se mueve por el Doppler. <code>limpiar</code> <strong>deshace</strong> la corrección Doppler, busca en bloques de unos 12 s las líneas que sobresalen más de 2 dB del fondo, las atenúa y vuelve a aplicar la corrección. Solo se usa si el <code>pass.json</code> indica si el IQ venía corregido.</p>
+<h2 id="2-detectar-rafagas-gmsk">2. Detectar ráfagas GMSK</h2>
+<p>En GMSK con índice 0,5, el <strong>cuadrado</strong> de la señal tiene dos líneas separadas exactamente 9600 Hz. Se calcula en ventanas de 160 ms cada 20 ms y se puntúa la media geométrica de ambas. Se admiten hasta 14 candidatas con puntaje de 75 o más, separadas más de 1 s. El umbral solo preselecciona: el ruido real puede llegar a ese nivel.</p>
+<h2 id="3-cabecera-coherente">3. Cabecera coherente</h2>
+<p>La plantilla son 24 banderas y los 16 bytes de la cabecera. Se correlaciona contra todas estas incógnitas:</p>
+<table>
+<thead>
+<tr>
+<th>Incógnita</th>
+<th>Valores probados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Posición en el tiempo</td>
+<td>Todas las de la ventana</td>
+</tr>
+<tr>
+<td>Fase del reloj</td>
+<td>4 de 20 posibles (4 muestras extra por muestra original)</td>
+</tr>
+<tr>
+<td>Polaridad</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Estado inicial del scrambler</td>
+<td>Los 2 ** 17 - 1 posibles, calculados a la vez con FFT</td>
+</tr>
+</tbody>
+</table>
+<p>El scrambler <code>x¹⁷ + x¹² + 1</code> genera una secuencia que se repite cada 131 071 bits; por eso se pueden probar todos sus estados con una correlación circular. El filtro adaptado es el <strong>pulso principal de Laurent</strong> de GMSK (BT = 0,5). Según el módulo, el ruido puntúa entre 16 y 21, y el umbral es 35.</p>
+<p><code>_preparar</code> afina después la frecuencia (±25 Hz en pasos de 0,25), la fase, la amplitud y la potencia del ruido.</p>
+<h2 id="4-decodificacion-por-secuencias">4. Decodificación por secuencias</h2>
+<p>Es una búsqueda <strong>en haz</strong>: se construye el texto carácter a carácter y solo sobreviven los caminos más probables.</p>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 378 660" width="378" role="img" aria-label="Búsqueda en haz de decodificar_secuencia" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="257,60 257,94"/><polyline class="ar" marker-end="url(#fl)" points="257,140 257,174"/><polyline class="ar" marker-end="url(#fl)" points="257,235 257,269"/><polyline class="ar" marker-end="url(#fl)" points="257,330 257,364"/><polyline class="ar" marker-end="url(#fl)" points="257,410 257,444"/><polyline class="ar" marker-end="url(#fl)" points="257,490 257,524"/><polyline class="ar" marker-end="url(#fl)" points="150,550 128,550 128,117 150,117"/><polyline class="ar" marker-end="url(#fl)" points="257,576 257,610"/><polygon class="nd dat" points="164,14 364,14 350,60 150,60"/><text class="tx" x="257" y="34" text-anchor="middle">Señal sincronizada y estado</text><text class="tx" x="257" y="48" text-anchor="middle">tras la cabecera</text><rect class="nd pas" x="150" y="94" width="214" height="46" rx="5"/><text class="tx" x="257" y="114" text-anchor="middle">Extender cada camino con cada</text><text class="tx" x="257" y="128" text-anchor="middle">carácter del alfabeto</text><rect class="nd pas" x="150" y="174" width="214" height="61" rx="5"/><text class="tx" x="257" y="194" text-anchor="middle">Avanzar 8 bits: relleno HDLC,</text><text class="tx" x="257" y="208" text-anchor="middle">NRZI, scrambler y lazo de fase</text><text class="tx" x="257" y="224" text-anchor="middle">propio</text><rect class="nd pas" x="150" y="269" width="214" height="61" rx="5"/><text class="tx" x="257" y="288" text-anchor="middle">Sumar la verosimilitud de la</text><text class="tx" x="257" y="304" text-anchor="middle">señal y la preferencia por</text><text class="tx" x="257" y="318" text-anchor="middle">texto CSV</text><rect class="nd pas" x="150" y="364" width="214" height="46" rx="5"/><text class="tx" x="257" y="384" text-anchor="middle">Conservar los 3500 mejores</text><text class="tx" x="257" y="398" text-anchor="middle">caminos</text><rect class="nd pas" x="150" y="444" width="214" height="46" rx="5"/><text class="tx" x="257" y="464" text-anchor="middle">Probar a cerrar: calcular FCS,</text><text class="tx" x="257" y="478" text-anchor="middle">añadir banderas y puntuar</text><polygon class="nd dec" points="150,550 166,524 348,524 364,550 348,576 166,576"/><text class="tx" x="257" y="546" text-anchor="middle">¿Se llegó al máximo o ya</text><text class="tx" x="257" y="562" text-anchor="middle">no puede mejorar?</text><rect class="nd fin" x="150" y="610" width="214" height="36" rx="18"/><text class="tx" x="257" y="632" text-anchor="middle">Mejor texto</text><text class="et" x="146" y="544" text-anchor="end">no, siguiente carácter</text><text class="et" x="263" y="590" text-anchor="start">sí</text></svg></div><figcaption>Búsqueda en haz de decodificar_secuencia</figcaption></figure>
+<p>El alfabeto son dígitos, coma, letras mayúsculas, guion, punto, espacio y saltos de línea. La <em>preferencia</em> (prior) favorece dígitos y comas, porque la baliza es CSV.</p>
+<h2 id="reglas-de-aceptacion">Reglas de aceptación</h2>
+<ol>
+<li><strong>Forma de baliza:</strong> el texto debe empezar como <code>U,…</code>, <code>OBC,…</code>, <code>EPS,…</code> o <code>SOL,…</code>. Si las dos primeras configuraciones no la tienen, no se prueban las demás.</li>
+<li><strong>Acuerdo campo a campo</strong> (<code>acordar</code>): un campo se conserva mientras coincidan al menos 3 de 5 lecturas. La confianza <strong>nunca sube</strong> hacia el final del mensaje.</li>
+<li><strong>Control con indicativo falso:</strong> se repite la búsqueda de cabecera con <code>"OK9ZZZ"</code>. El real debe ganar por un factor de 1.15.</li>
+<li><strong>Coherencia de contadores:</strong> entre dos balizas U, el contador de tiempo debe avanzar lo mismo que la grabación (±2 s).</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Confianza</th>
+<th>Significado en balizas U</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>firme</td>
+<td>Campos iniciales (índices 0 a 8) con 4 votos o más</td>
+</tr>
+<tr>
+<td>probable</td>
+<td>Índices 9 y 10, o acuerdo menor</td>
+</tr>
+<tr>
+<td>dudoso</td>
+<td>Campos posteriores; se omiten del borrador de correo</td>
+</tr>
+</tbody>
+</table>
+<p>En los demás tipos de baliza el máximo es <em>probable</em>, porque no se han probado con señal real.</p>
+<h2 id="sensibilidad-a-la-hora-de-inicio">Sensibilidad a la hora de inicio</h2>
+<p>La hora se usa para deshacer la corrección Doppler al quitar interferencias, así que cambia un poco la señal que llega al decodificador. <strong>Comprobado</strong> en una grabación, variando la hora de inicio en décimas de segundo: los campos leídos conservaron su valor, pero en una baliza débil cambió cuántos se pudieron conservar. <strong>El final de una baliza débil está en el límite de lectura.</strong> Repetir con la misma grabación no es una confirmación independiente.</p>
+<h2 id="como-valorar-un-resultado">Cómo valorar un resultado</h2>
+<p>La evidencia que aporta es la <strong>suma</strong> de forma de baliza, acuerdo entre configuraciones, ventaja sobre el indicativo falso y, si hay dos balizas, coherencia de contadores. La confirmación definitiva solo puede darla el equipo del satélite comparando con sus registros.</p><div class="pie"><a href="09_kostka.html">← KOSTKA: CW y AX.25 9600</a><a href="11_ao73.html">AO-73 / FUNcube-1 →</a></div></main><script src="indice.js"></script></body></html>

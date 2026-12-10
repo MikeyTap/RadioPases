@@ -1,0 +1,91 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Publicaciones y ficha del satélite · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html" class=act>Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Salidas -->
+<h1 id="publicaciones-y-ficha-del-satelite">Publicaciones y ficha del satélite</h1>
+<p><code>publish.py</code> crea paquetes en <code>datos/publicaciones/</code>. La app <strong>no publica nada</strong>: deja los archivos listos.</p>
+<blockquote>
+<p><strong>Antes de compartir un paquete, lee esto.</strong> Las publicaciones y la ficha no siguen las reglas de privacidad del informe y el correo. El locator sí se limita a 4 caracteres, pero junto a la <strong>hora</strong> y la <strong>ciudad</strong> del perfil pueden aparecer datos que ayudan a ubicar la estación:</p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Dónde aparece</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elevación del pase</td>
+<td>SSTV, melodía, CW con deriva, video del pase, ficha, y el borrador de correo del paquete CW</td>
+</tr>
+<tr>
+<td>Distancia al satélite</td>
+<td>SSTV (tarjeta, texto y formulario de ARISS)</td>
+</tr>
+<tr>
+<td>Altitud de la estación</td>
+<td>Formulario de ARISS</td>
+</tr>
+<tr>
+<td>Nombre y correo</td>
+<td>Formulario de ARISS; el borrador de correo del paquete CW lleva el nombre</td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<h2 id="tipos-de-paquete">Tipos de paquete</h2>
+<table>
+<thead>
+<tr>
+<th>Botón o tipo</th>
+<th>Función</th>
+<th>Qué genera</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSTV</td>
+<td><code>publicar_sstv</code></td>
+<td>Tarjeta 1080×1350, video que revela la imagen, texto, FLAC, reporte para la comunidad; para la ISS, formulario de ARISS</td>
+</tr>
+<tr>
+<td>CW</td>
+<td><code>publicar_cw</code></td>
+<td>Tarjeta con la traza de puntos y rayas, video, texto y borrador de correo</td>
+</tr>
+<tr>
+<td>Melodía</td>
+<td><code>publicar_melodia</code></td>
+<td>Tarjeta con espectrograma, video con cursor, audios y texto</td>
+</tr>
+<tr>
+<td>CW con deriva</td>
+<td><code>publicar_cw_deriva</code></td>
+<td>Video con el espectrograma original y audio a tono fijo</td>
+</tr>
+<tr>
+<td>Pase completo</td>
+<td><code>publicar_pase</code></td>
+<td>Un solo video con una escena por hallazgo, la ficha, el espectrograma y el texto</td>
+</tr>
+</tbody>
+</table>
+<p>Cada paquete incluye <code>05_datos/sha256.txt</code> con la suma de cada archivo, para detectar cambios posteriores.</p>
+<h2 id="revisa-siempre-los-textos">Revisa siempre los textos</h2>
+<p>Los textos salen de <strong>plantillas con frases fijas</strong> que no siempre corresponden a tu captura:</p>
+<ul>
+<li>Las tarjetas de melodía y de CW con deriva dicen «recibida con radio de mano», aunque hayas grabado con un SDR.</li>
+<li>El texto de melodía dice que recibir con un equipo de mano es posible.</li>
+<li>El texto SSTV de una imagen <em>casi completa</em> afirma que se arregló el color con un filtro; el de una imagen <em>débil</em> afirma que se reconocen el marco y los logos.</li>
+<li>El texto del paquete CW siempre dice que la señal es débil y que el mensaje no se ha leído completo.</li>
+</ul>
+<p>Compara cada frase con lo que de verdad obtuviste antes de publicarla.</p>
+<h2 id="video-del-pase-completo">Video del pase completo</h2>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 512 665" width="512" role="img" aria-label="publicar_pase" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,50 121,84"/><polyline class="ar" marker-end="url(#fl)" points="121,120 121,154"/><polyline class="ar" marker-end="url(#fl)" points="228,172 391,172 391,225"/><polyline class="ar" marker-end="url(#fl)" points="121,191 121,295"/><polyline class="ar" marker-end="url(#fl)" points="121,341 121,375"/><polyline class="ar" marker-end="url(#fl)" points="121,421 121,455"/><polyline class="ar" marker-end="url(#fl)" points="121,491 121,525"/><polyline class="ar" marker-end="url(#fl)" points="121,571 121,605"/><polygon class="nd dat" points="28,14 228,14 214,50 14,50"/><text class="tx" x="121" y="36" text-anchor="middle">resultado.json</text><rect class="nd pas" x="14" y="84" width="214" height="36" rx="5"/><text class="tx" x="121" y="106" text-anchor="middle">_escenas_pase: elegir escenas</text><polygon class="nd dec" points="14,172 30,154 212,154 228,172 212,191 30,191"/><text class="tx" x="121" y="176" text-anchor="middle">¿Hay alguna escena?</text><rect class="nd alt" x="284" y="225" width="214" height="36" rx="18"/><text class="tx" x="391" y="247" text-anchor="middle">Nada publicable</text><rect class="nd pas" x="14" y="295" width="214" height="46" rx="5"/><text class="tx" x="121" y="314" text-anchor="middle">Unir los audios con pausas de</text><text class="tx" x="121" y="330" text-anchor="middle">0,5 s</text><rect class="nd pas" x="14" y="375" width="214" height="46" rx="5"/><text class="tx" x="121" y="394" text-anchor="middle">Dibujar cada fotograma con</text><text class="tx" x="121" y="410" text-anchor="middle">cursor sobre el espectrograma</text><rect class="nd ext" x="14" y="455" width="214" height="36" rx="5"/><rect class="nd2" x="18" y="459" width="206" height="28" rx="3"/><text class="tx" x="121" y="477" text-anchor="middle">ffmpeg codifica H.264 y AAC</text><rect class="nd pas" x="14" y="525" width="214" height="46" rx="5"/><text class="tx" x="121" y="544" text-anchor="middle">Añadir ficha, espectrograma y</text><text class="tx" x="121" y="560" text-anchor="middle">texto</text><rect class="nd fin" x="14" y="605" width="214" height="46" rx="23"/><text class="tx" x="121" y="624" text-anchor="middle">Carpeta del paquete con sumas</text><text class="tx" x="121" y="640" text-anchor="middle">SHA-256</text><text class="et" x="233" y="166" text-anchor="start">no</text><text class="et" x="127" y="205" text-anchor="start">sí</text></svg></div><figcaption>publicar_pase</figcaption></figure>
+<p>Orden de las escenas: la mejor imagen SSTV, hasta 2 melodías, el CW analizado, hasta 2 balizas CW de KOSTKA y hasta 3 tramos de CW con deriva (el primero, además, con el audio original). Se deja de añadir cuando la duración superaría unos 88 s. <strong>No hay escenas de telemetría</strong> de AO-73 ni de T.MicroSat-1: si la captura solo tiene esos datos, no hay video.</p>
+<h2 id="ficha-del-satelite-fichapy">Ficha del satélite (<code>ficha.py</code>)</h2>
+<p>Imagen de 1080×1350 que se crea al analizar. Contiene la fotografía de SatNOGS (o un aviso si no hay), identidad, órbita, transmisores, geometría del pase (salida, culminación con elevación, puesta, Doppler) y lo recibido.</p>
+<ul>
+<li>La foto se descarga una vez y queda en caché.</li>
+<li>Los datos de órbita se calculan del TLE de las <strong>referencias</strong> de la app, que puede ser distinto del usado en el análisis; los tiempos del pase sí vienen del análisis.</li>
+<li>Para el apartado «Qué emitió, según lo recibido» la ficha no incluye todavía los resultados de AO-73 ni de T.MicroSat-1; en esas capturas muestra el veredicto.</li>
+</ul>
+<h2 id="el-espectrograma">El espectrograma</h2>
+<p><code>resultados/espectrograma.png</code> tiene cuatro paneles: audio, elevación, desfase frente a tu sintonía y planitud espectral. Su título lleva indicativo, locator de 4 caracteres y hora. <strong>La curva de elevación con la hora es información de ubicación</strong>; no lo publiques sin pensarlo.</p><div class="pie"><a href="13_informe_correo_contactos.html">← Informe, correo y contactos</a><a href="15_servidor_api_web.html">Servidor, API e interfaz web →</a></div></main><script src="indice.js"></script></body></html>

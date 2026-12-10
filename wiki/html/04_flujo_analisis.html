@@ -1,0 +1,154 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flujo de análisis · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html" class=act>Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Arquitectura -->
+<h1 id="flujo-de-analisis">Flujo de análisis</h1>
+<p>Todo lo coordina <code>analyze.analizar</code>. Recibe el archivo, el NORAD, la frecuencia sintonizada y, opcionalmente, nombre, hora, tono CW y decodificación digital.</p>
+<h2 id="etapas">Etapas</h2>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 512 770" width="512" role="img" aria-label="Primera parte: preparación y buscadores sobre el audio" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,50 121,84"/><polyline class="ar" marker-end="url(#fl)" points="228,107 284,107"/><polyline class="ar" marker-end="url(#fl)" points="121,130 121,164"/><polyline class="ar" marker-end="url(#fl)" points="121,210 121,244"/><polyline class="ar" marker-end="url(#fl)" points="121,305 121,339"/><polyline class="ar" marker-end="url(#fl)" points="121,385 121,419"/><polyline class="ar" marker-end="url(#fl)" points="228,438 391,438 391,490"/><polyline class="ar" marker-end="url(#fl)" points="391,536 391,570"/><polyline class="ar" marker-end="url(#fl)" points="391,616 391,650"/><polyline class="ar" marker-end="url(#fl)" points="391,686 391,738 228,738"/><polyline class="ar" marker-end="url(#fl)" points="121,456 121,720"/><rect class="nd ini" x="14" y="14" width="214" height="36" rx="18"/><text class="tx" x="121" y="36" text-anchor="middle">analyze.analizar</text><rect class="nd pas" x="14" y="84" width="214" height="46" rx="5"/><text class="tx" x="121" y="104" text-anchor="middle">Hora de inicio</text><text class="tx" x="121" y="118" text-anchor="middle">(audio.hora_inicio)</text><rect class="nd alt" x="284" y="84" width="214" height="46" rx="23"/><text class="tx" x="391" y="104" text-anchor="middle">Sin hora: se detiene con un</text><text class="tx" x="391" y="118" text-anchor="middle">mensaje</text><rect class="nd pas" x="14" y="164" width="214" height="46" rx="5"/><text class="tx" x="121" y="184" text-anchor="middle">Satélite y transmisores; elegir</text><text class="tx" x="121" y="198" text-anchor="middle">TLE (sat.elegir_tle)</text><rect class="nd pas" x="14" y="244" width="214" height="61" rx="5"/><text class="tx" x="121" y="264" text-anchor="middle">Crear carpeta; copiar audio,</text><text class="tx" x="121" y="278" text-anchor="middle">pass.json y, si es KOSTKA o un</text><text class="tx" x="121" y="294" text-anchor="middle">satélite de datos, el IQ</text><rect class="nd pas" x="14" y="339" width="214" height="46" rx="5"/><text class="tx" x="121" y="358" text-anchor="middle">Leer audio; niveles, órbita,</text><text class="tx" x="121" y="374" text-anchor="middle">vecinos y cortes de memoria</text><polygon class="nd dec" points="14,438 30,419 212,419 228,438 212,456 30,456"/><text class="tx" x="121" y="442" text-anchor="middle">¿Solo datos?</text><rect class="nd pas" x="284" y="490" width="214" height="46" rx="5"/><text class="tx" x="391" y="510" text-anchor="middle">SSTV (siempre que no sea</text><text class="tx" x="391" y="524" text-anchor="middle">satélite de datos)</text><rect class="nd pas" x="284" y="570" width="214" height="46" rx="5"/><text class="tx" x="391" y="590" text-anchor="middle">CW fijo, solo si diste el tono</text><text class="tx" x="391" y="604" text-anchor="middle">o no hubo SSTV</text><rect class="nd pas" x="284" y="650" width="214" height="36" rx="5"/><text class="tx" x="391" y="672" text-anchor="middle">CW con deriva</text><rect class="nd pas" x="14" y="720" width="214" height="36" rx="5"/><text class="tx" x="121" y="742" text-anchor="middle">Sigue en la segunda parte</text><text class="et" x="256" y="101" text-anchor="middle">falla</text><text class="et" x="127" y="144" text-anchor="start">ok</text><text class="et" x="233" y="432" text-anchor="start">no</text><text class="et" x="127" y="470" text-anchor="start">sí</text></svg></div><figcaption>Primera parte: preparación y buscadores sobre el audio</figcaption></figure>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 782 992" width="782" role="img" aria-label="Segunda parte: satélites específicos, salidas y veredicto" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,50 121,84"/><polyline class="ar" marker-end="url(#fl)" points="228,102 391,102 391,155"/><polyline class="ar" marker-end="url(#fl)" points="121,121 121,235"/><polyline class="ar" marker-end="url(#fl)" points="284,178 121,178 121,235"/><polyline class="ar" marker-end="url(#fl)" points="228,254 391,254 391,306"/><polyline class="ar" marker-end="url(#fl)" points="121,272 121,527"/><polyline class="ar" marker-end="url(#fl)" points="498,324 661,324 661,377"/><polyline class="ar" marker-end="url(#fl)" points="391,343 391,447"/><polyline class="ar" marker-end="url(#fl)" points="661,413 661,550 228,550"/><polyline class="ar" marker-end="url(#fl)" points="391,493 391,550 228,550"/><polyline class="ar" marker-end="url(#fl)" points="121,573 121,607"/><polyline class="ar" marker-end="url(#fl)" points="121,653 121,687"/><polyline class="ar" marker-end="url(#fl)" points="121,733 121,767"/><polyline class="ar" marker-end="url(#fl)" points="121,813 121,847"/><polyline class="ar" marker-end="url(#fl)" points="121,883 121,917"/><rect class="nd ini" x="14" y="14" width="214" height="36" rx="18"/><text class="tx" x="121" y="36" text-anchor="middle">Viene de la primera parte</text><polygon class="nd dec" points="14,102 30,84 212,84 228,102 212,121 30,121"/><text class="tx" x="121" y="106" text-anchor="middle">¿Es KOSTKA?</text><rect class="nd pas" x="284" y="155" width="214" height="46" rx="5"/><text class="tx" x="391" y="174" text-anchor="middle">kostka_pase.analizar: CW, 9600</text><text class="tx" x="391" y="190" text-anchor="middle">y señal débil</text><polygon class="nd dec" points="14,254 30,235 212,235 228,254 212,272 30,272"/><text class="tx" x="121" y="258" text-anchor="middle">¿Satélite de datos?</text><polygon class="nd dec" points="284,324 300,306 482,306 498,324 482,343 300,343"/><text class="tx" x="391" y="328" text-anchor="middle">¿Hay IQ de 48 kS/s?</text><rect class="nd pas" x="554" y="377" width="214" height="36" rx="5"/><text class="tx" x="661" y="399" text-anchor="middle">Decodificador del satélite</text><rect class="nd alt" x="284" y="447" width="214" height="46" rx="23"/><text class="tx" x="391" y="466" text-anchor="middle">Aviso: hace falta la grabación</text><text class="tx" x="391" y="482" text-anchor="middle">IQ</text><rect class="nd pas" x="14" y="527" width="214" height="46" rx="5"/><text class="tx" x="121" y="546" text-anchor="middle">Melodías (no para KOSTKA ni</text><text class="tx" x="121" y="562" text-anchor="middle">solo datos)</text><rect class="nd pas" x="14" y="607" width="214" height="46" rx="5"/><text class="tx" x="121" y="626" text-anchor="middle">Ventana de sintonía y</text><text class="tx" x="121" y="642" text-anchor="middle">portadoras FM</text><rect class="nd pas" x="14" y="687" width="214" height="46" rx="5"/><text class="tx" x="121" y="706" text-anchor="middle">Decodificación digital, si se</text><text class="tx" x="121" y="722" text-anchor="middle">marcó la casilla</text><rect class="nd pas" x="14" y="767" width="214" height="46" rx="5"/><text class="tx" x="121" y="786" text-anchor="middle">Espectrograma, audio mejorado y</text><text class="tx" x="121" y="802" text-anchor="middle">ficha</text><rect class="nd pas" x="14" y="847" width="214" height="36" rx="5"/><text class="tx" x="121" y="869" text-anchor="middle">Veredicto</text><rect class="nd fin" x="14" y="917" width="214" height="61" rx="30"/><text class="tx" x="121" y="936" text-anchor="middle">Reporte KOSTKA (si aplica),</text><text class="tx" x="121" y="952" text-anchor="middle">resultado.json, resumen.md,</text><text class="tx" x="121" y="966" text-anchor="middle">notas.md y registro CSV</text><text class="et" x="233" y="96" text-anchor="start">sí</text><text class="et" x="127" y="135" text-anchor="start">no</text><text class="et" x="233" y="248" text-anchor="start">sí</text><text class="et" x="127" y="286" text-anchor="start">no</text><text class="et" x="503" y="318" text-anchor="start">sí</text><text class="et" x="397" y="357" text-anchor="start">no</text></svg></div><figcaption>Segunda parte: satélites específicos, salidas y veredicto</figcaption></figure>
+<p>Los «satélites de datos» son AO-73, T.MicroSat y OptiSat. En la primera parte, «solo datos» es AO-73, T.MicroSat-1, OptiSat, o T.MicroSat-2 cuando hay IQ de 48 kS/s. Esa rama «sí» omite SSTV y CW con deriva. Hay una excepción que el dibujo no muestra: si indicaste la frecuencia del tono, el CW fijo se analiza también en esos satélites.</p>
+<h2 id="que-se-omite-segun-el-satelite">Qué se omite según el satélite</h2>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>General</th>
+<th>KOSTKA</th>
+<th>AO-73 / T.MicroSat-1 / OptiSat</th>
+<th>T.MicroSat-2 con IQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSTV</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>CW fijo</td>
+<td>Si diste el tono o no hubo SSTV</td>
+<td>Igual</td>
+<td>Solo si diste el tono</td>
+<td>Solo si diste el tono</td>
+</tr>
+<tr>
+<td>CW con deriva</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Melodías</td>
+<td>Sí</td>
+<td><strong>No</strong> (los escalones del Doppler por software las imitan)</td>
+<td>No</td>
+<td>Sí: primero en el audio demodulado del IQ; si no hay, en el audio cargado</td>
+</tr>
+<tr>
+<td>Ventana FM y portadoras</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Digital opcional</td>
+<td>Si se marca</td>
+<td>Si se marca</td>
+<td>Si se marca</td>
+<td>Si se marca</td>
+</tr>
+</tbody>
+</table>
+<p>T.MicroSat-2 <strong>sin</strong> IQ se analiza como «General», con un aviso de que las tramas necesitan la IQ.</p>
+<p><code>es_kostka</code>, <code>es_funcube</code>, <code>es_optisat</code> y <code>tmicrosat.modelo</code> reconocen el satélite por NORAD o por nombre.</p>
+<h2 id="eleccion-del-veredicto">Elección del veredicto</h2>
+<p>El veredicto es el <strong>primero</strong> que se cumple en esta lista:</p>
+<table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Condición</th>
+<th>Veredicto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>El satélite nunca superó el horizonte</td>
+<td>SIN SEÑAL POSIBLE</td>
+</tr>
+<tr>
+<td>2</td>
+<td>AO-73 con tramas</td>
+<td>AO-73: TELEMETRÍA DECODIFICADA (n)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>T.MicroSat-1, T.MicroSat-2 u OptiSat con tramas</td>
+<td>Nombre del satélite: TRAMAS AX.25 CON CRC (n). Si además hay melodía, añade «+ MELODÍA (n notas)»</td>
+</tr>
+<tr>
+<td>4</td>
+<td>T.MicroSat u OptiSat sin tramas, con su cabecera en 3 o más ráfagas y sin melodía</td>
+<td>PAQUETES RECONOCIDOS, NINGUNO PASÓ EL CRC</td>
+</tr>
+<tr>
+<td>5</td>
+<td>AO-73, T.MicroSat-1 u OptiSat con avisos y sin resultado del módulo</td>
+<td>SIN DECODIFICAR</td>
+</tr>
+<tr>
+<td>6</td>
+<td>KOSTKA con tramas, lectura débil o CW</td>
+<td>Veredicto propio de KOSTKA</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Imagen SSTV</td>
+<td>SSTV RECIBIDA (mejor imagen)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Melodía</td>
+<td>MELODÍA DE BALIZA RECIBIDA</td>
+</tr>
+<tr>
+<td>9</td>
+<td>CW con deriva</td>
+<td>BALIZA CW RECIBIDA (lectura tentativa)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Alguna trama digital «fuerte»</td>
+<td>POSIBLE TRAMA DIGITAL: revisar</td>
+</tr>
+<tr>
+<td>11</td>
+<td>CW analizado con el tono indicado</td>
+<td>CW analizado (lectura tentativa)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Tonos intermitentes candidatos</td>
+<td>INDICIOS</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Portadora FM presente</td>
+<td>SEÑAL FM PRESENTE</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Nada</td>
+<td>SIN RESULTADOS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Veredictos de los módulos posteriores.</strong> Entre las reglas 3 y 4 el código ya comprobaba, en este orden, Geoscan («TRAMAS GEOSCAN CON CRC»), SO-127, FO-126, CAS-2T y USP; la tabla de arriba no los listaba. En v8.5 se suman, justo después de USP (también antes de la regla 4): <strong>UNNE-1B / HADES-L con telemetría</strong> («TELEMETRÍA DECODIFICADA (n paquetes con CRC)», con «+ VOZ CODEC2» si la hay), la <strong>ruta de IQ genérica</strong> («NOMBRE: TRAMAS CON CRC (n)», solo si los controles de ruido aceptados son cero) y, a continuación, <strong>solo voz</strong> de HADES. Los módulos nuevos de esta versión son <code>iq_generico.py</code>, <code>perfiles.py</code>, <code>hades.py</code> y <code>geoscan_tm.py</code>.</p>
+<p>La regla 5 solo se aplica cuando el decodificador de AO-73, T.MicroSat-1 u OptiSat no llegó a ejecutarse (sin IQ) o terminó con un error. Si se ejecutó y obtuvo cero tramas, se pasa a las reglas siguientes aunque haya avisos.</p>
+<h2 id="progreso">Progreso</h2>
+<p>Los porcentajes de la barra son marcas fijas por etapa, no una estimación de tiempo: 12–47 % SSTV, 59–64 % KOSTKA, 60–83 % AO-73 o T.MicroSat, 85 % figuras, 100 % final.</p>
+<h2 id="reanalisis">Reanálisis</h2>
+<p>La carpeta se nombra con fecha, hora local (al minuto) y nombre del satélite. Analizar otra vez la misma captura <strong>reemplaza</strong> sus resultados y su fila en el registro; <code>notas.md</code> se conserva si ya existe. Dos grabaciones del mismo satélite que empiecen en el mismo minuto comparten carpeta.</p><div class="pie"><a href="03_arquitectura.html">← Arquitectura</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita →</a></div></main><script src="indice.js"></script></body></html>

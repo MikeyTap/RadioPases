@@ -1,0 +1,42 @@
+RadioPases
+Copyright (C) 2026 HJ8MEC
+
+RadioPases es software libre: puedes redistribuirlo y modificarlo bajo los términos de la Licencia Pública General
+de GNU publicada por la Free Software Foundation, versión 3 o (a tu elección) cualquier versión posterior.
+
+Se distribuye con la esperanza de que sea útil, pero SIN NINGUNA GARANTÍA, ni siquiera la garantía implícita de
+COMERCIABILIDAD o IDONEIDAD PARA UN FIN PARTICULAR. El texto completo está en el archivo LICENSE.
+
+ORIGEN DEL PROYECTO
+RadioPases nació en la estación de radioaficionado HJ8MEC como herramienta para analizar sus propias grabaciones
+de pases de satélites. Se desarrolló con asistencia de inteligencia artificial.
+
+TÉRMINO ADICIONAL (sección 7, letra b, de la GPL versión 3)
+Quien redistribuya este programa o una obra basada en él debe conservar esta atribución de origen, en el código
+fuente, en este archivo NOTICE y en los avisos legales que muestre la interfaz:
+
+    "Basado en RadioPases, proyecto original de HJ8MEC."
+
+Las versiones modificadas deben indicar además que fueron modificadas, y la fecha (sección 5 de la GPL).
+
+ADDITIONAL TERM (GNU GPL version 3, section 7(b))
+Redistributions of this program, or of works based on it, must preserve this author attribution in the source code,
+in this NOTICE file and in the Appropriate Legal Notices displayed by the user interface:
+
+    "Based on RadioPases, original project by HJ8MEC."
+
+TRABAJOS DE TERCEROS
+El detalle completo (autores, qué se usó, qué se modificó y licencias) está en CREDITOS.md. En resumen:
+
+- Partes derivadas de satnogs-decoders (Libre Space Foundation y colaboradores), AGPL-3.0:
+  https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders — texto en LICENCIAS/AGPL-3.0-satnogs-decoders.txt.
+- Partes adaptadas y modificadas de HADES-SA_SpinnyONE, (c) AMSAT EA, CC BY 4.0:
+  https://github.com/AMSAT-EA/HADES-SA_SpinnyONE — https://creativecommons.org/licenses/by/4.0/
+- HADESx-Decoder, (c) 2026 N6RFM, MIT: https://github.com/N6RFM/HADESx-Decoder — LICENCIAS/MIT-HADESx-Decoder.txt.
+- Formato SSDV de Philip Heron (fsphil), https://codeberg.org/fsphil/ssdv
+- Datos y fotografías de SatNOGS DB (Libre Space Foundation), CC BY-SA 4.0: https://db.satnogs.org
+- GNU Radio y gr-satellites (Daniel Estévez, EA4GPZ), GPL-3.0; CODEC2 (David Rowe, VK5DGR), LGPL-2.1;
+  PyEphem (Brandon Rhodes), MIT; FFmpeg, NumPy, SciPy, Matplotlib, Pillow y radioconda. No se incluyen en este
+  repositorio.
+
+Los nombres de satélites, equipos y proyectos pertenecen a sus dueños. RadioPases no está afiliado a ninguno.

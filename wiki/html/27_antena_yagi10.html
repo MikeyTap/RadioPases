@@ -1,0 +1,229 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yagi UHF de 10 elementos (435–438 MHz) · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html" class=act>Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Antenas -->
+<h1 id="yagi-uhf-de-10-elementos-435438-mhz">Yagi UHF de 10 elementos (435–438 MHz)</h1>
+<p>Boom de 1,55 m, alimentación directa a 50 Ω. Diseño simulado en NEC-2 (espaciado tipo DL6WU). <a href="anexos/pdf/Yagi-UHF-10-elementos.pdf">PDF para imprimir</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Ganancia</th>
+<th>Frente/atrás</th>
+<th>Ancho de haz E / H</th>
+<th>ROE 435–438 MHz</th>
+<th>Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14,0 dBi</td>
+<td>22 dB</td>
+<td>36° / 40°</td>
+<td>1,12 o menos</td>
+<td>unos 600 g</td>
+</tr>
+</tbody>
+</table>
+<h2 id="medidas-mm">Medidas (mm)</h2>
+<p>Varilla de aluminio de 4 mm. Boom <strong>no conductor</strong> (PVC o madera).</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Largo total</th>
+<th>Posición desde atrás</th>
+<th>Separación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R (reflector)</td>
+<td>330,5</td>
+<td>40</td>
+<td>—</td>
+</tr>
+<tr>
+<td>DE (dipolo)</td>
+<td>322,5</td>
+<td>171</td>
+<td>131</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>304,0</td>
+<td>223</td>
+<td>52</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>300,0</td>
+<td>347</td>
+<td>124</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>296,5</td>
+<td>495</td>
+<td>148</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>292,5</td>
+<td>667</td>
+<td>172</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>289,0</td>
+<td>860</td>
+<td>193</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>286,0</td>
+<td>1066</td>
+<td>206</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>283,0</td>
+<td>1283</td>
+<td>217</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>280,0</td>
+<td>1511</td>
+<td>228</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Plano general" src="anexos/img/Yagi-UHF-10-elementos_p2.png" /></p>
+<h2 id="dipolo-y-balun">Dipolo y balun</h2>
+<ul>
+<li>Dos varillas de 156,25 mm (deja 1–2 mm de más) en una caja estanca, con 10 mm de hueco: 322,5 mm de punta a punta.</li>
+<li>Vivo del coaxial a una mitad y malla a la otra, con menos de 10 mm de cable sin malla.</li>
+<li>6 a 8 ferritas (mezcla 43 o 61) a la salida de la caja. Alternativa: manguito de cuarto de onda de 172 mm.</li>
+</ul>
+<p><img alt="Dipolo, balun y montaje" src="anexos/img/Yagi-UHF-10-elementos_p3.png" /></p>
+<h2 id="otros-diametros-de-varilla">Otros diámetros de varilla</h2>
+<table>
+<thead>
+<tr>
+<th>Varilla</th>
+<th>Corrección a todos los largos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 mm</td>
+<td>+3 mm</td>
+</tr>
+<tr>
+<td>4 mm</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4,76 mm (3/16")</td>
+<td>−2 mm</td>
+</tr>
+<tr>
+<td>6,35 mm (1/4")</td>
+<td>No recomendada: habría que recalcular</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Con boom metálico y elementos en contacto con él, todas las medidas cambian.</p>
+</blockquote>
+<h2 id="materiales">Materiales</h2>
+<table>
+<thead>
+<tr>
+<th>Cantidad</th>
+<th>Material</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unos 3,1 m</td>
+<td>Varilla de aluminio de 4 mm</td>
+</tr>
+<tr>
+<td>1,6 m</td>
+<td>Tubo PVC de 3/4" o listón de madera de 20 × 20 mm</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Caja estanca de unos 50 × 50 mm</td>
+</tr>
+<tr>
+<td>1–2 m</td>
+<td>Coaxial RG-8X o LMR-240 (el RG-58 pierde unos 0,4 dB por metro)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Conector SMA o el de tu radio</td>
+</tr>
+<tr>
+<td>6–8</td>
+<td>Ferritas mezcla 43 o 61</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Epoxi o silicona neutra y tornillos M3 inoxidables</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Mango, en el centro de gravedad (unos 0,7 m desde atrás)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="montaje-y-ajuste">Montaje y ajuste</h2>
+<ol>
+<li>Marca las 10 posiciones midiendo siempre desde el mismo cero.</li>
+<li>Taladra agujeros de 4,2 mm, paralelos y centrados.</li>
+<li>Corta los elementos con ±1 mm y marca su centro.</li>
+<li>Móntalos centrados y fíjalos con epoxi.</li>
+<li>Instala la caja del dipolo a 171 mm, el coaxial y las ferritas.</li>
+<li>Opcional, con NanoVNA: si el mínimo de ROE cae por debajo de 436 MHz, acorta el dipolo 0,5 mm por lado cada vez.</li>
+<li>Sella la caja y el conector.</li>
+</ol>
+<h2 id="rendimiento-simulado">Rendimiento simulado</h2>
+<table>
+<thead>
+<tr>
+<th>MHz</th>
+<th>433</th>
+<th>435</th>
+<th>436,5</th>
+<th>438</th>
+<th>440</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ganancia (dBi)</td>
+<td>13,9</td>
+<td>14,0</td>
+<td>14,0</td>
+<td>14,0</td>
+<td>14,0</td>
+</tr>
+<tr>
+<td>Frente/atrás (dB)</td>
+<td>21</td>
+<td>22</td>
+<td>22</td>
+<td>23</td>
+<td>19</td>
+</tr>
+<tr>
+<td>ROE</td>
+<td>1,27</td>
+<td>1,12</td>
+<td>1,03</td>
+<td>1,12</td>
+<td>1,29</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Diagramas y comparación por número de elementos" src="anexos/img/Yagi-UHF-10-elementos_p4.png" /></p>
+<p>Para usar siempre a pulso en pases rápidos, una versión de 7 elementos (unos 12,2 dBi y 0,82 m) cansa menos. Durante el pase, gira la antena sobre su eje para buscar la señal más fuerte.</p><div class="pie"><a href="26_antena_colibri5.html">← Colibrí 5: Yagi UHF de doble banda</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas) →</a></div></main><script src="indice.js"></script></body></html>

@@ -1,0 +1,163 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Satélites y proyectos que la app sabe leer · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html" class=act>Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Base de satélites -->
+<h1 id="satelites-y-proyectos-que-la-app-sabe-leer">Satélites y proyectos que la app sabe leer</h1>
+<p>Esta página reúne, en un solo lugar, <strong>todo lo que la app decodifica o reconoce</strong>, con el módulo que lo hace, lo que necesita y qué tan comprobado está. Los detalles de cada uno están en su página.</p>
+<table>
+<thead>
+<tr>
+<th>Satélite o señal</th>
+<th>Módulo</th>
+<th>Señal</th>
+<th>Necesita IQ</th>
+<th>Qué entrega</th>
+<th>Comprobado con</th>
+<th>Página</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSTV (ISS y otros)</td>
+<td><code>sstv.py</code></td>
+<td>SSTV en audio FM</td>
+<td>No</td>
+<td>Imágenes y paquete de publicación</td>
+<td>Grabaciones reales</td>
+<td><a href="06_sstv.html">SSTV</a></td>
+</tr>
+<tr>
+<td>Balizas CW</td>
+<td><code>cw.py</code>, <code>cwglide.py</code></td>
+<td>Telegrafía en audio</td>
+<td>No</td>
+<td>Texto, deriva del tono</td>
+<td>Grabaciones reales</td>
+<td><a href="07_cw.html">CW</a></td>
+</tr>
+<tr>
+<td>Melodías de baliza</td>
+<td><code>melodia.py</code></td>
+<td>Notas en FM</td>
+<td>Mejor con IQ</td>
+<td>Secuencia de notas, audio limpio</td>
+<td>Una melodía real</td>
+<td><a href="08_melodias_fm_digital.html">Melodías, FM y digital</a></td>
+</tr>
+<tr>
+<td>KOSTKA</td>
+<td><code>kostka*.py</code></td>
+<td>CW y 9600 baudios (señal débil)</td>
+<td>Sí</td>
+<td>Balizas <strong>sin CRC verificado</strong></td>
+<td>Un pase</td>
+<td><a href="09_kostka.html">KOSTKA</a></td>
+</tr>
+<tr>
+<td>AO-73 (FUNcube-1)</td>
+<td><code>funcube.py</code></td>
+<td>BPSK 1200</td>
+<td>Sí</td>
+<td>Tramas con CRC, mensaje y órbita</td>
+<td>Un pase</td>
+<td><a href="11_ao73.html">AO-73</a></td>
+</tr>
+<tr>
+<td>T.MicroSat-1 y 2</td>
+<td><code>tmicrosat.py</code></td>
+<td>AX.25 9600</td>
+<td>Sí</td>
+<td>Tramas con CRC; melodía en el 2</td>
+<td>Un pase de cada uno</td>
+<td><a href="12_tmicrosat1.html">T.MicroSat</a></td>
+</tr>
+<tr>
+<td>OptiSat</td>
+<td><code>optisat.py</code></td>
+<td>GMSK 4800 AX.25</td>
+<td>Sí</td>
+<td>Tramas con CRC</td>
+<td>Un pase</td>
+<td><a href="12_tmicrosat1.html">T.MicroSat</a></td>
+</tr>
+<tr>
+<td>CubeBel-2</td>
+<td><code>cubebel.py</code></td>
+<td>FSK 9600, AX.25 G3RUH</td>
+<td>Sí</td>
+<td>Balizas con CRC (a veces tras corregir 1 o 2 bits, marcadas así) y telemetría con los campos de cubebel2.ksy</td>
+<td>1 grabación real</td>
+<td><a href="22_satelites_soportados.html">Satélites soportados</a></td>
+</tr>
+<tr>
+<td>RTU MIREA1 y Geoscan 1 a 6</td>
+<td><code>geoscan.py</code>, <code>geoscan_tm.py</code>, <code>perfiles.py</code></td>
+<td>GFSK 9600, trama Geoscan</td>
+<td>Sí</td>
+<td>Paquetes con CRC y telemetría con los campos de geoscan.ksy</td>
+<td>Solo señal sintética</td>
+<td><a href="08_melodias_fm_digital.html">Melodías, FM y digital</a></td>
+</tr>
+<tr>
+<td>Luča-1 (RS90S), RS95S y UMKA-1</td>
+<td><code>usp.py</code>, <code>usp_deframe.py</code></td>
+<td>GMSK 9600, trama USP</td>
+<td>Sí</td>
+<td>Telemetría con Viterbi y Reed-Solomon</td>
+<td>Un pase</td>
+<td><a href="08_melodias_fm_digital.html">Melodías, FM y digital</a></td>
+</tr>
+<tr>
+<td>SO-127 (HADES-SA)</td>
+<td><code>so127.py</code>, <code>so127_tm.py</code>, <code>so127_voz.py</code></td>
+<td>FSK 800 baudios: SSDV, telemetría, CODEC2</td>
+<td>Sí</td>
+<td>Imagen con CRC32 y telemetría con CRC-16; voz sin comprobación</td>
+<td>Dos pases</td>
+<td><a href="08_melodias_fm_digital.html">Melodías, FM y digital</a></td>
+</tr>
+<tr>
+<td>UNNE-1B y HADES-L</td>
+<td><code>hades.py</code>, <code>so127.py</code></td>
+<td>FSK 200 y 800 baudios: telemetría y voz</td>
+<td>Sí</td>
+<td>Telemetría con CRC-16 (en hex, sin interpretar); voz sin comprobación</td>
+<td>UNNE-1B: un pase; HADES-L: solo señal sintética</td>
+<td><a href="08_melodias_fm_digital.html">Melodías, FM y digital</a></td>
+</tr>
+<tr>
+<td>Cualquier satélite FSK, GFSK, GMSK o AFSK hasta 9600 con perfil</td>
+<td><code>iq_generico.py</code>, <code>perfiles.py</code></td>
+<td>AX.25, Geoscan, AX100, etc.</td>
+<td>Sí</td>
+<td>Tramas con CRC o Reed-Solomon, CSV y KISS; ARICA-2, CANVAS, INHA-RoSAT, SPIRONE, FRAMSAT-1, KOSEN-1 y NIGHTJAR con perfiles propios</td>
+<td>Solo señal sintética; en grabaciones reales no inventó tramas</td>
+<td><a href="08_melodias_fm_digital.html">Melodías, FM y digital</a></td>
+</tr>
+<tr>
+<td>FO-126 (OrigamiSat-2)</td>
+<td><code>origami.py</code></td>
+<td>CW desde la IQ</td>
+<td>Sí</td>
+<td>Hora interna coherente (sin suma de comprobación)</td>
+<td>Un pase</td>
+<td><a href="08_melodias_fm_digital.html">Melodías, FM y digital</a></td>
+</tr>
+<tr>
+<td>CAS-2T</td>
+<td><code>camsat.py</code></td>
+<td>CW desde la IQ</td>
+<td>Sí</td>
+<td>Repetición entre transmisiones (sin suma de comprobación)</td>
+<td>Un pase</td>
+<td><a href="08_melodias_fm_digital.html">Melodías, FM y digital</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="reglas-comunes">Reglas comunes</h2>
+<ul>
+<li>Un paquete o trama solo se da por bueno si <strong>su comprobación de errores cierra</strong> (CRC, o Reed-Solomon en USP). Lo que no la pasa se informa aparte como «sin verificar».</li>
+<li>Los decodificadores de datos necesitan la <strong>grabación IQ de 48 kHz</strong> del SDR. El audio solo no basta; la app lo avisa.</li>
+<li>Cada decodificador se probó con <strong>una sola grabación real</strong> (salvo Geoscan, que solo tuvo señal sintética). Otra grabación puede rendir distinto: ver <a href="20_pruebas_limites.html">Pruebas y límites</a>.</li>
+<li>Para comprobar que no inventa nada, cada uno se corrió también sobre grabaciones de otros satélites y sobre ruido: debe dar cero.</li>
+<li>Los CSV, KISS y paquetes crudos son <strong>privados</strong>: se comparten solo con el operador del satélite. La publicación de datos no muestra elevación, distancia ni datos en hex (<a href="14_publicaciones_ficha.html">Publicaciones</a>).</li>
+</ul>
+<h2 id="como-se-decide-que-modulo-corre">Cómo se decide qué módulo corre</h2>
+<p><code>analyze.analizar</code> reconoce el satélite por su número NORAD o por su nombre (por ejemplo <code>usp.es_usp</code>, <code>geoscan.es_geoscan</code>, <code>so127.es_so127</code>). Si lo reconoce y hay IQ, llama al módulo de ese satélite; el resultado se guarda dentro de la captura y alimenta el veredicto, la pantalla, el resumen, el informe y el correo. Para añadir uno nuevo, sigue <a href="21_extender_glosario.html">Cómo ampliar</a>.</p><div class="pie"><a href="21_extender_glosario.html">← Cómo ampliar la app y glosario</a><a href="23_base_satelites.html">Base de satélites →</a></div></main><script src="indice.js"></script></body></html>

@@ -1,0 +1,97 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SSTV Robot 36 · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html" class=act>SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Algoritmos -->
+<h1 id="sstv-robot-36">SSTV Robot 36</h1>
+<p>Módulo <code>sstv.py</code>. Detecta y decodifica imágenes Robot 36 (las que suele transmitir la ISS) a partir del audio FM.</p>
+<h2 id="como-es-una-linea">Cómo es una línea</h2>
+<p>La imagen tiene 240 líneas de 150 ms. El brillo va en la frecuencia del audio: 1500 Hz es negro y 2300 Hz es blanco.</p>
+<figure><div class="trama"><div class="campo c0"><b>Sincronismo</b><span>9 ms</span></div><div class="campo c1"><b>Porche</b><span>3 ms</span></div><div class="campo c2"><b>Luminancia Y</b><span>88 ms</span></div><div class="campo c3"><b>Separador</b><span>4,5 ms</span></div><div class="campo c4"><b>Porche 2</b><span>1,5 ms</span></div><div class="campo c0"><b>Croma</b><span>44 ms</span></div></div><table><thead><tr><th>Campo</th><th>Tamaño</th><th>Contenido</th></tr></thead><tbody><tr><td><b>Sincronismo</b></td><td>9 ms</td><td>Tono de 1200 Hz que marca el inicio</td></tr><tr><td><b>Porche</b></td><td>3 ms</td><td>1500 Hz</td></tr><tr><td><b>Luminancia Y</b></td><td>88 ms</td><td>Brillo de 320 puntos</td></tr><tr><td><b>Separador</b></td><td>4,5 ms</td><td>1500 Hz en líneas pares; 2300 Hz en impares</td></tr><tr><td><b>Porche 2</b></td><td>1,5 ms</td><td>1900 Hz</td></tr><tr><td><b>Croma</b></td><td>44 ms</td><td>R−Y en líneas pares, B−Y en impares (160 puntos)</td></tr></tbody></table><figcaption>Una línea Robot 36 (150 ms)</figcaption></figure>
+<h2 id="frecuencia-instantanea">Frecuencia instantánea</h2>
+<ol>
+<li>Filtro paso banda de 1000 a 2600 Hz (Butterworth de orden 6, aplicado en los dos sentidos).</li>
+<li>Señal analítica con la transformada de Hilbert.</li>
+<li>La frecuencia es la derivada de la fase, <code>Δfase × 48000 / 2π</code>.</li>
+<li>Se promedia en 24 muestras <strong>ponderando por la potencia</strong>: así los instantes con poca señal pesan menos.</li>
+</ol>
+<h2 id="deteccion-plegar-la-senal">Detección: «plegar» la señal</h2>
+<p>El sincronismo se repite cada 150 ms. Se marca dónde la frecuencia baja de 1350 Hz y se superponen todos los periodos de la ventana. Si hay SSTV, las marcas caen siempre en la misma fase y aparece un pico; el ruido se reparte.</p>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 512 650" width="512" role="img" aria-label="Detección de tramos con SSTV" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,50 121,84"/><polyline class="ar" marker-end="url(#fl)" points="121,120 121,154"/><polyline class="ar" marker-end="url(#fl)" points="121,215 121,249"/><polyline class="ar" marker-end="url(#fl)" points="121,310 121,344"/><polyline class="ar" marker-end="url(#fl)" points="121,405 121,439"/><polyline class="ar" marker-end="url(#fl)" points="228,458 391,458 391,510"/><polyline class="ar" marker-end="url(#fl)" points="121,476 121,590"/><polyline class="ar" marker-end="url(#fl)" points="391,556 391,613 228,613"/><polygon class="nd dat" points="28,14 228,14 214,50 14,50"/><text class="tx" x="121" y="36" text-anchor="middle">Audio a 48 kHz</text><rect class="nd pas" x="14" y="84" width="214" height="36" rx="5"/><text class="tx" x="121" y="106" text-anchor="middle">Ventanas de 12 s cada 4 s</text><rect class="nd pas" x="14" y="154" width="214" height="61" rx="5"/><text class="tx" x="121" y="174" text-anchor="middle">Frecuencia instantánea;</text><text class="tx" x="121" y="188" text-anchor="middle">indicador «menor de 1350 Hz»</text><text class="tx" x="121" y="204" text-anchor="middle">suavizado 9 ms</text><rect class="nd pas" x="14" y="249" width="214" height="61" rx="5"/><text class="tx" x="121" y="268" text-anchor="middle">Plegar en 600 celdas con 7</text><text class="tx" x="121" y="284" text-anchor="middle">periodos alrededor de 150 ms</text><text class="tx" x="121" y="298" text-anchor="middle">(±0,45 ms)</text><rect class="nd pas" x="14" y="344" width="214" height="61" rx="5"/><text class="tx" x="121" y="364" text-anchor="middle">z = (pico − media) /</text><text class="tx" x="121" y="378" text-anchor="middle">desviación; quedarse con el</text><text class="tx" x="121" y="394" text-anchor="middle">mejor periodo</text><polygon class="nd dec" points="14,458 30,439 212,439 228,458 212,476 30,476"/><text class="tx" x="121" y="462" text-anchor="middle">¿z ≥ 4,2?</text><rect class="nd pas" x="284" y="510" width="214" height="46" rx="5"/><text class="tx" x="391" y="530" text-anchor="middle">Abrir un tramo o extender el</text><text class="tx" x="391" y="544" text-anchor="middle">anterior si se tocan</text><rect class="nd fin" x="14" y="590" width="214" height="46" rx="23"/><text class="tx" x="121" y="610" text-anchor="middle">Lista de tramos (inicio, fin, z</text><text class="tx" x="121" y="624" text-anchor="middle">máximo)</text><text class="et" x="233" y="452" text-anchor="start">sí</text><text class="et" x="127" y="490" text-anchor="start">no</text></svg></div><figcaption>Detección de tramos con SSTV</figcaption></figure>
+<p>Según la documentación del propio módulo, el ruido da z menor de 3,8 y una señal SSTV entre 4,4 y 4,9. El umbral queda entre ambos.</p>
+<h2 id="decodificacion-de-una-imagen">Decodificación de una imagen</h2>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 512 835" width="512" role="img" aria-label="De un tramo a una imagen" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,60 121,94"/><polyline class="ar" marker-end="url(#fl)" points="121,155 121,189"/><polyline class="ar" marker-end="url(#fl)" points="121,235 121,269"/><polyline class="ar" marker-end="url(#fl)" points="228,295 391,295 391,355"/><polyline class="ar" marker-end="url(#fl)" points="121,321 121,425"/><polyline class="ar" marker-end="url(#fl)" points="121,486 121,520"/><polyline class="ar" marker-end="url(#fl)" points="121,581 121,615"/><polyline class="ar" marker-end="url(#fl)" points="121,661 121,695"/><polyline class="ar" marker-end="url(#fl)" points="121,741 121,775"/><polygon class="nd dat" points="28,14 228,14 214,60 14,60"/><text class="tx" x="121" y="34" text-anchor="middle">Tramo detectado, con 1,5 s de</text><text class="tx" x="121" y="48" text-anchor="middle">margen</text><rect class="nd pas" x="14" y="94" width="214" height="61" rx="5"/><text class="tx" x="121" y="114" text-anchor="middle">Afinar el periodo (81 valores,</text><text class="tx" x="121" y="128" text-anchor="middle">±0,4 ms) y la posición del</text><text class="tx" x="121" y="144" text-anchor="middle">sincronismo</text><rect class="nd pas" x="14" y="189" width="214" height="46" rx="5"/><text class="tx" x="121" y="208" text-anchor="middle">Calidad de cada línea: fracción</text><text class="tx" x="121" y="224" text-anchor="middle">del sincronismo bajo 1350 Hz</text><polygon class="nd dec" points="14,295 30,269 212,269 228,295 212,321 30,321"/><text class="tx" x="121" y="292" text-anchor="middle">¿20 líneas o más y al</text><text class="tx" x="121" y="306" text-anchor="middle">menos 12 buenas?</text><rect class="nd alt" x="284" y="355" width="214" height="36" rx="18"/><text class="tx" x="391" y="377" text-anchor="middle">No hay imagen</text><rect class="nd pas" x="14" y="425" width="214" height="61" rx="5"/><text class="tx" x="121" y="444" text-anchor="middle">La última línea buena fija el</text><text class="tx" x="121" y="460" text-anchor="middle">final; se cuentan 240 líneas</text><text class="tx" x="121" y="474" text-anchor="middle">hacia atrás</text><rect class="nd pas" x="14" y="520" width="214" height="61" rx="5"/><text class="tx" x="121" y="540" text-anchor="middle">Muestrear Y (320 puntos) y</text><text class="tx" x="121" y="554" text-anchor="middle">croma (160) promediando cada</text><text class="tx" x="121" y="570" text-anchor="middle">intervalo</text><rect class="nd pas" x="14" y="615" width="214" height="46" rx="5"/><text class="tx" x="121" y="634" text-anchor="middle">Decidir cuáles líneas son pares</text><text class="tx" x="121" y="650" text-anchor="middle">con la frecuencia del separador</text><rect class="nd pas" x="14" y="695" width="214" height="46" rx="5"/><text class="tx" x="121" y="714" text-anchor="middle">Convertir Y, R−Y y B−Y a color</text><text class="tx" x="121" y="730" text-anchor="middle">RGB</text><rect class="nd fin" x="14" y="775" width="214" height="46" rx="23"/><text class="tx" x="121" y="794" text-anchor="middle">Imagen, calidad por línea e</text><text class="tx" x="121" y="810" text-anchor="middle">instantes de inicio y fin</text><text class="et" x="233" y="289" text-anchor="start">no</text><text class="et" x="127" y="335" text-anchor="start">sí</text></svg></div><figcaption>De un tramo a una imagen</figcaption></figure>
+<p>«Líneas buenas» para anclar la imagen son las que superan 0,4 tras suavizar la calidad en 5 líneas.</p>
+<p>Conversión de color aplicada:</p>
+<pre><code>R = Y + 1,402·(R−Y)
+G = Y − 0,344·(B−Y) − 0,714·(R−Y)
+B = Y + 1,772·(B−Y)
+</code></pre>
+<p>Como cada línea solo trae una de las dos cromas, la otra se toma de la línea vecina.</p>
+<h2 id="calidad-y-clasificacion">Calidad y clasificación</h2>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Criterio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Línea clara (<code>lineas_ok</code>)</td>
+<td>calidad &gt; 0,6</td>
+</tr>
+<tr>
+<td>Línea parcial</td>
+<td>calidad entre 0,3 y 0,6</td>
+</tr>
+<tr>
+<td>La imagen se guarda</td>
+<td>al menos 12 líneas claras (lo exige <code>analyze</code>)</td>
+</tr>
+<tr>
+<td>casi completa</td>
+<td>85 % o más de líneas claras</td>
+</tr>
+<tr>
+<td>parcial</td>
+<td>50 % o más</td>
+</tr>
+<tr>
+<td>débil</td>
+<td>menos de 50 %</td>
+</tr>
+</tbody>
+</table>
+<h2 id="imagenes-que-se-guardan">Imágenes que se guardan</h2>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Procesado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>original_640</code></td>
+<td>Sin retoques. Es la que se prepara para ARISS</td>
+</tr>
+<tr>
+<td><code>color</code> y <code>gris</code></td>
+<td>La misma señal ampliada a 960×720</td>
+</tr>
+<tr>
+<td><code>reparada_640</code></td>
+<td>Interpola las líneas con calidad menor de 0,6 si el hueco entre líneas buenas no pasa de 14</td>
+</tr>
+<tr>
+<td><code>mejorada_640</code></td>
+<td>Con 50 % o más: filtros de mediana y suavizado de croma. Con menos: blanco y negro filtrado, porque el color sería ruido</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Las versiones <em>reparada</em> y <em>mejorada</em> rellenan o suavizan la imagen. Para un reporte usa la original.</p>
+</blockquote>
+<h2 id="limites">Límites</h2>
+<ul>
+<li>Solo Robot 36.</li>
+<li>No corrige la inclinación fina línea a línea: usa un periodo constante para toda la imagen.</li>
+<li>Si la grabación corta el final de la imagen, la alineación vertical puede quedar desplazada, porque se ancla en la última línea buena.</li>
+</ul><div class="pie"><a href="05_entrada_hora_orbita.html">← Entrada, hora y órbita</a><a href="07_cw.html">CW (morse) →</a></div></main><script src="indice.js"></script></body></html>

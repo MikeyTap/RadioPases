@@ -1,0 +1,117 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AO-73 / FUNcube-1 · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html" class=act>AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Algoritmos -->
+<h1 id="ao-73-funcube-1">AO-73 / FUNcube-1</h1>
+<p>Módulo <code>funcube.py</code>. AO-73 (NORAD 39444) transmite telemetría en BPSK a 1200.0 símbolos por segundo con la corrección de errores de AO-40. Requiere la <strong>grabación IQ a 48 kS/s</strong>.</p>
+<h2 id="dos-caminos">Dos caminos</h2>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 782 709" width="782" role="img" aria-label="funcube.analizar" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="391,50 391,84"/><polyline class="ar" marker-end="url(#fl)" points="498,107 661,107 661,164"/><polyline class="ar" marker-end="url(#fl)" points="284,107 121,107 121,234"/><polyline class="ar" marker-end="url(#fl)" points="391,130 391,234"/><polyline class="ar" marker-end="url(#fl)" points="391,280 391,314"/><polyline class="ar" marker-end="url(#fl)" points="391,360 391,394"/><polyline class="ar" marker-end="url(#fl)" points="121,280 121,417 284,417"/><polyline class="ar" marker-end="url(#fl)" points="391,440 391,474"/><polyline class="ar" marker-end="url(#fl)" points="391,535 391,569"/><polyline class="ar" marker-end="url(#fl)" points="391,615 391,649"/><polygon class="nd dat" points="298,14 498,14 484,50 284,50"/><text class="tx" x="391" y="36" text-anchor="middle">IQ 48 kS/s, hora y TLE</text><rect class="nd pas" x="284" y="84" width="214" height="46" rx="5"/><text class="tx" x="391" y="104" text-anchor="middle">medir: portadora, deriva, reloj</text><text class="tx" x="391" y="118" text-anchor="middle">y tramo útil</text><rect class="nd alt" x="554" y="164" width="214" height="36" rx="18"/><text class="tx" x="661" y="186" text-anchor="middle">No hay señal BPSK de 1200</text><rect class="nd ext" x="14" y="234" width="214" height="46" rx="5"/><rect class="nd2" x="18" y="238" width="206" height="38" rx="3"/><text class="tx" x="121" y="254" text-anchor="middle">Referencia: gr_satellites tal</text><text class="tx" x="121" y="268" text-anchor="middle">cual</text><rect class="nd pas" x="284" y="234" width="214" height="46" rx="5"/><text class="tx" x="391" y="254" text-anchor="middle">Demodulador propio con muchas</text><text class="tx" x="391" y="268" text-anchor="middle">variantes</text><rect class="nd ext" x="284" y="314" width="214" height="46" rx="5"/><rect class="nd2" x="288" y="318" width="206" height="38" rx="3"/><text class="tx" x="391" y="334" text-anchor="middle">Corrector Viterbi + Reed-</text><text class="tx" x="391" y="348" text-anchor="middle">Solomon de gr-satellites</text><rect class="nd pas" x="284" y="394" width="214" height="46" rx="5"/><text class="tx" x="391" y="414" text-anchor="middle">Unir las tramas de ambos</text><text class="tx" x="391" y="428" text-anchor="middle">caminos sin repetir</text><rect class="nd ext" x="284" y="474" width="214" height="61" rx="5"/><rect class="nd2" x="288" y="478" width="206" height="53" rx="3"/><text class="tx" x="391" y="494" text-anchor="middle">Interpretar la telemetría con</text><text class="tx" x="391" y="508" text-anchor="middle">las definiciones de gr-</text><text class="tx" x="391" y="524" text-anchor="middle">satellites</text><rect class="nd pas" x="284" y="569" width="214" height="46" rx="5"/><text class="tx" x="391" y="588" text-anchor="middle">Mensaje, rangos e historia de</text><text class="tx" x="391" y="604" text-anchor="middle">la órbita</text><rect class="nd fin" x="284" y="649" width="214" height="46" rx="23"/><text class="tx" x="391" y="668" text-anchor="middle">CSV, KISS, gráfica y bloque</text><text class="tx" x="391" y="684" text-anchor="middle">«funcube»</text><text class="et" x="503" y="101" text-anchor="start">falla</text><text class="et" x="397" y="144" text-anchor="start">ok</text></svg></div><figcaption>funcube.analizar</figcaption></figure>
+<p>El corrector de errores es <strong>siempre</strong> el de gr-satellites. El demodulador propio solo produce los símbolos que se le entregan. Una trama cuenta únicamente si ese bloque Reed-Solomon la acepta.</p>
+<h2 id="medir-la-senal">Medir la señal</h2>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 512 815" width="512" role="img" aria-label="funcube.medir" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,50 121,84"/><polyline class="ar" marker-end="url(#fl)" points="121,130 121,164"/><polyline class="ar" marker-end="url(#fl)" points="121,225 121,259"/><polyline class="ar" marker-end="url(#fl)" points="228,285 391,285 391,345"/><polyline class="ar" marker-end="url(#fl)" points="121,311 121,415"/><polyline class="ar" marker-end="url(#fl)" points="121,476 121,510"/><polyline class="ar" marker-end="url(#fl)" points="121,571 121,605"/><polyline class="ar" marker-end="url(#fl)" points="121,641 121,675"/><polyline class="ar" marker-end="url(#fl)" points="121,721 121,755"/><polygon class="nd dat" points="28,14 228,14 214,50 14,50"/><text class="tx" x="121" y="36" text-anchor="middle">IQ a 48 kS/s</text><rect class="nd pas" x="14" y="84" width="214" height="46" rx="5"/><text class="tx" x="121" y="104" text-anchor="middle">Barrido grueso de −3000 a +3000</text><text class="tx" x="121" y="118" text-anchor="middle">Hz cada 500 Hz</text><rect class="nd pas" x="14" y="164" width="214" height="61" rx="5"/><text class="tx" x="121" y="184" text-anchor="middle">En cada centro, buscar la línea</text><text class="tx" x="121" y="198" text-anchor="middle">del reloj en la potencia</text><text class="tx" x="121" y="214" text-anchor="middle">(1194–1210 Hz)</text><polygon class="nd dec" points="14,285 30,259 212,259 228,285 212,311 30,311"/><text class="tx" x="121" y="282" text-anchor="middle">¿Mediana de las 8 mejores</text><text class="tx" x="121" y="296" text-anchor="middle">ventanas ≥ 6?</text><rect class="nd alt" x="284" y="345" width="214" height="36" rx="18"/><text class="tx" x="391" y="367" text-anchor="middle">Sin señal</text><rect class="nd pas" x="14" y="415" width="214" height="61" rx="5"/><text class="tx" x="121" y="434" text-anchor="middle">Portadora: línea de la señal al</text><text class="tx" x="121" y="450" text-anchor="middle">cuadrado, dividida entre 2,</text><text class="tx" x="121" y="464" text-anchor="middle">cada 2 s</text><rect class="nd pas" x="14" y="510" width="214" height="61" rx="5"/><text class="tx" x="121" y="530" text-anchor="middle">Recta robusta con RANSAC (600</text><text class="tx" x="121" y="544" text-anchor="middle">intentos, deriva menor de 3</text><text class="tx" x="121" y="560" text-anchor="middle">Hz/s)</text><rect class="nd pas" x="14" y="605" width="214" height="36" rx="5"/><text class="tx" x="121" y="627" text-anchor="middle">Quitar la portadora medida</text><rect class="nd pas" x="14" y="675" width="214" height="46" rx="5"/><text class="tx" x="121" y="694" text-anchor="middle">Reloj: ajustar frecuencia y su</text><text class="tx" x="121" y="710" text-anchor="middle">pendiente en ventanas de 10 s</text><rect class="nd fin" x="14" y="755" width="214" height="46" rx="23"/><text class="tx" x="121" y="774" text-anchor="middle">Portadora(t), reloj(t) y tramo</text><text class="tx" x="121" y="790" text-anchor="middle">útil</text><text class="et" x="233" y="279" text-anchor="start">no</text><text class="et" x="127" y="325" text-anchor="start">sí</text></svg></div><figcaption>funcube.medir</figcaption></figure>
+<ul>
+<li><strong>Por qué elevar al cuadrado:</strong> en BPSK la fase salta 180°; al elevar al cuadrado los saltos desaparecen y queda una línea en el doble de la portadora.</li>
+<li><strong>Por qué RANSAC:</strong> ajusta la recta ignorando mediciones aisladas de otras portadoras.</li>
+<li><strong>Reloj medido:</strong> no se asume 1200 exacto. En una grabación de prueba se midieron unos 1202,5 baudios (<strong>comprobado</strong> en esa grabación; incluye el error de reloj del equipo que grabó).</li>
+</ul>
+<h2 id="demodulador-propio">Demodulador propio</h2>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Valores</th>
+<th>Cantidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filtro raíz de coseno alzado (roll-off)</td>
+<td>0,5 · 0,35 · 0,8</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Corrección del reloj (frecuencia y pendiente)</td>
+<td>6 combinaciones</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Detección</td>
+<td>diferencial, y coherente con ventanas de 33, 65, 129 y 257</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Fase de muestreo</td>
+<td>8 por símbolo</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>Son 3 × 6 × 5 × 8 = <strong>720 pasadas</strong> del corrector de errores. Repetir variantes no inventa tramas: Reed-Solomon rechaza lo que no puede corregir. <code>_remuestrear</code> interpola (cúbica) para obtener exactamente 8 muestras por símbolo siguiendo el reloj medido.</p>
+<p>Los <em>símbolos blandos</em> son números entre −4 y +4: el signo es la decisión y el tamaño la seguridad, lo que aprovecha el decodificador Viterbi.</p>
+<h2 id="la-trama-de-telemetria">La trama de telemetría</h2>
+<figure><div class="trama"><div class="campo c0"><b>Identificador</b><span>byte 0</span></div><div class="campo c1"><b>Tiempo real</b><span>parte de bytes 1–55</span></div><div class="campo c2"><b>Carga</b><span>bytes 56–255</span></div></div><table><thead><tr><th>Campo</th><th>Tamaño</th><th>Contenido</th></tr></thead><tbody><tr><td><b>Identificador</b></td><td>byte 0</td><td>2 bits de satélite y 6 bits de tipo de trama</td></tr><tr><td><b>Tiempo real</b></td><td>parte de bytes 1–55</td><td>Sensores, interpretados por gr-satellites</td></tr><tr><td><b>Carga</b></td><td>bytes 56–255</td><td>Mensaje de texto, historia de órbita u otros datos, según el tipo</td></tr></tbody></table><figcaption>Trama FUNcube de 256 bytes (zonas que usa la app)</figcaption></figure>
+<p>Solo se interpretan las tramas cuyos dos bits de satélite valen binario <code>10</code>. Las demás no entran en el conteo.</p>
+<table>
+<thead>
+<tr>
+<th>Número de tipo</th>
+<th>Nombre que asigna la app</th>
+<th>Contenido que usa la app</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 a 11</td>
+<td>WO1 a WO12</td>
+<td>Trozos de la historia de la órbita</td>
+</tr>
+<tr>
+<td>12, 16, 20</td>
+<td>HR1, HR2, HR3</td>
+<td>—</td>
+</tr>
+<tr>
+<td>el resto</td>
+<td>FM1, FM2, …</td>
+<td>Mensajes de texto (ASCII hasta el primer byte cero, 8 caracteres o más)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="historia-de-la-orbita">Historia de la órbita</h2>
+<ol>
+<li>De una misma secuencia, tomar la <strong>serie más larga de trozos WO consecutivos</strong> (mínimo 2).</li>
+<li>Cada trozo aporta 200 bytes; los registros miden 23 bytes. Solo se usan los registros completos.</li>
+<li>Se marca <strong>sombra</strong> cuando la corriente de los paneles es menor de 20 mA.</li>
+<li>Se calcula con el TLE si el satélite estaba en sombra y se prueban desplazamientos de ±6 minutos.</li>
+<li>Se elige el que más coincide.</li>
+</ol>
+<blockquote>
+<p>La hora de los registros se <strong>ajusta</strong> buscando la mejor coincidencia. Por eso «coincide en N de M minutos» muestra coherencia, pero <strong>no es una verificación independiente</strong>, y las horas son estimadas.</p>
+</blockquote>
+<h2 id="salidas">Salidas</h2>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AO73_tramas.csv</code></td>
+<td>Tipo, secuencia, si también la obtuvo gr_satellites, sensores y trama en hexadecimal</td>
+</tr>
+<tr>
+<td><code>AO73_tramas.kss</code></td>
+<td>Tramas en formato KISS</td>
+</tr>
+<tr>
+<td><code>AO73_historia_orbita.csv</code> / <code>.png</code></td>
+<td>Registros y gráfica</td>
+</tr>
+<tr>
+<td><code>grsat_AO73.kss</code></td>
+<td>Salida directa de gr_satellites</td>
+</tr>
+</tbody>
+</table>
+<p>La columna <em>también gr_satellites</em> permite separar lo confirmado por la ejecución de referencia de lo que depende del demodulador propio. Ambos comparten el mismo corrector de errores.</p>
+<h2 id="resultados-de-prueba">Resultados de prueba</h2>
+<p><strong>Comprobado</strong> con una grabación real: 12 tramas desde los tres ZIP, 9 de ellas también con gr_satellites directo. Un control con la misma grabación invertida en el tiempo dio 0 tramas. Es <strong>una sola grabación</strong>; otras pueden rendir distinto.</p><div class="pie"><a href="10_kostka_senal_debil.html">← KOSTKA: lectura de señal débil</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2 →</a></div></main><script src="indice.js"></script></body></html>

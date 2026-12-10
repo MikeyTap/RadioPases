@@ -1,0 +1,247 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Antena hélice circular (250–470 MHz, 5 vueltas) · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html" class=act>Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Antenas -->
+<h1 id="antena-helice-circular-250470-mhz-5-vueltas">Antena hélice circular (250–470 MHz, 5 vueltas)</h1>
+<p>Polarización circular derecha (RHCP). Diseño simulado en NEC-2. <a href="anexos/pdf/Helice-RHCP-250-470.pdf">PDF para imprimir</a>.</p>
+<blockquote>
+<p><strong>Recibe</strong> en toda su banda, pero <strong>transmite solo</strong> dentro de las bandas y condiciones de tu licencia.</p>
+</blockquote>
+<h2 id="datos-clave">Datos clave</h2>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Circunferencia / diámetro al eje del alambre</td>
+<td>900 mm / 286,5 mm</td>
+</tr>
+<tr>
+<td>Ángulo de paso / paso por vuelta</td>
+<td>16° / 258,1 mm</td>
+</tr>
+<tr>
+<td>Vueltas / largo</td>
+<td>5 / 1233,8 mm</td>
+</tr>
+<tr>
+<td>Alambre</td>
+<td>Cobre desnudo de 2 mm; cortar 5 m</td>
+</tr>
+<tr>
+<td>Plano de tierra</td>
+<td>700 × 700 mm</td>
+</tr>
+<tr>
+<td>Altura en el conector / al final del primer cuarto de vuelta</td>
+<td>4 mm / 8 mm</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Vista general y materiales" src="anexos/img/Helice-RHCP-250-470_p1.png" /></p>
+<h2 id="materiales">Materiales</h2>
+<table>
+<thead>
+<tr>
+<th>Cantidad</th>
+<th>Material</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 m</td>
+<td>Cobre desnudo de 2 mm (o cable de 4 mm² pelado)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Lámina de aluminio de 1–2 mm o malla de ½" sobre marco, 700 × 700 mm</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Conector de chasis SO-239 o N hembra</td>
+</tr>
+<tr>
+<td>1600 mm</td>
+<td>Tubo PVC de 1" (eje central)</td>
+</tr>
+<tr>
+<td>4 × 1270 mm</td>
+<td>Varilla de madera de 12 mm (rieles A, B, C y D)</td>
+</tr>
+<tr>
+<td>6 × 274 mm</td>
+<td>Listón de 20 × 20 mm (separadores en cruz)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Brida o abrazaderas para fijar el tubo a la placa</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tacos aislantes para el primer cuarto de vuelta</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Tornillos inoxidables, epoxi y barniz</td>
+</tr>
+<tr>
+<td>a medida</td>
+<td>Coaxial de 50 Ω con conector</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Abrazadera en U para el mástil</td>
+</tr>
+</tbody>
+</table>
+<h2 id="donde-perforar-los-rieles">Dónde perforar los rieles</h2>
+<p>Distancia en mm desde la placa. Mide siempre desde el extremo apoyado en ella.</p>
+<table>
+<thead>
+<tr>
+<th>Vuelta</th>
+<th>Riel A (45°)</th>
+<th>Riel B (135°)</th>
+<th>Riel C (225°)</th>
+<th>Riel D (315°)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>6,0</td>
+<td>40,3</td>
+<td>104,8</td>
+<td>169,3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>233,8</td>
+<td>298,3</td>
+<td>362,8</td>
+<td>427,4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>491,9</td>
+<td>556,4</td>
+<td>620,9</td>
+<td>685,4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>750,0</td>
+<td>814,5</td>
+<td>879,0</td>
+<td>943,5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1008,0</td>
+<td>1072,5</td>
+<td>1137,1</td>
+<td>1201,6</td>
+</tr>
+</tbody>
+</table>
+<p>El primer punto del riel A no es un agujero sino una muesca de 2 mm. Perfora con broca de 3 mm, inclinada unos 16° en el sentido de avance.</p>
+<p><img alt="Marcado de los rieles" src="anexos/img/Helice-RHCP-250-470_p2.png" /></p>
+<h2 id="primer-cuarto-de-vuelta-define-la-roe">Primer cuarto de vuelta (define la ROE)</h2>
+<table>
+<thead>
+<tr>
+<th>Distancia sobre el arco (mm)</th>
+<th>0</th>
+<th>56,2</th>
+<th>112,5</th>
+<th>168,8</th>
+<th>225,0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Altura al eje del alambre (mm)</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>Respeta las alturas con ±0,5 mm. El taco mide 1 mm menos que la altura indicada.</p>
+<p><strong>Sentido de giro:</strong> mirando desde detrás de la placa hacia la punta, el alambre se aleja girando en sentido <strong>horario</strong>.</p>
+<p><img alt="Alimentación y placa" src="anexos/img/Helice-RHCP-250-470_p3.png" /></p>
+<h2 id="armado">Armado</h2>
+<ol>
+<li>Corta la placa, marca el centro y perfora para el tubo y para el conector (a 143,2 mm del centro).</li>
+<li>Fija el tubo a 90° y deja 300 mm por detrás.</li>
+<li>Coloca tres cruces separadoras a 70, 650 y 1250 mm.</li>
+<li>Monta los rieles a 45°, 135°, 225° y 315°, paralelos al tubo.</li>
+<li>Endereza el alambre, suéldalo al pin (que no toque la placa) y dóblalo tangente.</li>
+<li>Pasa el primer cuarto de vuelta por los tacos y sigue por los agujeros en orden.</li>
+<li>Corta a 5 vueltas exactas, barniza la madera y sella el conector.</li>
+</ol>
+<h2 id="que-esperar-simulado">Qué esperar (simulado)</h2>
+<table>
+<thead>
+<tr>
+<th>MHz</th>
+<th>250</th>
+<th>300</th>
+<th>350</th>
+<th>400</th>
+<th>420</th>
+<th>435</th>
+<th>450</th>
+<th>460</th>
+<th>470</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROE (50 Ω)</td>
+<td>1,34</td>
+<td>1,46</td>
+<td>1,77</td>
+<td>2,09</td>
+<td>2,82</td>
+<td>2,52</td>
+<td>2,27</td>
+<td>4,58</td>
+<td>5,05</td>
+</tr>
+<tr>
+<td>Relación axial (dB)</td>
+<td>3,8</td>
+<td>0,7</td>
+<td>0,5</td>
+<td>0,8</td>
+<td>1,2</td>
+<td>2,4</td>
+<td>2,8</td>
+<td>2,1</td>
+<td>0,7</td>
+</tr>
+<tr>
+<td>Ganancia (dBic)</td>
+<td>7,7</td>
+<td>8,9</td>
+<td>10,0</td>
+<td>11,7</td>
+<td>12,4</td>
+<td>12,9</td>
+<td>13,2</td>
+<td>13,1</td>
+<td>12,5</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Relación axial de 3 dB o menos significa polarización circular buena.</li>
+<li>En 460–470 MHz la ROE es alta: solo para recibir.</li>
+<li>El haz es de unos 50° en 300 MHz y 30° en 436 MHz: hay que apuntar.</li>
+<li>Para recibir por debajo de 400 MHz hace falta un SDR (u otro receptor que llegue ahí).</li>
+</ul>
+<p>Al medir, calibra en el extremo del cable y mantén la antena a más de 1,5 m de metal y personas. Diferencias de ±0,3 en ROE son normales.</p><div class="pie"><a href="27_antena_yagi10.html">← Yagi UHF de 10 elementos (435–438 MHz)</a><a href="29_libros.html">Libros →</a></div></main><script src="indice.js"></script></body></html>

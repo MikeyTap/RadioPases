@@ -1,0 +1,162 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guía de uso · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html" class=act>Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Empezar -->
+<h1 id="guia-de-uso">Guía de uso</h1>
+<h2 id="antes-de-empezar">Antes de empezar</h2>
+<p>Abre la pestaña de la estación y escribe tu indicativo, locator, altitud y diferencia con UTC. Con el locator de fábrica (<code>JJ00</code>) la app no analiza: sin tu ubicación no puede saber si el satélite se veía.</p>
+<h2 id="arranque">Arranque</h2>
+<p><code>INICIAR.bat</code> busca <strong>radioconda</strong>, ajusta el <code>PATH</code> y ejecuta <code>run.py</code>. El servidor escucha en <code>127.0.0.1</code>, puerto 8765 (si está ocupado prueba los 19 siguientes) y abre el navegador. Con <code>--sin-navegador</code> no lo abre.</p>
+<p><strong>Entra siempre por la pestaña que abre la app.</strong> Cada arranque crea una clave nueva que viaja en el enlace de entrada. Un favorito o una pestaña de una sesión anterior mostrarán «Falta la clave de esta sesión». Si el navegador no se abre, copia el enlace que aparece en la ventana negra. No compartas ese enlace ni capturas de esa ventana.</p>
+<p>Las lámparas de la cabecera indican si se encontraron <strong>ffmpeg</strong> y <strong>gr_satellites</strong>, y si hay un proceso en marcha.</p>
+<h2 id="pestanas">Pestañas</h2>
+<table>
+<thead>
+<tr>
+<th>Pestaña</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ШТАБ · Estación</td>
+<td>Indicativo, grid, altitud, zona horaria, nombre, correo, ciudad, cable, preamplificador, forma de grabar, radios y antenas. Botón para actualizar los datos de SatNOGS.</td>
+</tr>
+<tr>
+<td>ПРИЁМ · Nueva captura</td>
+<td>Cargar la grabación, elegir satélite y frecuencia, lanzar el análisis.</td>
+</tr>
+<tr>
+<td>ЖУРНАЛ · Diario</td>
+<td>Lista de capturas analizadas con su veredicto.</td>
+</tr>
+<tr>
+<td>ПРОГНОЗ · Próximos pases</td>
+<td>Pases sobre tu grid con elevación máxima de al menos 10°. Si no escribes satélites usa los favoritos del perfil; el plazo inicial es de 24 horas.</td>
+</tr>
+<tr>
+<td>СПРАВКА · Wiki</td>
+<td>Este wiki, dentro de la app. Funciona sin internet y tiene un enlace para abrirlo en una pestaña aparte.</td>
+</tr>
+<tr>
+<td>ИТОГ · Resultado</td>
+<td>Aparece al abrir o terminar un análisis.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analizar-un-pase">Analizar un pase</h2>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 512 560" width="512" role="img" aria-label="Pasos para analizar un pase" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,50 121,84"/><polyline class="ar" marker-end="url(#fl)" points="121,130 121,164"/><polyline class="ar" marker-end="url(#fl)" points="228,198 391,198 391,265"/><polyline class="ar" marker-end="url(#fl)" points="121,231 121,360"/><polyline class="ar" marker-end="url(#fl)" points="391,326 391,378 228,378"/><polyline class="ar" marker-end="url(#fl)" points="121,396 121,430"/><polyline class="ar" marker-end="url(#fl)" points="121,476 121,510"/><rect class="nd ini" x="14" y="14" width="214" height="36" rx="18"/><text class="tx" x="121" y="36" text-anchor="middle">Abrir «Nueva captura»</text><rect class="nd pas" x="14" y="84" width="214" height="46" rx="5"/><text class="tx" x="121" y="104" text-anchor="middle">Arrastrar el audio, o las 3</text><text class="tx" x="121" y="118" text-anchor="middle">partes ZIP juntas</text><polygon class="nd dec" points="14,198 30,164 212,164 228,198 212,231 30,231"/><text class="tx" x="121" y="186" text-anchor="middle">¿La app reconoció</text><text class="tx" x="121" y="202" text-anchor="middle">satélite, frecuencia y</text><text class="tx" x="121" y="216" text-anchor="middle">hora?</text><rect class="nd pas" x="284" y="265" width="214" height="61" rx="5"/><text class="tx" x="391" y="284" text-anchor="middle">Completar a mano: NORAD, MHz y,</text><text class="tx" x="391" y="300" text-anchor="middle">solo si falta, la hora de</text><text class="tx" x="391" y="314" text-anchor="middle">inicio</text><rect class="nd pas" x="14" y="360" width="214" height="36" rx="5"/><text class="tx" x="121" y="382" text-anchor="middle">Pulsar «Analizar pase»</text><rect class="nd pas" x="14" y="430" width="214" height="46" rx="5"/><text class="tx" x="121" y="450" text-anchor="middle">Seguir la barra y el registro.</text><text class="tx" x="121" y="464" text-anchor="middle">No cerrar la ventana negra</text><rect class="nd fin" x="14" y="510" width="214" height="36" rx="18"/><text class="tx" x="121" y="532" text-anchor="middle">Resultado con veredicto</text><text class="et" x="233" y="192" text-anchor="start">no</text><text class="et" x="127" y="245" text-anchor="start">sí</text></svg></div><figcaption>Pasos para analizar un pase</figcaption></figure>
+<blockquote>
+<p><strong>Hora de inicio:</strong> si el archivo ya la trae, deja la casilla en blanco. Una hora escrita a mano tiene prioridad sobre todo lo demás; si difiere más de 90 s de la del nombre del archivo, la app lo avisa.</p>
+</blockquote>
+<h2 id="que-grabacion-hace-falta-para-cada-cosa">Qué grabación hace falta para cada cosa</h2>
+<table>
+<thead>
+<tr>
+<th>Objetivo</th>
+<th>Audio suelto (radio portátil)</th>
+<th>Grabación IQ a 48 kS/s (SDR)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSTV Robot 36</td>
+<td>Sí</td>
+<td>La app analiza el audio que la acompaña</td>
+</tr>
+<tr>
+<td>CW de tono fijo o con deriva</td>
+<td>Sí</td>
+<td>La app analiza el audio que la acompaña</td>
+</tr>
+<tr>
+<td>Melodías de baliza y portadoras FM</td>
+<td>Sí</td>
+<td>La app analiza el audio que la acompaña</td>
+</tr>
+<tr>
+<td>KOSTKA, CW</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>KOSTKA, telemetría 9600</td>
+<td>Solo con audio de discriminador sin filtro; lo normal es que no salga</td>
+<td>Sí, con al menos ±7 kHz de ancho</td>
+</tr>
+<tr>
+<td>AO-73</td>
+<td><strong>No</strong></td>
+<td><strong>Obligatoria</strong></td>
+</tr>
+<tr>
+<td>T.MicroSat-1, tramas</td>
+<td><strong>No</strong></td>
+<td><strong>Obligatoria</strong>, con ancho suficiente</td>
+</tr>
+<tr>
+<td>T.MicroSat-2, tramas</td>
+<td><strong>No</strong></td>
+<td><strong>Obligatoria</strong>, con ancho suficiente</td>
+</tr>
+<tr>
+<td>T.MicroSat-2, melodía</td>
+<td>Se busca, pero una melodía débil puede no salir</td>
+<td>Se demodula el IQ centrado en el satélite</td>
+</tr>
+</tbody>
+</table>
+<h2 id="la-pantalla-de-resultado">La pantalla de resultado</h2>
+<p>Muestra, en este orden, veredicto y audios, avisos de decodificación, AO-73, T.MicroSat, KOSTKA, informe y correo, imágenes SSTV, melodías, ficha del satélite, botones de publicación, CW con deriva, CW fijo, espectrograma y órbita, sintonía frente al Doppler, satélites vecinos y notas. Los bloques que dependen de un hallazgo aparecen solo si lo hubo.</p>
+<blockquote>
+<p><strong>Notas:</strong> el cuadro muestra lo que hay en <code>notas.md</code>. Al guardar un cambio, la versión anterior se <strong>añade</strong> a <code>notas_historial.md</code>, en la carpeta de la captura. Si las notas no se pueden cargar, el botón de guardar queda desactivado. Lo sobrescrito antes de v7.2 no quedó en ese historial.</p>
+</blockquote>
+<ul>
+<li><strong>Analizar CW</strong> (indicando la frecuencia del tono) vuelve a ejecutar <strong>todo</strong> el análisis de esa captura, con la decodificación digital desactivada. En capturas de KOSTKA, AO-73 o T.MicroSat puede tardar varios minutos.</li>
+<li><strong>Informe y correo:</strong> ver <a href="13_informe_correo_contactos.html">Informe, correo y contactos</a>. La app <strong>no envía</strong> correos.</li>
+<li><strong>Publicaciones:</strong> ver <a href="14_publicaciones_ficha.html">Publicaciones</a>. Antes de compartirlas lee la <a href="19_seguridad_privacidad.html">sección de privacidad</a>.</li>
+</ul>
+<h2 id="problemas-frecuentes">Problemas frecuentes</h2>
+<table>
+<thead>
+<tr>
+<th>Mensaje o síntoma</th>
+<th>Causa probable</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Falta la clave de esta sesión»</td>
+<td>Pestaña vieja, favorito o dirección escrita a mano</td>
+<td>Abrir el enlace de la ventana negra o reiniciar con <code>INICIAR.bat</code></td>
+</tr>
+<tr>
+<td>«Tipo de archivo no admitido»</td>
+<td>No es audio, video ni ZIP</td>
+<td>Cargar la grabación o el ZIP del SDR (máximo 4 GB)</td>
+</tr>
+<tr>
+<td>«No encuentro ffmpeg»</td>
+<td>radioconda no instalado o no encontrado</td>
+<td>Abrir con <code>INICIAR.bat</code></td>
+</tr>
+<tr>
+<td>«No pude saber la hora de inicio»</td>
+<td>Ni <code>pass.json</code>, ni nombre, ni metadato traen hora</td>
+<td>Escribirla en el formulario</td>
+</tr>
+<tr>
+<td>«SIN DECODIFICAR: falta la IQ o falló el proceso»</td>
+<td>Satélite de datos sin grabación IQ de 48 kS/s, o error del decodificador</td>
+<td>Cargar la parte <em>baseband</em> del ZIP; leer los avisos</td>
+</tr>
+<tr>
+<td>«No hay ningún WAV todavía»</td>
+<td>Se cargó una sola parte del ZIP (la de datos)</td>
+<td>Seleccionar las tres a la vez</td>
+</tr>
+<tr>
+<td>Satélite «BAJO EL HORIZONTE»</td>
+<td>Hora, satélite u órbita equivocados</td>
+<td>Revisar hora (UTC o local) y NORAD</td>
+</tr>
+</tbody>
+</table><div class="pie"><a href="01_inicio.html">← Wiki de RadioPases</a><a href="03_arquitectura.html">Arquitectura →</a></div></main><script src="indice.js"></script></body></html>

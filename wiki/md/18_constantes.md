@@ -1,0 +1,495 @@
+# Constantes y umbrales
+
+Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-09). Los valores largos se recortan.
+
+> Muchos umbrales **no son constantes con nombre**: están escritos dentro de las funciones. Se explican en las páginas de cada algoritmo. Antes de cambiar uno, vuelve a ejecutar las [pruebas y controles](20_pruebas_limites.md): varios se ajustaron contra ruido y contra grabaciones reales.
+
+## `radiopases/analyze.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 14 | <code>audio.FS</code> |
+
+## `radiopases/audio.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 10 | <code>48000</code> |
+| `_NOMBRE` | 37 | <code>re.compile(r&quot;(20\d{2})[-_]?(\d{2})[-_]?(\d{2})[T_ -]?(\d{2})[-_:h]?(\d{2})[-_:m]?(\d{2})(?:\.\d+)?\s?(Z(?![…</code> |
+
+## `radiopases/camsat.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 17 | <code>48000</code> |
+| `FS_B` | 18 | <code>2000</code> |
+| `FS_E` | 19 | <code>500</code> |
+| `SATELITES` | 20 | <code>{41847: {&quot;nombre&quot;: &quot;CAS-2T&quot;, &quot;alias&quot;: (&quot;CAS2T&quot;,)}}</code> |
+| `N_GRUPOS` | 21 | <code>13</code> |
+| `AJUSTES` | 22 | <code>((25, .50), (35, .45), (30, .50), (20, .55), (45, .50), (25, .40), (30, .35), (35, .38))</code> |
+| `CORTE_RAYA` | 23 | <code>0.14</code> |
+| `CORTE_LETRA` | 23 | <code>0.14</code> |
+| `CORTE_PALABRA` | 23 | <code>0.32</code> |
+| `SILENCIO_TRAMA` | 23 | <code>3.0</code> |
+| `ABREVIADOS` | 24 | <code>{&quot;T&quot;: &quot;0&quot;, &quot;A&quot;: &quot;1&quot;, &quot;U&quot;: &quot;2&quot;, &quot;V&quot;: &quot;3&quot;, &quot;4&quot;: &quot;4&quot;, &quot;E&quot;: &quot;5&quot;, &quot;6&quot;: &quot;6&quot;, &quot;B&quot;: &quot;7&quot;, &quot;D&quot;: &quot;8&quot;, &quot;N&quot;: &quot;9&quot;}</code> |
+
+## `radiopases/config.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `RAIZ` | 8 | <code>Path(__file__).resolve().parent.parent</code> |
+| `DATOS` | 9 | <code>Path(os.environ.get(&quot;RADIOPASES_DATOS&quot;, RAIZ / &quot;datos&quot;))</code> |
+| `CAPTURAS` | 10 | <code>DATOS / &quot;capturas&quot;</code> |
+| `PUBLICACIONES` | 10 | <code>DATOS / &quot;publicaciones&quot;</code> |
+| `ENTRADA` | 10 | <code>DATOS / &quot;entrada&quot;</code> |
+| `REFS` | 11 | <code>DATOS / &quot;referencias&quot; / &quot;satnogs&quot;</code> |
+| `REGISTRO` | 11 | <code>DATOS / &quot;registro_capturas.csv&quot;</code> |
+| `PERFIL` | 11 | <code>DATOS / &quot;perfil.json&quot;</code> |
+| `PERFIL_BASE` | 43 | <code>(perfil de ejemplo de la estación; sus valores se omiten en el wiki)</code> |
+| `FFMPEG` | 138 | <code>_buscar([&quot;ffmpeg&quot;], [r&quot;Library\bin\ffmpeg.exe&quot;, &quot;bin/ffmpeg&quot;])</code> |
+| `FFPROBE` | 139 | <code>_buscar([&quot;ffprobe&quot;], [r&quot;Library\bin\ffprobe.exe&quot;, &quot;bin/ffprobe&quot;])</code> |
+| `GRSAT` | 140 | <code>_buscar([&quot;gr_satellites&quot;], [r&quot;Library\bin\gr_satellites.exe&quot;, &quot;bin/gr_satellites&quot;])</code> |
+
+## `radiopases/contactos.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `REVISADO` | 10 | <code>&quot;2026-11-28&quot;</code> |
+| `_TRON` | 11 | <code>&quot;tron_satellite@tronfuture.com&quot;</code> |
+| `_TRON_FUENTE` | 12 | <code>&quot;https://community.libre.space/t/seeking-uhf-beacon-observations-for-newly-launched-t-microsat-1-98515/14070&quot;</code> |
+| `DIRECTORIO` | 14 | <code>[ {&quot;norads&quot;: [69935, 98395], &quot;equipo&quot;: &quot;KOSTKA · YSpace, Universidad Tecnológica de Brno&quot;, &quot;correos&quot;: [{&quot;co…</code> |
+| `CORREO` | 39 | <code>re.compile(r&quot;[A-Za-z0-9][A-Za-z0-9._%+-]{0,63}@(?:[A-Za-z0-9-]{1,63}\.)+[A-Za-z]{2,24}&quot;)</code> |
+| `BASURA` | 40 | <code>re.compile(r&quot;(@example\.&#124;@sentry&#124;wixpress&#124;\.(png&#124;jpe?g&#124;gif&#124;svg&#124;webp&#124;css&#124;js)$&#124;^(noreply&#124;no-reply)@)&quot;, re.I)</code> |
+| `PISTAS` | 41 | <code>re.compile(r&quot;contact&#124;kontakt&#124;about&#124;ham&#124;amateur&#124;radio&#124;receive&#124;reception&#124;report&#124;beacon&#124;team&quot;, re.I)</code> |
+| `MAX_PAGINA` | 42 | <code>2 * 1024 * 1024</code> |
+| `MAX_PAGINAS` | 43 | <code>7</code> |
+
+## `radiopases/cubebel.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 22 | <code>48000</code> |
+| `NORAD` | 23 | <code>57175</code> |
+| `F_HZ` | 23 | <code>436_990_000</code> |
+| `CABECERA` | 24 | <code>bytes.fromhex(&quot;8aaa62b0b040608aaa6262a6406103f0&quot;)</code> |
+| `BANDERA` | 25 | <code>[0, 1, 1, 1, 1, 1, 1, 0]</code> |
+| `MIN_VARIANTES` | 26 | <code>3</code> |
+| `MAX_CANDIDATAS` | 27 | <code>160</code> |
+| `BITS_1` | 28 | <code>90</code> |
+| `BITS_2` | 28 | <code>40</code> |
+
+## `radiopases/cw.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 9 | <code>48000</code> |
+| `MORSE` | 10 | <code>{&quot;.-&quot;: &quot;A&quot;, &quot;-...&quot;: &quot;B&quot;, &quot;-.-.&quot;: &quot;C&quot;, &quot;-..&quot;: &quot;D&quot;, &quot;.&quot;: &quot;E&quot;, &quot;..-.&quot;: &quot;F&quot;, &quot;--.&quot;: &quot;G&quot;, &quot;....&quot;: &quot;H&quot;, &quot;..&quot;: &quot;I&quot;…</code> |
+
+## `radiopases/cwglide.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `NPERSEG` | 12 | <code>2048</code> |
+| `HOP` | 12 | <code>480</code> |
+| `DT` | 13 | <code>HOP / FS</code> |
+| `FMIN` | 14 | <code>350</code> |
+| `FMAX` | 14 | <code>2800</code> |
+
+## `radiopases/digital.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 9 | <code>48000</code> |
+
+## `radiopases/entrada.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `MAX_BYTES` | 9 | <code>2 * 1024 ** 3</code> |
+| `PARTE` | 19 | <code>re.compile(r&quot;^(.*?)_\d+_(datos&#124;audio&#124;baseband)(?: ?\(\d+\))?$&quot;, re.I)</code> |
+
+## `radiopases/ficha.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `BG` | 12 | <code>(14, 12, 18)</code> |
+| `AC` | 12 | <code>(56, 189, 248)</code> |
+| `OR` | 12 | <code>(255, 214, 120)</code> |
+| `FG` | 12 | <code>(235, 235, 240)</code> |
+| `MU` | 12 | <code>(150, 150, 165)</code> |
+| `AM` | 12 | <code>(251, 191, 36)</code> |
+| `MEDIA` | 13 | <code>(&quot;https://db-satnogs.freetls.fastly.net/media/&quot;, &quot;https://db.satnogs.org/media/&quot;)</code> |
+| `PAISES` | 14 | <code>{&quot;JP&quot;: &quot;Japón&quot;, &quot;CZ&quot;: &quot;Chequia&quot;, &quot;US&quot;: &quot;EE. UU.&quot;, &quot;DE&quot;: &quot;Alemania&quot;, &quot;CO&quot;: &quot;Colombia&quot;, &quot;FR&quot;: &quot;Francia&quot;, &quot;IN&quot;…</code> |
+
+## `radiopases/fm_ventanas.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 12 | <code>48000</code> |
+
+## `radiopases/funcube.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `NORAD` | 15 | <code>39444</code> |
+| `FS` | 16 | <code>9600</code> |
+| `SYMS` | 17 | <code>1200.0</code> |
+| `CAMPOS` | 192 | <code>[(&quot;Batería&quot;, &quot;eps.batteryvoltage&quot;, 1000, &quot;V&quot;, 3), (&quot;Temperatura de batería&quot;, &quot;eps.batterytemp&quot;, 1, &quot;°C&quot;, 0)…</code> |
+| `EN` | 198 | <code>[&quot;Battery voltage&quot;, &quot;Battery temperature&quot;, &quot;Total solar panel current&quot;, &quot;System current&quot;, &quot;5 V rail&quot;, &quot;3.3 …</code> |
+
+## `radiopases/geoscan.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 14 | <code>48000</code> |
+| `SATELITES` | 15 | <code>{61785: {&quot;nombre&quot;: &quot;RTU MIREA1&quot;, &quot;alias&quot;: (&quot;RTUMIREA1&quot;, &quot;RS51S&quot;), &quot;f_hz&quot;: 436_200_000}}</code> |
+| `CORTES_HZ` | 18 | <code>(6000, 7500, 10000)</code> |
+
+## `radiopases/geoscan_tm.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FORMATO` | 12 | <code>&quot;&lt;BIBBHHHHHbbHBHHBbbbbBBBBBIBHHbbBBBBBbBH&quot;</code> |
+| `CAMPOS` | 13 | <code>(&quot;beacon_id eps_timestamp eps_mode eps_switch_count consumo_ma paneles_ma celda_media_mv celda_total_mv sis…</code> |
+| `ETIQUETAS` | 18 | <code>((&quot;eps_mode&quot;, &quot;Modo de energía&quot;, &quot;&quot;), (&quot;consumo_ma&quot;, &quot;Corriente de consumo&quot;, &quot;mA&quot;), (&quot;paneles_ma&quot;, &quot;Corrien…</code> |
+| `NOMBRES` | 27 | <code>{&quot;eps_mode&quot;: {0: &quot;inicio&quot;, 2: &quot;seguro&quot;, 3: &quot;normal&quot;}, &quot;adcs_modo&quot;: {0: &quot;apagado&quot;, 1: &quot;B-Dot&quot;, 2: &quot;tres ejes&quot;}}</code> |
+
+## `radiopases/hades.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `NOMBRES_UNNE` | 15 | <code>{1: &quot;Energía&quot;, 2: &quot;Temperaturas&quot;, 3: &quot;Estado&quot;, 4: &quot;Estadísticas de energía&quot;, 5: &quot;Estadísticas de temperatur…</code> |
+| `NOMBRES_L` | 18 | <code>{3: &quot;Estado&quot;, 7: &quot;Experimento Lofith&quot;, 8: &quot;Despliegue de antena&quot;, 9: &quot;Energía detallada&quot;, 12: &quot;Efemérides&quot;,…</code> |
+| `NOMBRES_EN` | 19 | <code>{1: &quot;Power&quot;, 2: &quot;Temperatures&quot;, 3: &quot;Status&quot;, 4: &quot;Power statistics&quot;, 5: &quot;Temperature statistics&quot;, 6: &quot;Sun se…</code> |
+| `LARGOS_UNNE` | 21 | <code>{1: 31, 2: 17, 3: 29, 4: 35, 5: 27, 6: 135, 8: 31, 9: 123, 10: 17, 12: 64, 14: 38}</code> |
+| `LARGOS_L` | 22 | <code>{1: 31, 2: 17, 3: 41, 4: 35, 5: 27, 7: 23, 8: 31, 9: 123, 11: 37, 12: 64, 14: 38, 15: 101}</code> |
+| `SATELITES` | 24 | <code>{ 101101: {&quot;nombre&quot;: &quot;UNNE-1B (SO-131)&quot;, &quot;base&quot;: &quot;UNNE-1B&quot;, &quot;alias&quot;: (&quot;UNNE1B&quot;, &quot;HADESE2&quot;, &quot;SO131&quot;), &quot;f_hz&quot;…</code> |
+
+## `radiopases/informe.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `E` | 13 | <code>html.escape</code> |
+| `_SO_EN` | 24 | <code>((&quot;Reloj del satélite&quot;, &quot;Satellite clock&quot;), (&quot;Encendido sin reiniciar&quot;, &quot;Uptime&quot;), (&quot;Arranques&quot;, &quot;Boot coun…</code> |
+
+## `radiopases/iq_generico.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 16 | <code>48000</code> |
+| `FC_MAX` | 17 | <code>8000</code> |
+| `PUNTAJE_MIN` | 18 | <code>12.0</code> |
+
+## `radiopases/kostka.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `NORAD` | 16 | <code>69935</code> |
+| `INDICATIVO` | 17 | <code>&quot;OK0KST&quot;</code> |
+| `BAUD` | 18 | <code>9600</code> |
+| `FS` | 19 | <code>48000</code> |
+| `DT` | 29 | <code>0.005</code> |
+| `AJUSTES` | 153 | <code>[(bw, k) for bw in (35.0, 45.0, 60.0, 80.0) for k in (0.25, 0.32, 0.4, 0.5)]</code> |
+| `_TABLA` | 237 | <code>[]</code> |
+| `_T` | 403 | <code>0.01</code> |
+| `_MRG` | 404 | <code>[_c(&quot;id&quot;, &quot;Tipo&quot;), _c(&quot;uptime&quot;, &quot;Encendido desde el último arranque&quot;, &quot;s&quot;), _c(&quot;uptime_tot&quot;, &quot;Encendido tot…</code> |
+| `_OBC` | 408 | <code>[_c(&quot;sys_stat&quot;, &quot;Estado del sistema&quot;), _c(&quot;opmode&quot;, &quot;Modo de operación&quot;), _c(&quot;cpu&quot;, &quot;Uso de CPU&quot;, &quot;%&quot;), _c(…</code> |
+| `_EPS` | 410 | <code>[_c(&quot;uptime&quot;, &quot;Encendido desde el reinicio&quot;, &quot;s&quot;), _c(&quot;uptime_tot&quot;, &quot;Encendido total&quot;, &quot;s&quot;), _c(&quot;reset_cnt&quot;…</code> |
+| `_SOL_N` | 413 | <code>[f&quot;temp_{a}&quot; for a in (&quot;xp&quot;, &quot;xn&quot;, &quot;yp&quot;, &quot;yn&quot;, &quot;zp&quot;)] + [f&quot;volt_{a}&quot; for a in (&quot;xp&quot;, &quot;xn&quot;, &quot;yp&quot;, &quot;yn&quot;, &quot;zp&quot;)]</code> |
+
+## `radiopases/kostka_debil.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 23 | <code>48000</code> |
+| `BAUD` | 23 | <code>9600</code> |
+| `UP` | 23 | <code>4</code> |
+| `SPS` | 23 | <code>FS * UP // BAUD</code> |
+| `PER` | 24 | <code>2 ** 17 - 1</code> |
+| `NFFT` | 24 | <code>1 &lt;&lt; 17</code> |
+| `MAX_CANDIDATAS` | 25 | <code>14</code> |
+| `UMBRAL_RAFAGA` | 26 | <code>75</code> |
+| `UMBRAL_CABECERA` | 27 | <code>35</code> |
+| `MARGEN_FALSO` | 28 | <code>1.15</code> |
+| `INDICATIVO_FALSO` | 29 | <code>&quot;OK9ZZZ&quot;</code> |
+| `VENTANA` | 30 | <code>(0.09, 0.075)</code> |
+| `PREFIJOS` | 31 | <code>re.compile(r&quot;^(U,\d{3,},\d{3,},\d&#124;(OBC&#124;EPS&#124;SOL),-?\d+,-?\d+)&quot;)</code> |
+| `CONFIGS` | 33 | <code>[(0.015, 0.0001, 0.0, 0), (0.03, 0.0004, 0.0, 0), (0.0, 0.0, 0.0, 0), (0.03, 0.0004, 1.5, 1), (0.015, 0.000…</code> |
+| `ALFA` | 35 | <code>&quot;0123456789,ABCDEFGHIJKLMNOPQRSTUVWXYZ- .\r\n&quot;</code> |
+| `_PRIOR` | 36 | <code>np.log(np.r_[np.full(10, 0.070), [0.22], np.full(29, 0.08 / 29), 0.0015, 0.0015]).astype(np.float32)</code> |
+| `_CODES` | 37 | <code>np.array([ord(c) for c in ALFA], np.int64)</code> |
+
+## `radiopases/kostka_pase.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `NOMBRES` | 12 | <code>{&quot;uptime_min&quot;: (&quot;U&quot;, &quot;Tiempo total encendido&quot;, &quot;min&quot;), &quot;reinicios&quot;: (&quot;R&quot;, &quot;Reinicios del radio&quot;, &quot;&quot;), &quot;temp…</code> |
+| `EN` | 14 | <code>{&quot;uptime_min&quot;: &quot;total uptime (min)&quot;, &quot;reinicios&quot;: &quot;radio resets&quot;, &quot;temp_mcu_c&quot;: &quot;MCU temperature (degC)&quot;, &quot;…</code> |
+
+## `radiopases/kostka_tm.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `CAMPOS` | 17 | <code>{ &quot;Tipo&quot;: (&quot;Type&quot;, &quot;Tipo de mensaje de la baliza&quot;, &quot;Beacon message type&quot;), &quot;Encendido desde el último arran…</code> |
+| `TIPOS` | 54 | <code>{&quot;U&quot;: (&quot;Transceptor UHF (U)&quot;, &quot;UHF transceiver (U)&quot;, &quot;📡&quot;), &quot;MRG&quot;: (&quot;Transceptor UHF (MRG)&quot;, &quot;UHF transceive…</code> |
+| `ORDEN` | 57 | <code>[&quot;U&quot;, &quot;MRG&quot;, &quot;OBC&quot;, &quot;EPS&quot;, &quot;SOL&quot;]</code> |
+| `EN_VALOR` | 58 | <code>{&quot;firme&quot;: &quot;firm&quot;, &quot;probable&quot;: &quot;probable&quot;, &quot;dudoso&quot;: &quot;doubtful&quot;, &quot;verificada&quot;: &quot;CRC-verified&quot;}</code> |
+| `OCULTOS` | 173 | <code>(&quot;Último usuario del digipeater&quot;, &quot;Tipo&quot;, &quot;Temporizador de vigilancia de tierra&quot;)</code> |
+
+## `radiopases/melodia.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 15 | <code>48000</code> |
+| `FMIN` | 16 | <code>280</code> |
+| `FMAX` | 16 | <code>2600</code> |
+| `NPERSEG` | 17 | <code>4096</code> |
+| `HOP` | 17 | <code>512</code> |
+| `IQ_VENTANA` | 95 | <code>12000</code> |
+| `IQ_PASO` | 95 | <code>960</code> |
+| `IQ_UMBRAL` | 95 | <code>20.0</code> |
+
+## `radiopases/nightjar.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 17 | <code>48000</code> |
+| `SPS` | 18 | <code>10</code> |
+| `NORAD` | 19 | <code>60535</code> |
+| `F_HZ` | 19 | <code>435_350_000</code> |
+| `CICLO_S` | 20 | <code>17.035</code> |
+| `BANDERA` | 21 | <code>[0, 1, 1, 1, 1, 1, 1, 0]</code> |
+
+## `radiopases/optisat.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `NORADS` | 16 | <code>(68418,)</code> |
+| `FS` | 17 | <code>48000</code> |
+| `F_SAT` | 18 | <code>400_356_000</code> |
+| `HDR` | 19 | <code>bytes.fromhex(&quot;8aa68ea66062e0828486888a8ce103f0&quot;)</code> |
+| `MARCA` | 20 | <code>b&quot;\x11\x01\x33&quot;</code> |
+| `MAX_CANDIDATAS` | 21 | <code>45</code> |
+| `UMBRAL_CABECERA` | 22 | <code>45</code> |
+
+## `radiopases/optisat_tm.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `MARCA` | 19 | <code>b&quot;\x11\x01\x33&quot;</code> |
+| `ENCABEZADO` | 20 | <code>7</code> |
+| `SALTO_RAFAGA_S` | 21 | <code>5.0</code> |
+
+## `radiopases/origami.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 19 | <code>48000</code> |
+| `FS_B` | 20 | <code>2000</code> |
+| `FS_E` | 21 | <code>500</code> |
+| `SATELITES` | 22 | <code>{68795: {&quot;nombre&quot;: &quot;FO-126 (OrigamiSat-2)&quot;, &quot;alias&quot;: (&quot;FO126&quot;, &quot;ORIGAMISAT2&quot;)}}</code> |
+| `N_BYTES` | 23 | <code>28</code> |
+| `ANCHOS_HZ` | 24 | <code>(18, 25, 35, 50)</code> |
+| `UMBRALES` | 24 | <code>(0.40, 0.47, 0.54, 0.62)</code> |
+| `BUSCA_HZ` | 25 | <code>1500.0</code> |
+| `TOL_HORA_S` | 26 | <code>120</code> |
+| `MORSE` | 27 | <code>{&#x27;.-&#x27;: &#x27;A&#x27;, &#x27;-...&#x27;: &#x27;B&#x27;, &#x27;-.-.&#x27;: &#x27;C&#x27;, &#x27;-..&#x27;: &#x27;D&#x27;, &#x27;.&#x27;: &#x27;E&#x27;, &#x27;..-.&#x27;: &#x27;F&#x27;, &#x27;--.&#x27;: &#x27;G&#x27;, &#x27;....&#x27;: &#x27;H&#x27;, &#x27;..&#x27;: &#x27;I&#x27;…</code> |
+
+## `radiopases/perfiles.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `G3` | 12 | <code>&quot;AX.25 G3RUH&quot;</code> |
+| `_GEOSCAN` | 13 | <code>[(9600, 2400, &quot;GEOSCAN&quot;), (9600, 4800, &quot;GEOSCAN&quot;)]</code> |
+| `EXTRA` | 16 | <code>{ 64880: (&quot;Geoscan-1&quot;, 435.970, _GEOSCAN, 74), 64890: (&quot;Geoscan-2&quot;, 436.160, _GEOSCAN, 74), 64893: (&quot;Geosca…</code> |
+
+## `radiopases/publicar_camsat.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `DUR_CW` | 18 | <code>39.0</code> |
+| `NOTA` | 19 | <code>&quot;Sin suma de comprobación; no sé qué mide cada grupo.&quot;</code> |
+
+## `radiopases/publicar_datos.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 20 | <code>48000</code> |
+| `W` | 21 | <code>1080</code> |
+| `H` | 21 | <code>1350</code> |
+| `BG` | 22 | <code>(14, 12, 18)</code> |
+| `OR` | 22 | <code>(255, 214, 120)</code> |
+| `FG` | 22 | <code>(240, 240, 244)</code> |
+| `MU` | 22 | <code>(150, 150, 165)</code> |
+| `AZ` | 22 | <code>(56, 189, 248)</code> |
+| `VE` | 23 | <code>(110, 230, 140)</code> |
+| `AM` | 23 | <code>(255, 176, 64)</code> |
+| `CAJA` | 23 | <code>(26, 24, 34)</code> |
+| `ANTES` | 24 | <code>0.45</code> |
+| `DESPUES` | 24 | <code>0.75</code> |
+| `MAX_RAFAGAS` | 25 | <code>8</code> |
+| `COLOR_SUB` | 210 | <code>{&quot;U&quot;: (56, 189, 248), &quot;MRG&quot;: (56, 189, 248), &quot;OBC&quot;: (167, 139, 250), &quot;EPS&quot;: (250, 204, 21), &quot;SOL&quot;: (251, 14…</code> |
+| `FILA` | 211 | <code>(22, 20, 30)</code> |
+| `FPS` | 212 | <code>25</code> |
+| `T_FILA0` | 213 | <code>0.3</code> |
+| `T_FILA` | 213 | <code>0.2</code> |
+
+## `radiopases/publicar_geoscan.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `TEXTOS` | 11 | <code>{ &quot;geoscan&quot;: {&quot;quien&quot;: &quot;Un CubeSat de la empresa rusa Geoscan&quot;, &quot;como&quot;: &quot;Transmite telemetría digital a 960…</code> |
+
+## `radiopases/publicar_origami.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `VE` | 17 | <code>(74, 222, 128)</code> |
+| `CAJA` | 18 | <code>(30, 27, 38)</code> |
+| `FPS` | 19 | <code>25</code> |
+| `DUR_CW` | 20 | <code>45.0</code> |
+| `INDICATIVO` | 21 | <code>&quot;JS1YRU ORIGAMI2&quot;</code> |
+| `NOTA` | 22 | <code>&quot;Sin suma de comprobación; significado de los datos deducido, no oficial.&quot;</code> |
+
+## `radiopases/publicar_so127.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `VE` | 19 | <code>(74, 222, 128)</code> |
+| `AM` | 20 | <code>(251, 191, 36)</code> |
+| `LI` | 21 | <code>(167, 139, 250)</code> |
+| `RO` | 22 | <code>(251, 113, 133)</code> |
+| `CAJA` | 23 | <code>(30, 27, 38)</code> |
+| `FPS` | 24 | <code>25</code> |
+| `FS` | 25 | <code>48000</code> |
+
+## `radiopases/publish.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `BG` | 15 | <code>&quot;#0b1020&quot;</code> |
+| `FG` | 15 | <code>&quot;#e8ecf4&quot;</code> |
+| `AC` | 15 | <code>&quot;#38bdf8&quot;</code> |
+| `MU` | 15 | <code>&quot;#94a3b8&quot;</code> |
+| `GR` | 15 | <code>&quot;#4ade80&quot;</code> |
+| `AM` | 15 | <code>&quot;#fbbf24&quot;</code> |
+| `DEST` | 16 | <code>{&quot;ISS&quot;: 25544}</code> |
+
+## `radiopases/rs_ccsds.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `NROOTS` | 10 | <code>32</code> |
+| `FCR` | 10 | <code>112</code> |
+| `PRIM` | 10 | <code>11</code> |
+| `EXP` | 12 | <code>[0] * 512</code> |
+| `LOG` | 13 | <code>[0] * 256</code> |
+
+## `radiopases/sat.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `URL` | 10 | <code>{&quot;satellites.json&quot;: &quot;https://db.satnogs.org/api/satellites/?format=json&quot;, &quot;transmitters.json&quot;: &quot;https://db.…</code> |
+| `ORBITA_MUY_BAJA` | 196 | <code>16.0</code> |
+
+## `radiopases/server.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `WEB` | 12 | <code>C.RAIZ / &quot;web&quot;</code> |
+| `WIKI` | 12 | <code>C.RAIZ / &quot;wiki&quot; / &quot;html&quot;</code> |
+| `TRABAJOS` | 12 | <code>{}</code> |
+| `CANDADO` | 12 | <code>threading.Lock()</code> |
+| `CLAVE` | 13 | <code>secrets.token_urlsafe(32)</code> |
+| `MAX_TERMINADOS` | 14 | <code>20</code> |
+| `MAX_SUBIDA` | 15 | <code>4 * 1024 ** 3</code> |
+| `MAX_JSON` | 15 | <code>2 * 1024 ** 2</code> |
+| `EXT_SUBIDA` | 16 | <code>{&quot;.wav&quot;, &quot;.m4a&quot;, &quot;.mp3&quot;, &quot;.mp4&quot;, &quot;.flac&quot;, &quot;.ogg&quot;, &quot;.oga&quot;, &quot;.opus&quot;, &quot;.aac&quot;, &quot;.wma&quot;, &quot;.amr&quot;, &quot;.3gp&quot;, &quot;.webm&quot;,…</code> |
+| `RESERVADOS` | 18 | <code>{&quot;CON&quot;, &quot;PRN&quot;, &quot;AUX&quot;, &quot;NUL&quot;} &#124; {f&quot;{p}{n}&quot; for p in (&quot;COM&quot;, &quot;LPT&quot;) for n in range(1, 10)}</code> |
+| `SIN_CLAVE` | 19 | <code>&quot;Falta la clave de esta sesión. Cierra esta pestaña y abre el enlace que muestra la ventana negra de RadioP…</code> |
+
+## `radiopases/so127.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 29 | <code>48000</code> |
+| `BAUD` | 30 | <code>800</code> |
+| `SEP` | 31 | <code>1600.0</code> |
+| `SPS` | 32 | <code>FS // BAUD</code> |
+| `SATELITES` | 33 | <code>{68446: {&quot;nombre&quot;: &quot;SO-127 (HADES-SA)&quot;, &quot;alias&quot;: (&quot;HADESSA&quot;, &quot;SPINNYONE&quot;, &quot;SO127&quot;, &quot;HADESSASPINNYONE&quot;), &quot;f_…</code> |
+| `VENTANA_S` | 34 | <code>4.5</code> |
+| `SALTO_S` | 34 | <code>1.5</code> |
+| `BUSCA_HZ` | 35 | <code>6000.0</code> |
+| `UMBRAL` | 36 | <code>8.0</code> |
+| `PERIODO_SSDV` | 37 | <code>2.71</code> |
+| `SYNC` | 38 | <code>&quot;1011111100110101&quot;</code> |
+| `ANCHO` | 39 | <code>320</code> |
+| `ALTO` | 39 | <code>240</code> |
+| `SA` | 62 | <code>Modo(BAUD, SEP, TM.DIRECCION, TM.LARGOS)</code> |
+| `SA200` | 64 | <code>(Modo(200, 1600.0, TM.DIRECCION, TM.LARGOS, umbral=3.5), Modo(200, 1125.0, TM.DIRECCION, TM.LARGOS, umbral=…</code> |
+| `SYN` | 89 | <code>np.array([1.0 if c == &quot;1&quot; else -1.0 for c in SYNC])</code> |
+| `ZZ` | 305 | <code>[0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5, 12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, …</code> |
+
+## `radiopases/so127_tm.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `LARGOS` | 13 | <code>{1: 31, 2: 17, 3: 41, 4: 35, 5: 27, 6: 135, 7: 45, 8: 31, 9: 123, 10: 251, 11: 37, 12: 64, 13: 249, 14: 38,…</code> |
+| `DIRECCION` | 14 | <code>3</code> |
+| `NOMBRES` | 15 | <code>{1: &quot;Energía&quot;, 2: &quot;Temperaturas&quot;, 3: &quot;Estado&quot;, 4: &quot;Máximos y mínimos de energía&quot;, 5: &quot;Máximos y mínimos de …</code> |
+| `SENSORES` | 17 | <code>(&quot;panel A&quot;, &quot;panel B&quot;, &quot;panel C&quot;, &quot;panel D&quot;, &quot;panel E&quot;, &quot;fuente&quot;, &quot;transmisor&quot;, &quot;transmisor 2&quot;, &quot;receptor&quot;,…</code> |
+| `SERIES` | 18 | <code>{0: (&quot;Señal máxima oída&quot;, &quot;dB&quot;), 1: (&quot;Ruido oído&quot;, &quot;dB&quot;), 2: (&quot;Batería&quot;, &quot;V&quot;), 3: (&quot;Temperatura del procesa…</code> |
+
+## `radiopases/so127_voz.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `CLAVE` | 18 | <code>bytes.fromhex(&quot;ed15d53b3470e0fded8390dbaa2e25d65e814186bd67795d70a113ce500c19cafb440d&quot;)</code> |
+| `DUR_PAQUETE` | 19 | <code>0.4</code> |
+| `MUESTRAS` | 20 | <code>3200</code> |
+
+## `radiopases/sstv.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 15 | <code>48000</code> |
+| `T_SYNC` | 16 | <code>0.009</code> |
+| `T_PORCH` | 16 | <code>0.003</code> |
+| `T_Y` | 16 | <code>0.088</code> |
+| `T_SEP` | 16 | <code>0.0045</code> |
+| `T_PORCH2` | 16 | <code>0.0015</code> |
+| `T_C` | 16 | <code>0.044</code> |
+| `LINEAS` | 17 | <code>240</code> |
+| `P_NOM` | 17 | <code>0.150</code> |
+| `_SOS` | 18 | <code>butter(6, [1000, 2600], btype=&quot;band&quot;, fs=FS, output=&quot;sos&quot;)</code> |
+
+## `radiopases/tmicrosat.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `NORADS` | 16 | <code>(66766, 98515)</code> |
+| `FS` | 17 | <code>48000</code> |
+| `HDR` | 18 | <code>bytes.fromhex(&quot;a8a49e9c8ea6e0a8a49e9c4062e103f0&quot;)</code> |
+| `HDRS` | 19 | <code>{1: HDR, 2: bytes.fromhex(&quot;a8a49e9c8ea6e0a8a49e9c4064e103f0&quot;)}</code> |
+| `NORADS_2` | 20 | <code>(68433,)</code> |
+| `MAX_CANDIDATAS` | 21 | <code>60</code> |
+| `MAX_CANDIDATAS_2` | 22 | <code>100</code> |
+| `UMBRAL` | 23 | <code>70</code> |
+
+## `radiopases/usp.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 24 | <code>48000</code> |
+| `FS2` | 25 | <code>96000</code> |
+| `SPS` | 26 | <code>10</code> |
+| `SATELITES` | 27 | <code>{67287: {&quot;nombre&quot;: &quot;Luca-1 (RS90S)&quot;, &quot;alias&quot;: (&quot;RS90S&quot;, &quot;LUCA1&quot;, &quot;LUČA1&quot;), &quot;f_hz&quot;: 437_180_000, &quot;base&quot;: &quot;RS…</code> |
+| `FC_MAX` | 30 | <code>3000</code> |
+| `VENTANA_S` | 31 | <code>1.1</code> |
+| `MAX_CANDIDATAS` | 32 | <code>40</code> |
+| `POR_BLOQUE` | 33 | <code>8</code> |
+| `SCRIPT` | 34 | <code>Path(__file__).with_name(&quot;usp_deframe.py&quot;)</code> |
+| `BALIZA` | 36 | <code>(&quot;&lt;bbBBbbBBIIIHHB&quot;, &quot;t_amp t_uhf rss_rx rssi_idle pf pb nres_uhf fl_uhf time_uhf uptime_uhf rxbitrate curre…</code> |
+| `ENERGIA` | 37 | <code>(&quot;&lt;3H3Hh5H4hBBBBHIIBB&quot;, &quot;usb1 usb2 usb3 isb1 isb2 isb3 iab ich1 ich2 ich3 ich4 ich5 t1 t2 t3 t4 flags1 flag…</code> |
+| `BLOQUES` | 38 | <code>{0x4246: BALIZA, 0xED21: ENERGIA}</code> |
+

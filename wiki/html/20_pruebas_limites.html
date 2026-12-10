@@ -1,0 +1,265 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pruebas, evidencia y límites · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html" class=act>Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Calidad -->
+<h1 id="pruebas-evidencia-y-limites">Pruebas, evidencia y límites</h1>
+<h2 id="como-leer-los-resultados-de-la-app">Cómo leer los resultados de la app</h2>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Qué significa</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verificado por el propio protocolo</td>
+<td>La señal recibida pasa un código de comprobación</td>
+<td>Tramas AO-73 aceptadas por Reed-Solomon; AX.25 con CRC recibido</td>
+</tr>
+<tr>
+<td>Verificado con cautela</td>
+<td>Pasa el CRC, pero tras probar muchas variantes</td>
+<td>Tramas marcadas <code>debil</code> en T.MicroSat-1</td>
+</tr>
+<tr>
+<td>Visible</td>
+<td>Se puede juzgar con los ojos o los oídos</td>
+<td>Imagen SSTV, melodía, tono CW</td>
+</tr>
+<tr>
+<td>Tentativo</td>
+<td>Interpretación automática sin comprobación</td>
+<td>Texto CW, lectura débil de KOSTKA</td>
+</tr>
+<tr>
+<td>No confirmado</td>
+<td>La app lo presenta «por revisar»</td>
+<td>Tramas digitales genéricas, portadoras FM</td>
+</tr>
+</tbody>
+</table>
+<p>Un CRC o Reed-Solomon correcto demuestra que los bytes son coherentes. <strong>No prueba</strong> por sí solo la hora, el lugar ni quién transmitió. La confirmación externa la da el operador del satélite.</p>
+<h2 id="pruebas-hechas">Pruebas hechas</h2>
+<p>No hay una batería automática de pruebas dentro del proyecto. Las comprobaciones se hicieron con guiones aparte durante el desarrollo, sobre grabaciones reales.</p>
+<table>
+<thead>
+<tr>
+<th>Prueba</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AO-73, una grabación real</td>
+<td>12 tramas</td>
+</tr>
+<tr>
+<td>La misma grabación de AO-73 invertida en el tiempo</td>
+<td>0 tramas</td>
+</tr>
+<tr>
+<td>T.MicroSat-1, una grabación real</td>
+<td>27 tramas</td>
+</tr>
+<tr>
+<td>T.MicroSat-1 invertida en el tiempo</td>
+<td>0 tramas</td>
+</tr>
+<tr>
+<td>T.MicroSat-1 contra 28 tramas de referencia obtenidas a mano</td>
+<td>0 nuevas; falta 1 débil</td>
+</tr>
+<tr>
+<td>KOSTKA, una grabación real</td>
+<td>2 balizas 9600 leídas con señal débil, <strong>sin CRC verificado</strong></td>
+</tr>
+<tr>
+<td>Elección del TLE con <code>pass.json</code> correctos y alterados</td>
+<td>Los alterados se rechazan</td>
+</tr>
+<tr>
+<td>Correo con destinatario que intenta inyectar cabeceras</td>
+<td>Rechazado</td>
+</tr>
+<tr>
+<td>Identificador fuera de la carpeta en el informe; origen o host ajenos</td>
+<td>Rechazados</td>
+</tr>
+<tr>
+<td>v7.4, T.MicroSat-2, una grabación real, con <code>analyze.analizar</code></td>
+<td>26 tramas (10 y 16) y melodía de 6 notas desde el IQ; informe y publicaciones generados</td>
+</tr>
+<tr>
+<td>v7.4, T.MicroSat-2, 48 ráfagas más fuertes invertidas en el tiempo</td>
+<td>0 tramas</td>
+</tr>
+<tr>
+<td>v7.4, detector de melodía desde el IQ en otros satélites y en frecuencias sin señal (18 casos)</td>
+<td>Ninguna melodía. Con la grabación de T.MicroSat-2 invertida en el tiempo sale la secuencia al revés, como corresponde a una señal real</td>
+</tr>
+<tr>
+<td>v7.4, regresión de T.MicroSat-1 con <code>analyze.analizar</code></td>
+<td>27 tramas (9 y 18), mismas cifras que en v7.3; sin melodías falsas</td>
+</tr>
+<tr>
+<td>v7.5, OptiSat, una grabación real, con <code>analyze.analizar</code></td>
+<td>1 trama; cabecera en 37 de 45 ráfagas; informe, correo, pantalla e instalador probados</td>
+</tr>
+<tr>
+<td>v7.5, módulo de OptiSat sobre la grabación de otro satélite</td>
+<td>0 cabeceras y 0 tramas en 45 candidatas</td>
+</tr>
+<tr>
+<td>v7.5, regresión de T.MicroSat-2 con <code>analyze.analizar</code></td>
+<td>26 tramas (10 y 16) y melodía de 6 notas, mismas cifras que en v7.4</td>
+</tr>
+<tr>
+<td>v7.7, telemetría de OptiSat sobre las 28 tramas del 1-12-2026</td>
+<td>33 registros, 28 completos, 20 tipos; 6 tramas perdidas contadas; entrada vacía y tramas de otro formato: 0 registros</td>
+</tr>
+<tr>
+<td>v7.6, OptiSat, el pase del 1-12-2026, con <code>analyze.analizar</code></td>
+<td>28 tramas con CRC (igual que la app del celular) y melodía de 10 notas desde la IQ; paquetes de Instagram de datos y de melodía generados</td>
+</tr>
+<tr>
+<td>v7.6, detector de melodía por IQ sobre 12 grabaciones de otros pases y satélites</td>
+<td>Ninguna melodía. En la IQ de SO-127 sí forma grupos falsos (4 a 7 notas): la app no lo usa con ese satélite</td>
+</tr>
+<tr>
+<td>v7.6, SO-127, el pase del 1-12-2026, con <code>analyze.analizar</code></td>
+<td>14 paquetes SSDV con CRC32 y 52 de 300 bloques; veredicto, pantalla con la imagen y resumen probados; instalador probado en una copia</td>
+</tr>
+<tr>
+<td>v7.6, módulo de SO-127 sobre la IQ de otro satélite y sobre una señal sintética</td>
+<td>0 paquetes</td>
+</tr>
+<tr>
+<td>v8.5, banco de pruebas sintéticas (<code>pruebas/banco.py</code>)</td>
+<td>13 casos, todos dentro del mínimo (incluye ruido solo: 0 tramas aceptadas): AX.25 9600 y 4800, GEOSCAN y AFSK 1200 con 20 de 20; AX.25 débil 15 de 20; UNNE-1B (200 Bd) y HADES-L (800 Bd) 5 de 5; indicativos, TLE alpha-5, 13 perfiles propios y telemetría Geoscan</td>
+</tr>
+<tr>
+<td>v8.5, UNNE-1B, pase del 8-12-2026, con <code>analyze.analizar</code></td>
+<td>2 paquetes de telemetría con CRC-16 (tipos 5 y 3, separados 90,00 s, reloj de a bordo coherente). La versión anterior dio «sin resultados»</td>
+</tr>
+<tr>
+<td>v8.5, UMKA-1, pase del 5-12-2026, lector USP dedicado</td>
+<td>3 tramas USP (103 bytes cada una, cada 30 s); la ruta genérica sacó 1</td>
+</tr>
+<tr>
+<td>v8.5, SO-127 de nuevo con <code>hades</code>/<code>so127</code> parametrizados</td>
+<td>Igual que antes: imagen 6 y 23, telemetría 3 y 1, voz 22 y 37</td>
+</tr>
+<tr>
+<td>v8.4, SO-127, pases del 6-12-2026 y 1-12-2026</td>
+<td>Imagen 6 y 23 paquetes; telemetría 3 y 1; voz 22 y 37 (sin comprobación). IQ de CAS-2T: nada</td>
+</tr>
+<tr>
+<td>v7.5, otra grabación de T.MicroSat-2 sin tramas con CRC</td>
+<td>Aviso de cabecera reconocida en 17 ráfagas; la melodía sigue siendo el veredicto</td>
+</tr>
+<tr>
+<td>Hora de inicio y reanálisis: casos válidos y mal formados (v7.3)</td>
+<td>42 comprobaciones, 0 fallos</td>
+</tr>
+<tr>
+<td>Ataques y uso normal contra un servidor temporal (v7.2)</td>
+<td>168 comprobaciones, 0 fallos</td>
+</tr>
+<tr>
+<td>Interfaz en el navegador con datos temporales (v7.2)</td>
+<td>Correcto</td>
+</tr>
+</tbody>
+</table>
+<p>Las pruebas anteriores se hicieron durante el desarrollo. Las grabaciones usadas no forman parte del repositorio.</p>
+<p>El control <strong>invertido en el tiempo</strong> conserva el espectro y la potencia de la grabación pero destruye los mensajes: si aparecieran tramas, el método estaría inventándolas.</p>
+<h2 id="lo-que-no-esta-probado">Lo que no está probado</h2>
+<ul>
+<li>Los decodificadores de AO-73, T.MicroSat-1 y T.MicroSat-2 se probaron con <strong>una sola grabación</strong> cada uno. No hay una medida de su rendimiento con otras condiciones.</li>
+<li>La telemetría de OptiSat se separó con <strong>un solo pase</strong>; no se conoce el significado de ningún registro y la comparación con el decodificador de la comunidad se hizo solo sobre esos datos.</li>
+<li>SO-127 se probó con <strong>dos grabaciones</strong>; la voz no tiene suma de comprobación, la cuantización de la imagen es una suposición y el modo de 200 baudios no se probó con señal real de SO-127.</li>
+<li>UNNE-1B se probó con <strong>un pase</strong>, que dio 2 paquetes y ninguna voz; sus campos no se interpretan. HADES-L solo con señal sintética.</li>
+<li>La ruta de IQ genérica y los perfiles propios (Geoscan 1 a 6, INHA-RoSAT, SPIRONE, CANVAS, FRAMSAT-1, ARICA-2, KOSEN-1, NIGHTJAR) se probaron <strong>solo con señal sintética</strong>; con grabaciones reales de otros satélites no dio tramas, y no hay ninguna grabación real de esos satélites.</li>
+<li>La señal sintética sirve para comparar métodos: <strong>no</strong> predice cuántas tramas saldrán de un pase real.</li>
+<li>BPSK (UVSQ-SAT NG, JAMX01) no está soportado en esa ruta.</li>
+<li>OptiSat se probó con <strong>una sola grabación</strong>, que dio una sola trama, y su cabecera se aprendió de esa misma grabación.</li>
+<li>El veredicto «paquetes reconocidos, ninguno pasó el CRC» no se ha visto con una grabación real: en las pruebas hubo trama o melodía.</li>
+<li>El detector de melodía débil se calibró con pocas grabaciones y <strong>una sola con melodía</strong>.</li>
+<li>La lectura débil de KOSTKA no tiene confirmación del equipo del satélite. En balizas distintas de la de tipo U no se ha probado con señal real.</li>
+<li>Esta revisión no ejecutó de nuevo SSTV, CW, melodías ni la decodificación genérica: su descripción sale de leer el código.</li>
+<li>No se probó la app en Linux ni macOS.</li>
+</ul>
+<h2 id="limites-generales">Límites generales</h2>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Límite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Satélites de datos</td>
+<td>Necesitan IQ a 48 kS/s; un audio FM no sirve</td>
+</tr>
+<tr>
+<td>SSTV</td>
+<td>Solo Robot 36</td>
+</tr>
+<tr>
+<td>Hora</td>
+<td>Depende del reloj del equipo que grabó</td>
+</tr>
+<tr>
+<td>Órbita</td>
+<td>Depende de la antigüedad del TLE; la ficha y los pases usan solo las referencias de la app</td>
+</tr>
+<tr>
+<td>GPS de T.MicroSat-1</td>
+<td>Un bloque que difiere 50 km o más se omite sin avisar</td>
+</tr>
+<tr>
+<td>Rendimiento</td>
+<td>AO-73 tarda unos minutos; T.MicroSat, unos 20 a 40; OptiSat tardó unos 32 con otros dos análisis a la vez; la señal débil de KOSTKA, de 5 a 15</td>
+</tr>
+<tr>
+<td>Trabajos</td>
+<td>No se pueden cancelar ni sobreviven al cierre de la app</td>
+</tr>
+</tbody>
+</table>
+<h2 id="comportamientos-conocidos-que-conviene-recordar">Comportamientos conocidos que conviene recordar</h2>
+<table>
+<thead>
+<tr>
+<th>Comportamiento</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«POSIBLE TRAMA DIGITAL: revisar» sale en verde</td>
+<td>Compara con los controles de ruido</td>
+</tr>
+<tr>
+<td>Un fallo de gr_satellites en la decodificación genérica parece «0 tramas»</td>
+<td>Mira el registro y el hexdump</td>
+</tr>
+<tr>
+<td>«Analizar CW» repite todo el análisis y no ejecuta la decodificación digital genérica</td>
+<td>Si la necesitas, haz un análisis nuevo</td>
+</tr>
+<tr>
+<td>Una pestaña o favorito de una sesión anterior pide la clave</td>
+<td>Abre el enlace de la ventana negra</td>
+</tr>
+<tr>
+<td>Las publicaciones tienen frases fijas</td>
+<td>Revisa el texto</td>
+</tr>
+</tbody>
+</table>
+<h2 id="como-repetir-las-comprobaciones-del-wiki">Cómo repetir las comprobaciones del wiki</h2>
+<p>Desde la carpeta de la app:</p>
+<pre><code class="language-powershell">C:\ProgramData\radioconda\python.exe -B wiki\herramientas\verificar_wiki.py
+</code></pre>
+<p>Comprueba que las funciones citadas existan, que ciertas frases con umbrales sigan respaldadas por el código, que las rutas de la API coincidan con el servidor, que los enlaces funcionen, que no falten descripciones y que el wiki generado no contenga un locator largo, coordenadas ni datos del perfil, y que en los diagramas de flujo ninguna flecha cruce una caja ni quede una etiqueta fuera del dibujo. No detecta flechas o etiquetas que se pisen entre sí: eso se revisó mirando los diagramas. <strong>No demuestra</strong> que cada explicación sea correcta: si cambias un algoritmo, revisa su página.</p><div class="pie"><a href="19_seguridad_privacidad.html">← Seguridad y privacidad</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario →</a></div></main><script src="indice.js"></script></body></html>

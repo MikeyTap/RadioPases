@@ -1,0 +1,1892 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Constantes y umbrales · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html" class=act>Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Referencia -->
+<h1 id="constantes-y-umbrales">Constantes y umbrales</h1>
+<p>Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-09). Los valores largos se recortan.</p>
+<blockquote>
+<p>Muchos umbrales <strong>no son constantes con nombre</strong>: están escritos dentro de las funciones. Se explican en las páginas de cada algoritmo. Antes de cambiar uno, vuelve a ejecutar las <a href="20_pruebas_limites.html">pruebas y controles</a>: varios se ajustaron contra ruido y contra grabaciones reales.</p>
+</blockquote>
+<h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>14</td>
+<td><code>audio.FS</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesaudiopy"><code>radiopases/audio.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>10</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>_NOMBRE</code></td>
+<td>37</td>
+<td><code>re.compile(r&quot;(20\d{2})[-<em>]?(\d{2})[-</em>]?(\d{2})[T_ -]?(\d{2})[-<em>:h]?(\d{2})[-</em>:m]?(\d{2})(?:.\d+)?\s?(Z(?![…</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasescamsatpy"><code>radiopases/camsat.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>17</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>FS_B</code></td>
+<td>18</td>
+<td><code>2000</code></td>
+</tr>
+<tr>
+<td><code>FS_E</code></td>
+<td>19</td>
+<td><code>500</code></td>
+</tr>
+<tr>
+<td><code>SATELITES</code></td>
+<td>20</td>
+<td><code>{41847: {&quot;nombre&quot;: &quot;CAS-2T&quot;, &quot;alias&quot;: (&quot;CAS2T&quot;,)}}</code></td>
+</tr>
+<tr>
+<td><code>N_GRUPOS</code></td>
+<td>21</td>
+<td><code>13</code></td>
+</tr>
+<tr>
+<td><code>AJUSTES</code></td>
+<td>22</td>
+<td><code>((25, .50), (35, .45), (30, .50), (20, .55), (45, .50), (25, .40), (30, .35), (35, .38))</code></td>
+</tr>
+<tr>
+<td><code>CORTE_RAYA</code></td>
+<td>23</td>
+<td><code>0.14</code></td>
+</tr>
+<tr>
+<td><code>CORTE_LETRA</code></td>
+<td>23</td>
+<td><code>0.14</code></td>
+</tr>
+<tr>
+<td><code>CORTE_PALABRA</code></td>
+<td>23</td>
+<td><code>0.32</code></td>
+</tr>
+<tr>
+<td><code>SILENCIO_TRAMA</code></td>
+<td>23</td>
+<td><code>3.0</code></td>
+</tr>
+<tr>
+<td><code>ABREVIADOS</code></td>
+<td>24</td>
+<td><code>{&quot;T&quot;: &quot;0&quot;, &quot;A&quot;: &quot;1&quot;, &quot;U&quot;: &quot;2&quot;, &quot;V&quot;: &quot;3&quot;, &quot;4&quot;: &quot;4&quot;, &quot;E&quot;: &quot;5&quot;, &quot;6&quot;: &quot;6&quot;, &quot;B&quot;: &quot;7&quot;, &quot;D&quot;: &quot;8&quot;, &quot;N&quot;: &quot;9&quot;}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesconfigpy"><code>radiopases/config.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RAIZ</code></td>
+<td>8</td>
+<td><code>Path(<strong>file</strong>).resolve().parent.parent</code></td>
+</tr>
+<tr>
+<td><code>DATOS</code></td>
+<td>9</td>
+<td><code>Path(os.environ.get(&quot;RADIOPASES_DATOS&quot;, RAIZ / &quot;datos&quot;))</code></td>
+</tr>
+<tr>
+<td><code>CAPTURAS</code></td>
+<td>10</td>
+<td><code>DATOS / &quot;capturas&quot;</code></td>
+</tr>
+<tr>
+<td><code>PUBLICACIONES</code></td>
+<td>10</td>
+<td><code>DATOS / &quot;publicaciones&quot;</code></td>
+</tr>
+<tr>
+<td><code>ENTRADA</code></td>
+<td>10</td>
+<td><code>DATOS / &quot;entrada&quot;</code></td>
+</tr>
+<tr>
+<td><code>REFS</code></td>
+<td>11</td>
+<td><code>DATOS / &quot;referencias&quot; / &quot;satnogs&quot;</code></td>
+</tr>
+<tr>
+<td><code>REGISTRO</code></td>
+<td>11</td>
+<td><code>DATOS / &quot;registro_capturas.csv&quot;</code></td>
+</tr>
+<tr>
+<td><code>PERFIL</code></td>
+<td>11</td>
+<td><code>DATOS / &quot;perfil.json&quot;</code></td>
+</tr>
+<tr>
+<td><code>PERFIL_BASE</code></td>
+<td>43</td>
+<td><code>(perfil de ejemplo de la estación; sus valores se omiten en el wiki)</code></td>
+</tr>
+<tr>
+<td><code>FFMPEG</code></td>
+<td>138</td>
+<td><code>_buscar([&quot;ffmpeg&quot;], [r&quot;Library\bin\ffmpeg.exe&quot;, &quot;bin/ffmpeg&quot;])</code></td>
+</tr>
+<tr>
+<td><code>FFPROBE</code></td>
+<td>139</td>
+<td><code>_buscar([&quot;ffprobe&quot;], [r&quot;Library\bin\ffprobe.exe&quot;, &quot;bin/ffprobe&quot;])</code></td>
+</tr>
+<tr>
+<td><code>GRSAT</code></td>
+<td>140</td>
+<td><code>_buscar([&quot;gr_satellites&quot;], [r&quot;Library\bin\gr_satellites.exe&quot;, &quot;bin/gr_satellites&quot;])</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasescontactospy"><code>radiopases/contactos.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>REVISADO</code></td>
+<td>10</td>
+<td><code>&quot;2026-11-28&quot;</code></td>
+</tr>
+<tr>
+<td><code>_TRON</code></td>
+<td>11</td>
+<td><code>&quot;tron_satellite@tronfuture.com&quot;</code></td>
+</tr>
+<tr>
+<td><code>_TRON_FUENTE</code></td>
+<td>12</td>
+<td><code>&quot;https://community.libre.space/t/seeking-uhf-beacon-observations-for-newly-launched-t-microsat-1-98515/14070&quot;</code></td>
+</tr>
+<tr>
+<td><code>DIRECTORIO</code></td>
+<td>14</td>
+<td><code>[ {&quot;norads&quot;: [69935, 98395], &quot;equipo&quot;: &quot;KOSTKA · YSpace, Universidad Tecnológica de Brno&quot;, &quot;correos&quot;: [{&quot;co…</code></td>
+</tr>
+<tr>
+<td><code>CORREO</code></td>
+<td>39</td>
+<td><code>re.compile(r&quot;[A-Za-z0-9][A-Za-z0-9._%+-]{0,63}@(?:[A-Za-z0-9-]{1,63}.)+[A-Za-z]{2,24}&quot;)</code></td>
+</tr>
+<tr>
+<td><code>BASURA</code></td>
+<td>40</td>
+<td><code>re.compile(r&quot;(@example.&#124;@sentry&#124;wixpress&#124;.(png&#124;jpe?g&#124;gif&#124;svg&#124;webp&#124;css&#124;js)$&#124;^(noreply&#124;no-reply)@)&quot;, re.I)</code></td>
+</tr>
+<tr>
+<td><code>PISTAS</code></td>
+<td>41</td>
+<td><code>re.compile(r&quot;contact&#124;kontakt&#124;about&#124;ham&#124;amateur&#124;radio&#124;receive&#124;reception&#124;report&#124;beacon&#124;team&quot;, re.I)</code></td>
+</tr>
+<tr>
+<td><code>MAX_PAGINA</code></td>
+<td>42</td>
+<td><code>2 * 1024 * 1024</code></td>
+</tr>
+<tr>
+<td><code>MAX_PAGINAS</code></td>
+<td>43</td>
+<td><code>7</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasescubebelpy"><code>radiopases/cubebel.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>22</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>NORAD</code></td>
+<td>23</td>
+<td><code>57175</code></td>
+</tr>
+<tr>
+<td><code>F_HZ</code></td>
+<td>23</td>
+<td><code>436_990_000</code></td>
+</tr>
+<tr>
+<td><code>CABECERA</code></td>
+<td>24</td>
+<td><code>bytes.fromhex(&quot;8aaa62b0b040608aaa6262a6406103f0&quot;)</code></td>
+</tr>
+<tr>
+<td><code>BANDERA</code></td>
+<td>25</td>
+<td><code>[0, 1, 1, 1, 1, 1, 1, 0]</code></td>
+</tr>
+<tr>
+<td><code>MIN_VARIANTES</code></td>
+<td>26</td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>MAX_CANDIDATAS</code></td>
+<td>27</td>
+<td><code>160</code></td>
+</tr>
+<tr>
+<td><code>BITS_1</code></td>
+<td>28</td>
+<td><code>90</code></td>
+</tr>
+<tr>
+<td><code>BITS_2</code></td>
+<td>28</td>
+<td><code>40</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasescwpy"><code>radiopases/cw.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>9</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>MORSE</code></td>
+<td>10</td>
+<td><code>{&quot;.-&quot;: &quot;A&quot;, &quot;-...&quot;: &quot;B&quot;, &quot;-.-.&quot;: &quot;C&quot;, &quot;-..&quot;: &quot;D&quot;, &quot;.&quot;: &quot;E&quot;, &quot;..-.&quot;: &quot;F&quot;, &quot;--.&quot;: &quot;G&quot;, &quot;....&quot;: &quot;H&quot;, &quot;..&quot;: &quot;I&quot;…</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasescwglidepy"><code>radiopases/cwglide.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NPERSEG</code></td>
+<td>12</td>
+<td><code>2048</code></td>
+</tr>
+<tr>
+<td><code>HOP</code></td>
+<td>12</td>
+<td><code>480</code></td>
+</tr>
+<tr>
+<td><code>DT</code></td>
+<td>13</td>
+<td><code>HOP / FS</code></td>
+</tr>
+<tr>
+<td><code>FMIN</code></td>
+<td>14</td>
+<td><code>350</code></td>
+</tr>
+<tr>
+<td><code>FMAX</code></td>
+<td>14</td>
+<td><code>2800</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesdigitalpy"><code>radiopases/digital.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>9</td>
+<td><code>48000</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesentradapy"><code>radiopases/entrada.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MAX_BYTES</code></td>
+<td>9</td>
+<td><code>2 * 1024 ** 3</code></td>
+</tr>
+<tr>
+<td><code>PARTE</code></td>
+<td>19</td>
+<td><code>re.compile(r&quot;^(.*?)<em>\d+</em>(datos&#124;audio&#124;baseband)(?: ?(\d+))?$&quot;, re.I)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesfichapy"><code>radiopases/ficha.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BG</code></td>
+<td>12</td>
+<td><code>(14, 12, 18)</code></td>
+</tr>
+<tr>
+<td><code>AC</code></td>
+<td>12</td>
+<td><code>(56, 189, 248)</code></td>
+</tr>
+<tr>
+<td><code>OR</code></td>
+<td>12</td>
+<td><code>(255, 214, 120)</code></td>
+</tr>
+<tr>
+<td><code>FG</code></td>
+<td>12</td>
+<td><code>(235, 235, 240)</code></td>
+</tr>
+<tr>
+<td><code>MU</code></td>
+<td>12</td>
+<td><code>(150, 150, 165)</code></td>
+</tr>
+<tr>
+<td><code>AM</code></td>
+<td>12</td>
+<td><code>(251, 191, 36)</code></td>
+</tr>
+<tr>
+<td><code>MEDIA</code></td>
+<td>13</td>
+<td><code>(&quot;https://db-satnogs.freetls.fastly.net/media/&quot;, &quot;https://db.satnogs.org/media/&quot;)</code></td>
+</tr>
+<tr>
+<td><code>PAISES</code></td>
+<td>14</td>
+<td><code>{&quot;JP&quot;: &quot;Japón&quot;, &quot;CZ&quot;: &quot;Chequia&quot;, &quot;US&quot;: &quot;EE. UU.&quot;, &quot;DE&quot;: &quot;Alemania&quot;, &quot;CO&quot;: &quot;Colombia&quot;, &quot;FR&quot;: &quot;Francia&quot;, &quot;IN&quot;…</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesfm_ventanaspy"><code>radiopases/fm_ventanas.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>12</td>
+<td><code>48000</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesfuncubepy"><code>radiopases/funcube.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NORAD</code></td>
+<td>15</td>
+<td><code>39444</code></td>
+</tr>
+<tr>
+<td><code>FS</code></td>
+<td>16</td>
+<td><code>9600</code></td>
+</tr>
+<tr>
+<td><code>SYMS</code></td>
+<td>17</td>
+<td><code>1200.0</code></td>
+</tr>
+<tr>
+<td><code>CAMPOS</code></td>
+<td>192</td>
+<td><code>[(&quot;Batería&quot;, &quot;eps.batteryvoltage&quot;, 1000, &quot;V&quot;, 3), (&quot;Temperatura de batería&quot;, &quot;eps.batterytemp&quot;, 1, &quot;°C&quot;, 0)…</code></td>
+</tr>
+<tr>
+<td><code>EN</code></td>
+<td>198</td>
+<td><code>[&quot;Battery voltage&quot;, &quot;Battery temperature&quot;, &quot;Total solar panel current&quot;, &quot;System current&quot;, &quot;5 V rail&quot;, &quot;3.3 …</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesgeoscanpy"><code>radiopases/geoscan.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>14</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>SATELITES</code></td>
+<td>15</td>
+<td><code>{61785: {&quot;nombre&quot;: &quot;RTU MIREA1&quot;, &quot;alias&quot;: (&quot;RTUMIREA1&quot;, &quot;RS51S&quot;), &quot;f_hz&quot;: 436_200_000}}</code></td>
+</tr>
+<tr>
+<td><code>CORTES_HZ</code></td>
+<td>18</td>
+<td><code>(6000, 7500, 10000)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesgeoscan_tmpy"><code>radiopases/geoscan_tm.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FORMATO</code></td>
+<td>12</td>
+<td><code>&quot;&lt;BIBBHHHHHbbHBHHBbbbbBBBBBIBHHbbBBBBBbBH&quot;</code></td>
+</tr>
+<tr>
+<td><code>CAMPOS</code></td>
+<td>13</td>
+<td><code>(&quot;beacon_id eps_timestamp eps_mode eps_switch_count consumo_ma paneles_ma celda_media_mv celda_total_mv sis…</code></td>
+</tr>
+<tr>
+<td><code>ETIQUETAS</code></td>
+<td>18</td>
+<td><code>((&quot;eps_mode&quot;, &quot;Modo de energía&quot;, &quot;&quot;), (&quot;consumo_ma&quot;, &quot;Corriente de consumo&quot;, &quot;mA&quot;), (&quot;paneles_ma&quot;, &quot;Corrien…</code></td>
+</tr>
+<tr>
+<td><code>NOMBRES</code></td>
+<td>27</td>
+<td><code>{&quot;eps_mode&quot;: {0: &quot;inicio&quot;, 2: &quot;seguro&quot;, 3: &quot;normal&quot;}, &quot;adcs_modo&quot;: {0: &quot;apagado&quot;, 1: &quot;B-Dot&quot;, 2: &quot;tres ejes&quot;}}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopaseshadespy"><code>radiopases/hades.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NOMBRES_UNNE</code></td>
+<td>15</td>
+<td><code>{1: &quot;Energía&quot;, 2: &quot;Temperaturas&quot;, 3: &quot;Estado&quot;, 4: &quot;Estadísticas de energía&quot;, 5: &quot;Estadísticas de temperatur…</code></td>
+</tr>
+<tr>
+<td><code>NOMBRES_L</code></td>
+<td>18</td>
+<td><code>{3: &quot;Estado&quot;, 7: &quot;Experimento Lofith&quot;, 8: &quot;Despliegue de antena&quot;, 9: &quot;Energía detallada&quot;, 12: &quot;Efemérides&quot;,…</code></td>
+</tr>
+<tr>
+<td><code>NOMBRES_EN</code></td>
+<td>19</td>
+<td><code>{1: &quot;Power&quot;, 2: &quot;Temperatures&quot;, 3: &quot;Status&quot;, 4: &quot;Power statistics&quot;, 5: &quot;Temperature statistics&quot;, 6: &quot;Sun se…</code></td>
+</tr>
+<tr>
+<td><code>LARGOS_UNNE</code></td>
+<td>21</td>
+<td><code>{1: 31, 2: 17, 3: 29, 4: 35, 5: 27, 6: 135, 8: 31, 9: 123, 10: 17, 12: 64, 14: 38}</code></td>
+</tr>
+<tr>
+<td><code>LARGOS_L</code></td>
+<td>22</td>
+<td><code>{1: 31, 2: 17, 3: 41, 4: 35, 5: 27, 7: 23, 8: 31, 9: 123, 11: 37, 12: 64, 14: 38, 15: 101}</code></td>
+</tr>
+<tr>
+<td><code>SATELITES</code></td>
+<td>24</td>
+<td><code>{ 101101: {&quot;nombre&quot;: &quot;UNNE-1B (SO-131)&quot;, &quot;base&quot;: &quot;UNNE-1B&quot;, &quot;alias&quot;: (&quot;UNNE1B&quot;, &quot;HADESE2&quot;, &quot;SO131&quot;), &quot;f_hz&quot;…</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesinformepy"><code>radiopases/informe.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E</code></td>
+<td>13</td>
+<td><code>html.escape</code></td>
+</tr>
+<tr>
+<td><code>_SO_EN</code></td>
+<td>24</td>
+<td><code>((&quot;Reloj del satélite&quot;, &quot;Satellite clock&quot;), (&quot;Encendido sin reiniciar&quot;, &quot;Uptime&quot;), (&quot;Arranques&quot;, &quot;Boot coun…</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesiq_genericopy"><code>radiopases/iq_generico.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>16</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>FC_MAX</code></td>
+<td>17</td>
+<td><code>8000</code></td>
+</tr>
+<tr>
+<td><code>PUNTAJE_MIN</code></td>
+<td>18</td>
+<td><code>12.0</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopaseskostkapy"><code>radiopases/kostka.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NORAD</code></td>
+<td>16</td>
+<td><code>69935</code></td>
+</tr>
+<tr>
+<td><code>INDICATIVO</code></td>
+<td>17</td>
+<td><code>&quot;OK0KST&quot;</code></td>
+</tr>
+<tr>
+<td><code>BAUD</code></td>
+<td>18</td>
+<td><code>9600</code></td>
+</tr>
+<tr>
+<td><code>FS</code></td>
+<td>19</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>DT</code></td>
+<td>29</td>
+<td><code>0.005</code></td>
+</tr>
+<tr>
+<td><code>AJUSTES</code></td>
+<td>153</td>
+<td><code>[(bw, k) for bw in (35.0, 45.0, 60.0, 80.0) for k in (0.25, 0.32, 0.4, 0.5)]</code></td>
+</tr>
+<tr>
+<td><code>_TABLA</code></td>
+<td>237</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>_T</code></td>
+<td>403</td>
+<td><code>0.01</code></td>
+</tr>
+<tr>
+<td><code>_MRG</code></td>
+<td>404</td>
+<td><code>[_c(&quot;id&quot;, &quot;Tipo&quot;), _c(&quot;uptime&quot;, &quot;Encendido desde el último arranque&quot;, &quot;s&quot;), _c(&quot;uptime_tot&quot;, &quot;Encendido tot…</code></td>
+</tr>
+<tr>
+<td><code>_OBC</code></td>
+<td>408</td>
+<td><code>[_c(&quot;sys_stat&quot;, &quot;Estado del sistema&quot;), _c(&quot;opmode&quot;, &quot;Modo de operación&quot;), _c(&quot;cpu&quot;, &quot;Uso de CPU&quot;, &quot;%&quot;), _c(…</code></td>
+</tr>
+<tr>
+<td><code>_EPS</code></td>
+<td>410</td>
+<td><code>[_c(&quot;uptime&quot;, &quot;Encendido desde el reinicio&quot;, &quot;s&quot;), _c(&quot;uptime_tot&quot;, &quot;Encendido total&quot;, &quot;s&quot;), _c(&quot;reset_cnt&quot;…</code></td>
+</tr>
+<tr>
+<td><code>_SOL_N</code></td>
+<td>413</td>
+<td><code>[f&quot;temp_{a}&quot; for a in (&quot;xp&quot;, &quot;xn&quot;, &quot;yp&quot;, &quot;yn&quot;, &quot;zp&quot;)] + [f&quot;volt_{a}&quot; for a in (&quot;xp&quot;, &quot;xn&quot;, &quot;yp&quot;, &quot;yn&quot;, &quot;zp&quot;)]</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopaseskostka_debilpy"><code>radiopases/kostka_debil.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>23</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>BAUD</code></td>
+<td>23</td>
+<td><code>9600</code></td>
+</tr>
+<tr>
+<td><code>UP</code></td>
+<td>23</td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>SPS</code></td>
+<td>23</td>
+<td><code>FS * UP // BAUD</code></td>
+</tr>
+<tr>
+<td><code>PER</code></td>
+<td>24</td>
+<td><code>2 ** 17 - 1</code></td>
+</tr>
+<tr>
+<td><code>NFFT</code></td>
+<td>24</td>
+<td><code>1 &lt;&lt; 17</code></td>
+</tr>
+<tr>
+<td><code>MAX_CANDIDATAS</code></td>
+<td>25</td>
+<td><code>14</code></td>
+</tr>
+<tr>
+<td><code>UMBRAL_RAFAGA</code></td>
+<td>26</td>
+<td><code>75</code></td>
+</tr>
+<tr>
+<td><code>UMBRAL_CABECERA</code></td>
+<td>27</td>
+<td><code>35</code></td>
+</tr>
+<tr>
+<td><code>MARGEN_FALSO</code></td>
+<td>28</td>
+<td><code>1.15</code></td>
+</tr>
+<tr>
+<td><code>INDICATIVO_FALSO</code></td>
+<td>29</td>
+<td><code>&quot;OK9ZZZ&quot;</code></td>
+</tr>
+<tr>
+<td><code>VENTANA</code></td>
+<td>30</td>
+<td><code>(0.09, 0.075)</code></td>
+</tr>
+<tr>
+<td><code>PREFIJOS</code></td>
+<td>31</td>
+<td><code>re.compile(r&quot;^(U,\d{3,},\d{3,},\d&#124;(OBC&#124;EPS&#124;SOL),-?\d+,-?\d+)&quot;)</code></td>
+</tr>
+<tr>
+<td><code>CONFIGS</code></td>
+<td>33</td>
+<td><code>[(0.015, 0.0001, 0.0, 0), (0.03, 0.0004, 0.0, 0), (0.0, 0.0, 0.0, 0), (0.03, 0.0004, 1.5, 1), (0.015, 0.000…</code></td>
+</tr>
+<tr>
+<td><code>ALFA</code></td>
+<td>35</td>
+<td><code>&quot;0123456789,ABCDEFGHIJKLMNOPQRSTUVWXYZ- .\r\n&quot;</code></td>
+</tr>
+<tr>
+<td><code>_PRIOR</code></td>
+<td>36</td>
+<td><code>np.log(np.r_[np.full(10, 0.070), [0.22], np.full(29, 0.08 / 29), 0.0015, 0.0015]).astype(np.float32)</code></td>
+</tr>
+<tr>
+<td><code>_CODES</code></td>
+<td>37</td>
+<td><code>np.array([ord(c) for c in ALFA], np.int64)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopaseskostka_pasepy"><code>radiopases/kostka_pase.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NOMBRES</code></td>
+<td>12</td>
+<td><code>{&quot;uptime_min&quot;: (&quot;U&quot;, &quot;Tiempo total encendido&quot;, &quot;min&quot;), &quot;reinicios&quot;: (&quot;R&quot;, &quot;Reinicios del radio&quot;, &quot;&quot;), &quot;temp…</code></td>
+</tr>
+<tr>
+<td><code>EN</code></td>
+<td>14</td>
+<td><code>{&quot;uptime_min&quot;: &quot;total uptime (min)&quot;, &quot;reinicios&quot;: &quot;radio resets&quot;, &quot;temp_mcu_c&quot;: &quot;MCU temperature (degC)&quot;, &quot;…</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopaseskostka_tmpy"><code>radiopases/kostka_tm.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CAMPOS</code></td>
+<td>17</td>
+<td><code>{ &quot;Tipo&quot;: (&quot;Type&quot;, &quot;Tipo de mensaje de la baliza&quot;, &quot;Beacon message type&quot;), &quot;Encendido desde el último arran…</code></td>
+</tr>
+<tr>
+<td><code>TIPOS</code></td>
+<td>54</td>
+<td><code>{&quot;U&quot;: (&quot;Transceptor UHF (U)&quot;, &quot;UHF transceiver (U)&quot;, &quot;📡&quot;), &quot;MRG&quot;: (&quot;Transceptor UHF (MRG)&quot;, &quot;UHF transceive…</code></td>
+</tr>
+<tr>
+<td><code>ORDEN</code></td>
+<td>57</td>
+<td><code>[&quot;U&quot;, &quot;MRG&quot;, &quot;OBC&quot;, &quot;EPS&quot;, &quot;SOL&quot;]</code></td>
+</tr>
+<tr>
+<td><code>EN_VALOR</code></td>
+<td>58</td>
+<td><code>{&quot;firme&quot;: &quot;firm&quot;, &quot;probable&quot;: &quot;probable&quot;, &quot;dudoso&quot;: &quot;doubtful&quot;, &quot;verificada&quot;: &quot;CRC-verified&quot;}</code></td>
+</tr>
+<tr>
+<td><code>OCULTOS</code></td>
+<td>173</td>
+<td><code>(&quot;Último usuario del digipeater&quot;, &quot;Tipo&quot;, &quot;Temporizador de vigilancia de tierra&quot;)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesmelodiapy"><code>radiopases/melodia.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>15</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>FMIN</code></td>
+<td>16</td>
+<td><code>280</code></td>
+</tr>
+<tr>
+<td><code>FMAX</code></td>
+<td>16</td>
+<td><code>2600</code></td>
+</tr>
+<tr>
+<td><code>NPERSEG</code></td>
+<td>17</td>
+<td><code>4096</code></td>
+</tr>
+<tr>
+<td><code>HOP</code></td>
+<td>17</td>
+<td><code>512</code></td>
+</tr>
+<tr>
+<td><code>IQ_VENTANA</code></td>
+<td>95</td>
+<td><code>12000</code></td>
+</tr>
+<tr>
+<td><code>IQ_PASO</code></td>
+<td>95</td>
+<td><code>960</code></td>
+</tr>
+<tr>
+<td><code>IQ_UMBRAL</code></td>
+<td>95</td>
+<td><code>20.0</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesnightjarpy"><code>radiopases/nightjar.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>17</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>SPS</code></td>
+<td>18</td>
+<td><code>10</code></td>
+</tr>
+<tr>
+<td><code>NORAD</code></td>
+<td>19</td>
+<td><code>60535</code></td>
+</tr>
+<tr>
+<td><code>F_HZ</code></td>
+<td>19</td>
+<td><code>435_350_000</code></td>
+</tr>
+<tr>
+<td><code>CICLO_S</code></td>
+<td>20</td>
+<td><code>17.035</code></td>
+</tr>
+<tr>
+<td><code>BANDERA</code></td>
+<td>21</td>
+<td><code>[0, 1, 1, 1, 1, 1, 1, 0]</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesoptisatpy"><code>radiopases/optisat.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NORADS</code></td>
+<td>16</td>
+<td><code>(68418,)</code></td>
+</tr>
+<tr>
+<td><code>FS</code></td>
+<td>17</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>F_SAT</code></td>
+<td>18</td>
+<td><code>400_356_000</code></td>
+</tr>
+<tr>
+<td><code>HDR</code></td>
+<td>19</td>
+<td><code>bytes.fromhex(&quot;8aa68ea66062e0828486888a8ce103f0&quot;)</code></td>
+</tr>
+<tr>
+<td><code>MARCA</code></td>
+<td>20</td>
+<td><code>b&quot;\x11\x01\x33&quot;</code></td>
+</tr>
+<tr>
+<td><code>MAX_CANDIDATAS</code></td>
+<td>21</td>
+<td><code>45</code></td>
+</tr>
+<tr>
+<td><code>UMBRAL_CABECERA</code></td>
+<td>22</td>
+<td><code>45</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesoptisat_tmpy"><code>radiopases/optisat_tm.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MARCA</code></td>
+<td>19</td>
+<td><code>b&quot;\x11\x01\x33&quot;</code></td>
+</tr>
+<tr>
+<td><code>ENCABEZADO</code></td>
+<td>20</td>
+<td><code>7</code></td>
+</tr>
+<tr>
+<td><code>SALTO_RAFAGA_S</code></td>
+<td>21</td>
+<td><code>5.0</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesorigamipy"><code>radiopases/origami.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>19</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>FS_B</code></td>
+<td>20</td>
+<td><code>2000</code></td>
+</tr>
+<tr>
+<td><code>FS_E</code></td>
+<td>21</td>
+<td><code>500</code></td>
+</tr>
+<tr>
+<td><code>SATELITES</code></td>
+<td>22</td>
+<td><code>{68795: {&quot;nombre&quot;: &quot;FO-126 (OrigamiSat-2)&quot;, &quot;alias&quot;: (&quot;FO126&quot;, &quot;ORIGAMISAT2&quot;)}}</code></td>
+</tr>
+<tr>
+<td><code>N_BYTES</code></td>
+<td>23</td>
+<td><code>28</code></td>
+</tr>
+<tr>
+<td><code>ANCHOS_HZ</code></td>
+<td>24</td>
+<td><code>(18, 25, 35, 50)</code></td>
+</tr>
+<tr>
+<td><code>UMBRALES</code></td>
+<td>24</td>
+<td><code>(0.40, 0.47, 0.54, 0.62)</code></td>
+</tr>
+<tr>
+<td><code>BUSCA_HZ</code></td>
+<td>25</td>
+<td><code>1500.0</code></td>
+</tr>
+<tr>
+<td><code>TOL_HORA_S</code></td>
+<td>26</td>
+<td><code>120</code></td>
+</tr>
+<tr>
+<td><code>MORSE</code></td>
+<td>27</td>
+<td><code>{&#x27;.-&#x27;: &#x27;A&#x27;, &#x27;-...&#x27;: &#x27;B&#x27;, &#x27;-.-.&#x27;: &#x27;C&#x27;, &#x27;-..&#x27;: &#x27;D&#x27;, &#x27;.&#x27;: &#x27;E&#x27;, &#x27;..-.&#x27;: &#x27;F&#x27;, &#x27;--.&#x27;: &#x27;G&#x27;, &#x27;....&#x27;: &#x27;H&#x27;, &#x27;..&#x27;: &#x27;I&#x27;…</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesperfilespy"><code>radiopases/perfiles.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>G3</code></td>
+<td>12</td>
+<td><code>&quot;AX.25 G3RUH&quot;</code></td>
+</tr>
+<tr>
+<td><code>_GEOSCAN</code></td>
+<td>13</td>
+<td><code>[(9600, 2400, &quot;GEOSCAN&quot;), (9600, 4800, &quot;GEOSCAN&quot;)]</code></td>
+</tr>
+<tr>
+<td><code>EXTRA</code></td>
+<td>16</td>
+<td><code>{ 64880: (&quot;Geoscan-1&quot;, 435.970, _GEOSCAN, 74), 64890: (&quot;Geoscan-2&quot;, 436.160, _GEOSCAN, 74), 64893: (&quot;Geosca…</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasespublicar_camsatpy"><code>radiopases/publicar_camsat.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DUR_CW</code></td>
+<td>18</td>
+<td><code>39.0</code></td>
+</tr>
+<tr>
+<td><code>NOTA</code></td>
+<td>19</td>
+<td><code>&quot;Sin suma de comprobación; no sé qué mide cada grupo.&quot;</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasespublicar_datospy"><code>radiopases/publicar_datos.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>20</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>W</code></td>
+<td>21</td>
+<td><code>1080</code></td>
+</tr>
+<tr>
+<td><code>H</code></td>
+<td>21</td>
+<td><code>1350</code></td>
+</tr>
+<tr>
+<td><code>BG</code></td>
+<td>22</td>
+<td><code>(14, 12, 18)</code></td>
+</tr>
+<tr>
+<td><code>OR</code></td>
+<td>22</td>
+<td><code>(255, 214, 120)</code></td>
+</tr>
+<tr>
+<td><code>FG</code></td>
+<td>22</td>
+<td><code>(240, 240, 244)</code></td>
+</tr>
+<tr>
+<td><code>MU</code></td>
+<td>22</td>
+<td><code>(150, 150, 165)</code></td>
+</tr>
+<tr>
+<td><code>AZ</code></td>
+<td>22</td>
+<td><code>(56, 189, 248)</code></td>
+</tr>
+<tr>
+<td><code>VE</code></td>
+<td>23</td>
+<td><code>(110, 230, 140)</code></td>
+</tr>
+<tr>
+<td><code>AM</code></td>
+<td>23</td>
+<td><code>(255, 176, 64)</code></td>
+</tr>
+<tr>
+<td><code>CAJA</code></td>
+<td>23</td>
+<td><code>(26, 24, 34)</code></td>
+</tr>
+<tr>
+<td><code>ANTES</code></td>
+<td>24</td>
+<td><code>0.45</code></td>
+</tr>
+<tr>
+<td><code>DESPUES</code></td>
+<td>24</td>
+<td><code>0.75</code></td>
+</tr>
+<tr>
+<td><code>MAX_RAFAGAS</code></td>
+<td>25</td>
+<td><code>8</code></td>
+</tr>
+<tr>
+<td><code>COLOR_SUB</code></td>
+<td>210</td>
+<td><code>{&quot;U&quot;: (56, 189, 248), &quot;MRG&quot;: (56, 189, 248), &quot;OBC&quot;: (167, 139, 250), &quot;EPS&quot;: (250, 204, 21), &quot;SOL&quot;: (251, 14…</code></td>
+</tr>
+<tr>
+<td><code>FILA</code></td>
+<td>211</td>
+<td><code>(22, 20, 30)</code></td>
+</tr>
+<tr>
+<td><code>FPS</code></td>
+<td>212</td>
+<td><code>25</code></td>
+</tr>
+<tr>
+<td><code>T_FILA0</code></td>
+<td>213</td>
+<td><code>0.3</code></td>
+</tr>
+<tr>
+<td><code>T_FILA</code></td>
+<td>213</td>
+<td><code>0.2</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasespublicar_geoscanpy"><code>radiopases/publicar_geoscan.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TEXTOS</code></td>
+<td>11</td>
+<td><code>{ &quot;geoscan&quot;: {&quot;quien&quot;: &quot;Un CubeSat de la empresa rusa Geoscan&quot;, &quot;como&quot;: &quot;Transmite telemetría digital a 960…</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasespublicar_origamipy"><code>radiopases/publicar_origami.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VE</code></td>
+<td>17</td>
+<td><code>(74, 222, 128)</code></td>
+</tr>
+<tr>
+<td><code>CAJA</code></td>
+<td>18</td>
+<td><code>(30, 27, 38)</code></td>
+</tr>
+<tr>
+<td><code>FPS</code></td>
+<td>19</td>
+<td><code>25</code></td>
+</tr>
+<tr>
+<td><code>DUR_CW</code></td>
+<td>20</td>
+<td><code>45.0</code></td>
+</tr>
+<tr>
+<td><code>INDICATIVO</code></td>
+<td>21</td>
+<td><code>&quot;JS1YRU ORIGAMI2&quot;</code></td>
+</tr>
+<tr>
+<td><code>NOTA</code></td>
+<td>22</td>
+<td><code>&quot;Sin suma de comprobación; significado de los datos deducido, no oficial.&quot;</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasespublicar_so127py"><code>radiopases/publicar_so127.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VE</code></td>
+<td>19</td>
+<td><code>(74, 222, 128)</code></td>
+</tr>
+<tr>
+<td><code>AM</code></td>
+<td>20</td>
+<td><code>(251, 191, 36)</code></td>
+</tr>
+<tr>
+<td><code>LI</code></td>
+<td>21</td>
+<td><code>(167, 139, 250)</code></td>
+</tr>
+<tr>
+<td><code>RO</code></td>
+<td>22</td>
+<td><code>(251, 113, 133)</code></td>
+</tr>
+<tr>
+<td><code>CAJA</code></td>
+<td>23</td>
+<td><code>(30, 27, 38)</code></td>
+</tr>
+<tr>
+<td><code>FPS</code></td>
+<td>24</td>
+<td><code>25</code></td>
+</tr>
+<tr>
+<td><code>FS</code></td>
+<td>25</td>
+<td><code>48000</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasespublishpy"><code>radiopases/publish.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BG</code></td>
+<td>15</td>
+<td><code>&quot;#0b1020&quot;</code></td>
+</tr>
+<tr>
+<td><code>FG</code></td>
+<td>15</td>
+<td><code>&quot;#e8ecf4&quot;</code></td>
+</tr>
+<tr>
+<td><code>AC</code></td>
+<td>15</td>
+<td><code>&quot;#38bdf8&quot;</code></td>
+</tr>
+<tr>
+<td><code>MU</code></td>
+<td>15</td>
+<td><code>&quot;#94a3b8&quot;</code></td>
+</tr>
+<tr>
+<td><code>GR</code></td>
+<td>15</td>
+<td><code>&quot;#4ade80&quot;</code></td>
+</tr>
+<tr>
+<td><code>AM</code></td>
+<td>15</td>
+<td><code>&quot;#fbbf24&quot;</code></td>
+</tr>
+<tr>
+<td><code>DEST</code></td>
+<td>16</td>
+<td><code>{&quot;ISS&quot;: 25544}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesrs_ccsdspy"><code>radiopases/rs_ccsds.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NROOTS</code></td>
+<td>10</td>
+<td><code>32</code></td>
+</tr>
+<tr>
+<td><code>FCR</code></td>
+<td>10</td>
+<td><code>112</code></td>
+</tr>
+<tr>
+<td><code>PRIM</code></td>
+<td>10</td>
+<td><code>11</code></td>
+</tr>
+<tr>
+<td><code>EXP</code></td>
+<td>12</td>
+<td><code>[0] * 512</code></td>
+</tr>
+<tr>
+<td><code>LOG</code></td>
+<td>13</td>
+<td><code>[0] * 256</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasessatpy"><code>radiopases/sat.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>URL</code></td>
+<td>10</td>
+<td><code>{&quot;satellites.json&quot;: &quot;https://db.satnogs.org/api/satellites/?format=json&quot;, &quot;transmitters.json&quot;: &quot;https://db.…</code></td>
+</tr>
+<tr>
+<td><code>ORBITA_MUY_BAJA</code></td>
+<td>196</td>
+<td><code>16.0</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesserverpy"><code>radiopases/server.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WEB</code></td>
+<td>12</td>
+<td><code>C.RAIZ / &quot;web&quot;</code></td>
+</tr>
+<tr>
+<td><code>WIKI</code></td>
+<td>12</td>
+<td><code>C.RAIZ / &quot;wiki&quot; / &quot;html&quot;</code></td>
+</tr>
+<tr>
+<td><code>TRABAJOS</code></td>
+<td>12</td>
+<td><code>{}</code></td>
+</tr>
+<tr>
+<td><code>CANDADO</code></td>
+<td>12</td>
+<td><code>threading.Lock()</code></td>
+</tr>
+<tr>
+<td><code>CLAVE</code></td>
+<td>13</td>
+<td><code>secrets.token_urlsafe(32)</code></td>
+</tr>
+<tr>
+<td><code>MAX_TERMINADOS</code></td>
+<td>14</td>
+<td><code>20</code></td>
+</tr>
+<tr>
+<td><code>MAX_SUBIDA</code></td>
+<td>15</td>
+<td><code>4 * 1024 ** 3</code></td>
+</tr>
+<tr>
+<td><code>MAX_JSON</code></td>
+<td>15</td>
+<td><code>2 * 1024 ** 2</code></td>
+</tr>
+<tr>
+<td><code>EXT_SUBIDA</code></td>
+<td>16</td>
+<td><code>{&quot;.wav&quot;, &quot;.m4a&quot;, &quot;.mp3&quot;, &quot;.mp4&quot;, &quot;.flac&quot;, &quot;.ogg&quot;, &quot;.oga&quot;, &quot;.opus&quot;, &quot;.aac&quot;, &quot;.wma&quot;, &quot;.amr&quot;, &quot;.3gp&quot;, &quot;.webm&quot;,…</code></td>
+</tr>
+<tr>
+<td><code>RESERVADOS</code></td>
+<td>18</td>
+<td><code>{&quot;CON&quot;, &quot;PRN&quot;, &quot;AUX&quot;, &quot;NUL&quot;} &#124; {f&quot;{p}{n}&quot; for p in (&quot;COM&quot;, &quot;LPT&quot;) for n in range(1, 10)}</code></td>
+</tr>
+<tr>
+<td><code>SIN_CLAVE</code></td>
+<td>19</td>
+<td><code>&quot;Falta la clave de esta sesión. Cierra esta pestaña y abre el enlace que muestra la ventana negra de RadioP…</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesso127py"><code>radiopases/so127.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>29</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>BAUD</code></td>
+<td>30</td>
+<td><code>800</code></td>
+</tr>
+<tr>
+<td><code>SEP</code></td>
+<td>31</td>
+<td><code>1600.0</code></td>
+</tr>
+<tr>
+<td><code>SPS</code></td>
+<td>32</td>
+<td><code>FS // BAUD</code></td>
+</tr>
+<tr>
+<td><code>SATELITES</code></td>
+<td>33</td>
+<td><code>{68446: {&quot;nombre&quot;: &quot;SO-127 (HADES-SA)&quot;, &quot;alias&quot;: (&quot;HADESSA&quot;, &quot;SPINNYONE&quot;, &quot;SO127&quot;, &quot;HADESSASPINNYONE&quot;), &quot;f_…</code></td>
+</tr>
+<tr>
+<td><code>VENTANA_S</code></td>
+<td>34</td>
+<td><code>4.5</code></td>
+</tr>
+<tr>
+<td><code>SALTO_S</code></td>
+<td>34</td>
+<td><code>1.5</code></td>
+</tr>
+<tr>
+<td><code>BUSCA_HZ</code></td>
+<td>35</td>
+<td><code>6000.0</code></td>
+</tr>
+<tr>
+<td><code>UMBRAL</code></td>
+<td>36</td>
+<td><code>8.0</code></td>
+</tr>
+<tr>
+<td><code>PERIODO_SSDV</code></td>
+<td>37</td>
+<td><code>2.71</code></td>
+</tr>
+<tr>
+<td><code>SYNC</code></td>
+<td>38</td>
+<td><code>&quot;1011111100110101&quot;</code></td>
+</tr>
+<tr>
+<td><code>ANCHO</code></td>
+<td>39</td>
+<td><code>320</code></td>
+</tr>
+<tr>
+<td><code>ALTO</code></td>
+<td>39</td>
+<td><code>240</code></td>
+</tr>
+<tr>
+<td><code>SA</code></td>
+<td>62</td>
+<td><code>Modo(BAUD, SEP, TM.DIRECCION, TM.LARGOS)</code></td>
+</tr>
+<tr>
+<td><code>SA200</code></td>
+<td>64</td>
+<td><code>(Modo(200, 1600.0, TM.DIRECCION, TM.LARGOS, umbral=3.5), Modo(200, 1125.0, TM.DIRECCION, TM.LARGOS, umbral=…</code></td>
+</tr>
+<tr>
+<td><code>SYN</code></td>
+<td>89</td>
+<td><code>np.array([1.0 if c == &quot;1&quot; else -1.0 for c in SYNC])</code></td>
+</tr>
+<tr>
+<td><code>ZZ</code></td>
+<td>305</td>
+<td><code>[0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5, 12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, …</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesso127_tmpy"><code>radiopases/so127_tm.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LARGOS</code></td>
+<td>13</td>
+<td><code>{1: 31, 2: 17, 3: 41, 4: 35, 5: 27, 6: 135, 7: 45, 8: 31, 9: 123, 10: 251, 11: 37, 12: 64, 13: 249, 14: 38,…</code></td>
+</tr>
+<tr>
+<td><code>DIRECCION</code></td>
+<td>14</td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>NOMBRES</code></td>
+<td>15</td>
+<td><code>{1: &quot;Energía&quot;, 2: &quot;Temperaturas&quot;, 3: &quot;Estado&quot;, 4: &quot;Máximos y mínimos de energía&quot;, 5: &quot;Máximos y mínimos de …</code></td>
+</tr>
+<tr>
+<td><code>SENSORES</code></td>
+<td>17</td>
+<td><code>(&quot;panel A&quot;, &quot;panel B&quot;, &quot;panel C&quot;, &quot;panel D&quot;, &quot;panel E&quot;, &quot;fuente&quot;, &quot;transmisor&quot;, &quot;transmisor 2&quot;, &quot;receptor&quot;,…</code></td>
+</tr>
+<tr>
+<td><code>SERIES</code></td>
+<td>18</td>
+<td><code>{0: (&quot;Señal máxima oída&quot;, &quot;dB&quot;), 1: (&quot;Ruido oído&quot;, &quot;dB&quot;), 2: (&quot;Batería&quot;, &quot;V&quot;), 3: (&quot;Temperatura del procesa…</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesso127_vozpy"><code>radiopases/so127_voz.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CLAVE</code></td>
+<td>18</td>
+<td><code>bytes.fromhex(&quot;ed15d53b3470e0fded8390dbaa2e25d65e814186bd67795d70a113ce500c19cafb440d&quot;)</code></td>
+</tr>
+<tr>
+<td><code>DUR_PAQUETE</code></td>
+<td>19</td>
+<td><code>0.4</code></td>
+</tr>
+<tr>
+<td><code>MUESTRAS</code></td>
+<td>20</td>
+<td><code>3200</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasessstvpy"><code>radiopases/sstv.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>15</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>T_SYNC</code></td>
+<td>16</td>
+<td><code>0.009</code></td>
+</tr>
+<tr>
+<td><code>T_PORCH</code></td>
+<td>16</td>
+<td><code>0.003</code></td>
+</tr>
+<tr>
+<td><code>T_Y</code></td>
+<td>16</td>
+<td><code>0.088</code></td>
+</tr>
+<tr>
+<td><code>T_SEP</code></td>
+<td>16</td>
+<td><code>0.0045</code></td>
+</tr>
+<tr>
+<td><code>T_PORCH2</code></td>
+<td>16</td>
+<td><code>0.0015</code></td>
+</tr>
+<tr>
+<td><code>T_C</code></td>
+<td>16</td>
+<td><code>0.044</code></td>
+</tr>
+<tr>
+<td><code>LINEAS</code></td>
+<td>17</td>
+<td><code>240</code></td>
+</tr>
+<tr>
+<td><code>P_NOM</code></td>
+<td>17</td>
+<td><code>0.150</code></td>
+</tr>
+<tr>
+<td><code>_SOS</code></td>
+<td>18</td>
+<td><code>butter(6, [1000, 2600], btype=&quot;band&quot;, fs=FS, output=&quot;sos&quot;)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasestmicrosatpy"><code>radiopases/tmicrosat.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NORADS</code></td>
+<td>16</td>
+<td><code>(66766, 98515)</code></td>
+</tr>
+<tr>
+<td><code>FS</code></td>
+<td>17</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>HDR</code></td>
+<td>18</td>
+<td><code>bytes.fromhex(&quot;a8a49e9c8ea6e0a8a49e9c4062e103f0&quot;)</code></td>
+</tr>
+<tr>
+<td><code>HDRS</code></td>
+<td>19</td>
+<td><code>{1: HDR, 2: bytes.fromhex(&quot;a8a49e9c8ea6e0a8a49e9c4064e103f0&quot;)}</code></td>
+</tr>
+<tr>
+<td><code>NORADS_2</code></td>
+<td>20</td>
+<td><code>(68433,)</code></td>
+</tr>
+<tr>
+<td><code>MAX_CANDIDATAS</code></td>
+<td>21</td>
+<td><code>60</code></td>
+</tr>
+<tr>
+<td><code>MAX_CANDIDATAS_2</code></td>
+<td>22</td>
+<td><code>100</code></td>
+</tr>
+<tr>
+<td><code>UMBRAL</code></td>
+<td>23</td>
+<td><code>70</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesusppy"><code>radiopases/usp.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>24</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>FS2</code></td>
+<td>25</td>
+<td><code>96000</code></td>
+</tr>
+<tr>
+<td><code>SPS</code></td>
+<td>26</td>
+<td><code>10</code></td>
+</tr>
+<tr>
+<td><code>SATELITES</code></td>
+<td>27</td>
+<td><code>{67287: {&quot;nombre&quot;: &quot;Luca-1 (RS90S)&quot;, &quot;alias&quot;: (&quot;RS90S&quot;, &quot;LUCA1&quot;, &quot;LUČA1&quot;), &quot;f_hz&quot;: 437_180_000, &quot;base&quot;: &quot;RS…</code></td>
+</tr>
+<tr>
+<td><code>FC_MAX</code></td>
+<td>30</td>
+<td><code>3000</code></td>
+</tr>
+<tr>
+<td><code>VENTANA_S</code></td>
+<td>31</td>
+<td><code>1.1</code></td>
+</tr>
+<tr>
+<td><code>MAX_CANDIDATAS</code></td>
+<td>32</td>
+<td><code>40</code></td>
+</tr>
+<tr>
+<td><code>POR_BLOQUE</code></td>
+<td>33</td>
+<td><code>8</code></td>
+</tr>
+<tr>
+<td><code>SCRIPT</code></td>
+<td>34</td>
+<td><code>Path(<strong>file</strong>).with_name(&quot;usp_deframe.py&quot;)</code></td>
+</tr>
+<tr>
+<td><code>BALIZA</code></td>
+<td>36</td>
+<td><code>(&quot;&lt;bbBBbbBBIIIHHB&quot;, &quot;t_amp t_uhf rss_rx rssi_idle pf pb nres_uhf fl_uhf time_uhf uptime_uhf rxbitrate curre…</code></td>
+</tr>
+<tr>
+<td><code>ENERGIA</code></td>
+<td>37</td>
+<td><code>(&quot;&lt;3H3Hh5H4hBBBBHIIBB&quot;, &quot;usb1 usb2 usb3 isb1 isb2 isb3 iab ich1 ich2 ich3 ich4 ich5 t1 t2 t3 t4 flags1 flag…</code></td>
+</tr>
+<tr>
+<td><code>BLOQUES</code></td>
+<td>38</td>
+<td><code>{0x4246: BALIZA, 0xED21: ENERGIA}</code></td>
+</tr>
+</tbody>
+</table><div class="pie"><a href="17_referencia_codigo.html">← Referencia del código</a><a href="19_seguridad_privacidad.html">Seguridad y privacidad →</a></div></main><script src="indice.js"></script></body></html>

@@ -1,0 +1,219 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seguridad y privacidad · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html" class=act>Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Calidad -->
+<h1 id="seguridad-y-privacidad">Seguridad y privacidad</h1>
+<p>Revisión hecha leyendo el código y probando contra un servidor local <strong>de prueba</strong>, con una carpeta de datos temporal. No es una auditoría completa.</p>
+<h2 id="modelo-de-amenazas">Modelo de amenazas</h2>
+<p>RadioPases es una app de un solo usuario que corre en tu computador. Los riesgos realistas son: una página web que intente usar la app, un archivo externo malicioso (ZIP, <code>pass.json</code>, datos de internet), otro programa del mismo equipo y <strong>compartir sin querer</strong> datos que te ubiquen.</p>
+<h2 id="protecciones">Protecciones</h2>
+<table>
+<thead>
+<tr>
+<th>Protección</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escucha solo en 127.0.0.1</td>
+<td><code>server.main</code></td>
+</tr>
+<tr>
+<td>Rechaza <code>Host</code> u <code>Origin</code> ajenos</td>
+<td><code>server._local</code></td>
+</tr>
+<tr>
+<td>API y datos exigen la clave de la sesión</td>
+<td><code>server._autorizado</code></td>
+</tr>
+<tr>
+<td>Un identificador de captura solo puede nombrar una carpeta de <code>datos/capturas/</code></td>
+<td><code>config.carpeta_captura</code></td>
+</tr>
+<tr>
+<td><code>/datos/</code> y los archivos web no salen de su carpeta</td>
+<td><code>server.do_GET</code></td>
+</tr>
+<tr>
+<td>Cargas: solo audio, video o ZIP, hasta 4 GB, sin archivos a medias</td>
+<td><code>server.H._subir</code></td>
+</tr>
+<tr>
+<td>Del ZIP solo se extraen <code>.wav</code> y <code>_pass.json</code>, con nombres planos y límite de tamaño</td>
+<td><code>entrada._extraer</code></td>
+</tr>
+<tr>
+<td>Solo se abren carpetas de datos y el borrador de correo</td>
+<td><code>server._abrible</code></td>
+</tr>
+<tr>
+<td>El TLE de un <code>pass.json</code> se valida antes de usarlo</td>
+<td><code>sat.tle_valido</code></td>
+</tr>
+<tr>
+<td>El destinatario de correo se valida; la app no envía correo</td>
+<td><code>correo.crear</code></td>
+</tr>
+<tr>
+<td>El buscador limita protocolos, puertos, direcciones, tamaño y páginas, y conecta a la IP comprobada</td>
+<td><code>contactos</code></td>
+</tr>
+<tr>
+<td>El texto de datos se escapa en el HTML del informe y en los paneles</td>
+<td><code>informe._html</code>, <code>esc</code> en <code>app.js</code></td>
+</tr>
+<tr>
+<td>Los CSV neutralizan textos que parezcan fórmulas</td>
+<td><code>config.celda_csv</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="hallazgos-de-la-revision-y-su-correccion-v72">Hallazgos de la revisión y su corrección (v7.2)</h2>
+<p>Estaban presentes hasta v7.1. «Antes» indica cómo se confirmó el fallo.</p>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Fallo</th>
+<th>Antes</th>
+<th>Corrección en v7.2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><code>/api/notas</code> podía crear o reemplazar <code>notas.md</code> fuera de las capturas</td>
+<td>Comprobado</td>
+<td>Validación del identificador</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>La consulta de una captura, el reanálisis y la publicación podían leer un <code>resultado.json</code> ajeno</td>
+<td>Consulta y publicación comprobadas; reanálisis por lectura</td>
+<td>La misma validación; además el <code>id</code> lo fija la carpeta y el audio debe estar en <code>datos/</code></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Un programa local sin <code>Origin</code> podía usar toda la API</td>
+<td>Comprobado</td>
+<td>Clave de sesión</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Las cargas no limitaban tipo ni tamaño</td>
+<td>Tipo comprobado; tamaño por lectura</td>
+<td>Lista de tipos, máximo 4 GB y escritura completa o nada</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Cargando y luego abriendo se podía pedir a Windows que abriera cualquier archivo</td>
+<td>Por lectura</td>
+<td>Solo carpetas y el borrador de correo</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>El buscador resolvía el nombre dos veces, y el DNS podía cambiar entre medio</td>
+<td>Por lectura</td>
+<td>Se conecta a la IP comprobada, sin proxy</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Los trabajos terminados no se borraban de la memoria</td>
+<td>Por lectura</td>
+<td>Quedan los últimos 20 terminados</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>Un texto recibido podía ejecutarse como fórmula</td>
+<td>Por lectura</td>
+<td>Apóstrofo delante del texto</td>
+</tr>
+</tbody>
+</table>
+<p>Además, <strong>Guardar notas</strong> ya no puede perder lo anterior: el cuadro carga el archivo y cada versión reemplazada pasa a <code>notas_historial.md</code>.</p>
+<p>Todo se probó contra un servidor temporal con datos de ejemplo (ver <a href="20_pruebas_limites.html">Pruebas</a>). En S5 se sustituyó la función de Windows que abre archivos, para no abrir nada de verdad; en S6 se simuló un DNS que cambia.</p>
+<h2 id="lo-que-la-clave-no-cubre">Lo que la clave no cubre</h2>
+<ul>
+<li><strong>Programas que se ejecutan con tu usuario</strong> pueden leer tus archivos, tu navegador o la ventana negra: contra ellos la clave no es una barrera.</li>
+<li>Los navegadores no separan las cookies <strong>por puerto</strong>: si visitas otro servidor local en 127.0.0.1, tu navegador puede enviarle la cookie de RadioPases. No abras servidores locales en los que no confíes mientras la app esté abierta.</li>
+<li>La conexión local es HTTP sin cifrar y no hay límite de intentos. La app está pensada <strong>solo para tu equipo</strong>: no la expongas a la red.</li>
+<li>Esta revisión no es una auditoría completa.</li>
+</ul>
+<h2 id="privacidad">Privacidad</h2>
+<p>La regla que se busca es: <strong>hacia fuera, solo el locator de 4 caracteres (por ejemplo, JJ00), sin coordenadas</strong>.</p>
+<p>El informe y el correo la cumplen para el locator y, por defecto, no dicen la elevación. El resto de salidas necesita revisión:</p>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Salida</th>
+<th>Qué lleva</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Publicaciones, ficha y espectrograma</td>
+<td>Hora exacta y elevación (el espectrograma, la curva completa)</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Paquete SSTV</td>
+<td>Además, distancia al satélite</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Publicaciones, ficha e informe</td>
+<td>Ciudad</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Formulario de ARISS</td>
+<td>Altitud de la estación</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>Borrador y LEEME del reporte KOSTKA</td>
+<td>Elevación de cada baliza</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>CSV y KISS de T.MicroSat-1 y 2; su tabla en el PDF</td>
+<td>Bytes con el GPS del satélite (en el PDF, solo el inicio de cada trama). El CSV incluye tu hora local</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>Informes y borradores</td>
+<td>Tu nombre y, en informe y correo, tu dirección de correo</td>
+</tr>
+<tr>
+<td>P8</td>
+<td><code>resultado.json</code> y la pantalla de resultado</td>
+<td>Elevaciones y distancias en el tiempo; evita compartir capturas de pantalla completas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué importa:</strong> con la órbita publicada de un satélite, una hora exacta junto con una elevación cercana al cenit, una distancia mínima o la posición GPS del satélite permiten estimar desde dónde se recibió.</p>
+<p><strong>Antes de compartir:</strong> quita la elevación y la distancia, no publiques espectrogramas con la curva de elevación y envía los CSV o KISS solo al operador del satélite.</p>
+<h2 id="que-sale-a-internet">Qué sale a internet</h2>
+<table>
+<thead>
+<tr>
+<th>Conexión</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API de SatNOGS</td>
+<td>Cuando faltan los datos o tienen más de 3 días, y con el botón de actualizar</td>
+</tr>
+<tr>
+<td>Fotografías de SatNOGS</td>
+<td>La primera vez de cada ficha; se identifica como <code>RadioPases/1.0</code></td>
+</tr>
+<tr>
+<td>Web del operador</td>
+<td>Solo al pulsar «Buscar correos»</td>
+</tr>
+</tbody>
+</table>
+<p>El análisis de audio ocurre en tu equipo; la app no sube grabaciones. Para el PDF, Edge o Chrome abren un archivo local con un perfil temporal.</p><div class="pie"><a href="18_constantes.html">← Constantes y umbrales</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites →</a></div></main><script src="indice.js"></script></body></html>

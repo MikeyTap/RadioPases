@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- RadioPases · Copyright (C) 2026 HJ8MEC (proyecto original)
+     SPDX-License-Identifier: GPL-3.0-or-later
+     Software libre sin garantía. Conserva la atribución de origen: ver NOTICE y LICENSE. -->
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RadioPases · Estación de recepción de satélites</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="cabina">
+  <svg class="estrella" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" class="aro"/><polygon points="50,12 61,40 91,40 67,58 76,87 50,69 24,87 33,58 9,40 39,40" class="est"/></svg>
+  <div class="titulo">
+    <div class="ru">СТАНЦИЯ ПРИЁМА СПУТНИКОВ</div>
+    <h1>RADIOPASES</h1>
+    <div class="sub">Cuaderno de pases · <span id="hdrInd">—</span> · <span id="hdrGrid">—</span></div>
+  </div>
+  <div class="lamparas">
+    <div class="lampara"><i id="lampFfmpeg"></i><span>ffmpeg</span></div>
+    <div class="lampara"><i id="lampGr"></i><span>gr-sats</span></div>
+    <div class="lampara"><i id="lampJob"></i><span>proceso</span></div>
+  </div>
+</header>
+<nav class="pestanas" id="nav">
+  <button data-v="estacion" class="act"><b>ШТАБ</b>Estación</button>
+  <button data-v="nueva"><b>ПРИЁМ</b>Nueva captura</button>
+  <button data-v="diario"><b>ЖУРНАЛ</b>Diario</button>
+  <button data-v="pases"><b>ПРОГНОЗ</b>Próximos pases</button>
+  <button data-v="wiki"><b>СПРАВКА</b>Wiki</button>
+  <button data-v="resultado" id="tabRes" hidden><b>ИТОГ</b>Resultado</button>
+</nav>
+<main>
+<!-- ESTACION -->
+<section id="v-estacion" class="vista act">
+  <div class="panel"><h2>Datos del operador</h2>
+    <div class="rejilla">
+      <label>Indicativo<input id="p_indicativo"></label><label>Grid locator<input id="p_grid" placeholder="JJ00"></label>
+      <label>Altitud (m)<input id="p_altitud_m" type="number"></label><label>Zona horaria (UTC±h)<input id="p_utc_offset_h" type="number" step="0.5"></label>
+      <label>Tu nombre<input id="p_nombre"></label><label>Correo (para ARISS y reportes)<input id="p_correo" type="email"></label>
+      <label class="ancho">Ciudad / país<input id="p_ciudad"></label>
+      <label>Cable de antena (m)<input id="p_cable_m"></label><label>Preamplificador<input id="p_preamplificador"></label>
+      <label class="ancho">Cómo grabas el audio<input id="p_grabador"></label>
+    </div>
+  </div>
+  <div class="dos">
+    <div class="panel"><h2>Radios</h2><div id="listaRadios" class="lista"></div><div class="agregar"><input id="nuevoRadio" placeholder="Ej. Baofeng UV-25"><button class="boton peq" id="addRadio">Añadir</button></div></div>
+    <div class="panel"><h2>Antenas</h2><div id="listaAntenas" class="lista"></div><div class="agregar"><input id="nuevaAntena" placeholder="Ej. Yagi 3 elementos VHF"><button class="boton peq" id="addAntena">Añadir</button></div></div>
+  </div>
+  <div class="acciones"><button class="boton" id="guardarPerfil">Guardar estación</button><button class="boton sec" id="actSat">Actualizar datos de SatNOGS</button><span id="msgPerfil" class="msg"></span></div>
+</section>
+<!-- NUEVA -->
+<section id="v-nueva" class="vista">
+  <div class="panel"><h2>1 · Audio del pase</h2>
+    <label class="soltar" id="soltar"><input type="file" id="archivo" multiple accept="audio/*,video/*,.wav,.m4a,.mp3,.mp4,.flac,.ogg,.aac,.zip"><span id="soltarTxt">Arrastra aquí la grabación (WAV, M4A, MP3, MP4…) o pulsa para elegirla. También el ZIP de tu captura SDR (si viene en 3 partes, selecciónalas juntas)</span></label>
+    <div id="infoHora" class="msg"></div>
+  </div>
+  <div class="panel"><h2>2 · Satélite y sintonía</h2>
+    <div class="rapidos"><span>Atajos:</span><button class="chip" data-n="25544" data-f="437.550" data-nom="ISS">ISS · SSTV 437,550</button><button class="chip" data-n="25544" data-f="145.800" data-nom="ISS">ISS · voz 145,800</button><button class="chip" data-n="61785" data-f="436.200" data-nom="RTU MIREA1">RTU MIREA1 · 436,200</button><button class="chip" data-n="67287" data-f="437.180" data-nom="Luca-1 RS90S">Luča-1 RS90S · 437,180</button></div>
+    <div class="buscar"><input id="busca" placeholder="Busca por nombre o NORAD (ISS, ITUpSAT1, 35935…)"><button class="boton peq" id="btnBuscar">Buscar</button></div>
+    <div id="resultadosSat" class="chips"></div>
+    <div class="rejilla">
+      <label>Satélite elegido<input id="n_nombre" placeholder="—"></label><label>NORAD<input id="n_norad" type="number"></label>
+      <label>Frecuencia que sintonizaste (MHz)<input id="n_freq" type="number" step="0.001"></label>
+      <label>Hora de inicio — solo si el archivo no la trae<input id="n_inicio" placeholder="2026-01-31 14:05:00"></label>
+      <label>La hora que escribes es<select id="n_zona"><option value="local">Hora local de mi estación</option><option value="utc">UTC</option></select></label>
+      <label>Frecuencia del tono CW (Hz) — opcional<input id="n_cw" type="number" placeholder="ej. 977"></label>
+      <label class="chk"><input type="checkbox" id="n_dig"> Decodificación digital (gr_satellites, lenta)</label>
+    </div>
+    <div id="txSel" class="chips"></div>
+  </div>
+  <div class="acciones"><button class="boton grande" id="analizar">▶ ANALIZAR PASE</button><span id="msgNueva" class="msg"></span></div>
+  <div class="panel consola" id="panelJob" hidden><div class="barra"><div id="barra"></div></div><div id="jobMsg" class="jobmsg"></div><pre id="consola"></pre></div>
+</section>
+<!-- DIARIO -->
+<section id="v-diario" class="vista"><div class="panel"><h2>Diario de pases</h2><table class="tabla" id="tablaDiario"><thead><tr><th>Fecha local</th><th>Satélite</th><th>Elev. máx</th><th>Veredicto</th></tr></thead><tbody></tbody></table></div></section>
+<!-- PASES -->
+<section id="v-pases" class="vista"><div class="panel"><h2>Próximos pases sobre tu grid</h2>
+  <div class="agregar"><input id="pNorads" placeholder="NORAD separados por coma (25544, 35935…)"><input id="pHoras" type="number" value="24" style="max-width:90px"><button class="boton peq" id="btnPases">Calcular</button></div>
+  <div id="avisosPases"></div>
+  <table class="tabla" id="tablaPases"><thead><tr><th>Satélite</th><th>Inicio (local)</th><th>Máx.</th><th>Elev.</th><th>Azimut</th></tr></thead><tbody></tbody></table></div></section>
+<!-- RESULTADO -->
+<section id="v-resultado" class="vista"><div id="resultado"></div></section>
+<!-- WIKI -->
+<section id="v-wiki" class="vista">
+  <div class="barra-wiki"><a href="/wiki/index.html" target="_blank" rel="noopener">Abrir en una pestaña aparte</a></div>
+  <iframe id="marcoWiki" class="marco-wiki" title="Wiki de RadioPases" data-src="/wiki/index.html"></iframe>
+</section>
+</main>
+<footer>RadioPases · todo se procesa en tu computador · datos orbitales de SatNOGS DB · 73<br>Basado en RadioPases, proyecto original de HJ8MEC · Software libre GPL-3.0-or-later, sin ninguna garantía (ver LICENSE y NOTICE)</footer>
+<script src="app.js"></script>
+</body>
+</html>

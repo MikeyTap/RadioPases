@@ -1,0 +1,75 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wiki de RadioPases · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html" class=act>Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Empezar -->
+<h1 id="wiki-de-radiopases">Wiki de RadioPases</h1>
+<p>RadioPases es una aplicación <strong>local</strong> para analizar grabaciones de pases de satélites de radioaficionado: calcula la órbita, busca señales en el audio o en la grabación IQ, decodifica lo que puede y prepara informes y publicaciones. Está escrita en Python (servidor y procesado) y JavaScript sin librerías (interfaz).</p>
+<p>Este wiki describe la versión <strong>8.5</strong> del código. Generado el 2026-12-09.</p>
+<h2 id="por-donde-empezar">Por dónde empezar</h2>
+<table>
+<thead>
+<tr>
+<th>Si quieres…</th>
+<th>Lee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Usar la aplicación</td>
+<td><a href="02_guia_uso.html">Guía de uso</a></td>
+</tr>
+<tr>
+<td>Saber qué satélites escuchar</td>
+<td><a href="23_base_satelites.html">Base de satélites</a></td>
+</tr>
+<tr>
+<td>Construir una antena</td>
+<td><a href="25_antenas.html">Antenas</a></td>
+</tr>
+<tr>
+<td>Leer los libros</td>
+<td><a href="29_libros.html">Libros</a></td>
+</tr>
+<tr>
+<td>Saber qué se usa de otros y con qué licencia</td>
+<td><a href="30_creditos_licencias.html">Créditos y licencias</a></td>
+</tr>
+<tr>
+<td>Entender cómo está armada</td>
+<td><a href="03_arquitectura.html">Arquitectura</a> y <a href="04_flujo_analisis.html">Flujo de análisis</a></td>
+</tr>
+<tr>
+<td>Saber de dónde sale la hora, el satélite y la órbita</td>
+<td><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a></td>
+</tr>
+<tr>
+<td>Entender un decodificador</td>
+<td><a href="06_sstv.html">SSTV</a> · <a href="07_cw.html">CW</a> · <a href="08_melodias_fm_digital.html">Melodías, FM y digital</a> · <a href="09_kostka.html">KOSTKA</a> · <a href="10_kostka_senal_debil.html">KOSTKA señal débil</a> · <a href="11_ao73.html">AO-73</a> · <a href="12_tmicrosat1.html">T.MicroSat-1 y 2</a> · <a href="22_satelites_soportados.html">Satélites soportados</a></td>
+</tr>
+<tr>
+<td>Informes, correo, contactos y publicaciones</td>
+<td><a href="13_informe_correo_contactos.html">Informe y correo</a> · <a href="14_publicaciones_ficha.html">Publicaciones</a></td>
+</tr>
+<tr>
+<td>Modificar el código</td>
+<td><a href="15_servidor_api_web.html">Servidor, API y web</a> · <a href="16_datos.html">Datos</a> · <a href="17_referencia_codigo.html">Referencia de funciones</a> · <a href="18_constantes.html">Constantes</a> · <a href="21_extender_glosario.html">Cómo ampliar</a></td>
+</tr>
+<tr>
+<td>Saber qué riesgos y límites tiene</td>
+<td><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a> · <a href="20_pruebas_limites.html">Pruebas y límites</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="mapa-de-la-aplicacion">Mapa de la aplicación</h2>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 782 489" width="782" role="img" aria-label="Recorrido de una grabación, de la carga al resultado" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="391,60 391,94"/><polyline class="ar" marker-end="url(#fl)" points="391,155 391,189"/><polyline class="ar" marker-end="url(#fl)" points="391,235 391,269"/><polyline class="ar" marker-end="url(#fl)" points="391,315 391,349"/><polyline class="ar" marker-end="url(#fl)" points="284,372 121,372 121,429"/><polyline class="ar" marker-end="url(#fl)" points="391,395 391,429"/><polyline class="ar" marker-end="url(#fl)" points="498,372 661,372 661,434"/><rect class="nd ini" x="284" y="14" width="214" height="46" rx="23"/><text class="tx" x="391" y="34" text-anchor="middle">Grabación: audio suelto o ZIP</text><text class="tx" x="391" y="48" text-anchor="middle">del SDR</text><rect class="nd pas" x="284" y="94" width="214" height="61" rx="5"/><text class="tx" x="391" y="114" text-anchor="middle">Entrada: extrae WAV y</text><text class="tx" x="391" y="128" text-anchor="middle">pass.json; reconoce hora,</text><text class="tx" x="391" y="144" text-anchor="middle">satélite y frecuencia</text><rect class="nd pas" x="284" y="189" width="214" height="46" rx="5"/><text class="tx" x="391" y="208" text-anchor="middle">Órbita: TLE, elevación, Doppler</text><text class="tx" x="391" y="224" text-anchor="middle">y satélites vecinos</text><rect class="nd pas" x="284" y="269" width="214" height="46" rx="5"/><text class="tx" x="391" y="288" text-anchor="middle">Buscadores y decodificadores</text><text class="tx" x="391" y="304" text-anchor="middle">según el satélite</text><polygon class="nd dat" points="298,349 498,349 484,395 284,395"/><text class="tx" x="391" y="368" text-anchor="middle">resultado.json, figuras, audios</text><text class="tx" x="391" y="384" text-anchor="middle">y CSV</text><rect class="nd pas" x="14" y="429" width="214" height="46" rx="5"/><text class="tx" x="121" y="448" text-anchor="middle">Interfaz web: resultado y</text><text class="tx" x="121" y="464" text-anchor="middle">diario</text><rect class="nd pas" x="284" y="429" width="214" height="46" rx="5"/><text class="tx" x="391" y="448" text-anchor="middle">Informe PDF y borrador de</text><text class="tx" x="391" y="464" text-anchor="middle">correo</text><rect class="nd pas" x="554" y="434" width="214" height="36" rx="5"/><text class="tx" x="661" y="456" text-anchor="middle">Paquetes de publicación</text></svg></div><figcaption>Recorrido de una grabación, de la carga al resultado</figcaption></figure>
+<h2 id="como-leer-los-diagramas">Cómo leer los diagramas</h2>
+<div class="leyenda"><span class="ini">inicio</span><span class="pas">paso</span><span class="dec">decisión</span><span class="dat">datos o archivo</span><span class="ext">programa o servicio externo</span><span class="fin">resultado</span><span class="alt">descarte o error</span></div>
+
+<h2 id="convenciones-del-wiki">Convenciones del wiki</h2>
+<ul>
+<li>Los <strong>valores marcados como constantes</strong> y la <a href="17_referencia_codigo.html">referencia de funciones</a> se extraen del código al generar el wiki.</li>
+<li>Los umbrales escritos dentro de las funciones se describen a mano; el verificador (<code>wiki/herramientas/verificar_wiki.py</code>) comprueba que el fragmento de código del que salen siga existiendo.</li>
+<li>«<strong>Comprobado</strong>» significa probado con una grabación o una prueba concreta. «Según el código» significa deducido al leerlo, sin prueba aparte.</li>
+</ul>
+<h2 id="regenerar-el-wiki">Regenerar el wiki</h2>
+<pre><code>python wiki/herramientas/generar_wiki.py
+python wiki/herramientas/verificar_wiki.py
+</code></pre>
+<p>Se edita solo <code>wiki/fuente/</code>. Las carpetas <code>wiki/html/</code> y <code>wiki/md/</code> se borran y se vuelven a crear. La versión HTML no necesita internet; la versión Markdown muestra los diagramas en visores compatibles con Mermaid.</p><div class="pie"><span></span><a href="02_guia_uso.html">Guía de uso →</a></div></main><script src="indice.js"></script></body></html>

@@ -1,0 +1,161 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T.MicroSat-1 y T.MicroSat-2 · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html" class=act>T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Algoritmos -->
+<h1 id="tmicrosat-1-y-tmicrosat-2">T.MicroSat-1 y T.MicroSat-2</h1>
+<p>Módulo <code>tmicrosat.py</code>. Transmiten ráfagas GFSK a 9600 baudios, G3RUH y AX.25. Las tramas requieren la <strong>grabación IQ a 48 kS/s</strong>. Reutiliza el decodificador AX.25 de <a href="09_kostka.html">KOSTKA</a> y la sincronización de <a href="10_kostka_senal_debil.html">señal débil</a>.</p>
+<h2 id="la-idea-en-dos-niveles">La idea en dos niveles</h2>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Cómo sincroniza</th>
+<th>Qué se comprueba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal</td>
+<td>Banderas AX.25, como cualquier decodificador</td>
+<td>CRC al final</td>
+</tr>
+<tr>
+<td>Coherente</td>
+<td>Con la cabecera <strong>conocida</strong> <code>TRON 1 → TRONGS</code> o <code>TRON 2 → TRONGS</code> (16 bytes)</td>
+<td>El resto de bits sale solo de la señal; CRC al final</td>
+</tr>
+</tbody>
+</table>
+<p>A diferencia de la lectura débil de KOSTKA, aquí el CRC <strong>se recibe y se comprueba</strong>. No se invierten ni corrigen símbolos para forzarlo.</p>
+<h2 id="flujo-completo">Flujo completo</h2>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 512 945" width="512" role="img" aria-label="tmicrosat.analizar" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,50 121,84"/><polyline class="ar" marker-end="url(#fl)" points="121,130 121,164"/><polyline class="ar" marker-end="url(#fl)" points="121,210 121,244"/><polyline class="ar" marker-end="url(#fl)" points="228,262 391,262 391,315"/><polyline class="ar" marker-end="url(#fl)" points="121,281 121,385"/><polyline class="ar" marker-end="url(#fl)" points="121,431 121,465"/><polyline class="ar" marker-end="url(#fl)" points="121,526 121,560"/><polyline class="ar" marker-end="url(#fl)" points="121,621 121,655"/><polyline class="ar" marker-end="url(#fl)" points="121,701 121,735"/><polyline class="ar" marker-end="url(#fl)" points="121,781 121,815"/><polyline class="ar" marker-end="url(#fl)" points="121,861 121,895"/><polygon class="nd dat" points="28,14 228,14 214,50 14,50"/><text class="tx" x="121" y="36" text-anchor="middle">IQ, hora, TLE y frecuencia</text><rect class="nd pas" x="14" y="84" width="214" height="46" rx="5"/><text class="tx" x="121" y="104" text-anchor="middle">Calcular Doppler y atenuar</text><text class="tx" x="121" y="118" text-anchor="middle">interferencias fijas</text><rect class="nd pas" x="14" y="164" width="214" height="46" rx="5"/><text class="tx" x="121" y="184" text-anchor="middle">detector: ráfagas con puntaje ≥</text><text class="tx" x="121" y="198" text-anchor="middle">70</text><polygon class="nd dec" points="14,262 30,244 212,244 228,262 212,281 30,281"/><text class="tx" x="121" y="266" text-anchor="middle">¿Hay ráfagas?</text><rect class="nd alt" x="284" y="315" width="214" height="36" rx="18"/><text class="tx" x="391" y="337" text-anchor="middle">Aviso: no se detectaron</text><rect class="nd pas" x="14" y="385" width="214" height="46" rx="5"/><text class="tx" x="121" y="404" text-anchor="middle">Desfase = mediana de las 10</text><text class="tx" x="121" y="420" text-anchor="middle">ráfagas más fuertes</text><rect class="nd pas" x="14" y="465" width="214" height="61" rx="5"/><text class="tx" x="121" y="484" text-anchor="middle">Decodificador normal: 18</text><text class="tx" x="121" y="500" text-anchor="middle">preparaciones de toda la</text><text class="tx" x="121" y="514" text-anchor="middle">grabación</text><rect class="nd pas" x="14" y="560" width="214" height="61" rx="5"/><text class="tx" x="121" y="580" text-anchor="middle">Demodulador coherente: ráfaga</text><text class="tx" x="121" y="594" text-anchor="middle">por ráfaga, la más fuerte</text><text class="tx" x="121" y="610" text-anchor="middle">primero</text><rect class="nd pas" x="14" y="655" width="214" height="46" rx="5"/><text class="tx" x="121" y="674" text-anchor="middle">Unir tramas iguales cercanas</text><text class="tx" x="121" y="690" text-anchor="middle">(menos de 1,2 s)</text><rect class="nd pas" x="14" y="735" width="214" height="46" rx="5"/><text class="tx" x="121" y="754" text-anchor="middle">Marcar como débiles las de</text><text class="tx" x="121" y="770" text-anchor="middle">pocas coincidencias</text><rect class="nd pas" x="14" y="815" width="214" height="46" rx="5"/><text class="tx" x="121" y="834" text-anchor="middle">Comparar bloques GPS con la</text><text class="tx" x="121" y="850" text-anchor="middle">órbita</text><rect class="nd fin" x="14" y="895" width="214" height="36" rx="18"/><text class="tx" x="121" y="917" text-anchor="middle">CSV, KISS y bloque «tmicrosat»</text><text class="et" x="233" y="256" text-anchor="start">no</text><text class="et" x="127" y="295" text-anchor="start">sí</text></svg></div><figcaption>tmicrosat.analizar</figcaption></figure>
+<p>El detector es como el de KOSTKA, con un filtro más ancho y búsqueda de desfase de hasta ±4500 Hz. Se eligen como máximo 60 ráfagas en T.MicroSat-1 y 100 en T.MicroSat-2, siempre separadas más de 0,3 s, con puntaje mínimo de 70.</p>
+<p><strong>18 preparaciones del nivel normal:</strong> 2 señales (original y limpia) × 3 desfases (medido, +120 y −130 Hz) × 3 filtros (ninguno, 6 kHz y 7,5 kHz). Cada una pasa por las 120 variantes por bloque del decodificador. Solo se conservan las tramas que empiezan por la cabecera esperada.</p>
+<blockquote>
+<p><strong>Supuesto sobre el IQ:</strong> este módulo <strong>da por hecho que el IQ viene con el Doppler ya corregido</strong>. No consulta ese dato del <code>pass.json</code> (la lectura débil de KOSTKA sí lo hace). Con un IQ sin corregir, la señal «limpia» quedaría mal preparada; la original se sigue probando, pero ese caso no se ha ensayado.</p>
+</blockquote>
+<h2 id="demodulador-coherente">Demodulador coherente</h2>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 629 962" width="629" role="img" aria-label="Una ráfaga en el nivel coherente" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="238,60 238,94"/><polyline class="ar" marker-end="url(#fl)" points="238,140 238,174"/><polyline class="ar" marker-end="url(#fl)" points="345,192 508,192 508,245"/><polyline class="ar" marker-end="url(#fl)" points="238,211 238,315"/><polyline class="ar" marker-end="url(#fl)" points="238,376 238,410"/><polyline class="ar" marker-end="url(#fl)" points="238,471 238,505"/><polyline class="ar" marker-end="url(#fl)" points="238,551 238,585"/><polyline class="ar" marker-end="url(#fl)" points="238,631 238,665"/><polyline class="ar" marker-end="url(#fl)" points="345,684 508,684 508,736"/><polyline class="ar" marker-end="url(#fl)" points="238,702 238,816"/><polyline class="ar" marker-end="url(#fl)" points="508,782 508,842 345,842"/><polyline class="ar" marker-end="url(#fl)" points="131,842 109,842 109,346 131,346"/><polyline class="ar" marker-end="url(#fl)" points="238,868 238,902"/><polygon class="nd dat" points="145,14 345,14 331,60 131,60"/><text class="tx" x="238" y="34" text-anchor="middle">Trozo de señal alrededor de la</text><text class="tx" x="238" y="48" text-anchor="middle">ráfaga</text><rect class="nd pas" x="131" y="94" width="214" height="46" rx="5"/><text class="tx" x="238" y="114" text-anchor="middle">Buscar la cabecera en la señal</text><text class="tx" x="238" y="128" text-anchor="middle">limpia</text><polygon class="nd dec" points="131,192 147,174 329,174 345,192 329,211 147,211"/><text class="tx" x="238" y="196" text-anchor="middle">¿Puntaje ≥ 35?</text><rect class="nd alt" x="401" y="245" width="214" height="36" rx="18"/><text class="tx" x="508" y="267" text-anchor="middle">Se pasa a otra ráfaga</text><rect class="nd pas" x="131" y="315" width="214" height="61" rx="5"/><text class="tx" x="238" y="334" text-anchor="middle">Elegir señal: limpia, original</text><text class="tx" x="238" y="350" text-anchor="middle">y sus versiones filtradas a 6</text><text class="tx" x="238" y="364" text-anchor="middle">kHz</text><rect class="nd pas" x="131" y="410" width="214" height="61" rx="5"/><text class="tx" x="238" y="430" text-anchor="middle">Probar 5 fases × 3 ajustes de</text><text class="tx" x="238" y="444" text-anchor="middle">frecuencia × 4 ganancias de</text><text class="tx" x="238" y="460" text-anchor="middle">lazo</text><rect class="nd pas" x="131" y="505" width="214" height="46" rx="5"/><text class="tx" x="238" y="524" text-anchor="middle">_demodular: lazo de fase guiado</text><text class="tx" x="238" y="540" text-anchor="middle">por las decisiones</text><rect class="nd pas" x="131" y="585" width="214" height="46" rx="5"/><text class="tx" x="238" y="604" text-anchor="middle">_a_trama: descrambler, NRZI,</text><text class="tx" x="238" y="620" text-anchor="middle">quitar relleno hasta la bandera</text><polygon class="nd dec" points="131,684 147,665 329,665 345,684 329,702 147,702"/><text class="tx" x="238" y="688" text-anchor="middle">¿CRC correcto?</text><rect class="nd pas" x="401" y="736" width="214" height="46" rx="5"/><text class="tx" x="508" y="756" text-anchor="middle">Contar una coincidencia para</text><text class="tx" x="508" y="770" text-anchor="middle">esa trama</text><polygon class="nd dec" points="131,842 147,816 329,816 345,842 329,868 147,868"/><text class="tx" x="238" y="838" text-anchor="middle">Tras cada señal, ¿alguna</text><text class="tx" x="238" y="854" text-anchor="middle">trama tiene 8 o más?</text><rect class="nd fin" x="131" y="902" width="214" height="46" rx="23"/><text class="tx" x="238" y="922" text-anchor="middle">Tramas de la ráfaga y sus</text><text class="tx" x="238" y="936" text-anchor="middle">coincidencias</text><text class="et" x="350" y="186" text-anchor="start">no</text><text class="et" x="244" y="225" text-anchor="start">sí</text><text class="et" x="350" y="678" text-anchor="start">sí</text><text class="et" x="244" y="716" text-anchor="start">no</text><text class="et" x="127" y="836" text-anchor="end">no, siguiente señal</text><text class="et" x="244" y="882" text-anchor="start">sí</text></svg></div><figcaption>Una ráfaga en el nivel coherente</figcaption></figure>
+<p>Son 4 × 5 × 3 × 4 = <strong>240 intentos</strong> por ráfaga como máximo. Cuando tres ráfagas con tramas coinciden en la <strong>polaridad</strong>, se fija esa polaridad para las restantes, porque no cambia dentro de una grabación.</p>
+<h2 id="cautela-con-el-crc">Cautela con el CRC</h2>
+<p>Un CRC de 16 bits puede acertar por azar, y se prueban muchas variantes. La app usa tres barreras:</p>
+<ol>
+<li>La trama debe cerrar con bandera y tener un número entero de bytes.</li>
+<li>El nivel normal exige la cabecera exacta; el coherente la usa para sincronizar.</li>
+<li>Una trama obtenida <strong>solo</strong> por el nivel coherente y en <strong>menos de 5</strong> variantes se marca <code>debil</code>.</li>
+</ol>
+<p>Como la cabecera la aporta el programa en el nivel coherente, ver <code>TRON n → TRONGS</code> en esas tramas <strong>no es evidencia</strong>: la evidencia es que el CRC de la trama completa cuadre con el resto de los bits.</p>
+<h2 id="bloques-gps">Bloques GPS</h2>
+<p><code>_registros</code> une los fragmentos numerados de las balizas. Cuando aparece un bloque <code>#BESTXYZA</code> completo, <code>gps</code> lee la semana y los segundos GPS, la posición y la velocidad. Convierte la hora GPS a UTC restando 18 s y compara con la posición calculada con el TLE.</p>
+<table>
+<thead>
+<tr>
+<th>Se guarda</th>
+<th>No se guarda en el resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hora del bloque, diferencia en km y rapidez</td>
+<td>La posición</td>
+</tr>
+</tbody>
+</table>
+<p>Si la diferencia es de <strong>50 km o más</strong>, el bloque se descarta sin mostrarlo. Con un TLE muy antiguo, el GPS puede simplemente no aparecer. La <a href="05_entrada_hora_orbita.html">elección del TLE</a> reduce ese riesgo. La interpretación de los campos es propia de la app; no la ha confirmado el operador.</p>
+<blockquote>
+<p>Los archivos CSV y KISS contienen <strong>los bytes completos</strong> de las tramas, incluido el GPS del satélite en el momento de la recepción. Compártelos solo con el operador. El CSV incluye además tu hora local.</p>
+</blockquote>
+<h2 id="tmicrosat-2-v74">T.MicroSat-2 (v7.4)</h2>
+<table>
+<thead>
+<tr>
+<th>Qué cambia</th>
+<th>T.MicroSat-1</th>
+<th>T.MicroSat-2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NORAD reconocidos</td>
+<td>66766 y 98515</td>
+<td>68433</td>
+</tr>
+<tr>
+<td>Cabecera</td>
+<td><code>TRON 1 → TRONGS</code></td>
+<td><code>TRON 2 → TRONGS</code></td>
+</tr>
+<tr>
+<td>Ráfagas candidatas como máximo</td>
+<td>60</td>
+<td>100: manda trenes largos de paquetes</td>
+</tr>
+<tr>
+<td>Melodías</td>
+<td>No se buscan</td>
+<td>Se buscan en el audio demodulado del IQ</td>
+</tr>
+<tr>
+<td>Archivos</td>
+<td><code>TMicroSat1_tramas</code></td>
+<td><code>TMicroSat2_tramas</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>tmicrosat.modelo</code> decide cuál es por NORAD o por nombre. Otros nombres parecidos con otro número no se reconocen.</p>
+<p><strong>Melodía desde el IQ:</strong> el audio FM que graba el SDR puede quedar descentrado respecto al satélite. <code>audio_del_iq</code> centra el IQ en el desfase medido con las ráfagas (si no hubo, el que anota el <code>pass.json</code>, y si tampoco, cero), filtra ±3,6 kHz, demodula la FM atenuando los instantes casi sin señal y filtra a 1400 Hz. <strong>No sintetiza notas.</strong> Luego se aplica <a href="08_melodias_fm_digital.html"><code>detectar_iq</code></a>.</p>
+<h2 id="optisat-v75">OptiSat (v7.5)</h2>
+<p>OptiSat usa un módulo propio, <code>optisat.py</code>, que reutiliza el demodulador coherente. Necesita el IQ de 48 kS/s.</p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NORAD reconocido</td>
+<td>68418 (o el nombre)</td>
+</tr>
+<tr>
+<td>Modulación</td>
+<td>GMSK 4800 baudios, G3RUH, AX.25</td>
+</tr>
+<tr>
+<td>Cabecera</td>
+<td><code>ABCDEF → ESGS01</code></td>
+</tr>
+<tr>
+<td>Frecuencia</td>
+<td>400,356 MHz según SatNOGS DB</td>
+</tr>
+<tr>
+<td>Archivos</td>
+<td><code>OptiSat_tramas.csv</code> y <code>.kss</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cómo funciona</strong></p>
+<ol>
+<li>Mueve el IQ desde la frecuencia que sintonizó el grabador (<code>receiver.nominal_hz</code>) hasta la de SatNOGS.</li>
+<li>Reduce las muestras a la mitad. Así, 4800 baudios se tratan como 9600 y sirven los mismos algoritmos.</li>
+<li>Busca hasta 45 ráfagas y, en cada una, la cabecera. Solo sigue con las que llegan a 45 puntos.</li>
+<li>Prueba tres formas de pulso (BT 0,3, 0,5 y 1,0), seis filtros y 13 fases de reloj. Elige las 14 combinaciones que dejan la señal más limpia y demodula con varios ajustes.</li>
+<li>Acepta una trama <strong>solo</strong> si pasa el CRC <strong>y</strong> trae los bytes <code>11 01 33</code> en las posiciones 17 a 19. No corrige bits.</li>
+</ol>
+<p>La doble condición existe porque se prueban muchas variantes y un CRC de 16 bits puede acertar por azar.</p>
+<blockquote>
+<p>La cabecera se aprendió de <strong>una sola grabación</strong>, votando bit a bit entre ráfagas. <code>ABCDEF</code> parece un indicativo genérico: el satélite se atribuye por frecuencia y Doppler, y el operador no lo ha confirmado. No se conoce el significado de los datos. Comparte los CSV y KISS solo con el operador: llevan además tu hora local.</p>
+</blockquote>
+<p><strong>Telemetría de OptiSat (v7.6, <code>optisat_tm.py</code>).</strong> Dentro de cada trama AX.25 la app separa la estructura, sin dar significado físico:</p>
+<ol>
+<li>La información empieza por <code>contador · 11 01 33 · contador2 · 05 01</code>. Los dos contadores suben de 1 en 1 entre tramas. <strong>No son tensión ni corriente.</strong> El decodificador de la comunidad (el de OptiSat en SatNOGS, publicado por un aficionado) los lee como «voltaje de batería» y «corriente», y su rango de 4,35 a 4,60 V es solo un contador de 8 bits (0x1100 a 0x11FF).</li>
+<li>Después viene una secuencia de registros <code>id · 00 · marca · largo</code> más sus datos. Un registro largo se reparte entre tramas, y cada trama repite el encabezado con lo que <strong>resta</strong> del registro. Al juntar los trozos el total coincide exacto con el largo declarado; eso comprueba la estructura.</li>
+<li>En el pase del 1-12-2026: 28 tramas en 2 ráfagas, 33 registros (28 completos) de 20 tipos (<code>0x01</code>, <code>0x06</code> … <code>0x64</code>). Faltaron 6 tramas (contador salteado), y con ellas trozos de registros.</li>
+<li>Se guarda <code>OptiSat_registros.csv</code> (UTC, id, tamaño, ¿completo?, hex) y se muestra una tabla en la pantalla.</li>
+</ol>
+<p><strong>Lo que no se sabe:</strong> qué significa cada registro. No hay documento público; el operador debe dar las definiciones (la comunidad cree que el transceptor es de EnduroSat, sin confirmar). Hay registros con números de 32 bits y otros con aspecto de números de 64 bits, y algunos valores cambian entre las dos ráfagas, pero la app no los interpreta. Los CSV son privados.</p>
+<p><strong>Melodía de OptiSat (v7.6).</strong> Con la IQ, la app demodula FM centrada en el satélite (usa el desfase hallado al leer las tramas) y busca la melodía como en T.MicroSat-2. Antes no la buscaba. En el pase del 1-12-2026 salieron 10 notas (Si Do Re Do Si La Sol La Si La, de 53,5 a 61,8 s), que son el comienzo de «Oda a la alegría» en sol mayor con las notas repetidas unidas en una sola más larga. Sobre 12 grabaciones IQ de otros pases y satélites no salió ninguna melodía. Sobre la de SO-127 (FSK de 800 baudios) el detector sí forma grupos falsos de 4 a 7 notas; por eso la app no lo ejecuta con ese satélite.</p>
+<p><strong>Aviso de paquetes sin CRC (v7.5).</strong> OptiSat y T.MicroSat cuentan en cuántas ráfagas reconocieron la cabecera. Si no sale ninguna trama, el resultado avisa de que los paquetes llegaron con errores y de que conviene conservar el IQ.</p>
+<h2 id="resultados-de-prueba">Resultados de prueba</h2>
+<p><strong>Comprobado</strong> con una grabación real: 27 tramas (9 por el nivel normal y 18 solo por el coherente) tanto en la prueba directa como desde los ZIP. Frente a 28 tramas de referencia obtenidas antes a mano, falta una débil y no hay ninguna nueva. El control invertido en el tiempo revisó 55 ráfagas y dio 0 tramas. Tarda del orden de 20 a 30 minutos en el equipo de prueba. Es una sola grabación.</p>
+<p><strong>T.MicroSat-2 (v7.4), comprobado</strong> con una grabación real, de punta a punta con <code>analyze.analizar</code>: 26 tramas (10 por el nivel normal y 16 solo por el coherente) y una melodía de 6 notas recuperada del IQ. gr_satellites, un programa independiente, sacó por su cuenta 3 de esas tramas, idénticas. Con las 48 ráfagas más fuertes de la grabación invertida en el tiempo no salió ninguna trama. El bloque GPS difiere menos de 1 km de la órbita. Es una sola grabación y no se leyeron todas las ráfagas detectadas.</p>
+<p><strong>OptiSat (v7.5), comprobado</strong> con una grabación real, de punta a punta con <code>analyze.analizar</code>: 1 trama de 79 bytes, igual byte por byte a la obtenida fuera de la app, y cabecera reconocida en 37 de 45 ráfagas. La misma función sobre la grabación de otro satélite dio 0 cabeceras y 0 tramas.</p><div class="pie"><a href="11_ao73.html">← AO-73 / FUNcube-1</a><a href="13_informe_correo_contactos.html">Informe, correo y contactos →</a></div></main><script src="indice.js"></script></body></html>

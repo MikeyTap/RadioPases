@@ -1,0 +1,155 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cómo ampliar la app y glosario · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html" class=act>Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Calidad -->
+<h1 id="como-ampliar-la-app-y-glosario">Cómo ampliar la app y glosario</h1>
+<h2 id="anadir-un-decodificador-para-otro-satelite">Añadir un decodificador para otro satélite</h2>
+<p>Los decodificadores de AO-73 y T.MicroSat-1 son el modelo a seguir.</p>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 242 759" width="242" role="img" aria-label="Pasos para integrar un decodificador" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,60 121,94"/><polyline class="ar" marker-end="url(#fl)" points="121,140 121,174"/><polyline class="ar" marker-end="url(#fl)" points="121,235 121,269"/><polyline class="ar" marker-end="url(#fl)" points="121,315 121,349"/><polyline class="ar" marker-end="url(#fl)" points="121,410 121,444"/><polyline class="ar" marker-end="url(#fl)" points="121,505 121,539"/><polyline class="ar" marker-end="url(#fl)" points="121,585 121,619"/><polyline class="ar" marker-end="url(#fl)" points="121,665 121,699"/><rect class="nd pas" x="14" y="14" width="214" height="46" rx="5"/><text class="tx" x="121" y="34" text-anchor="middle">1. Crear</text><text class="tx" x="121" y="48" text-anchor="middle">radiopases/misatelite.py</text><rect class="nd pas" x="14" y="94" width="214" height="46" rx="5"/><text class="tx" x="121" y="114" text-anchor="middle">2. Reconocer el satélite por</text><text class="tx" x="121" y="128" text-anchor="middle">NORAD y nombre</text><rect class="nd pas" x="14" y="174" width="214" height="61" rx="5"/><text class="tx" x="121" y="194" text-anchor="middle">3. analizar(): recibe IQ, hora,</text><text class="tx" x="121" y="208" text-anchor="middle">TLE y carpeta; devuelve un</text><text class="tx" x="121" y="224" text-anchor="middle">diccionario</text><rect class="nd pas" x="14" y="269" width="214" height="46" rx="5"/><text class="tx" x="121" y="288" text-anchor="middle">4. Llamarlo en analyze.analizar</text><text class="tx" x="121" y="304" text-anchor="middle">y definir su veredicto</text><rect class="nd pas" x="14" y="349" width="214" height="61" rx="5"/><text class="tx" x="121" y="368" text-anchor="middle">5. Añadir su bloque en</text><text class="tx" x="121" y="384" text-anchor="middle">informe.hallazgos, con el</text><text class="tx" x="121" y="398" text-anchor="middle">indicador de verificado</text><rect class="nd pas" x="14" y="444" width="214" height="61" rx="5"/><text class="tx" x="121" y="464" text-anchor="middle">6. Añadir su panel en</text><text class="tx" x="121" y="478" text-anchor="middle">web/app.js, escapando los</text><text class="tx" x="121" y="494" text-anchor="middle">textos</text><rect class="nd pas" x="14" y="539" width="214" height="46" rx="5"/><text class="tx" x="121" y="558" text-anchor="middle">7. Adjuntos en correo y, si lo</text><text class="tx" x="121" y="574" text-anchor="middle">hay, contacto en contactos</text><rect class="nd pas" x="14" y="619" width="214" height="46" rx="5"/><text class="tx" x="121" y="638" text-anchor="middle">8. Probar con grabación real y</text><text class="tx" x="121" y="654" text-anchor="middle">con controles de ruido</text><rect class="nd pas" x="14" y="699" width="214" height="46" rx="5"/><text class="tx" x="121" y="718" text-anchor="middle">9. Actualizar el wiki y</text><text class="tx" x="121" y="734" text-anchor="middle">verificarlo</text></svg></div><figcaption>Pasos para integrar un decodificador</figcaption></figure>
+<p>El diccionario que devuelve debería incluir al menos <code>n_tramas</code>, <code>avisos</code> y <code>archivos</code> (rutas completas; <code>analyze</code> las convierte en relativas a <code>datos/</code>).</p>
+<p>Reglas que conviene mantener:</p>
+<ol>
+<li><strong>No presentar como verificado</strong> algo que no lo esté. Si el programa aporta parte de los bytes o calcula el CRC, dilo.</li>
+<li><strong>Probar con controles</strong>: ruido, o la grabación invertida en el tiempo.</li>
+<li><strong>Tratar como no confiable</strong> todo lo que venga de archivos o de internet.</li>
+<li><strong>Privacidad</strong>: usar <code>config.grid_publico</code> en lo que salga hacia fuera y no incluir elevación ni distancia sin permiso.</li>
+</ol>
+<h2 id="regenerar-este-wiki">Regenerar este wiki</h2>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Dónde se edita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Texto de las páginas</td>
+<td><code>wiki/fuente/*.md</code></td>
+</tr>
+<tr>
+<td>Descripciones de funciones</td>
+<td><code>wiki/herramientas/descripciones.py</code></td>
+</tr>
+<tr>
+<td>Diagramas</td>
+<td>Bloques <code>flujo</code>, <code>secuencia</code> y <code>campos</code> dentro de las páginas</td>
+</tr>
+<tr>
+<td>Aspecto</td>
+<td><code>generar_wiki.py</code> (<code>CSS</code>)</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-powershell">C:\ProgramData\radioconda\python.exe -B wiki\herramientas\generar_wiki.py
+</code></pre>
+<p>Salidas: <code>wiki/html/</code> (para leer en el navegador, sin internet) y <code>wiki/md/</code> (Markdown con diagramas Mermaid). <strong>No edites esas dos carpetas</strong>: se borran al regenerar. Para generar se necesita el paquete de Python <code>markdown</code>.</p>
+<p>El wiki es documentación: la app funciona sin la carpeta <code>wiki/</code>.</p>
+<h2 id="glosario">Glosario</h2>
+<table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AOS / TCA / LOS</td>
+<td>Salida del satélite, punto más cercano o más alto, y puesta</td>
+</tr>
+<tr>
+<td>AX.25</td>
+<td>Protocolo de paquetes de radioaficionado</td>
+</tr>
+<tr>
+<td>Baliza</td>
+<td>Transmisión periódica del satélite</td>
+</tr>
+<tr>
+<td>BPSK</td>
+<td>Modulación que invierte la fase para representar bits</td>
+</tr>
+<tr>
+<td>CRC / FCS</td>
+<td>Código al final de una trama que detecta errores</td>
+</tr>
+<tr>
+<td>CW</td>
+<td>Telegrafía: morse encendiendo y apagando un tono</td>
+</tr>
+<tr>
+<td>dBFS</td>
+<td>Nivel respecto al máximo digital</td>
+</tr>
+<tr>
+<td>Doppler</td>
+<td>Cambio aparente de frecuencia por el movimiento del satélite</td>
+</tr>
+<tr>
+<td>Downlink</td>
+<td>Frecuencia en que transmite el satélite</td>
+</tr>
+<tr>
+<td>FEC</td>
+<td>Corrección de errores con datos redundantes</td>
+</tr>
+<tr>
+<td>FFT</td>
+<td>Cálculo del espectro de una señal</td>
+</tr>
+<tr>
+<td>G3RUH</td>
+<td>Forma de transmitir 9600 baudios con scrambler</td>
+</tr>
+<tr>
+<td>GMSK / GFSK</td>
+<td>Modulaciones de frecuencia suavizadas</td>
+</tr>
+<tr>
+<td>HDLC</td>
+<td>Formato de trama que usa AX.25: banderas y bits de relleno</td>
+</tr>
+<tr>
+<td>IQ / banda base</td>
+<td>Grabación que conserva la señal de radio antes de demodular</td>
+</tr>
+<tr>
+<td>KISS</td>
+<td>Formato de archivo o enlace para tramas de paquetes</td>
+</tr>
+<tr>
+<td>NORAD</td>
+<td>Número de catálogo de un objeto en órbita</td>
+</tr>
+<tr>
+<td>NRZI</td>
+<td>Codificación donde el cambio o no cambio representa el bit</td>
+</tr>
+<tr>
+<td>QSL</td>
+<td>Confirmación de una recepción o contacto</td>
+</tr>
+<tr>
+<td>Reed-Solomon</td>
+<td>Código que corrige errores y rechaza lo que no puede corregir</td>
+</tr>
+<tr>
+<td>SatNOGS</td>
+<td>Base de datos y red abierta de estaciones de satélite</td>
+</tr>
+<tr>
+<td>Scrambler</td>
+<td>Mezcla reversible de bits para equilibrar la señal</td>
+</tr>
+<tr>
+<td>SSTV</td>
+<td>Televisión de barrido lento: imágenes por audio</td>
+</tr>
+<tr>
+<td>TLE</td>
+<td>Dos líneas de texto que describen una órbita</td>
+</tr>
+<tr>
+<td>Viterbi</td>
+<td>Algoritmo que halla la secuencia más probable</td>
+</tr>
+</tbody>
+</table><div class="pie"><a href="20_pruebas_limites.html">← Pruebas, evidencia y límites</a><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer →</a></div></main><script src="indice.js"></script></body></html>

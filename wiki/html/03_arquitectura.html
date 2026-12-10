@@ -1,0 +1,155 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arquitectura · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html" class=act>Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Arquitectura -->
+<h1 id="arquitectura">Arquitectura</h1>
+<h2 id="capas">Capas</h2>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 814 394" width="814" role="img" aria-label="Componentes y dirección de las llamadas" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="423,60 423,94"/><polyline class="ar" marker-end="url(#fl)" points="316,117 153,117 153,174"/><polyline class="ar" marker-end="url(#fl)" points="423,140 423,174"/><polyline class="ar" marker-end="url(#fl)" points="530,117 693,117 693,179"/><polyline class="ar" marker-end="url(#fl)" points="153,220 153,254"/><polyline class="ar" marker-end="url(#fl)" points="46,197 24,197 24,357 316,357"/><polyline class="ar" marker-end="url(#fl)" points="693,215 693,254"/><rect class="nd ini" x="316" y="14" width="214" height="46" rx="23"/><text class="tx" x="423" y="34" text-anchor="middle">Navegador: web/index.html,</text><text class="tx" x="423" y="48" text-anchor="middle">app.js y style.css</text><rect class="nd pas" x="316" y="94" width="214" height="46" rx="5"/><text class="tx" x="423" y="114" text-anchor="middle">server.py: servidor HTTP local</text><text class="tx" x="423" y="128" text-anchor="middle">y trabajos en hilos</text><rect class="nd pas" x="46" y="174" width="214" height="46" rx="5"/><text class="tx" x="153" y="194" text-anchor="middle">analyze.py: orquesta el</text><text class="tx" x="153" y="208" text-anchor="middle">análisis</text><rect class="nd pas" x="316" y="174" width="214" height="46" rx="5"/><text class="tx" x="423" y="194" text-anchor="middle">informe.py, correo.py,</text><text class="tx" x="423" y="208" text-anchor="middle">contactos.py</text><rect class="nd pas" x="586" y="179" width="214" height="36" rx="5"/><text class="tx" x="693" y="201" text-anchor="middle">publish.py y ficha.py</text><rect class="nd pas" x="46" y="254" width="214" height="46" rx="5"/><text class="tx" x="153" y="274" text-anchor="middle">Decodificadores y buscadores de</text><text class="tx" x="153" y="288" text-anchor="middle">señal</text><rect class="nd pas" x="316" y="334" width="214" height="46" rx="5"/><text class="tx" x="423" y="354" text-anchor="middle">sat.py: órbita y datos de</text><text class="tx" x="423" y="368" text-anchor="middle">SatNOGS</text><rect class="nd pas" x="586" y="254" width="214" height="46" rx="5"/><text class="tx" x="693" y="274" text-anchor="middle">config.py, audio.py y</text><text class="tx" x="693" y="288" text-anchor="middle">entrada.py</text><text class="et" x="429" y="74" text-anchor="start">JSON por HTTP</text></svg></div><figcaption>Componentes y dirección de las llamadas</figcaption></figure>
+<p>El diagrama resume las llamadas principales. <code>config</code>, <code>audio</code> y <code>sat</code> también se usan desde otros módulos.</p>
+<h2 id="modulos">Módulos</h2>
+<table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Responsabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server.py</code></td>
+<td>API HTTP con clave de sesión, archivos estáticos, subida de grabaciones, notas y trabajos en segundo plano.</td>
+</tr>
+<tr>
+<td><code>analyze.py</code></td>
+<td>Recorre todas las etapas del análisis y escribe <code>resultado.json</code>, resumen, notas y registro.</td>
+</tr>
+<tr>
+<td><code>config.py</code></td>
+<td>Rutas, perfil de la estación, locator y localización de ffmpeg y gr_satellites.</td>
+</tr>
+<tr>
+<td><code>entrada.py</code></td>
+<td>ZIP de SATCOM Tracker, archivo IQ asociado e inspección al cargar.</td>
+</tr>
+<tr>
+<td><code>audio.py</code></td>
+<td>Lectura con ffmpeg, hora de inicio, <code>pass.json</code>, niveles, filtros.</td>
+</tr>
+<tr>
+<td><code>sat.py</code></td>
+<td>Caché de SatNOGS, TLE, elevación, Doppler, vecinos y próximos pases.</td>
+</tr>
+<tr>
+<td><code>sstv.py</code></td>
+<td>Detección y decodificación de SSTV Robot 36.</td>
+</tr>
+<tr>
+<td><code>cw.py</code> · <code>cwglide.py</code></td>
+<td>Morse de tono fijo y de tono que deriva.</td>
+</tr>
+<tr>
+<td><code>melodia.py</code> · <code>fm_ventanas.py</code></td>
+<td>Melodías de baliza; ventana de sintonía y portadoras FM.</td>
+</tr>
+<tr>
+<td><code>digital.py</code></td>
+<td>Decodificación opcional con gr_satellites y controles de ruido.</td>
+</tr>
+<tr>
+<td><code>kostka.py</code> · <code>kostka_debil.py</code> · <code>kostka_pase.py</code></td>
+<td>CW y AX.25 9600 de KOSTKA, lectura de señal débil y reporte. <code>kostka.py</code> y <code>kostka_debil.py</code> también los reutiliza T.MicroSat.</td>
+</tr>
+<tr>
+<td><code>funcube.py</code></td>
+<td>AO-73 / FUNcube-1.</td>
+</tr>
+<tr>
+<td><code>tmicrosat.py</code></td>
+<td>T.MicroSat-1 y T.MicroSat-2: tramas y audio demodulado del IQ.</td>
+</tr>
+<tr>
+<td><code>informe.py</code> · <code>correo.py</code> · <code>contactos.py</code></td>
+<td>Informe PDF, borrador de correo y directorio de contactos.</td>
+</tr>
+<tr>
+<td><code>publish.py</code> · <code>ficha.py</code></td>
+<td>Paquetes para redes y reportes; imagen informativa del satélite.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="programas-y-bibliotecas-externos">Programas y bibliotecas externos</h2>
+<table>
+<thead>
+<tr>
+<th>Dependencia</th>
+<th>Para qué</th>
+<th>Si falta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>numpy, scipy</td>
+<td>Todo el procesado de señal</td>
+<td>La app no funciona</td>
+</tr>
+<tr>
+<td>ephem</td>
+<td>Órbita, Doppler, eclipse</td>
+<td>La app no funciona</td>
+</tr>
+<tr>
+<td>matplotlib, Pillow</td>
+<td>Figuras, tarjetas, imágenes</td>
+<td>La app no funciona</td>
+</tr>
+<tr>
+<td>ffmpeg / ffprobe</td>
+<td>Leer audio, filtrar, crear MP3 y video</td>
+<td>No se puede analizar</td>
+</tr>
+<tr>
+<td>GNU Radio + gr-satellites</td>
+<td>AO-73 (corrector de errores y telemetría) y decodificación digital</td>
+<td>AO-73 no se decodifica; lo digital se omite</td>
+</tr>
+<tr>
+<td>Microsoft Edge o Chrome</td>
+<td>Convertir el informe HTML en PDF</td>
+<td>Queda el informe en HTML</td>
+</tr>
+</tbody>
+</table>
+<h2 id="acceso-a-la-red">Acceso a la red</h2>
+<p>El procesado es local. La app solo sale a internet en estos casos:</p>
+<table>
+<thead>
+<tr>
+<th>Cuándo</th>
+<th>Destino</th>
+<th>Qué se envía</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Al actualizar datos o si la caché tiene más de 3 días</td>
+<td>API de SatNOGS DB</td>
+<td>Petición de las listas completas</td>
+</tr>
+<tr>
+<td>Al crear la ficha, si no está la foto en caché</td>
+<td>Servidores de imágenes de SatNOGS</td>
+<td>El nombre del archivo de la foto</td>
+</tr>
+<tr>
+<td>Al pulsar «Buscar correos en la web del operador»</td>
+<td>La web del operador que figura en SatNOGS</td>
+<td>Peticiones de páginas, sin datos del usuario</td>
+</tr>
+</tbody>
+</table>
+<h2 id="una-peticion-de-analisis">Una petición de análisis</h2>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 880 504" width="880" role="img" aria-label="Intercambio entre la interfaz y el servidor" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><line class="vida" x1="118" y1="40" x2="118" y2="498"/><rect class="nd ini" x="28" y="8" width="180" height="32" rx="5"/><text class="tx" x="118" y="29" text-anchor="middle">Navegador</text><line class="vida" x1="332" y1="40" x2="332" y2="498"/><rect class="nd ini" x="242" y="8" width="180" height="32" rx="5"/><text class="tx" x="332" y="29" text-anchor="middle">server.py</text><line class="vida" x1="548" y1="40" x2="548" y2="498"/><rect class="nd ini" x="458" y="8" width="180" height="32" rx="5"/><text class="tx" x="548" y="29" text-anchor="middle">Hilo de análisis</text><line class="vida" x1="762" y1="40" x2="762" y2="498"/><rect class="nd ini" x="672" y="8" width="180" height="32" rx="5"/><text class="tx" x="762" y="29" text-anchor="middle">Disco</text><text class="et" x="225" y="56" text-anchor="middle">POST /api/subir (bytes del</text><text class="et" x="225" y="71" text-anchor="middle">archivo)</text><line class="ar" marker-end="url(#fl2)" x1="118" y1="77" x2="332" y2="77"/><text class="et" x="548" y="105" text-anchor="middle">guarda en datos/entrada</text><line class="ar" marker-end="url(#fl2)" x1="332" y1="111" x2="762" y2="111"/><text class="et" x="225" y="139" text-anchor="middle">GET /api/inspeccionar</text><line class="ar" marker-end="url(#fl2)" x1="118" y1="145" x2="332" y2="145"/><text class="et" x="225" y="173" text-anchor="middle">hora, satélite, frecuencia,</text><text class="et" x="225" y="188" text-anchor="middle">si hay IQ</text><line class="ar punteada" marker-end="url(#fl2)" x1="332" y1="194" x2="118" y2="194"/><text class="et" x="225" y="222" text-anchor="middle">POST /api/analizar</text><line class="ar" marker-end="url(#fl2)" x1="118" y1="228" x2="332" y2="228"/><text class="et" x="440" y="256" text-anchor="middle">_trabajo(analyze.analizar)</text><line class="ar" marker-end="url(#fl2)" x1="332" y1="262" x2="548" y2="262"/><text class="et" x="225" y="290" text-anchor="middle">identificador del trabajo</text><line class="ar punteada" marker-end="url(#fl2)" x1="332" y1="296" x2="118" y2="296"/><text class="et" x="225" y="324" text-anchor="middle">GET /api/trabajo/ID cada 0,9</text><text class="et" x="225" y="339" text-anchor="middle">s</text><line class="ar" marker-end="url(#fl2)" x1="118" y1="345" x2="332" y2="345"/><text class="et" x="225" y="373" text-anchor="middle">estado, progreso y registro</text><line class="ar punteada" marker-end="url(#fl2)" x1="332" y1="379" x2="118" y2="379"/><text class="et" x="655" y="407" text-anchor="middle">resultado.json, figuras,</text><text class="et" x="655" y="422" text-anchor="middle">audios</text><line class="ar" marker-end="url(#fl2)" x1="548" y1="428" x2="762" y2="428"/><text class="et" x="225" y="456" text-anchor="middle">estado «listo» y resultado</text><line class="ar punteada" marker-end="url(#fl2)" x1="332" y1="462" x2="118" y2="462"/></svg></div><figcaption>Intercambio entre la interfaz y el servidor</figcaption></figure>
+<h2 id="decisiones-de-diseno-visibles-en-el-codigo">Decisiones de diseño visibles en el código</h2>
+<ul>
+<li><strong>Sin base de datos:</strong> cada captura es una carpeta con su <code>resultado.json</code>.</li>
+<li><strong>Sin framework web:</strong> <code>ThreadingHTTPServer</code> de la biblioteca estándar.</li>
+<li><strong>Cada etapa opcional se protege con <code>try</code>:</strong> si falla CW con deriva, melodías, FM, ficha, KOSTKA o un satélite de datos, el análisis continúa y lo registra. SSTV, CW fijo, decodificación digital y espectrograma no tienen esa protección: un error allí detiene el análisis.</li>
+<li><strong>Honestidad de resultados:</strong> las lecturas sin verificación independiente se rotulan como tentativas.</li>
+</ul><div class="pie"><a href="02_guia_uso.html">← Guía de uso</a><a href="04_flujo_analisis.html">Flujo de análisis →</a></div></main><script src="indice.js"></script></body></html>

@@ -1,0 +1,319 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Melodías, portadoras FM y decodificación digital · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html" class=act>Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Algoritmos -->
+<h1 id="melodias-portadoras-fm-y-decodificacion-digital">Melodías, portadoras FM y decodificación digital</h1>
+<p>En FO-126 y CAS-2T no se buscan melodías: sus balizas son morse y el buscador las tomaba por notas.</p>
+<h2 id="melodias-de-baliza-melodiapy">Melodías de baliza (<code>melodia.py</code>)</h2>
+<p>Algunos satélites transmiten secuencias de notas. El módulo las busca, recorta y limpia sin sintetizar nada.</p>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 512 621" width="512" role="img" aria-label="Detección de melodías" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,50 121,84"/><polyline class="ar" marker-end="url(#fl)" points="121,130 121,164"/><polyline class="ar" marker-end="url(#fl)" points="121,210 121,244"/><polyline class="ar" marker-end="url(#fl)" points="121,290 121,324"/><polyline class="ar" marker-end="url(#fl)" points="228,350 391,350 391,410"/><polyline class="ar" marker-end="url(#fl)" points="121,376 121,561"/><polyline class="ar" marker-end="url(#fl)" points="391,456 391,490"/><polyline class="ar" marker-end="url(#fl)" points="284,508 121,508 121,561"/><polyline class="ar" marker-end="url(#fl)" points="391,527 391,566"/><polygon class="nd dat" points="28,14 228,14 214,50 14,50"/><text class="tx" x="121" y="36" text-anchor="middle">Audio</text><rect class="nd pas" x="14" y="84" width="214" height="46" rx="5"/><text class="tx" x="121" y="104" text-anchor="middle">Por cuadro, el pico más</text><text class="tx" x="121" y="118" text-anchor="middle">destacado entre 280 y 2600 Hz</text><rect class="nd pas" x="14" y="164" width="214" height="46" rx="5"/><text class="tx" x="121" y="184" text-anchor="middle">Nota: pico sostenido de 0,1 a</text><text class="tx" x="121" y="198" text-anchor="middle">2,5 s con la misma altura</text><rect class="nd pas" x="14" y="244" width="214" height="46" rx="5"/><text class="tx" x="121" y="264" text-anchor="middle">Agrupar notas separadas por 2 s</text><text class="tx" x="121" y="278" text-anchor="middle">o menos</text><polygon class="nd dec" points="14,350 30,324 212,324 228,350 212,376 30,376"/><text class="tx" x="121" y="346" text-anchor="middle">¿Algún grupo cumple como</text><text class="tx" x="121" y="362" text-anchor="middle">melodía? (14 dB)</text><rect class="nd pas" x="284" y="410" width="214" height="46" rx="5"/><text class="tx" x="391" y="430" text-anchor="middle">Repetir todo con 10 dB y mínimo</text><text class="tx" x="391" y="444" text-anchor="middle">6 notas</text><polygon class="nd dec" points="284,508 300,490 482,490 498,508 482,527 300,527"/><text class="tx" x="391" y="512" text-anchor="middle">¿Algún grupo cumple?</text><rect class="nd fin" x="14" y="561" width="214" height="46" rx="23"/><text class="tx" x="121" y="580" text-anchor="middle">Melodías con sus notas y la</text><text class="tx" x="121" y="596" text-anchor="middle">sensibilidad usada</text><rect class="nd alt" x="284" y="566" width="214" height="36" rx="18"/><text class="tx" x="391" y="588" text-anchor="middle">Sin melodía</text><text class="et" x="233" y="344" text-anchor="start">no</text><text class="et" x="127" y="390" text-anchor="start">sí</text><text class="et" x="279" y="502" text-anchor="end">sí</text><text class="et" x="397" y="541" text-anchor="start">no</text></svg></div><figcaption>Detección de melodías</figcaption></figure>
+<p>Un grupo cumple cuando tiene al menos 4 notas y 3 alturas distintas, mediana de duración de 0,2 s o más, notas que ocupan al menos la mitad del tiempo y ninguna por encima de 1300 Hz. Si el 75 % o más son graves, los pitidos agudos sueltos se eliminan antes.</p>
+<p><code>_artefacto</code> descarta falsas melodías:</p>
+<table>
+<thead>
+<tr>
+<th>Patrón</th>
+<th>Qué suele ser</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recorre menos de 4,5 semitonos</td>
+<td>Portadora con deriva</td>
+</tr>
+<tr>
+<td>Con 3 cambios de altura o más, casi todos en la misma dirección: la diferencia entre subidas y bajadas es el 80 % o más del total</td>
+<td>Barrido, por ejemplo por corrección Doppler</td>
+</tr>
+<tr>
+<td>Una sola altura en el 60 % o más (con 6 notas o más)</td>
+<td>Portadora que parpadea</td>
+</tr>
+<tr>
+<td>Con 8 notas o más, al menos 5 (y el 15 %) empiezan en la misma fase de un ciclo de 2 s</td>
+<td>Escalones del Doppler por software</td>
+</tr>
+</tbody>
+</table>
+<h3 id="melodia-debil-en-el-audio-demodulado-del-iq-v74">Melodía débil en el audio demodulado del IQ (v7.4)</h3>
+<p>La usa solo <a href="12_tmicrosat1.html">T.MicroSat-2</a>. <code>detectar_iq</code> mira el audio entre 300 y 900 Hz con ventanas de 0,25 s cada 20 ms. La ventana larga gana sensibilidad frente al detector general, que parte en trozos las notas débiles.</p>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Regla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cuadro válido</td>
+<td>El pico es al menos 20 veces la mediana de potencia entre 150 y 1400 Hz</td>
+</tr>
+<tr>
+<td>Nota</td>
+<td>Cuadros seguidos (huecos de hasta 0,07 s) a menos de medio semitono, que duran 0,2 s o más</td>
+</tr>
+<tr>
+<td>Grupo</td>
+<td>Notas separadas 2 s o menos</td>
+</tr>
+<tr>
+<td>Melodía</td>
+<td>Al menos 4 notas y 3 alturas, y que <code>_artefacto</code> no la descarte</td>
+</tr>
+</tbody>
+</table>
+<p>El umbral se fijó con grabaciones sin melodía (otros satélites y frecuencias vacías), donde no forma grupos. Se calibró con <strong>pocas grabaciones y una sola con melodía</strong>: otra señal podría pedir ajustes. Solo lista los tramos que superan el umbral, así que la melodía real puede ser más larga.</p>
+<p>La limpieza (<code>_limpiar</code>) aplica un paso banda ajustado a las notas, estima el ruido de cada instante y atenúa lo que no lo supere con claridad (resta espectral con compuerta suave).</p>
+<h2 id="tu-sintonia-frente-al-doppler-fm_ventanaspy">Tu sintonía frente al Doppler (<code>fm_ventanas.py</code>)</h2>
+<p>Sirve para radios FM que no corrigen el Doppler.</p>
+<ul>
+<li><strong><code>ventana_sintonia</code>:</strong> a partir de la órbita, los tramos de 5 s o más en que el satélite estaba sobre el horizonte y a menos de 5 kHz de tu frecuencia.</li>
+<li><strong><code>episodios</code>:</strong> en FM, el ruido agudo desaparece cuando llega una señal fuerte. Se buscan tramos de 8 s o más en que la potencia de 4 a 8 kHz cae más de 3 dB bajo su mediana. Si hay un tono fijo entre 300 y 1500 Hz, se informa con sus armónicos.</li>
+</ul>
+<blockquote>
+<p>Una portadora detectada es una señal presente en el audio. <strong>No demuestra</strong> que venga del satélite. El método no sirve con audio ya filtrado por debajo de 3 kHz, y en ese caso no informa nada si el nivel de referencia es muy bajo.</p>
+</blockquote>
+<h2 id="rtu-mirea1-geoscan-1-a-6-y-la-trama-geoscan-geoscanpy">RTU MIREA1, Geoscan 1 a 6 y la trama Geoscan (<code>geoscan.py</code>)</h2>
+<p><strong>Desde v8.5</strong> la lista incluye Geoscan 1 a 6 (NORAD 64880, 64890, 64893, 64892, 64891 y 64879). SatNOGS los lista a 9600 baudios GFSK; la descripción de SatNOGS dice «Geoscan framing», y antes ese texto hacía que la app probara AX.25 y nunca la trama Geoscan. Sus perfiles de <code>gr_satellites</code> salen de <code>perfiles.py</code> (la versión instalada, 5.8.0, no los trae) y prueban dos desviaciones, 2400 y 4800 Hz, porque la real no está publicada. Además de los tres filtros de abajo, la app <strong>estima el desfase</strong> que queda en la IQ (como en <a href="#decodificación-desde-la-iq-para-cualquier-satélite-iq_genericopy">la decodificación desde la IQ</a>) y prueba también con él. La baliza de telemetría (<code>geoscan_tm.py</code>: 72 bytes, de ellos 56 de campos según geoscan.ksy de satnogs-decoders) se muestra con sus valores tal como llegan; sin el decodificador público no se inventan escalas.</p>
+<p>RTU MIREA1 (RS51S, NORAD 61785) transmite en 436,200 MHz paquetes GFSK de 9600 baudios con la trama propia de la plataforma Geoscan. La app los busca <strong>sola</strong>, sin marcar ninguna casilla, y además sigue buscando CW, SSTV y melodías.</p>
+<ol>
+<li>Con IQ de 48 kS/s: centra la señal usando <code>receiver.nominal_hz</code> del <code>pass.json</code>. Si la app del SDR ya corrigió el Doppler (<code>doppler_correction</code>), no lo vuelve a corregir; si no lo corrigió, lo calcula con la órbita; si no se sabe, prueba las dos cosas.</li>
+<li>Demodula FM con tres anchos de filtro: 6000, 7500 y 10000 Hz.</li>
+<li>Pasa cada resultado a <code>gr_satellites</code> con el perfil <code>RTU-MIREA1.yml</code>: sincronía de 32 bits, aleatorización PN9 y CRC-16. Solo salen tramas que pasan ese CRC.</li>
+<li>Junta las tramas distintas y guarda CSV y KISS. Las tramas no llevan hora.</li>
+</ol>
+<p>Sin IQ prueba el audio, que solo sirve si es audio FM sin filtrar. No reconstruye imágenes.</p>
+<p><strong>Pruebas (solo señal sintética, ninguna grabación real):</strong> con 6 tramas fabricadas según ese formato, ruido y 900 Hz de error de frecuencia, recuperó 6 con señal clara (Eb/N0 de 18 dB), 6 con desviación de 4800 Hz, 4 a 12 dB y 0 a 10 dB. Solo audio a 18 dB: 5. Con puro ruido: 0 tramas. Esto comprueba la cadena frente al formato que define <code>gr_satellites</code>, no frente al satélite.</p>
+<p><strong>Órbita muy baja.</strong> Si el movimiento medio del TLE llega a 16 vueltas por día, «Próximos pases» avisa de que los horarios pueden fallar y pide actualizar los datos.</p>
+<blockquote>
+<p>Hasta esta versión, en Windows la app buscaba los perfiles de <code>gr_satellites</code> en una carpeta que no existe, así que solo usaba el perfil que ella misma generaba. Ya busca en la carpeta correcta.</p>
+</blockquote>
+<h2 id="luca-1-rs90s-rs95s-umka-1-y-la-trama-usp-usppy">Luča-1 (RS90S), RS95S, UMKA-1 y la trama USP (<code>usp.py</code>)</h2>
+<p><strong>Desde v8.5</strong> también UMKA-1 (RS40S, NORAD 57172, 437,625 MHz; 3 tramas USP en su pase del 5-12-2026) y RS95S (QMR-KWT-2, NORAD 67291, 436,950 MHz). Es la misma plataforma USP; SatNOGS lista casi todo lo reciente a 9600. La lectura de 9600 es la de abajo; si no sale nada, corre además la ruta genérica con el perfil <code>QMR-KWT.yml</code> de <code>gr_satellites</code>, que también cubre 2400. La estructura de telemetría es la general de la plataforma: no se comprobó que encaje con este satélite. Los archivos se llaman <code>RS95S_*</code> en lugar de <code>RS90S_*</code>.</p>
+<p>Luča-1 (RS90S, NORAD 67287) transmite en 437,180 MHz. SatNOGS lista ahí GMSK a 2400 y 9600 baudios con trama USP, y SSTV. La app lee la telemetría <strong>a 9600</strong> sola, sin marcar ninguna casilla, y además sigue buscando SSTV, CW y melodías. <strong>Necesita la IQ de 48 kS/s.</strong> No busca la trama de 2400 baudios.</p>
+<ol>
+<li>Centra la señal. Si el <code>pass.json</code> dice que el SDR no corrigió el Doppler, lo corrige con la órbita; si no lo dice, se queda con la versión en la que las ráfagas puntúan mejor.</li>
+<li>Busca ráfagas: al elevar la señal al cuadrado, una de 9600 baudios deja dos rayas separadas 9600 Hz. Exige las dos, así una portadora sola no cuenta. Revisa las 40 mejores.</li>
+<li>Demodula cada una de forma coherente con 360 combinaciones de filtro, reloj, giro, memoria de fase y signo (el doble si hay dos portadoras posibles).</li>
+<li>El lector USP de <code>gr_satellites</code> hace la sincronía, el Viterbi y el Reed-Solomon. Corre en un proceso aparte (<code>usp_deframe.py</code>).</li>
+<li>Separa la telemetría según <code>sputnixusp.ksy</code>, de satnogs-decoders, y guarda CSV y KISS.</li>
+</ol>
+<p>La telemetría usa la estructura general de la plataforma: no hay un documento propio del satélite. La app muestra los valores tal como llegan y no convierte los que no tienen escala publicada (<code>t1</code> a <code>t4</code>).</p>
+<p><strong>Pruebas:</strong> con la única grabación real disponible, el buscador puso las 10 ráfagas de ese pase en los 10 primeros puestos y se leyeron 5 tramas. Con el Doppler añadido de nuevo a esa IQ (unos ±10 kHz) salieron las mismas 5. Con las grabaciones de otros tres satélites (KOSTKA, que también usa 9600, OptiSat y AO-73) y con ruido puro: 0 tramas. Tarda alrededor de un minuto. <strong>Falta probarlo con un segundo pase real.</strong></p>
+<blockquote>
+<p>El CSV y los datos en hex son privados: compártelos solo con el operador del satélite.</p>
+</blockquote>
+<h2 id="so-127-hades-sa-spinnyone-imagen-telemetria-y-voz-so127py">SO-127 (HADES-SA / SpinnyONE): imagen, telemetría y voz (<code>so127.py</code>)</h2>
+<p>SO-127 (HADES-SA, NORAD 68446, AMSAT-EA) transmite en 436,875 MHz. La app lee desde la IQ el enlace de <strong>FSK a 800 baudios con tonos separados 1600 Hz</strong> (el grave vale 1). <strong>Necesita la IQ de 48 kS/s.</strong> Se reconoce sola, sin marcar nada.</p>
+<ol>
+<li>Recorre la IQ en ventanas de 4,5 s cada 1,5 s y busca la pareja de tonos.</li>
+<li>Demodula de dos formas: comparando la energía de cada tono y de forma coherente (cada tono es una portadora continua, así que se sigue su fase).</li>
+<li>Tras la sincronía <code>BF35</code> vienen un byte de largo y otro de tipo y dirección; según el tipo es imagen, telemetría o voz.</li>
+<li><strong>Imagen (SSDV):</strong> el paquete se acepta <strong>solo si el CRC32 cierra</strong>, tal cual o tras Reed-Solomon (255,223) con borrados en los bytes menos fiables (<code>rs_ccsds.py</code>). Como salen cada 2,71 s, se reintentan todas las posiciones de esa rejilla.</li>
+<li><strong>Telemetría (<code>so127_tm.py</code>):</strong> solo con CRC-16 correcto, sin cambiar bits. Lee estado, energía, temperaturas e historias de 30 muestras.</li>
+<li><strong>Voz (<code>so127_voz.py</code>):</strong> paquetes de 0,4 s en CODEC2 700C, decodificados con <code>c2dec</code>. No traen suma de comprobación y pueden oírse deformados.</li>
+</ol>
+<p>La cuantización de la imagen se supone de calidad máxima: el brillo y el color pueden variar. El formato y las conversiones siguen el decodificador <a href="https://github.com/AMSAT-EA/HADES-SA_SpinnyONE">HADES-SA_SpinnyONE</a> de AMSAT EA (CC BY 4.0) y <a href="https://github.com/N6RFM/HADESx-Decoder">HADESx-Decoder</a> de N6RFM.</p>
+<p><strong>Pruebas:</strong> pase del 6-12-2026: 6 paquetes de imagen (55 de 300 bloques), 3 de telemetría y 22 de voz. Pase del 1-12-2026: 23 de imagen (la versión anterior sacaba 17), 1 de telemetría y 37 de voz. Con la IQ de otro satélite (CAS-2T): nada. Tarda unos 2 minutos.</p>
+<p><strong>Límites:</strong> dos grabaciones; la voz no se puede comprobar; el modo de 200 baudios no está probado; no todos los tipos de telemetría se traducen a campos.</p>
+<p>La publicación de Instagram incluye la telemetría y sus gráficas, declara la imagen como parcial y no muestra elevación, horas, datos en hex ni la voz. El informe y el borrador de correo incluyen los datos para el operador.</p>
+<h2 id="unne-1b-y-hades-l-hadespy">UNNE-1B y HADES-L (<code>hades.py</code>)</h2>
+<p>UNNE-1B (HADES-E2, SO-131, NORAD 101101, 436,888 MHz, Universidad Nebrija y AMSAT EA) y HADES-L (436,665 MHz) son de la misma familia que SO-127: sincronía <code>BF35</code>, scrambler <code>1 + x^12 + x^17</code> y CRC-16/CCITT-FALSE sobre los bytes tal como llegan. <strong>Necesitan la IQ de 48 kS/s.</strong> Se reconocen solos. Reutilizan el demodulador de <code>so127.py</code>, que ahora recibe un <code>Modo</code> por satélite:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>SO-127</th>
+<th>UNNE-1B</th>
+<th>HADES-L</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baudios</td>
+<td>800 (y 200, ver abajo)</td>
+<td><strong>200</strong></td>
+<td>800</td>
+</tr>
+<tr>
+<td>Separación de tonos</td>
+<td>1600 Hz</td>
+<td>unos <strong>1640 Hz</strong></td>
+<td>1600 Hz</td>
+</tr>
+<tr>
+<td>Byte de largo tras la sincronía</td>
+<td>sí</td>
+<td><strong>no</strong> (el largo sale del tipo)</td>
+<td>sí</td>
+</tr>
+<tr>
+<td>Dirección (nibble bajo del byte de tipo)</td>
+<td>3</td>
+<td><strong>0xC</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td>Voz CODEC2</td>
+<td>tipo 11</td>
+<td>tipo 15, con byte de largo <code>0x25</code></td>
+<td>tipo 11</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Los tipos de UNNE-1B son 1 energía, 2 temperaturas, 3 estado, 4 y 5 estadísticas, 6 sensores solares, 8 antena, 9 energía detallada, 10 juego de la Universidad Nebrija, 12 efemérides y 14 series; los largos están en <code>hades.LARGOS_UNNE</code>.</li>
+<li>Sin byte de largo, varios tipos pueden quedar a un bit de error del byte leído: se prueban todos y decide el CRC.</li>
+<li>La ventana de análisis se alarga a 200 baudios (9 s, salto de 3 s) y el umbral de «hay dos tonos» baja a 3,5, porque los paquetes son cortos frente a la ventana. El CRC protege de los falsos positivos.</li>
+<li><strong>Los campos no se interpretan.</strong> Se muestran el tipo, el nombre del tipo y los bytes descifrados, y se guarda un CSV. No se reutilizan las conversiones de SO-127: la tabla de campos de estos satélites es otra y no está incluida. Es lo que dice el aviso de la pantalla.</li>
+<li>La voz no tiene suma de comprobación; sale como en SO-127.</li>
+</ul>
+<p><strong>SO-127 a 200 baudios.</strong> SO-127 alterna 800 y 200 baudios cada 30 días. Si a 800 no sale nada, <code>so127.analizar</code> prueba 200 baudios con separaciones de 1600 y 1125 Hz y muestra solo telemetría con CRC. No se ha visto con señal real de SO-127.</p>
+<p><strong>Pruebas:</strong> señal sintética con las dos familias, 5 de 5 paquetes en cada una. Con la grabación real de UNNE-1B del 8-12-2026 (la app había dado «sin resultados») salieron <strong>2 paquetes con CRC correcto</strong>: un tipo 5 y un tipo 3 separados exactamente 90,00 s, y el reloj de a bordo de ambos difiere en 90 s igual que su hora de llegada. SO-127 con sus dos grabaciones da lo mismo que antes (23/1/37 y 6/3/22). No salió voz en la de UNNE-1B.</p>
+<p>Formato según HADESx-Decoder de N6RFM (MIT) y los documentos de AMSAT EA (CC BY 4.0). Hay una discrepancia que el propio proyecto de referencia anota: el documento de AMSAT EA dice 1125 Hz de separación para UNNE-1B y lo medido son unos 1640 Hz. SatNOGS lista UNNE-1B como BPSK 200; aquí se trata como FSK, que es lo que dicen la universidad y el decodificador de referencia.</p>
+<h2 id="decodificacion-desde-la-iq-para-cualquier-satelite-iq_genericopy">Decodificación desde la IQ para cualquier satélite (<code>iq_generico.py</code>)</h2>
+<p><strong>Desde v8.5.</strong> Antes solo había IQ para una lista fija de satélites; para los demás, <code>digital.py</code> trabajaba sobre el <strong>audio</strong> y solo si marcabas la casilla. Ahora, si la grabación trae IQ y hay un perfil de <code>gr_satellites</code> con un transmisor FSK, GFSK, GMSK o AFSK de hasta 9600 baudios, la app lo decodifica <strong>sola</strong>. Los satélites con módulo propio (KOSTKA, AO-73, T.MicroSat, OptiSat, Geoscan, SO-127, UNNE-1B, FO-126, CAS-2T y USP) siguen con el suyo. BPSK no se trata aquí.</p>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 242 554" width="242" role="img" aria-label="Decodificación desde la IQ" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,60 121,94"/><polyline class="ar" marker-end="url(#fl)" points="121,140 121,174"/><polyline class="ar" marker-end="url(#fl)" points="121,220 121,254"/><polyline class="ar" marker-end="url(#fl)" points="121,300 121,334"/><polyline class="ar" marker-end="url(#fl)" points="121,380 121,414"/><polyline class="ar" marker-end="url(#fl)" points="121,460 121,494"/><polygon class="nd dat" points="28,14 228,14 214,60 14,60"/><text class="tx" x="121" y="34" text-anchor="middle">IQ de 48 kS/s, perfil y</text><text class="tx" x="121" y="48" text-anchor="middle">transmisor</text><rect class="nd pas" x="14" y="94" width="214" height="46" rx="5"/><text class="tx" x="121" y="114" text-anchor="middle">Quitar la sintonía y, si no la</text><text class="tx" x="121" y="128" text-anchor="middle">quitó el SDR, el Doppler</text><rect class="nd pas" x="14" y="174" width="214" height="46" rx="5"/><text class="tx" x="121" y="194" text-anchor="middle">Estimar el desfase que queda</text><text class="tx" x="121" y="208" text-anchor="middle">(raya doble al cuadrado)</text><rect class="nd pas" x="14" y="254" width="214" height="46" rx="5"/><text class="tx" x="121" y="274" text-anchor="middle">Demodular en FM sin mover y con</text><text class="tx" x="121" y="288" text-anchor="middle">el desfase, con tres filtros</text><rect class="nd ext" x="14" y="334" width="214" height="46" rx="5"/><rect class="nd2" x="18" y="338" width="206" height="38" rx="3"/><text class="tx" x="121" y="354" text-anchor="middle">gr_satellites comprueba cada</text><text class="tx" x="121" y="368" text-anchor="middle">trama</text><rect class="nd pas" x="14" y="414" width="214" height="46" rx="5"/><text class="tx" x="121" y="434" text-anchor="middle">Repetir con ruido de control</text><text class="tx" x="121" y="448" text-anchor="middle">del mismo espectro</text><rect class="nd fin" x="14" y="494" width="214" height="46" rx="23"/><text class="tx" x="121" y="514" text-anchor="middle">Tramas comprobadas, dudosas y</text><text class="tx" x="121" y="528" text-anchor="middle">controles</text></svg></div><figcaption>Decodificación desde la IQ</figcaption></figure>
+<ol>
+<li><strong>Centrado.</strong> Se resta <code>receiver.nominal_hz</code> (o tu sintonía) y, si el <code>pass.json</code> dice que el SDR no corrigió el Doppler, se calcula con la órbita. Si no lo dice, gana la versión en la que las ráfagas puntúan más.</li>
+<li><strong>Desfase.</strong> Al elevar al cuadrado una señal FSK aparecen dos rayas en <code>2·fc ± 2·desviación</code>; se exigen las dos (media geométrica), así una portadora suelta no cuenta. Es el método de <code>usp.candidatas</code>, para cualquier velocidad. Da un solo valor para todo el pase.</li>
+<li><strong>Demodulación.</strong> FM con tres filtros, a 0,85, 1,05 y 1,4 veces la mitad del ancho ocupado (<code>desviación + baudios/2</code>), tanto sin mover como con el desfase estimado.</li>
+<li><strong>Comprobación.</strong> <code>gr_satellites</code> hace el reloj, la sincronía y el CRC o el Reed-Solomon. Una trama AX.25 sin indicativos legibles se aparta como <strong>dudosa</strong>: el CRC de 16 bits deja pasar de vez en cuando basura del ruido.</li>
+<li><strong>Control de ruido.</strong> Si salió algo, se repite todo con señales de ruido de control (mismo espectro, fase al azar). Solo cuentan en el aviso las tramas que se habrían aceptado. <strong>El veredicto «NOMBRE: TRAMAS CON CRC (n)» solo se da si los controles aceptados son cero.</strong></li>
+</ol>
+<p>El perfil sale de <code>gr_satellites</code> si lo trae; si no, de <code>perfiles.py</code> (los que faltan, ver abajo); si no, el que genera la app desde SatNOGS. Los CSV y el archivo <strong>KISS</strong> (el formato que piden los equipos que reconstruyen una misión) quedan en <code>resultados/IQ</code>.</p>
+<p><strong>Cuánto tarda.</strong> Es la parte más lenta del análisis: en las grabaciones reales de unos 9 minutos tardó entre 1 y 4 minutos más por pase (UO-11 unos 3, Replicator-2 unos 4), porque demodula la IQ varias veces y llama a <code>gr_satellites</code> en cada variante. La pantalla muestra el avance y dice que no cierres la app. Solo corre si hay IQ, perfil con un transmisor que sepa tratar y el satélite no tiene módulo propio.</p>
+<p><strong>Lo medido con señal sintética</strong> (20 tramas por caso, ruido blanco; sirve para comparar métodos, no predice un pase real):</p>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Con desfase +5,2 kHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AX.25 G3RUH 9600, fuerte</td>
+<td>20 de 20</td>
+</tr>
+<tr>
+<td>AX.25 4800, fuerte</td>
+<td>20 de 20</td>
+</tr>
+<tr>
+<td>GEOSCAN 9600, fuerte</td>
+<td>20 de 20</td>
+</tr>
+<tr>
+<td>AX.25 G3RUH 9600, débil (54 dBHz)</td>
+<td>15 de 20</td>
+</tr>
+<tr>
+<td>AFSK 1200 con el perfil que genera la app</td>
+<td>20 de 20</td>
+</tr>
+</tbody>
+</table>
+<p>El centrado decide todo. En las pruebas previas de la propuesta (AX.25 9600 con FM y tres filtros) a 54 dBHz salían 15 tramas centradas y 2 con 5 kHz de desfase, y 0 con 52 dBHz. Sin indicar el desfase, <code>gr_satellites --iq</code> dio 0 de 20 con +5 kHz.</p>
+<p><strong>Con grabaciones reales:</strong> en el pase de LASARsat del 30-11-2026 no salió ninguna trama aceptada, y el ruido de control también produjo AX.25 sin indicativos (por eso esas se apartan). En el de UMKA-1 del 5-12-2026 (RS40S, USP 9600, perfil propio de <code>gr_satellites</code>) salió <strong>1 trama USP de 103 bytes con Reed-Solomon</strong>, de un satélite que la app no leía. Eso llevó a añadir UMKA-1 al lector USP dedicado, que en el mismo pase sacó 3 tramas, una cada 30 s.</p>
+<h3 id="perfiles-que-faltan-perfilespy">Perfiles que faltan (<code>perfiles.py</code>)</h3>
+<p>La versión 5.8.0 de <code>gr_satellites</code> no trae Geoscan 1 a 6, INHA-RoSAT, SPIRONE, CANVAS, FRAMSAT-1, ARICA-2, KOSEN-1 ni NIGHTJAR. RadioPases los escribe en <code>datos/referencias/perfiles</code> (nunca en la carpeta de radioconda) y los usa solo si el instalado no trae uno para ese NORAD. <code>gr_satellites</code> los cargó todos sin error.</p>
+<table>
+<thead>
+<tr>
+<th>Satélites</th>
+<th>Entramado y de dónde sale</th>
+<th>Seguridad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Geoscan 1 a 6</td>
+<td>GEOSCAN, perfiles de gr-satellites; en Geoscan-6, además, la decodificación de un colega (72 bytes, GFSK 9600). La desviación de 2400 Hz es un supuesto: se prueba también 4800</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>INHA-RoSAT, SPIRONE</td>
+<td>AX.25 G3RUH, perfiles de gr-satellites</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>CANVAS</td>
+<td>AX.25 G3RUH, desviación 2900 Hz, decodificación de un colega</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>FRAMSAT-1</td>
+<td>AX.25 G3RUH, descripción en SatNOGS</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>ARICA-2</td>
+<td>GMSK 4800 AX.25; el equipo no dice si usa G3RUH: se prueban las dos</td>
+<td>Media</td>
+</tr>
+<tr>
+<td>KOSEN-1</td>
+<td>GMSK 9600; SatNOGS la lista, aunque casi todo lo recibido es CW</td>
+<td>Media</td>
+</tr>
+<tr>
+<td>NIGHTJAR</td>
+<td>Entramado sin publicar: es exploración</td>
+<td>Baja</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ARICA-2</strong> (NORAD 68796, JS1YSD, 436,830 MHz): su equipo reconstruye una imagen con paquetes de 100 bytes que se piden por número desde tierra, y pide los datos recibidos en <strong>KISS</strong>. La app deja ese archivo (<code>resultados/IQ/*_tramas.kss</code>) y cuenta los paquetes distintos; no reimplementa la reconstrucción (el equipo publica su propio programa) ni supone un formato de identificadores. Para recibir no hay restricción; no se debe transmitir fuera del periodo de la misión.</p>
+<p><strong>Dudas abiertas:</strong> si ARICA-2 usa G3RUH, la desviación real de Geoscan 1 a 6, la señal de NIGHTJAR (SatNOGS dice 4800 y la descripción «9k6») y la melodía de INHA-RoSAT, que consta por un solo reporte y no se escuchó.</p>
+<h2 id="fo-126-origamisat-2-y-su-baliza-cw-origamipy">FO-126 (OrigamiSat-2) y su baliza CW (<code>origami.py</code>)</h2>
+<p>FO-126 (NORAD 68795) envía en 437,505 MHz una baliza morse como portadora que se enciende y se apaga: <strong>en el audio FM no suena</strong>. La app la lee desde la IQ con el Doppler ya corregido.</p>
+<ol>
+<li>Busca líneas estrechas intermitentes a menos de 1,5 kHz del centro y sigue su deriva.</li>
+<li>Lee el morse con 16 ajustes de filtro y umbral y vota palabra por palabra.</li>
+<li>Separa las tramas por los silencios. Cada una es <code>JS1YRU ORIGAMI2</code> más 28 bytes.</li>
+<li>Acepta una trama si trae el encabezado o si la hora que lleva dentro coincide con la de recepción (±120 s).</li>
+</ol>
+<p>El mapa de bytes (batería, temperaturas, giro, hora) <strong>no es el oficial</strong>: se dedujo de un ejemplo decodificado publicado en el foro Libre Space.</p>
+<p><strong>Pruebas:</strong> una grabación con señal dio 5 tramas (4 con hora coincidente) en unos 4 s; con ruido y con otras dos grabaciones, 0.</p>
+<p><strong>Límites:</strong> una sola grabación con señal; la trama no trae suma de comprobación; los bytes dudosos quedan como <code>??</code>; no lee la telemetría AFSK 1200.</p>
+<p><strong>Publicaciones (<code>publicar_origami.py</code>):</strong> el botón del panel crea tres carpetas, cada una con su texto: <code>1_cw</code> (video con el morse), <code>2_telemetria</code> (tarjeta) y <code>3_conjunto</code> (morse y datos en un video). No muestran elevación, horas ni bytes en hex, y avisan que los datos no tienen suma de comprobación. Las capturas analizadas antes de esta función deben volver a analizarse para sincronizar el texto con el sonido.</p>
+<p><strong>Informe y correo:</strong> el informe de recepción incluye las tramas CW (tabla, bytes leídos y fórmulas usadas), marcadas como sin verificar, y el borrador de correo adjunta el CSV. La app no envía nada.</p>
+<h2 id="cas-2t-y-su-baliza-cw-camsatpy">CAS-2T y su baliza CW (<code>camsat.py</code>)</h2>
+<p>CAS-2T (NORAD 41847) envía en 435,710 MHz una baliza morse. La portadora llega desplazada del centro y deriva decenas de hercios, así que el lector CW de audio (filtro fijo) no la sigue; <code>camsat.py</code> la lee desde la IQ.</p>
+<ol>
+<li>Busca la portadora y sigue su deriva con ventanas de 4 segundos.</li>
+<li>Lee con 8 ajustes (suavizado y umbral).</li>
+<li>Solo cuenta las transmisiones donde aparece <code>CAS2T</code> o <code>CAMSAT</code>.</li>
+<li>Sitúa los 13 grupos desde <code>CAS2T FT FT</code> o desde <code>CAMSAT</code>, y se detiene en la primera palabra que no tiene 3 caracteres.</li>
+<li>Cada grupo se decide por voto y se indica cuántas transmisiones lo apoyan. No se completa con una trama esperada.</li>
+</ol>
+<p><strong>Límites:</strong> no trae suma de comprobación y no se encontró el documento de formato de CAS-2T, así que los grupos no se convierten a magnitudes. El número que sale en el resumen y el CSV es una hipótesis (abreviaturas morse habituales). El lector se ajustó y probó con un solo pase; con ruido, frecuencias vecinas y la IQ invertida no identificó nada.</p>
+<p>La publicación de CAS-2T (<code>publicar_camsat.py</code>, botón en el panel de la captura) crea carrusel, video y texto en el orden de abajo. Muestra los 13 grupos tal como llegaron, sin elevación ni horas del pase.</p>
+<h2 id="orden-de-las-publicaciones-de-satelite">Orden de las publicaciones de satélite</h2>
+<p>La publicación de SO-127 (<code>publicar_so127.py</code>) y la conjunta de FO-126 siguen este orden: <strong>presentación del satélite, datos recibidos, tarjeta del satélite y conclusión</strong>. Salen como carrusel, video y texto. La tarjeta pública no lleva elevación, Doppler ni horas del pase (la ficha de la captura sí, así que no debe publicarse). La publicación de SO-127 no incluye la voz CODEC2.</p>
+<h2 id="publicacion-de-los-datos-publicar_datospy">Publicación de los datos (<code>publicar_datos.py</code>)</h2>
+<p>Cuando un pase trae tramas o balizas de datos, la pantalla del resultado ofrece <strong>Generar paquete Instagram de los datos</strong>. Antes, un pase sin SSTV, melodía ni CW no tenía cómo publicarse.</p>
+<ul>
+<li>Crea la tarjeta, el texto y, si las tramas tienen hora, un video en el que suenan hasta 8 ráfagas del audio real.</li>
+<li>No pone la elevación, la distancia, datos en hex, posiciones GPS, mensajes ni indicativos de terceros. De la señal muestra solo trozos de poco más de un segundo.</li>
+<li>Si las lecturas no tienen CRC verificado, la tarjeta y el texto dicen «por confirmar». En KOSTKA solo usa valores marcados como firmes o probables.</li>
+<li>Con AO-73 y Geoscan las tramas no tienen hora: salen la tarjeta y el texto, sin video.</li>
+<li>La app no publica nada: deja los archivos en <code>datos/publicaciones</code>.</li>
+</ul>
+<p>Probado con una grabación de KOSTKA (balizas sin CRC) y una de Luča-1. Los demás tipos de datos no se han probado con una grabación.</p>
+<h2 id="decodificacion-digital-digitalpy">Decodificación digital (<code>digital.py</code>)</h2>
+<p>Solo se ejecuta si marcas la casilla. Usa gr_satellites sobre el <strong>audio</strong> (para la IQ, ver arriba).</p>
+<p><strong>Tres fallos corregidos en v8.5:</strong></p>
+<ol>
+<li>Un transmisor <strong>AFSK</strong> se escribía con <code>modulation: FSK</code> y nunca decodificaba (0 de 20 en la prueba). Ahora el perfil generado lleva <code>modulation: AFSK</code>, <code>af_carrier: 1700</code> y <code>deviation: -500</code> (20 de 20). Afecta a FO-126, LO-74, KOSEN-1 cuando transmiten AFSK, y al APRS de la ISS.</li>
+<li>Los satélites Geoscan recibían un perfil AX.25 porque su descripción en SatNOGS dice AX.25. Ahora «Geoscan» elige el entramado <code>GEOSCAN</code> (con <code>frame size: 74</code>).</li>
+<li>Se descartaban tramas legítimas por el indicativo: la regla pedía 3 a 6 mayúsculas, y <code>JS1YSD&gt;CQ</code> (2 caracteres) o <code>ABCDXO&gt;RoSat1</code> (minúsculas) no pasaban. Ahora son 2 a 6 letras o cifras. El control de ruido sigue, porque el filtro es algo más permisivo.</li>
+</ol>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 242 559" width="242" role="img" aria-label="Decodificación digital con controles de ruido" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,50 121,84"/><polyline class="ar" marker-end="url(#fl)" points="121,130 121,164"/><polyline class="ar" marker-end="url(#fl)" points="121,210 121,244"/><polyline class="ar" marker-end="url(#fl)" points="121,305 121,339"/><polyline class="ar" marker-end="url(#fl)" points="121,385 121,419"/><polyline class="ar" marker-end="url(#fl)" points="121,465 121,499"/><polygon class="nd dat" points="28,14 228,14 214,50 14,50"/><text class="tx" x="121" y="36" text-anchor="middle">Audio y transmisores de SatNOGS</text><rect class="nd pas" x="14" y="84" width="214" height="46" rx="5"/><text class="tx" x="121" y="104" text-anchor="middle">Perfiles de gr-satellites con</text><text class="tx" x="121" y="118" text-anchor="middle">ese NORAD, más uno generado</text><rect class="nd ext" x="14" y="164" width="214" height="46" rx="5"/><rect class="nd2" x="18" y="168" width="206" height="38" rx="3"/><text class="tx" x="121" y="184" text-anchor="middle">Ejecutar gr_satellites con cada</text><text class="tx" x="121" y="198" text-anchor="middle">perfil</text><rect class="nd pas" x="14" y="244" width="214" height="61" rx="5"/><text class="tx" x="121" y="264" text-anchor="middle">Crear 2 audios de control:</text><text class="tx" x="121" y="278" text-anchor="middle">mismo espectro, fases</text><text class="tx" x="121" y="294" text-anchor="middle">aleatorias</text><rect class="nd ext" x="14" y="339" width="214" height="46" rx="5"/><rect class="nd2" x="18" y="343" width="206" height="38" rx="3"/><text class="tx" x="121" y="358" text-anchor="middle">Ejecutar el mismo perfil sobre</text><text class="tx" x="121" y="374" text-anchor="middle">los controles</text><rect class="nd pas" x="14" y="419" width="214" height="46" rx="5"/><text class="tx" x="121" y="438" text-anchor="middle">«Fuerte» = trama USP, o AX.25</text><text class="tx" x="121" y="454" text-anchor="middle">con indicativos legibles</text><rect class="nd fin" x="14" y="499" width="214" height="46" rx="23"/><text class="tx" x="121" y="518" text-anchor="middle">Tramas, tramas fuertes y conteo</text><text class="tx" x="121" y="534" text-anchor="middle">de cada control</text></svg></div><figcaption>Decodificación digital con controles de ruido</figcaption></figure>
+<p>El perfil generado incluye transmisores FSK, GMSK, MSK o AFSK de hasta 9600 baudios a menos de 200 kHz de tu sintonía.</p>
+<p><strong>Cómo interpretar el resultado:</strong> compara el número de tramas con el de los controles. Si el ruido produce una cantidad parecida, no hay evidencia de señal.</p>
+<blockquote>
+<p><strong>Limitaciones comprobadas al leer el código:</strong>
+- La app <strong>no usa los controles automáticamente</strong> para descartar tramas: solo los muestra en el resumen.
+- No revisa el código de salida de gr_satellites, así que un fallo del programa se ve igual que «0 tramas».
+- La interfaz pinta en <strong>verde</strong> el veredicto «POSIBLE TRAMA DIGITAL: revisar», porque su regla busca la palabra <em>TRAMA</em>. Trátalo como no confirmado.</p>
+</blockquote><div class="pie"><a href="07_cw.html">← CW (morse)</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600 →</a></div></main><script src="indice.js"></script></body></html>

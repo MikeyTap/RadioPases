@@ -1,0 +1,220 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Colibrí 5: Yagi UHF de doble banda · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html" class=act>Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Antenas -->
+<h1 id="colibri-5-yagi-uhf-de-doble-banda">Colibrí 5: Yagi UHF de doble banda</h1>
+<p>Cinco elementos para 400–402 y 435–438 MHz. Diseño simulado en NEC-2. <a href="anexos/pdf/Colibri-5.pdf">PDF para imprimir</a> (Carta horizontal al 100 %).</p>
+<table>
+<thead>
+<tr>
+<th>435–438 MHz</th>
+<th>400–402 MHz</th>
+<th>ROE simulada</th>
+<th>Peso</th>
+<th>Armada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10,7 dBi</td>
+<td>9,4 dBi</td>
+<td>1,3 o menos</td>
+<td>unos 210 g</td>
+<td>58 × 36 cm</td>
+</tr>
+</tbody>
+</table>
+<h2 id="medidas-mm">Medidas (mm)</h2>
+<p>Elementos de aluminio macizo de 4 mm. Las posiciones se miden <strong>siempre desde el extremo trasero</strong> del boom.</p>
+<table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Largo total</th>
+<th>Cada lado</th>
+<th>Posición</th>
+<th>Separación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R (reflector)</td>
+<td>358,0</td>
+<td>179,0</td>
+<td>40</td>
+<td>—</td>
+</tr>
+<tr>
+<td>DE (dipolo)</td>
+<td>345,0</td>
+<td>172,5</td>
+<td>137</td>
+<td>97</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>313,0</td>
+<td>156,5</td>
+<td>191</td>
+<td>54</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>303,5</td>
+<td>151,75</td>
+<td>371</td>
+<td>180</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>302,0</td>
+<td>151,0</td>
+<td>540</td>
+<td>169</td>
+</tr>
+</tbody>
+</table>
+<p>El dipolo lleva un hueco de 10 mm en el centro. Boom de 580 mm, de madera, PVC o fibra: <strong>nunca metálico</strong>. D1 y D2 son las piezas críticas: corta con ±0,5 mm y, si dudas, un poco corto, nunca largo.</p>
+<p><img alt="Plano general" src="anexos/img/Colibri-5_p1.png" /></p>
+<h2 id="si-tu-varilla-es-de-otro-grosor-largo-total-mm">Si tu varilla es de otro grosor (largo total, mm)</h2>
+<table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>3,2 mm</th>
+<th>4,0 mm</th>
+<th>4,76 mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R</td>
+<td>360,5</td>
+<td>358,0</td>
+<td>356,0</td>
+</tr>
+<tr>
+<td>DE</td>
+<td>347,5</td>
+<td>345,0</td>
+<td>343,0</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>315,5</td>
+<td>313,0</td>
+<td>311,0</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>306,0</td>
+<td>303,5</td>
+<td>301,5</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>304,5</td>
+<td>302,0</td>
+<td>300,0</td>
+</tr>
+</tbody>
+</table>
+<p>Las posiciones no cambian. Con varilla de 6 mm resta 5 mm a cada largo.</p>
+<h2 id="materiales">Materiales</h2>
+<table>
+<thead>
+<tr>
+<th>Cantidad</th>
+<th>Material</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 m</td>
+<td>Varilla de aluminio maciza de 4 mm</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Listón de madera seca de 15 × 20 mm, 600 mm</td>
+</tr>
+<tr>
+<td>8</td>
+<td>O-rings de goma de 3,5 mm de diámetro interior</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Caja plástica de unos 45 × 45 × 20 mm</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Bornes de regleta (6–10 mm²)</td>
+</tr>
+<tr>
+<td>1,2 m</td>
+<td>Coaxial de 50 Ω (RG-58 o RG-8X)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Conector SMA hembra para ese coaxial</td>
+</tr>
+<tr>
+<td>2–3</td>
+<td>Ferritas de clip, mezcla 43 o 61</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Mango: listón de 20 × 30 mm o palo de 22 mm, 150 mm</td>
+</tr>
+<tr>
+<td>2 + 2</td>
+<td>Tornillos para madera de 3,5 × 40 y 3 × 12 mm</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Bridas pequeñas</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Silicona o pegamento caliente; barniz opcional</td>
+</tr>
+</tbody>
+</table>
+<p>Herramientas: sierra para metal y lima, taladro con brocas de 2 y 4 mm, calibrador o regla metálica, escuadra, destornillador, cautín y pelacables.</p>
+<h2 id="montaje">Montaje</h2>
+<ol>
+<li>Corta el boom a 580 mm y marca 40, 137, 191, 371 y 540 mm.</li>
+<li>Taladra el costado en 40, 191, 371 y 540 mm, a 5 mm del borde superior. En 137 mm no: ahí va la caja.</li>
+<li>Corta R, D1, D2 y D3 a su medida y dos mitades de 170 mm para el dipolo. Redondea las puntas (sin capuchones).</li>
+<li>Pasa los elementos, céntralos y pon un O-ring a cada lado.</li>
+<li>Arma la caja del dipolo con 10 mm de hueco, conecta vivo y malla y recorta hasta 345,0 mm de punta a punta.</li>
+<li>Pon las ferritas a la salida de la caja y lleva el cable por debajo del boom.</li>
+<li>Atornilla el mango en el punto de equilibrio (unos 245 mm). Sujétalo con el antebrazo alineado con el boom.</li>
+</ol>
+<p><img alt="Detalles de construcción" src="anexos/img/Colibri-5_p3.png" /></p>
+<h2 id="comprobacion-con-nanovna">Comprobación con NanoVNA</h2>
+<p>Calibra en el extremo del coaxial y apunta al cielo, a más de 1 m de paredes y metal.</p>
+<table>
+<thead>
+<tr>
+<th>MHz</th>
+<th>400</th>
+<th>401</th>
+<th>402</th>
+<th>435</th>
+<th>437</th>
+<th>438</th>
+<th>440</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROE simulada</td>
+<td>1,19</td>
+<td>1,15</td>
+<td>1,13</td>
+<td>1,29</td>
+<td>1,02</td>
+<td>1,18</td>
+<td>1,99</td>
+</tr>
+</tbody>
+</table>
+<p>Tu antena debería dar 1,5 o menos entre 400–402 y 435–438 MHz. Si no, casi siempre es D1 o D2 demasiado largo. En 440 MHz es normal que suba.</p>
+<p><img alt="Vista lateral y comprobación" src="anexos/img/Colibri-5_p4.png" /></p><div class="pie"><a href="25_antenas.html">← Antenas</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz) →</a></div></main><script src="indice.js"></script></body></html>

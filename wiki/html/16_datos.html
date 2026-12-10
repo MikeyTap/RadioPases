@@ -1,0 +1,259 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Datos y archivos · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html" class=act>Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Referencia -->
+<h1 id="datos-y-archivos">Datos y archivos</h1>
+<p>Todo se guarda en la carpeta <code>datos/</code>, junto a la aplicación. La variable de entorno <code>RADIOPASES_DATOS</code> permite usar otra, útil para hacer pruebas sin tocar tus capturas. No hay base de datos: son archivos JSON, CSV, imágenes y audios.</p>
+<h2 id="carpeta-datos">Carpeta <code>datos/</code></h2>
+<pre><code>datos/
+├─ perfil.json                  tu estación (nombre, correo, grid…)
+├─ registro_capturas.csv        una fila por captura (separador «;»)
+├─ contactos_guardados.json     correos que guardaste
+├─ entrada/                     archivos subidos y ZIP extraídos
+├─ referencias/satnogs/         satellites.json, transmitters.json, tle.json, imagenes/
+├─ capturas/
+│  └─ AAAA-MM-DD_HHMM_Nombre/   una carpeta por captura
+└─ publicaciones/               paquetes para compartir
+</code></pre>
+<p>El nombre de la carpeta de captura usa la hora <strong>local</strong> de inicio, con precisión de minutos, y el nombre del satélite. <strong>Analizar de nuevo</strong> la misma grabación usa la misma carpeta y reemplaza resultados. Dos grabaciones distintas del mismo satélite que empiecen en el mismo minuto compartirían carpeta.</p>
+<h2 id="carpeta-de-una-captura">Carpeta de una captura</h2>
+<table>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Contenido</th>
+<th>Cuándo existe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>audio/</code></td>
+<td>Copia del audio analizado, y del IQ y <code>pass.json</code> si los hay</td>
+<td>Siempre</td>
+</tr>
+<tr>
+<td><code>resultado.json</code></td>
+<td>Resultado completo del análisis</td>
+<td>Siempre</td>
+</tr>
+<tr>
+<td><code>notas.md</code></td>
+<td>Tus notas (se crea con una plantilla)</td>
+<td>Siempre</td>
+</tr>
+<tr>
+<td><code>notas_historial.md</code></td>
+<td>Versiones anteriores de las notas, con fecha</td>
+<td>Tras cambiar notas que ya tenían texto</td>
+</tr>
+<tr>
+<td><code>resultados/resumen.md</code></td>
+<td>Resumen legible</td>
+<td>Siempre</td>
+</tr>
+<tr>
+<td><code>resultados/espectrograma.png</code></td>
+<td>Cuatro paneles</td>
+<td>Siempre</td>
+</tr>
+<tr>
+<td><code>resultados/mejorado_completo.wav</code></td>
+<td>Audio filtrado de 250 a 4500 Hz y normalizado</td>
+<td>Siempre</td>
+</tr>
+<tr>
+<td><code>resultados/ficha_satelite.png</code></td>
+<td>Ficha</td>
+<td>Si se pudo crear</td>
+</tr>
+<tr>
+<td><code>resultados/sstv/</code> y <code>mejorado_SSTV_N.wav</code></td>
+<td>Imágenes y audio del tramo</td>
+<td>Con SSTV</td>
+</tr>
+<tr>
+<td><code>resultados/CW_limpio.wav</code>, <code>CW_filtrado_amplificado.wav</code></td>
+<td>CW de tono fijo</td>
+<td>Si indicaste el tono</td>
+</tr>
+<tr>
+<td><code>resultados/cw_deriva_N_tono_fijo.wav</code> y <code>.mp3</code></td>
+<td>CW con deriva</td>
+<td>Si se detectó</td>
+</tr>
+<tr>
+<td><code>resultados/melodia_N…</code></td>
+<td>Audios y espectrograma</td>
+<td>Con melodías</td>
+</tr>
+<tr>
+<td><code>resultados/AO73/</code></td>
+<td>CSV, KISS, historia de órbita</td>
+<td>AO-73</td>
+</tr>
+<tr>
+<td><code>resultados/TMicroSat1/</code> o <code>TMicroSat2/</code></td>
+<td>CSV y KISS</td>
+<td>T.MicroSat con tramas</td>
+</tr>
+<tr>
+<td><code>resultados/OptiSat/</code></td>
+<td>CSV y KISS</td>
+<td>OptiSat con tramas</td>
+</tr>
+<tr>
+<td><code>resultados/reporte_KOSTKA/</code></td>
+<td>Borrador, CSV y ZIP</td>
+<td>KOSTKA con algo que reportar</td>
+</tr>
+<tr>
+<td><code>resultados/decodificacion_hexdump.txt</code></td>
+<td>Salida de gr_satellites</td>
+<td>Con la casilla digital</td>
+</tr>
+<tr>
+<td><code>informe/</code></td>
+<td>HTML y PDF</td>
+<td>Al crear informe o correo</td>
+</tr>
+<tr>
+<td><code>correo/</code></td>
+<td><code>borrador.eml</code>, <code>correo.txt</code>, adjuntos</td>
+<td>Al redactar. <strong>Se borra y se vuelve a crear cada vez</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Los archivos de resultados de un análisis anterior que ya no se generen <strong>no se borran</strong> de la carpeta.</p>
+<p>En los CSV, un texto que empiece por <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, tabulador o retorno y <strong>no</strong> sea un número lleva un apóstrofo delante (<code>config.celda_csv</code>), para que una hoja de cálculo no lo ejecute como fórmula. Si procesas esos CSV con un programa, tenlo en cuenta. Los KISS conservan los bytes sin cambios.</p>
+<h2 id="resultadojson"><code>resultado.json</code></h2>
+<table>
+<thead>
+<tr>
+<th>Clave</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Nombre de la carpeta</td>
+</tr>
+<tr>
+<td><code>nombre</code>, <code>norad</code>, <code>freq_mhz</code></td>
+<td>Satélite y sintonía</td>
+</tr>
+<tr>
+<td><code>inicio_utc</code>, <code>inicio_local</code>, <code>fuente_hora</code>, <code>aviso_hora</code></td>
+<td>Hora y de dónde salió</td>
+</tr>
+<tr>
+<td><code>tle</code></td>
+<td>Fuente, época y edad en días (desde v7.1)</td>
+</tr>
+<tr>
+<td><code>niveles</code></td>
+<td>Duración, pico, RMS y muestras recortadas</td>
+</tr>
+<tr>
+<td><code>visible</code>, <code>elev_max</code>, <code>paso</code></td>
+<td>Geometría: sobre el horizonte, elevación máxima, AOS/TCA/LOS</td>
+</tr>
+<tr>
+<td><code>orbita</code></td>
+<td>Tabla cada 30 s: <code>t</code>, <code>elev</code>, <code>az</code>, <code>dist_km</code>, <code>doppler_khz</code>, <code>desfase_khz</code></td>
+</tr>
+<tr>
+<td><code>vecinos</code></td>
+<td>Hasta 6 satélites cercanos en frecuencia</td>
+</tr>
+<tr>
+<td><code>cortes_memoria</code></td>
+<td>Segundos donde el radio calló</td>
+</tr>
+<tr>
+<td><code>transmisores</code></td>
+<td>Lista de SatNOGS</td>
+</tr>
+<tr>
+<td><code>estacion</code></td>
+<td>Indicativo, locator de 4 caracteres, radio, antena, cable, grabador</td>
+</tr>
+<tr>
+<td><code>audio</code></td>
+<td>Ruta relativa a <code>datos/</code></td>
+</tr>
+<tr>
+<td><code>sstv</code>, <code>melodias</code>, <code>cw_deriva</code></td>
+<td>Listas de hallazgos</td>
+</tr>
+<tr>
+<td><code>cw</code></td>
+<td><code>candidatos</code> y <code>analisis</code></td>
+</tr>
+<tr>
+<td><code>digital</code></td>
+<td>Resultado por perfil, con controles</td>
+</tr>
+<tr>
+<td><code>fm</code></td>
+<td><code>ventana_sintonia</code> y <code>episodios</code></td>
+</tr>
+<tr>
+<td><code>kostka</code>, <code>funcube</code>, <code>tmicrosat</code></td>
+<td>Solo para esos satélites</td>
+</tr>
+<tr>
+<td><code>avisos_datos</code></td>
+<td>Avisos de los decodificadores de datos</td>
+</tr>
+<tr>
+<td><code>archivos</code></td>
+<td>Espectrograma, audio mejorado, ficha, CW limpio</td>
+</tr>
+<tr>
+<td><code>veredicto</code></td>
+<td>Frase resumen según <a href="04_flujo_analisis.html">la cadena de reglas</a></td>
+</tr>
+<tr>
+<td><code>resumen_md</code></td>
+<td>Copia del resumen</td>
+</tr>
+</tbody>
+</table>
+<p>Si el <code>pass.json</code> trae datos del receptor, el campo del radio queda como <code>SDR &lt;modelo&gt; (&lt;modo&gt;)</code> en lugar del radio de tu perfil.</p>
+<blockquote>
+<p><code>resultado.json</code> incluye <code>orbita</code>, con tus ángulos de elevación y distancias cada 30 s. <strong>No lo compartas</strong> si te preocupa que se pueda estimar tu ubicación.</p>
+</blockquote>
+<h2 id="perfiljson"><code>perfil.json</code></h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>indicativo</code>, <code>nombre</code>, <code>correo</code>, <code>ciudad</code></td>
+<td>Firma de informes, correos y publicaciones</td>
+</tr>
+<tr>
+<td><code>grid</code>, <code>altitud_m</code></td>
+<td>Cálculos de órbita. Hacia fuera, el grid se recorta a 4 caracteres</td>
+</tr>
+<tr>
+<td><code>utc_offset_h</code></td>
+<td>Conversión entre UTC y hora local</td>
+</tr>
+<tr>
+<td><code>radios</code>, <code>radio_activo</code>, <code>antenas</code>, <code>antena_activa</code></td>
+<td>Equipo en uso</td>
+</tr>
+<tr>
+<td><code>cable_m</code>, <code>preamplificador</code>, <code>grabador</code></td>
+<td>Datos para reportes</td>
+</tr>
+<tr>
+<td><code>favoritos</code></td>
+<td>Satélites para calcular pases</td>
+</tr>
+</tbody>
+</table>
+<p>Si el archivo no existe o está dañado, se usan los valores de ejemplo escritos en <code>config.py</code>, sin avisar. El archivo <code>perfil.json</code> contiene datos personales.</p><div class="pie"><a href="15_servidor_api_web.html">← Servidor, API e interfaz web</a><a href="17_referencia_codigo.html">Referencia del código →</a></div></main><script src="indice.js"></script></body></html>

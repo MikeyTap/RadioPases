@@ -1,0 +1,13 @@
+# Datos personales y grabaciones: nunca se suben
+datos/
+graphify-out/
+__pycache__/
+*.pyc
+*.wav
+*.mp3
+*.mp4
+*.m4a
+*.zip
+*.kss
+*_pass.json
+*_timeline.csv

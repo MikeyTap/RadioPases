@@ -1,0 +1,113 @@
+<!-- grupo: Algoritmos -->
+# SSTV Robot 36
+
+Módulo `sstv.py`. Detecta y decodifica imágenes Robot 36 (las que suele transmitir la ISS) a partir del audio FM.
+
+## Cómo es una línea
+
+La imagen tiene {{c:sstv.LINEAS}} líneas de 150 ms. El brillo va en la frecuencia del audio: 1500 Hz es negro y 2300 Hz es blanco.
+
+```campos Una línea Robot 36 (150 ms)
+Sincronismo | 9 ms | Tono de 1200 Hz que marca el inicio
+Porche | 3 ms | 1500 Hz
+Luminancia Y | 88 ms | Brillo de 320 puntos
+Separador | 4,5 ms | 1500 Hz en líneas pares; 2300 Hz en impares
+Porche 2 | 1,5 ms | 1900 Hz
+Croma | 44 ms | R−Y en líneas pares, B−Y en impares (160 puntos)
+```
+
+## Frecuencia instantánea
+
+1. Filtro paso banda de 1000 a 2600 Hz (Butterworth de orden 6, aplicado en los dos sentidos).
+2. Señal analítica con la transformada de Hilbert.
+3. La frecuencia es la derivada de la fase, `Δfase × 48000 / 2π`.
+4. Se promedia en 24 muestras **ponderando por la potencia**: así los instantes con poca señal pesan menos.
+
+## Detección: «plegar» la señal
+
+El sincronismo se repite cada 150 ms. Se marca dónde la frecuencia baja de 1350 Hz y se superponen todos los periodos de la ventana. Si hay SSTV, las marcas caen siempre en la misma fase y aparece un pico; el ruido se reparte.
+
+```flujo Detección de tramos con SSTV
+a [0,0] dato: Audio a 48 kHz
+b [0,1] paso: Ventanas de 12 s cada 4 s
+c [0,2] paso: Frecuencia instantánea; indicador «menor de 1350 Hz» suavizado 9 ms
+d [0,3] paso: Plegar en 600 celdas con 7 periodos alrededor de 150 ms (±0,45 ms)
+e [0,4] paso: z = (pico − media) / desviación; quedarse con el mejor periodo
+f [0,5] decision: ¿z ≥ 4,2?
+g [1,6] paso: Abrir un tramo o extender el anterior si se tocan
+h [0,7] fin: Lista de tramos (inicio, fin, z máximo)
+a -> b
+b -> c
+c -> d
+d -> e
+e -> f
+f -> g : sí
+f -> h : no
+g -> h
+```
+
+Según la documentación del propio módulo, el ruido da z menor de 3,8 y una señal SSTV entre 4,4 y 4,9. El umbral queda entre ambos.
+
+## Decodificación de una imagen
+
+```flujo De un tramo a una imagen
+a [0,0] dato: Tramo detectado, con 1,5 s de margen
+b [0,1] paso: Afinar el periodo (81 valores, ±0,4 ms) y la posición del sincronismo
+c [0,2] paso: Calidad de cada línea: fracción del sincronismo bajo 1350 Hz
+d [0,3] decision: ¿20 líneas o más y al menos 12 buenas?
+e [1,4] alto: No hay imagen
+f [0,5] paso: La última línea buena fija el final; se cuentan 240 líneas hacia atrás
+g [0,6] paso: Muestrear Y (320 puntos) y croma (160) promediando cada intervalo
+h [0,7] paso: Decidir cuáles líneas son pares con la frecuencia del separador
+i [0,8] paso: Convertir Y, R−Y y B−Y a color RGB
+j [0,9] fin: Imagen, calidad por línea e instantes de inicio y fin
+a -> b
+b -> c
+c -> d
+d -> e : no
+d -> f : sí
+f -> g
+g -> h
+h -> i
+i -> j
+```
+
+«Líneas buenas» para anclar la imagen son las que superan 0,4 tras suavizar la calidad en 5 líneas.
+
+Conversión de color aplicada:
+
+```
+R = Y + 1,402·(R−Y)
+G = Y − 0,344·(B−Y) − 0,714·(R−Y)
+B = Y + 1,772·(B−Y)
+```
+
+Como cada línea solo trae una de las dos cromas, la otra se toma de la línea vecina.
+
+## Calidad y clasificación
+
+| Medida | Criterio |
+|---|---|
+| Línea clara (`lineas_ok`) | calidad > 0,6 |
+| Línea parcial | calidad entre 0,3 y 0,6 |
+| La imagen se guarda | al menos 12 líneas claras (lo exige `analyze`) |
+| casi completa | 85 % o más de líneas claras |
+| parcial | 50 % o más |
+| débil | menos de 50 % |
+
+## Imágenes que se guardan
+
+| Archivo | Procesado |
+|---|---|
+| `original_640` | Sin retoques. Es la que se prepara para ARISS |
+| `color` y `gris` | La misma señal ampliada a 960×720 |
+| `reparada_640` | Interpola las líneas con calidad menor de 0,6 si el hueco entre líneas buenas no pasa de 14 |
+| `mejorada_640` | Con 50 % o más: filtros de mediana y suavizado de croma. Con menos: blanco y negro filtrado, porque el color sería ruido |
+
+> Las versiones *reparada* y *mejorada* rellenan o suavizan la imagen. Para un reporte usa la original.
+
+## Límites
+
+- Solo Robot 36.
+- No corrige la inclinación fina línea a línea: usa un periodo constante para toda la imagen.
+- Si la grabación corta el final de la imagen, la alineación vertical puede quedar desplazada, porque se ancla en la última línea buena.

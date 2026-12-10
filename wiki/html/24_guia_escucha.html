@@ -1,0 +1,436 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Satélites que cantan, pitan y transmiten datos · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html" class=act>Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Base de satélites -->
+<h1 id="satelites-que-cantan-pitan-y-transmiten-datos">Satélites que cantan, pitan y transmiten datos</h1>
+<p>Balizas CW, telemetría, música e imágenes SSTV. <a href="anexos/pdf/Satelites-especiales.pdf">PDF completo</a>.</p>
+<blockquote>
+<p><strong>Foto fija de noviembre de 2026</strong> (estado revisado entre el 2 y el 14). Los satélites cambian: antes de un pase consulta <a href="https://status.amsat.org">AMSAT</a> y <a href="https://db.satnogs.org">SatNOGS</a>.</p>
+</blockquote>
+<p><strong>Estados:</strong> <em>activo</em> = reportado en AMSAT esa semana · <em>activo*</em> = según boletín o SatNOGS · <em>esporádico</em> = solo en campañas · <em>listado</em> = en listas de AMSAT sin reporte · <em>incierto</em> = histórico o intermitente.</p>
+<h2 id="que-puede-cada-equipo">Qué puede cada equipo</h2>
+<table>
+<thead>
+<tr>
+<th>Señal</th>
+<th>Modo</th>
+<th>Retevis HA2</th>
+<th>Quansheng UV-K5</th>
+<th>Programa o nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Balizas CW</td>
+<td>CW / USB</td>
+<td>No</td>
+<td>Sí</td>
+<td>De oído, CW Decoder o fldigi</td>
+</tr>
+<tr>
+<td>AFSK 1200</td>
+<td>FM</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Direwolf o SoundModem</td>
+</tr>
+<tr>
+<td>BPSK 1200</td>
+<td>USB</td>
+<td>No</td>
+<td>Sí</td>
+<td>FUNcube Dashboard</td>
+</tr>
+<tr>
+<td>FSK 200 bps (AMSAT-EA)</td>
+<td>FM</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Decodificador de AMSAT-EA</td>
+</tr>
+<tr>
+<td>Música (400–402 MHz)</td>
+<td>FM</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Fuera de banda de aficionado</td>
+</tr>
+<tr>
+<td>FSK 200/800 (SO-127)</td>
+<td>USB</td>
+<td>No</td>
+<td>Parcial</td>
+<td>Mejor con RTL-SDR</td>
+</tr>
+<tr>
+<td>SSTV</td>
+<td>FM</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Robot36, MMSSTV o QSSTV</td>
+</tr>
+<tr>
+<td>GMSK/GFSK 4k8–9k6</td>
+<td>—</td>
+<td>No</td>
+<td>No</td>
+<td>Requiere SDR</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Mapa de frecuencias" src="anexos/img/Satelites-especiales_p5.png" /></p>
+<h2 id="balizas-cw">Balizas CW</h2>
+<p>Escucha en USB, unos 600–800 Hz por debajo de la frecuencia, y sigue el Doppler.</p>
+<table>
+<thead>
+<tr>
+<th>Satélite</th>
+<th>MHz</th>
+<th>Qué transmite</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CO-128 (MARMOTSat)</td>
+<td>145,875</td>
+<td>CW de 2 W con mensaje</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>FO-126 (OrigamiSat-2)</td>
+<td>437,505</td>
+<td>CW alterna con AFSK 1200</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>CAS-2T</td>
+<td>435,710</td>
+<td>CW de telemetría</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>FO-29</td>
+<td>435,795</td>
+<td>Baliza del transpondedor</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>RS-44</td>
+<td>435,605</td>
+<td>Baliza del transpondedor</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>LASARsat (OK0LSR)</td>
+<td>436,925</td>
+<td>CW y telemetría 9k6</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>KOSTKA (OK0KST)</td>
+<td>436,870</td>
+<td>CW, 9k6 AX.25 y repetidor digital</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>UNNE-1B (HADES-E2)</td>
+<td>436,888</td>
+<td>CW, FSK 200 y voz CODEC2</td>
+<td>Activo*</td>
+</tr>
+<tr>
+<td>UmKA-1 (RS40S)</td>
+<td>437,625</td>
+<td>CW a petición o en eventos</td>
+<td>Esporádico</td>
+</tr>
+<tr>
+<td>TO-108 (CAS-6)</td>
+<td>145,910</td>
+<td>Solo portadora</td>
+<td>Listado</td>
+</tr>
+<tr>
+<td>LO-19</td>
+<td>437,125</td>
+<td>CW o portadora, histórico</td>
+<td>Incierto</td>
+</tr>
+</tbody>
+</table>
+<p>Para empezar: CO-128 en 2 m, y FO-29 o RS-44 en 70 cm.</p>
+<h2 id="telemetria-al-alcance-de-un-portatil">Telemetría al alcance de un portátil</h2>
+<table>
+<thead>
+<tr>
+<th>Satélite</th>
+<th>MHz</th>
+<th>Formato</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UO-11</td>
+<td>145,826</td>
+<td>AFSK 1200 en FM, texto (no AX.25)</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>AO-73</td>
+<td>145,935</td>
+<td>BPSK 1200 en USB</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>FO-126</td>
+<td>437,505</td>
+<td>AFSK 1200 AX.25</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>UNNE-1B</td>
+<td>436,888</td>
+<td>FSK 200 bps</td>
+<td>Activo*</td>
+</tr>
+<tr>
+<td>SO-127</td>
+<td>436,875</td>
+<td>FSK 200/800: texto, voz e imágenes</td>
+<td>Activo*</td>
+</tr>
+</tbody>
+</table>
+<h2 id="satelites-musicales">Satélites musicales</h2>
+<table>
+<thead>
+<tr>
+<th>Satélite</th>
+<th>MHz</th>
+<th>Melodía</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OTP-2</td>
+<td>400,500</td>
+<td>Tema de Kerbal Space Program</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>Replicator-2</td>
+<td>400,500</td>
+<td>«Crazy Frog», cada 3 minutos</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>T.MicroSat-1</td>
+<td>401,025</td>
+<td>«Oda a la alegría»</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>OPTISAT</td>
+<td>400,3575</td>
+<td>«Oda a la alegría»</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>Out of the Box</td>
+<td>402,360</td>
+<td>«Oda a la alegría»</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>UmKA-1</td>
+<td>437,625</td>
+<td>Canción de cuna del dibujo animado Umka</td>
+<td>Esporádico</td>
+</tr>
+<tr>
+<td>T.MicroSat-2</td>
+<td>401,025</td>
+<td>«Oda a la alegría»</td>
+<td>Listado</td>
+</tr>
+<tr>
+<td>BALKAN-1</td>
+<td>401,360</td>
+<td>«Oda a la alegría»</td>
+<td>Listado</td>
+</tr>
+<tr>
+<td>EMISAR</td>
+<td>401,334</td>
+<td>«Oda a la alegría»</td>
+<td>Listado</td>
+</tr>
+<tr>
+<td>Flamingo-1</td>
+<td>401,050</td>
+<td>«Oda a la alegría»</td>
+<td>Listado</td>
+</tr>
+</tbody>
+</table>
+<h2 id="imagenes-sstv">Imágenes SSTV</h2>
+<table>
+<thead>
+<tr>
+<th>Satélite</th>
+<th>MHz</th>
+<th>Modo</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISS (ARISS)</td>
+<td>145,800</td>
+<td>PD120, en eventos</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>RS95S</td>
+<td>436,950</td>
+<td>Robot36</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>HC1PX</td>
+<td>437,050</td>
+<td>Robot36</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>RS40S (UmKA-1)</td>
+<td>437,625</td>
+<td>Robot36</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>RS90S (Luča)</td>
+<td>437,180</td>
+<td>Robot36 en campañas</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>RS38S</td>
+<td>437,825</td>
+<td>Robot36</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>RS18S</td>
+<td>437,350</td>
+<td>Robot36</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>RS57S</td>
+<td>436,080</td>
+<td>Robot36</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>RS58S</td>
+<td>435,290</td>
+<td>Robot36</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>JAMX01</td>
+<td>435,175</td>
+<td>Robot36</td>
+<td>Activo</td>
+</tr>
+<tr>
+<td>IO-86</td>
+<td>435,880</td>
+<td>PD50, órbita casi ecuatorial</td>
+<td>Listado</td>
+</tr>
+<tr>
+<td>RS27S</td>
+<td>436,125</td>
+<td>Robot36</td>
+<td>Listado</td>
+</tr>
+<tr>
+<td>SONATE-2</td>
+<td>145,880</td>
+<td>Martin M1</td>
+<td>Listado</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fichas">Fichas</h2>
+<table>
+<thead>
+<tr>
+<th>Satélite</th>
+<th>Origen y NORAD</th>
+<th>Lo curioso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Luča (RS90S)</td>
+<td>Montenegro · 67287</td>
+<td>Mide radiación cósmica y toma imágenes; SSTV en campañas</td>
+</tr>
+<tr>
+<td>LASARsat</td>
+<td>Chequia · 62391</td>
+<td>De estudiantes de secundaria; órbita de 45°, útil en latitudes bajas</td>
+</tr>
+<tr>
+<td>KOSTKA</td>
+<td>Chequia · 69935</td>
+<td>Hecho por estudiantes (YSpace, Brno)</td>
+</tr>
+<tr>
+<td>OTP-2</td>
+<td>EE. UU. · 63235</td>
+<td>Banco de pruebas con música entre datos</td>
+</tr>
+<tr>
+<td>T.MicroSat-1</td>
+<td>Taiwán · 66766</td>
+<td>CubeSat 8U de Tron Future Tech</td>
+</tr>
+<tr>
+<td>Replicator-2</td>
+<td>Polonia · 69927</td>
+<td>Comparte frecuencia con OTP-2</td>
+</tr>
+<tr>
+<td>UmKA-1</td>
+<td>Rusia</td>
+<td>Proyecto escolar con telescopio</td>
+</tr>
+<tr>
+<td>SO-127 (HADES-SA)</td>
+<td>España · 68446</td>
+<td>De AMSAT-EA: mensajes, voz CODEC2 e imágenes SSDV</td>
+</tr>
+<tr>
+<td>CO-128</td>
+<td>Canadá</td>
+<td>Baliza CW fuerte en 2 m</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Actualización de diciembre de 2026:</strong> con una grabación IQ de RTL-SDR, RadioPases lee de SO-127 imagen, telemetría y voz (ver la <a href="23_base_satelites.html">base de satélites</a>).</p>
+</blockquote>
+<h2 id="operar-un-pase">Operar un pase</h2>
+<ol>
+<li>Predice el pase con TLE recientes (Look4Sat, GPredict) y prioriza los de más de 30°.</li>
+<li>CW y BPSK en USB; lo demás en FM con silenciador abierto.</li>
+<li>Corrige el Doppler: empieza por encima (unos 3 kHz en 2 m, 9 kHz en 70 cm) y baja.</li>
+<li>Apunta y gira la antena si la señal se desvanece.</li>
+<li>Graba siempre.</li>
+<li>Reporta en AMSAT o Libre Space.</li>
+</ol>
+<p>Las fuentes de cada dato están al final del <a href="anexos/pdf/Satelites-especiales.pdf">PDF</a>.</p><div class="pie"><a href="23_base_satelites.html">← Base de satélites</a><a href="25_antenas.html">Antenas →</a></div></main><script src="indice.js"></script></body></html>
