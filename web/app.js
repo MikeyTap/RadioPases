@@ -186,6 +186,11 @@ function panelGeoscan(g){let h=`<div class="panel"><h2>${esc(g.nombre)} · paque
     if((g.telemetria||[]).length)h+='<details><summary>Telemetría Geoscan (campos de geoscan.ksy, valores tal como llegan)</summary><div style="overflow-x:auto"><table><tr><th>trama</th><th>campo</th><th>valor</th></tr>'+g.telemetria.map(t=>t.campos.map(c=>`<tr><td>${t.n}</td><td>${esc(c[0])}</td><td>${esc(c[1])}</td></tr>`).join('')).join('')+'</table></div></details>'}
   return h+'</div>'}
 
+function panelOotb(o){let h=`<div class="panel"><h2>${esc(o.nombre)} · paquetes ${esc(o.modo)}</h2><div>${o.n_tramas} paquete(s) con CRC correcto${o.corregidas?' ('+o.corregidas+' tras corregir un símbolo dudoso: menos seguro que un CRC directo)':''}${o.desfase_hz!=null?' · portadora a '+o.desfase_hz+' Hz de la nominal':''}</div>`;
+  if(o.n_tramas){h+='<div style="overflow-x:auto"><table class="tabla"><thead><tr><th>segundo</th><th>bytes</th><th>símbolos corregidos</th><th>longitud + datos + CRC (hex)</th></tr></thead><tbody>'+o.tramas.map(t=>`<tr><td>${t.segundo}</td><td>${t.bytes}</td><td>${t.corregidos}</td><td style="overflow-wrap:anywhere;font:12px monospace">${esc(t.hex)}</td></tr>`).join('')+'</tbody></table></div>';
+    h+=`<div class="fila-aud"><a href="${U(o.archivos.csv)}" download>CSV</a></div><div class="aviso">No se sabe qué contienen los datos: compártelos solo con el operador del satélite.</div>`}
+  return h+'</div>'}
+
 function panelHades(s){const tm=s.telemetria||[],a=s.archivos||{};
   let h=`<div class="panel"><h2>${esc(s.nombre)} · ${esc(s.modo)}</h2><div>${tm.length} paquete(s) de telemetría con CRC-16${s.voz?` · ${s.voz.n_paquetes} de voz`:''}</div>`;
   if(tm.length){h+=`<div style="overflow-x:auto"><table><tr><th>seg.</th><th>tipo</th><th>paquete</th><th>datos descifrados (hex)</th></tr>`+tm.map(t=>`<tr><td>${t.segundo}</td><td>${t.tipo}</td><td>${esc(t.nombre)}</td><td style="overflow-wrap:anywhere;font:12px monospace">${esc(t.hex)}</td></tr>`).join('')+`</table></div><div class="aviso">Los campos de este satélite todavía no se interpretan: se muestran el tipo y los bytes. El CSV es privado: compártelo solo con el operador del satélite.</div>`;
@@ -245,6 +250,7 @@ function mostrar(r){actual=r;$('#tabRes').hidden=false;ver('resultado');const ok
   if(r.nightjar)h+=panelGeoscan(r.nightjar);
   if(r.cubebel)h+=panelGeoscan(r.cubebel);
   if(r.iqfsk)h+=panelGeoscan(r.iqfsk);
+  if(r.ootb)h+=panelOotb(r.ootb);
   if(r.hades)h+=panelHades(r.hades);
   if(r.usp)h+=panelUsp(r.usp);
   if(r.so127)h+=panelSo127(r.so127);

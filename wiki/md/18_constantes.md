@@ -271,6 +271,23 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `CICLO_S` | 20 | <code>17.035</code> |
 | `BANDERA` | 21 | <code>[0, 1, 1, 1, 1, 1, 1, 0]</code> |
 
+## `radiopases/ootb.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 20 | <code>48000</code> |
+| `NORAD` | 21 | <code>68428</code> |
+| `F_HZ` | 21 | <code>402_360_000</code> |
+| `U` | 22 | <code>4</code> |
+| `BAUDIOS` | 23 | <code>9600</code> |
+| `DESFASE_TIPICO` | 24 | <code>-2800.0</code> |
+| `CABECERA` | 25 | <code>bytes.fromhex(&quot;fef16e90a0bca56afad1c37f&quot;)</code> |
+| `SINCRO` | 26 | <code>np.array([int(c) for c in &quot;10101010&quot; * 3 + &quot;01111110&quot;], np.float64) * 2 - 1</code> |
+| `MIN_VARIANTES` | 27 | <code>3</code> |
+| `DUDOSOS` | 28 | <code>10</code> |
+| `MAX_RAFAGAS` | 29 | <code>60</code> |
+| `NOTAS` | 30 | <code>(392.0, 440.0, 493.9, 523.3, 587.3)</code> |
+
 ## `radiopases/optisat.py`
 
 | Constante | Línea | Valor en el código |

@@ -18,7 +18,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(592 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(619 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -40,15 +40,15 @@
 <td>Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos.</td>
 </tr>
 <tr>
-<td><code>_resumen(r, p)</code> (483)</td>
+<td><code>_resumen(r, p)</code> (505)</td>
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (571)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (598)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (583)</td>
+<td><code>listar()</code> (610)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -582,7 +582,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesfichapy"><code>radiopases/ficha.py</code></h2>
-<p>Imagen informativa del satélite y del pase. <em>(178 líneas)</em></p>
+<p>Imagen informativa del satélite y del pase. <em>(180 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -616,7 +616,7 @@
 <td>Filas con lo recibido en el audio.</td>
 </tr>
 <tr>
-<td><code>crear(r, destino)</code> (135)</td>
+<td><code>crear(r, destino)</code> (137)</td>
 <td>Compone la ficha PNG.</td>
 </tr>
 </tbody>
@@ -802,7 +802,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesinformepy"><code>radiopases/informe.py</code></h2>
-<p>Informe de recepción en HTML y PDF. <em>(347 líneas)</em></p>
+<p>Informe de recepción en HTML y PDF. <em>(356 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -824,27 +824,27 @@
 <td>Lista lo obtenido y si está verificado.</td>
 </tr>
 <tr>
-<td><code>_img(ruta, ancho='100%')</code> (224)</td>
+<td><code>_img(ruta, ancho='100%')</code> (233)</td>
 <td>Incrusta una imagen en el HTML.</td>
 </tr>
 <tr>
-<td><code>_html(r, perfil, idioma, elevacion)</code> (231)</td>
+<td><code>_html(r, perfil, idioma, elevacion)</code> (240)</td>
 <td>Construye el informe.</td>
 </tr>
 <tr>
-<td><code>_edge()</code> (299)</td>
+<td><code>_edge()</code> (308)</td>
 <td>Localiza Edge o Chrome.</td>
 </tr>
 <tr>
-<td><code>_esperar_archivo(ruta, limite=30.0, paso=0.5)</code> (307)</td>
+<td><code>_esperar_archivo(ruta, limite=30.0, paso=0.5)</code> (316)</td>
 <td>Espera a que el PDF exista y deje de crecer.</td>
 </tr>
 <tr>
-<td><code>a_pdf(ruta_html, ruta_pdf)</code> (320)</td>
+<td><code>a_pdf(ruta_html, ruta_pdf)</code> (329)</td>
 <td>Imprime el HTML a PDF con el navegador oculto.</td>
 </tr>
 <tr>
-<td><code>crear(r, idioma='en', elevacion=False, perfil=None)</code> (337)</td>
+<td><code>crear(r, idioma='en', elevacion=False, perfil=None)</code> (346)</td>
 <td>Guarda HTML y PDF en la carpeta de la captura.</td>
 </tr>
 </tbody>
@@ -1438,6 +1438,54 @@
 <tr>
 <td><code>analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (142)</td>
 <td>Lee los paquetes de la grabación IQ y guarda CSV y KISS.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesootbpy"><code>radiopases/ootb.py</code></h2>
+<p>Paquetes y melodía de Out of the Box desde la IQ. <em>(250 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>es_ootb(norad, nombre)</code> (33)</td>
+<td>Reconoce a Out of the Box por NORAD o nombre.</td>
+</tr>
+<tr>
+<td><code>melodias(y)</code> (38)</td>
+<td>Fragmentos de la melodía en el audio demodulado del IQ; exige notas exactas.</td>
+</tr>
+<tr>
+<td><code>rafagas(z)</code> (78)</td>
+<td>Ráfagas MSK y la desviación de su portadora, por las dos líneas de la señal al cuadrado.</td>
+</tr>
+<tr>
+<td><code>_demodular(x, portadora)</code> (108)</td>
+<td>Demodulación coherente de un tramo con varias portadoras, velocidades y fases.</td>
+</tr>
+<tr>
+<td><code>_bytes(blandos, pol)</code> (139)</td>
+<td>Pasa los símbolos blandos a bytes.</td>
+</tr>
+<tr>
+<td><code>_valida(b)</code> (144)</td>
+<td>Trama con longitud y CRC correctos, o nada.</td>
+</tr>
+<tr>
+<td><code>_leer_grupo(grupo)</code> (152)</td>
+<td>Trama de las candidatas de un mismo instante; corrige como mucho un símbolo.</td>
+</tr>
+<tr>
+<td><code>_leer_rafaga(z, a, b, portadora)</code> (183)</td>
+<td>Todos los paquetes de una ráfaga.</td>
+</tr>
+<tr>
+<td><code>analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (203)</td>
+<td>Lee la IQ, busca las ráfagas y guarda los paquetes con CRC.</td>
 </tr>
 </tbody>
 </table>

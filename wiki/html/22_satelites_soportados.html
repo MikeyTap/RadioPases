@@ -96,6 +96,15 @@
 <td><a href="22_satelites_soportados.html">Satélites soportados</a></td>
 </tr>
 <tr>
+<td>Out of the Box</td>
+<td><code>ootb.py</code></td>
+<td>GMSK 9600, trama EnduroSat; melodía en FM</td>
+<td>Sí</td>
+<td>Paquetes con CRC (contenido sin documentar) y fragmentos de la «Oda a la alegría»</td>
+<td>1 grabación real</td>
+<td><a href="22_satelites_soportados.html">Satélites soportados</a></td>
+</tr>
+<tr>
 <td>RTU MIREA1 y Geoscan 1 a 6</td>
 <td><code>geoscan.py</code>, <code>geoscan_tm.py</code>, <code>perfiles.py</code></td>
 <td>GFSK 9600, trama Geoscan</td>
@@ -167,6 +176,8 @@
 <li>La app demodula, corrige errores y arma la imagen; tarda varios minutos.</li>
 </ol>
 <p>Las franjas negras son tramos que no llegaron con suficiente señal: no se rellenan. Para tener menos, usa una antena de polarización circular para 137 MHz (V-dipolo, QFH o turnstile) en lugar de una Yagi de otra banda, y evita ruido de USB cerca del receptor. No se ha probado con LRPT entrelazado (80k).</p>
+<h2 id="out-of-the-box-paquetes-y-melodia">Out of the Box: paquetes y melodía</h2>
+<p>La app mide sola a qué distancia de 402,360 MHz llega la portadora (en la grabación probada, unos 2,8 kHz por debajo), así que no hace falta ajustar la sintonía para analizar. Los paquetes se demodulan en coherente y solo cuentan si el CRC cuadra; si hizo falta cambiar un símbolo dudoso se marca, y además deben empezar con la cabecera conocida del satélite. El contenido de los paquetes no está documentado. Entre ráfagas el satélite puede tocar la «Oda a la alegría»: la app reconoce el fragmento aunque sea corto, siempre que las notas sean exactas.</p>
 <h2 id="reglas-comunes">Reglas comunes</h2>
 <ul>
 <li>Un paquete o trama solo se da por bueno si <strong>su comprobación de errores cierra</strong> (CRC, o Reed-Solomon en USP). Lo que no la pasa se informa aparte como «sin verificar».</li>

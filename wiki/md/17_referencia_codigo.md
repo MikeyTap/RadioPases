@@ -11,16 +11,16 @@ Punto de arranque: prepara la consola y abre el servidor. *(12 líneas)*
 
 ## `radiopases/analyze.py`
 
-Orquesta el análisis de una grabación y guarda los resultados. *(592 líneas)*
+Orquesta el análisis de una grabación y guarda los resultados. *(619 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `_rel(p)` (17) | Convierte una ruta en relativa a la carpeta de datos, con barras /. |
 | `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (21) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
 | `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (43) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
-| `_resumen(r, p)` (483) | Arma el resumen en Markdown. |
-| `_registrar(r, loc0, utc0)` (571) | Añade o reemplaza la fila de la captura en el registro CSV. |
-| `listar()` (583) | Lee todas las capturas para el diario. |
+| `_resumen(r, p)` (505) | Arma el resumen en Markdown. |
+| `_registrar(r, loc0, utc0)` (598) | Añade o reemplaza la fila de la captura en el registro CSV. |
+| `listar()` (610) | Lee todas las capturas para el diario. |
 
 ## `radiopases/audio.py`
 
@@ -196,7 +196,7 @@ Archivos subidos y ZIP de SATCOM Tracker. *(90 líneas)*
 
 ## `radiopases/ficha.py`
 
-Imagen informativa del satélite y del pase. *(178 líneas)*
+Imagen informativa del satélite y del pase. *(180 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -206,7 +206,7 @@ Imagen informativa del satélite y del pase. *(178 líneas)*
 | `orbita(tle)` (47) | Tipo de órbita, altura, periodo y época a partir del TLE. |
 | `_pie_foto(im, d, caja, ruta, nombre)` (60) | Dibuja el recuadro de la foto o su aviso. |
 | `_recibido(r)` (73) | Filas con lo recibido en el audio. |
-| `crear(r, destino)` (135) | Compone la ficha PNG. |
+| `crear(r, destino)` (137) | Compone la ficha PNG. |
 
 ## `radiopases/fm_ventanas.py`
 
@@ -275,19 +275,19 @@ Telemetría y voz de UNNE-1B y HADES-L (familia HADES de AMSAT EA) desde la IQ. 
 
 ## `radiopases/informe.py`
 
-Informe de recepción en HTML y PDF. *(347 líneas)*
+Informe de recepción en HTML y PDF. *(356 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `calidad(r, idioma)` (16) | Describe el pase sin dar la elevación. |
 | `_so_txt(t, en)` (36) | Traduce al inglés la telemetría de SO-127. |
 | `hallazgos(r, idioma='en')` (45) | Lista lo obtenido y si está verificado. |
-| `_img(ruta, ancho='100%')` (224) | Incrusta una imagen en el HTML. |
-| `_html(r, perfil, idioma, elevacion)` (231) | Construye el informe. |
-| `_edge()` (299) | Localiza Edge o Chrome. |
-| `_esperar_archivo(ruta, limite=30.0, paso=0.5)` (307) | Espera a que el PDF exista y deje de crecer. |
-| `a_pdf(ruta_html, ruta_pdf)` (320) | Imprime el HTML a PDF con el navegador oculto. |
-| `crear(r, idioma='en', elevacion=False, perfil=None)` (337) | Guarda HTML y PDF en la carpeta de la captura. |
+| `_img(ruta, ancho='100%')` (233) | Incrusta una imagen en el HTML. |
+| `_html(r, perfil, idioma, elevacion)` (240) | Construye el informe. |
+| `_edge()` (308) | Localiza Edge o Chrome. |
+| `_esperar_archivo(ruta, limite=30.0, paso=0.5)` (316) | Espera a que el PDF exista y deje de crecer. |
+| `a_pdf(ruta_html, ruta_pdf)` (329) | Imprime el HTML a PDF con el navegador oculto. |
+| `crear(r, idioma='en', elevacion=False, perfil=None)` (346) | Guarda HTML y PDF en la carpeta de la captura. |
 
 ## `radiopases/iq_generico.py`
 
@@ -468,6 +468,22 @@ Paquetes de NIGHTJAR (FSK 4800, AX.25 G3RUH) desde la IQ. *(188 líneas)*
 | `censo(z, tramas, desfase)` (87) | Ciclos de cuatro paquetes oídos, comparando con los ya comprobados. |
 | `resumen_telemetria(tramas)` (124) | Mensaje, indicativo y contador de segundos: solo lo que se puede afirmar. |
 | `analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (142) | Lee los paquetes de la grabación IQ y guarda CSV y KISS. |
+
+## `radiopases/ootb.py`
+
+Paquetes y melodía de Out of the Box desde la IQ. *(250 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `es_ootb(norad, nombre)` (33) | Reconoce a Out of the Box por NORAD o nombre. |
+| `melodias(y)` (38) | Fragmentos de la melodía en el audio demodulado del IQ; exige notas exactas. |
+| `rafagas(z)` (78) | Ráfagas MSK y la desviación de su portadora, por las dos líneas de la señal al cuadrado. |
+| `_demodular(x, portadora)` (108) | Demodulación coherente de un tramo con varias portadoras, velocidades y fases. |
+| `_bytes(blandos, pol)` (139) | Pasa los símbolos blandos a bytes. |
+| `_valida(b)` (144) | Trama con longitud y CRC correctos, o nada. |
+| `_leer_grupo(grupo)` (152) | Trama de las candidatas de un mismo instante; corrige como mucho un símbolo. |
+| `_leer_rafaga(z, a, b, portadora)` (183) | Todos los paquetes de una ráfaga. |
+| `analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (203) | Lee la IQ, busca las ráfagas y guarda los paquetes con CRC. |
 
 ## `radiopases/optisat.py`
 

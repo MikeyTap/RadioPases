@@ -113,6 +113,15 @@ def hallazgos(r, idioma="en"):
                      else f"El ciclo de 4 paquetes se oyó {s['oidas']} de {s['huecos']} veces, cada {s['cada_s']} s aproximadamente; {s['leidas']} ciclos dieron paquetes con CRC correcto.")
         l.append("The packet format is not documented; no other field is interpreted here." if en else "El formato de los paquetes no está documentado; no se interpreta ningún otro campo.")
         out.append(("NIGHTJAR packets" if en else "Paquetes de NIGHTJAR", l, True))
+    ob = r.get("ootb") or {}
+    if ob.get("n_tramas"):
+        l = [f"{ob['n_tramas']} packet(s) with valid CRC (GMSK 9600, EnduroSat framing), read from the I/Q recording; carrier measured {ob['desfase_hz']:+} Hz from nominal." if en
+             else f"{ob['n_tramas']} paquete(s) con CRC correcto (GMSK 9600, trama EnduroSat), leídos de la grabación IQ; portadora medida a {ob['desfase_hz']:+} Hz de la nominal."]
+        if ob.get("corregidas"):
+            l.append(f"{ob['corregidas']} of them pass the CRC only after flipping one doubtful symbol; they also match the known header. This is less certain than a direct CRC." if en
+                     else f"{ob['corregidas']} de ellos solo pasan el CRC tras invertir un símbolo dudoso; además coinciden con la cabecera conocida. Es menos seguro que un CRC directo.")
+        l.append("The packet contents are not documented; no field is interpreted here." if en else "El contenido de los paquetes no está documentado; no se interpreta ningún campo.")
+        out.append(("Out of the Box packets" if en else "Paquetes de Out of the Box", l, True))
     cb = r.get("cubebel") or {}
     if cb.get("n_tramas"):
         l = [f"{cb['n_tramas']} AX.25 beacon(s) with valid CRC (FSK 9600, G3RUH), read from the I/Q recording." if en

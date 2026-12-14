@@ -83,6 +83,8 @@ def _recibido(r):
     if nj.get("n_tramas"): F.append(("Paquetes", f"{nj['n_tramas']} con CRC correcto", FG))
     cb = r.get("cubebel") or {}
     if cb.get("n_tramas"): F.append(("Balizas", f"{cb['n_tramas']} con CRC" + (f" · {cb['corregidas']} con bits corregidos" if cb["corregidas"] else ""), FG))
+    ob = r.get("ootb") or {}
+    if ob.get("n_tramas"): F.append(("Paquetes", f"{ob['n_tramas']} con CRC" + (f" · {ob['corregidas']} con 1 símbolo corregido" if ob["corregidas"] else ""), FG))
     hd = r.get("hades") or {}
     if hd.get("n_tm"): F.append(("Telemetría", f"{hd['n_tm']} paquetes con CRC correcto", FG))
     if hd.get("voz"): F.append(("Voz CODEC2", f"{hd['voz']['n_paquetes']} paquetes · sin comprobación", AM))

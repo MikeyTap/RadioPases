@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.signal import spectrogram
-from . import audio, config as C, cw, cwglide, cubebel, digital, entrada, funcube, geoscan, hades, iq_generico, kostka, kostka_pase, informe, melodia, sat, sstv, tmicrosat, optisat, fm_ventanas, usp, so127, origami, camsat, nightjar, lrpt
+from . import audio, config as C, cw, cwglide, cubebel, digital, entrada, funcube, geoscan, hades, iq_generico, kostka, kostka_pase, informe, melodia, sat, sstv, tmicrosat, optisat, fm_ventanas, usp, so127, origami, camsat, nightjar, lrpt, ootb
 
 FS = audio.FS
 
@@ -86,6 +86,7 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     es_nj = nightjar.es_nightjar(norad, nombre)        # NIGHTJAR: paquetes 4800 desde la IQ
     es_cb = cubebel.es_cubebel2(norad, nombre)         # CubeBel-2: balizas 9600 desde la IQ
     es_datos = es_fc or es_tm or es_opt or es_nj or es_cb              # satelites de datos: no tiene sentido buscar SSTV, CW ni melodias
+    es_ob = ootb.es_ootb(norad, nombre)               # Out of the Box: paquetes 9600 y melodia, desde la IQ
     num_gs = geoscan.es_geoscan(norad, nombre)          # Geoscan: paquetes ademas de baliza CW, asi que lo demas se busca igual
     num_usp = usp.es_usp(norad, nombre)                # USP (Luca-1): telemetria 9600 y tambien SSTV, asi que lo demas se busca igual
     num_so = so127.es_so127(norad, nombre)             # SO-127 (HADES-SA): imagenes SSDV por FSK 800 Bd, solo desde la IQ
@@ -93,7 +94,7 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     num_cs = camsat.es_camsat(norad, nombre)         # CAS-2T: baliza CW que deriva; se lee desde la IQ
     num_hd = hades.es_hades(norad, nombre)           # UNNE-1B y HADES-L: FSK de AMSAT EA, desde la IQ
     # cualquier otro satelite FSK/GMSK con perfil: ruta generica desde la IQ
-    dedicado = es_kos or es_datos or es_tm2 or num_gs or num_so or num_hd or num_or or num_cs or es_mt
+    dedicado = es_kos or es_datos or es_tm2 or num_gs or num_so or num_hd or num_or or num_cs or es_mt or es_ob
     pares_iq = []
     if not dedicado:
         ns = sat.norads_de(s); perfiles_iq = digital.perfiles_existentes(ns)
@@ -106,7 +107,7 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     for extra in [ruta_iq, ruta_audio.with_name(pref + "_pass.json")]:     # viajan con la captura, para poder re-analizar
         if extra and extra.is_file() and extra.resolve() != (carpeta / "audio" / extra.name).resolve():
             shutil.copy2(extra, carpeta / "audio" / extra.name)
-    if es_kos or es_datos or es_tm2 or num_gs or num_usp or num_so or num_hd or pares_iq:
+    if es_kos or es_datos or es_tm2 or num_gs or num_usp or num_so or num_hd or es_ob or pares_iq:
         if ruta_iq:
             ruta_iq = carpeta / "audio" / ruta_iq.name
         if ruta_iq and ruta_iq.resolve() == destino.resolve():      # cargaron solo el IQ: se deriva el audio (parte real = USB)
@@ -309,6 +310,17 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
         except Exception as e:
             res["avisos_datos"].append(f"HADES: la decodificación falló ({e})"); log(f"HADES: error {e}")
 
+    # ---------------- Out of the Box
+    if es_ob:
+        progreso(0.59, "Paquetes de Out of the Box")
+        try:
+            d = ootb.analizar(ruta_iq, utc0, tle, perfil, f_sint, res_dir / "OOTB", rx=rx, log=log,
+                              progreso=lambda p: progreso(0.59 + 0.01 * p, f"Out of the Box: {p * 100:.0f} %"))
+            d["archivos"] = {k: _rel(v) for k, v in (d.get("archivos") or {}).items()}
+            res["ootb"] = d; res["avisos_datos"] += d.get("avisos") or []
+        except Exception as e:
+            res["avisos_datos"].append(f"Out of the Box: la decodificación falló ({e})"); log(f"Out of the Box: error {e}")
+
     # ---------------- cualquier otro satelite FSK/GMSK: desde la IQ
     if pares_iq and ruta_iq and not (res.get("usp") or {}).get("n_tramas"):
         progreso(0.59, "Paquetes desde la IQ")
@@ -353,7 +365,12 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
                 y = tmicrosat.audio_del_iq(ruta_iq, desf)
                 if y is not None:
                     halladas = [(y, m, "iq") for m in melodia.detectar_iq(y)]
-        if not (es_kos or es_datos or es_mt or num_or or num_cs or halladas):      # el morse de FO-126 y CAS-2T no es una melodia
+        d = res.get("ootb") or {}                          # la melodia sale en FM alrededor de la portadora medida
+        if es_ob and d.get("desfase_hz") is not None:
+            y = tmicrosat.audio_del_iq(ruta_iq, d["desfase_hz"])
+            if y is not None:
+                halladas = [(y, m, "iq") for m in ootb.melodias(y)]
+        if not (es_kos or es_datos or es_mt or es_ob or num_or or num_cs or halladas):      # el morse de FO-126 y CAS-2T no es una melodia
             halladas = [(x, m, "audio") for m in melodia.detectar(x)]
         for k, (senal, m, origen) in enumerate(halladas):
             out = melodia.procesar(senal, m, res_dir, pref=f"melodia_{k + 1}")
@@ -420,6 +437,11 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     elif (res.get("cubebel") or {}).get("n_tramas"):
         cb = res["cubebel"]
         res["veredicto"] = f"CubeBel-2: BALIZAS CON CRC ({cb['n_tramas']})" + (f" · {cb['corregidas']} TRAS CORREGIR BITS" if cb["corregidas"] else "")
+    elif (res.get("ootb") or {}).get("n_tramas"):
+        ob = res["ootb"]
+        res["veredicto"] = f"Out of the Box: TRAMAS CON CRC ({ob['n_tramas']})" + (f" · {ob['corregidas']} TRAS CORREGIR 1 SÍMBOLO" if ob["corregidas"] else "")
+        if res["melodias"]:
+            res["veredicto"] += f" + MELODÍA ({res['melodias'][0]['n_notas']} notas)"
     elif (res.get("geoscan") or {}).get("n_tramas"):
         res["veredicto"] = f"{res['geoscan']['nombre']}: TRAMAS GEOSCAN CON CRC ({res['geoscan']['n_tramas']})"
     elif any((res.get("so127") or {}).get(k) for k in ("n_paquetes", "n_tm", "voz")):
@@ -516,6 +538,11 @@ def _resumen(r, p):
         for t in r["usp"]["tramas"]:
             m = t["telemetria"]; bat = f"{m['uab_mv'] / 1000:.2f}" if "uab_mv" in m else ""
             L.append(f"| {t['hora_local']} | {t['indicativos']} | {t['bytes']} | {bat} | {m.get('t_amp', '')} | {m.get('uptime_uhf', '')} | {t['hex']} |")
+    ob = r.get("ootb") or {}
+    if ob.get("tramas"):
+        L += ["", "## Paquetes de Out of the Box (GMSK 9600, desde la IQ)", f"Portadora medida a {ob['desfase_hz']:+} Hz de la frecuencia nominal. Contenido sin documentar.", "",
+              "| segundo | bytes | símbolos corregidos | longitud + datos + CRC (hex) |", "|---|---|---|---|"]
+        L += [f"| {t['segundo']} | {t['bytes']} | {t['corregidos']} | {t['hex']} |" for t in ob["tramas"]]
     g = r.get("iqfsk") or {}
     if g.get("tramas"):
         L += ["", f"## Paquetes desde la IQ ({g['modo']})", f"Tramas de ruido de control: {g['controles']}.", "", "| n | bytes | indicativos | datos (hex) |", "|---|---|---|---|"]

@@ -12,6 +12,7 @@ Aplicación **local** para analizar grabaciones de pases de satélites de radioa
 | Meteor-M N2-4 y N2-3 (137 MHz, LRPT) | Imagen de la Tierra por canales | I/Q ancha (140 kHz o más) | Un pase de N2-4, con señal débil |
 | AO-73, T.MicroSat-1 y 2, OptiSat | Tramas verificadas y telemetría | Sí | Un pase de cada uno |
 | CubeBel-2, NIGHTJAR, Geoscan-2, Luča-1, UMKA-1 | Paquetes con CRC y telemetría | Sí | Uno o pocos pases |
+| Out of the Box (402,36 MHz) | Paquetes con CRC y fragmentos de la «Oda a la alegría» | Sí | Un pase |
 | SO-127 y UNNE-1B | Telemetría, imagen y voz | Sí | Uno o dos pases |
 | KOSTKA, FO-126, CAS-2T | Balizas, **sin suma de comprobación o con señal débil** | Sí | Un pase |
 | Otros satélites FSK/GMSK hasta 9600 baudios con perfil en gr-satellites | Tramas con CRC o Reed-Solomon | Sí | Sobre todo señal sintética |

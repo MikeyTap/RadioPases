@@ -13,6 +13,7 @@ Esta página reúne, en un solo lugar, **todo lo que la app decodifica o reconoc
 | T.MicroSat-1 y 2 | `tmicrosat.py` | AX.25 9600 | Sí | Tramas con CRC; melodía en el 2 | Un pase de cada uno | [T.MicroSat](12_tmicrosat1.md) |
 | OptiSat | `optisat.py` | GMSK 4800 AX.25 | Sí | Tramas con CRC | Un pase | [T.MicroSat](12_tmicrosat1.md) |
 | CubeBel-2 | `cubebel.py` | FSK 9600, AX.25 G3RUH | Sí | Balizas con CRC (a veces tras corregir 1 o 2 bits, marcadas así) y telemetría con los campos de cubebel2.ksy | 1 grabación real | [Satélites soportados](22_satelites_soportados.md) |
+| Out of the Box | `ootb.py` | GMSK 9600, trama EnduroSat; melodía en FM | Sí | Paquetes con CRC (contenido sin documentar) y fragmentos de la «Oda a la alegría» | 1 grabación real | [Satélites soportados](22_satelites_soportados.md) |
 | RTU MIREA1 y Geoscan 1 a 6 | `geoscan.py`, `geoscan_tm.py`, `perfiles.py` | GFSK 9600, trama Geoscan | Sí | Paquetes con CRC y telemetría con los campos de geoscan.ksy | Solo señal sintética | [Melodías, FM y digital](08_melodias_fm_digital.md) |
 | Luča-1 (RS90S), RS95S y UMKA-1 | `usp.py`, `usp_deframe.py` | GMSK 9600, trama USP | Sí | Telemetría con Viterbi y Reed-Solomon | Un pase | [Melodías, FM y digital](08_melodias_fm_digital.md) |
 | SO-127 (HADES-SA) | `so127.py`, `so127_tm.py`, `so127_voz.py` | FSK 800 baudios: SSDV, telemetría, CODEC2 | Sí | Imagen con CRC32 y telemetría con CRC-16; voz sin comprobación | Dos pases | [Melodías, FM y digital](08_melodias_fm_digital.md) |
@@ -28,6 +29,10 @@ Esta página reúne, en un solo lugar, **todo lo que la app decodifica o reconoc
 3. La app demodula, corrige errores y arma la imagen; tarda varios minutos.
 
 Las franjas negras son tramos que no llegaron con suficiente señal: no se rellenan. Para tener menos, usa una antena de polarización circular para 137 MHz (V-dipolo, QFH o turnstile) en lugar de una Yagi de otra banda, y evita ruido de USB cerca del receptor. No se ha probado con LRPT entrelazado (80k).
+
+## Out of the Box: paquetes y melodía
+
+La app mide sola a qué distancia de 402,360 MHz llega la portadora (en la grabación probada, unos 2,8 kHz por debajo), así que no hace falta ajustar la sintonía para analizar. Los paquetes se demodulan en coherente y solo cuentan si el CRC cuadra; si hizo falta cambiar un símbolo dudoso se marca, y además deben empezar con la cabecera conocida del satélite. El contenido de los paquetes no está documentado. Entre ráfagas el satélite puede tocar la «Oda a la alegría»: la app reconoce el fragmento aunque sea corto, siempre que las notas sean exactas.
 
 ## Reglas comunes
 
