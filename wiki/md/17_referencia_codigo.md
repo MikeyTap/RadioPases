@@ -11,16 +11,16 @@ Punto de arranque: prepara la consola y abre el servidor. *(12 líneas)*
 
 ## `radiopases/analyze.py`
 
-Orquesta el análisis de una grabación y guarda los resultados. *(619 líneas)*
+Orquesta el análisis de una grabación y guarda los resultados. *(623 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `_rel(p)` (17) | Convierte una ruta en relativa a la carpeta de datos, con barras /. |
 | `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (21) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
 | `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (43) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
-| `_resumen(r, p)` (505) | Arma el resumen en Markdown. |
-| `_registrar(r, loc0, utc0)` (598) | Añade o reemplaza la fila de la captura en el registro CSV. |
-| `listar()` (610) | Lee todas las capturas para el diario. |
+| `_resumen(r, p)` (509) | Arma el resumen en Markdown. |
+| `_registrar(r, loc0, utc0)` (602) | Añade o reemplaza la fila de la captura en el registro CSV. |
+| `listar()` (614) | Lee todas las capturas para el diario. |
 
 ## `radiopases/audio.py`
 
@@ -264,6 +264,22 @@ Campos de la baliza de telemetría Geoscan (según geoscan.ksy). *(43 líneas)*
 |---|---|
 | `leer(trama)` (30) | Campos de una trama de baliza Geoscan, o nada si no lo es. |
 
+## `radiopases/gmsk_coherente.py`
+
+Segundo lector, coherente, de FSK/GMSK AX.25 G3RUH a 4800 y 9600 baudios desde la IQ. *(167 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `fcs(datos)` (23) | CRC-16 de AX.25. |
+| `_destuff(p)` (32) | Quita el relleno de bits HDLC. |
+| `_indicativo(b)` (45) | Indicativo legible de un campo de dirección AX.25, o nada. |
+| `direccion(trama)` (55) | Origen y destino de una cabecera AX.25 legible. |
+| `tramas(bits)` (63) | Des-mezclado G3RUH, NRZI y HDLC: tramas con CRC y cabeceras legibles. |
+| `candidatas(z, baud, progreso=lambda p: None)` (82) | Posibles ráfagas, por las dos rayas de la señal al cuadrado. |
+| `_portadora(x, baud)` (110) | Desfase de portadora de un trozo. |
+| `demodular(x, baud, portadoras)` (119) | Demodulación coherente con varias portadoras, fases de reloj y memorias de fase. |
+| `buscar(z, baud, log=print, progreso=lambda p: None, nombre='')` (143) | Recorre las ráfagas de la IQ y devuelve tramas y cabeceras. |
+
 ## `radiopases/hades.py`
 
 Telemetría y voz de UNNE-1B y HADES-L (familia HADES de AMSAT EA) desde la IQ. *(78 líneas)*
@@ -291,7 +307,7 @@ Informe de recepción en HTML y PDF. *(356 líneas)*
 
 ## `radiopases/iq_generico.py`
 
-Decodificación desde la IQ para cualquier satélite FSK, GFSK, GMSK o AFSK con perfil de gr_satellites. *(224 líneas)*
+Decodificación desde la IQ para cualquier satélite FSK, GFSK, GMSK o AFSK con perfil de gr_satellites. *(242 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -304,9 +320,10 @@ Decodificación desde la IQ para cualquier satélite FSK, GFSK, GMSK o AFSK con 
 | `centrar(z, tle, utc0, perfil, f_sat, sintonia, corregido, baud, dev, avisos, nombre)` (102) | Quita la sintonía y el Doppler; si no se sabe si el SDR lo quitó, elige la versión que puntúa más. |
 | `plan(z, pares)` (122) | Lista de pruebas: sin mover y con el desfase estimado, tres filtros cada una. |
 | `decodificar(z, pares, tmp, log=print, progreso=lambda p: None, nombre='')` (142) | Corre todas las pruebas y después los controles de ruido; devuelve tramas únicas y controles. |
-| `es_dudosa(datos, trama)` (167) | Dice si una trama AX.25 no tiene indicativos legibles. |
-| `guardar(filas, carpeta, base)` (172) | Escribe el CSV y el KISS de las tramas. |
-| `analizar(nombre, pares, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, carpeta, rx=None, log=print, progreso=lambda p: None)` (183) | Flujo completo de la ruta genérica desde la IQ y archivos de salida. |
+| `admite_coherente(t)` (167) | Dice si un transmisor es de los que lee el segundo lector (gmsk_coherente). |
+| `es_dudosa(datos, trama)` (172) | Dice si una trama AX.25 no tiene indicativos legibles. |
+| `guardar(filas, carpeta, base)` (177) | Escribe el CSV y el KISS de las tramas. |
+| `analizar(nombre, pares, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, carpeta, rx=None, log=print, progreso=lambda p: None)` (188) | Flujo completo de la ruta genérica desde la IQ y archivos de salida. |
 
 ## `radiopases/kostka.py`
 
@@ -712,36 +729,37 @@ Servidor local y API. *(306 líneas)*
 
 ## `radiopases/so127.py`
 
-Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK 800 baudios desde la IQ. *(496 líneas)*
+Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK 800 baudios desde la IQ. *(527 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `class Modo` (43) | Cómo transmite un satélite de la familia HADES: baudios, tonos, dirección y largos. |
-| `Modo.sps(self)` (54) | Muestras por símbolo. |
-| `Modo.ventana_s(self)` (58) | Duración de la ventana de análisis. |
-| `es_so127(norad, nombre='')` (67) | Reconoce SO-127 (HADES-SA) por NORAD o nombre. |
-| `_tonos(x, sep=SEP)` (74) | Busca la pareja de tonos separados 1600 Hz de una ventana. |
-| `_crc_ok(p)` (85) | Dice si el CRC32 de un paquete SSDV cierra. |
-| `_blandos(x, lo, hi, desvios=(0.0,), largos=(720, 1200), mezcla=(), sps=SPS)` (92) | Demodula la FSK de forma no coherente y coherente. |
-| `_bits1(v)` (114) | Cuenta los bits en uno de un valor. |
-| `_cabeceras(v, modo=SA)` (118) | Busca sincronías seguidas de un largo y tipo conocidos. |
-| `_ssdv(v, vistos, borrados=(0, 10, 18, 26))` (143) | Acepta un paquete de imagen si cierra el CRC32, directo o tras Reed-Solomon con borrados. |
-| `_ventana(z, a, n)` (164) | Trozo de la IQ normalizado. |
-| `rastrear(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')` (169) | Recorre la IQ por ventanas y junta imagen, telemetría y posiciones de voz. |
-| `_rejilla(z, r, progreso=lambda p: None)` (214) | Reintenta las posiciones de imagen cada 2,71 s. |
-| `_voz(z, posiciones, progreso=lambda p: None, modo=SA)` (249) | Arma los mensajes de voz paquete a paquete. |
-| `buscar_paquetes(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')` (295) | Junta el rastreo, la rejilla de imagen y la voz. |
-| `_tablas_jpeg()` (309) | Tablas Huffman y de cuantización estándar de JPEG. |
-| `_construir(cnt, vals)` (327) | Arma la tabla de códigos Huffman. |
-| `class _Fin` (336) | Aviso interno: se acabaron los bits del paquete. |
-| `class _Bits` (340) | Lector de bits de la carga de un paquete SSDV. |
-| `_Bits.__init__(self, data, pos)` (341) | Prepara el lector en una posición de bit. |
-| `_Bits.leer(self, k)` (344) | Lee n bits; avisa al llegar al final. |
-| `_Bits.huff(self, tab)` (352) | Lee un código Huffman con la tabla dada. |
-| `_ext(v, n)` (361) | Extiende el signo de un valor JPEG de n bits. |
-| `_mcus_de(p, HT)` (365) | Decodifica los macrobloques de un paquete SSDV. |
-| `imagen(paquetes)` (395) | Arma la imagen parcial 320x240 con los paquetes válidos. |
-| `analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)` (420) | Flujo completo de SO-127 y archivos de salida. |
+| `class Modo` (44) | Cómo transmite un satélite de la familia HADES: baudios, tonos, dirección y largos. |
+| `Modo.sps(self)` (55) | Muestras por símbolo. |
+| `Modo.ventana_s(self)` (59) | Duración de la ventana de análisis. |
+| `es_so127(norad, nombre='')` (68) | Reconoce SO-127 (HADES-SA) por NORAD o nombre. |
+| `_tonos(x, sep=SEP)` (75) | Busca la pareja de tonos separados 1600 Hz de una ventana. |
+| `_crc_ok(p)` (86) | Dice si el CRC32 de un paquete SSDV cierra. |
+| `_blandos(x, lo, hi, desvios=(0.0,), largos=(720, 1200), mezcla=(), sps=SPS)` (93) | Demodula la FSK de forma no coherente y coherente. |
+| `_bits1(v)` (115) | Cuenta los bits en uno de un valor. |
+| `_cabeceras(v, modo=SA)` (119) | Busca sincronías seguidas de un largo y tipo conocidos. |
+| `_ssdv(v, vistos, borrados=(0, 10, 18, 26))` (144) | Acepta un paquete de imagen si cierra el CRC32, directo o tras Reed-Solomon con borrados. |
+| `_ventana(z, a, n)` (165) | Trozo de la IQ normalizado. |
+| `rastrear(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')` (170) | Recorre la IQ por ventanas y junta imagen, telemetría y posiciones de voz. |
+| `_rejilla(z, r, progreso=lambda p: None)` (217) | Reintenta las posiciones de imagen cada 2,71 s. |
+| `_voz(z, posiciones, progreso=lambda p: None, modo=SA)` (252) | Arma los mensajes de voz paquete a paquete. |
+| `reloj_de_simbolos(z, fuertes, baud=BAUD, maximo=20)` (298) | Mide el reloj de símbolos en las ventanas con dos tonos, para decir si hubo señal. |
+| `buscar_paquetes(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')` (321) | Junta el rastreo, la rejilla de imagen y la voz. |
+| `_tablas_jpeg()` (335) | Tablas Huffman y de cuantización estándar de JPEG. |
+| `_construir(cnt, vals)` (353) | Arma la tabla de códigos Huffman. |
+| `class _Fin` (362) | Aviso interno: se acabaron los bits del paquete. |
+| `class _Bits` (366) | Lector de bits de la carga de un paquete SSDV. |
+| `_Bits.__init__(self, data, pos)` (367) | Prepara el lector en una posición de bit. |
+| `_Bits.leer(self, k)` (370) | Lee n bits; avisa al llegar al final. |
+| `_Bits.huff(self, tab)` (378) | Lee un código Huffman con la tabla dada. |
+| `_ext(v, n)` (387) | Extiende el signo de un valor JPEG de n bits. |
+| `_mcus_de(p, HT)` (391) | Decodifica los macrobloques de un paquete SSDV. |
+| `imagen(paquetes)` (421) | Arma la imagen parcial 320x240 con los paquetes válidos. |
+| `analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)` (446) | Flujo completo de SO-127 y archivos de salida. |
 
 ## `radiopases/so127_tm.py`
 

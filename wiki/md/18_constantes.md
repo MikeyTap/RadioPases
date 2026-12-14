@@ -154,6 +154,16 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `ETIQUETAS` | 18 | <code>((&quot;eps_mode&quot;, &quot;Modo de energía&quot;, &quot;&quot;), (&quot;consumo_ma&quot;, &quot;Corriente de consumo&quot;, &quot;mA&quot;), (&quot;paneles_ma&quot;, &quot;Corrien…</code> |
 | `NOMBRES` | 27 | <code>{&quot;eps_mode&quot;: {0: &quot;inicio&quot;, 2: &quot;seguro&quot;, 3: &quot;normal&quot;}, &quot;adcs_modo&quot;: {0: &quot;apagado&quot;, 1: &quot;B-Dot&quot;, 2: &quot;tres ejes&quot;}}</code> |
 
+## `radiopases/gmsk_coherente.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 16 | <code>48000</code> |
+| `U` | 17 | <code>4</code> |
+| `FC_MAX` | 18 | <code>8000.0</code> |
+| `MAX_CANDIDATAS` | 19 | <code>90</code> |
+| `BANDERA` | 20 | <code>bytes([0, 1, 1, 1, 1, 1, 1, 0])</code> |
+
 ## `radiopases/hades.py`
 
 | Constante | Línea | Valor en el código |
@@ -448,15 +458,16 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `VENTANA_S` | 34 | <code>4.5</code> |
 | `SALTO_S` | 34 | <code>1.5</code> |
 | `BUSCA_HZ` | 35 | <code>6000.0</code> |
-| `UMBRAL` | 36 | <code>8.0</code> |
-| `PERIODO_SSDV` | 37 | <code>2.71</code> |
-| `SYNC` | 38 | <code>&quot;1011111100110101&quot;</code> |
-| `ANCHO` | 39 | <code>320</code> |
-| `ALTO` | 39 | <code>240</code> |
-| `SA` | 62 | <code>Modo(BAUD, SEP, TM.DIRECCION, TM.LARGOS)</code> |
-| `SA200` | 64 | <code>(Modo(200, 1600.0, TM.DIRECCION, TM.LARGOS, umbral=3.5), Modo(200, 1125.0, TM.DIRECCION, TM.LARGOS, umbral=…</code> |
-| `SYN` | 89 | <code>np.array([1.0 if c == &quot;1&quot; else -1.0 for c in SYNC])</code> |
-| `ZZ` | 305 | <code>[0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5, 12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, …</code> |
+| `RELOJ_MIN` | 36 | <code>8.0</code> |
+| `UMBRAL` | 37 | <code>8.0</code> |
+| `PERIODO_SSDV` | 38 | <code>2.71</code> |
+| `SYNC` | 39 | <code>&quot;1011111100110101&quot;</code> |
+| `ANCHO` | 40 | <code>320</code> |
+| `ALTO` | 40 | <code>240</code> |
+| `SA` | 63 | <code>Modo(BAUD, SEP, TM.DIRECCION, TM.LARGOS)</code> |
+| `SA200` | 65 | <code>(Modo(200, 1600.0, TM.DIRECCION, TM.LARGOS, umbral=3.5), Modo(200, 1125.0, TM.DIRECCION, TM.LARGOS, umbral=…</code> |
+| `SYN` | 90 | <code>np.array([1.0 if c == &quot;1&quot; else -1.0 for c in SYNC])</code> |
+| `ZZ` | 331 | <code>[0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5, 12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, …</code> |
 
 ## `radiopases/so127_tm.py`
 

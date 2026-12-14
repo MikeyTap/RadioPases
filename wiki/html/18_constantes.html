@@ -559,6 +559,43 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopasesgmsk_coherentepy"><code>radiopases/gmsk_coherente.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>16</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>U</code></td>
+<td>17</td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>FC_MAX</code></td>
+<td>18</td>
+<td><code>8000.0</code></td>
+</tr>
+<tr>
+<td><code>MAX_CANDIDATAS</code></td>
+<td>19</td>
+<td><code>90</code></td>
+</tr>
+<tr>
+<td><code>BANDERA</code></td>
+<td>20</td>
+<td><code>bytes([0, 1, 1, 1, 1, 1, 1, 0])</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopaseshadespy"><code>radiopases/hades.py</code></h2>
 <table>
 <thead>
@@ -1708,48 +1745,53 @@
 <td><code>6000.0</code></td>
 </tr>
 <tr>
-<td><code>UMBRAL</code></td>
+<td><code>RELOJ_MIN</code></td>
 <td>36</td>
 <td><code>8.0</code></td>
 </tr>
 <tr>
-<td><code>PERIODO_SSDV</code></td>
+<td><code>UMBRAL</code></td>
 <td>37</td>
+<td><code>8.0</code></td>
+</tr>
+<tr>
+<td><code>PERIODO_SSDV</code></td>
+<td>38</td>
 <td><code>2.71</code></td>
 </tr>
 <tr>
 <td><code>SYNC</code></td>
-<td>38</td>
+<td>39</td>
 <td><code>&quot;1011111100110101&quot;</code></td>
 </tr>
 <tr>
 <td><code>ANCHO</code></td>
-<td>39</td>
+<td>40</td>
 <td><code>320</code></td>
 </tr>
 <tr>
 <td><code>ALTO</code></td>
-<td>39</td>
+<td>40</td>
 <td><code>240</code></td>
 </tr>
 <tr>
 <td><code>SA</code></td>
-<td>62</td>
+<td>63</td>
 <td><code>Modo(BAUD, SEP, TM.DIRECCION, TM.LARGOS)</code></td>
 </tr>
 <tr>
 <td><code>SA200</code></td>
-<td>64</td>
+<td>65</td>
 <td><code>(Modo(200, 1600.0, TM.DIRECCION, TM.LARGOS, umbral=3.5), Modo(200, 1125.0, TM.DIRECCION, TM.LARGOS, umbral=…</code></td>
 </tr>
 <tr>
 <td><code>SYN</code></td>
-<td>89</td>
+<td>90</td>
 <td><code>np.array([1.0 if c == &quot;1&quot; else -1.0 for c in SYNC])</code></td>
 </tr>
 <tr>
 <td><code>ZZ</code></td>
-<td>305</td>
+<td>331</td>
 <td><code>[0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5, 12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, …</code></td>
 </tr>
 </tbody>

@@ -18,7 +18,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(619 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(623 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -40,15 +40,15 @@
 <td>Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos.</td>
 </tr>
 <tr>
-<td><code>_resumen(r, p)</code> (505)</td>
+<td><code>_resumen(r, p)</code> (509)</td>
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (598)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (602)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (610)</td>
+<td><code>listar()</code> (614)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -781,6 +781,54 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopasesgmsk_coherentepy"><code>radiopases/gmsk_coherente.py</code></h2>
+<p>Segundo lector, coherente, de FSK/GMSK AX.25 G3RUH a 4800 y 9600 baudios desde la IQ. <em>(167 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fcs(datos)</code> (23)</td>
+<td>CRC-16 de AX.25.</td>
+</tr>
+<tr>
+<td><code>_destuff(p)</code> (32)</td>
+<td>Quita el relleno de bits HDLC.</td>
+</tr>
+<tr>
+<td><code>_indicativo(b)</code> (45)</td>
+<td>Indicativo legible de un campo de dirección AX.25, o nada.</td>
+</tr>
+<tr>
+<td><code>direccion(trama)</code> (55)</td>
+<td>Origen y destino de una cabecera AX.25 legible.</td>
+</tr>
+<tr>
+<td><code>tramas(bits)</code> (63)</td>
+<td>Des-mezclado G3RUH, NRZI y HDLC: tramas con CRC y cabeceras legibles.</td>
+</tr>
+<tr>
+<td><code>candidatas(z, baud, progreso=lambda p: None)</code> (82)</td>
+<td>Posibles ráfagas, por las dos rayas de la señal al cuadrado.</td>
+</tr>
+<tr>
+<td><code>_portadora(x, baud)</code> (110)</td>
+<td>Desfase de portadora de un trozo.</td>
+</tr>
+<tr>
+<td><code>demodular(x, baud, portadoras)</code> (119)</td>
+<td>Demodulación coherente con varias portadoras, fases de reloj y memorias de fase.</td>
+</tr>
+<tr>
+<td><code>buscar(z, baud, log=print, progreso=lambda p: None, nombre='')</code> (143)</td>
+<td>Recorre las ráfagas de la IQ y devuelve tramas y cabeceras.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopaseshadespy"><code>radiopases/hades.py</code></h2>
 <p>Telemetría y voz de UNNE-1B y HADES-L (familia HADES de AMSAT EA) desde la IQ. <em>(78 líneas)</em></p>
 <table>
@@ -850,7 +898,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesiq_genericopy"><code>radiopases/iq_generico.py</code></h2>
-<p>Decodificación desde la IQ para cualquier satélite FSK, GFSK, GMSK o AFSK con perfil de gr_satellites. <em>(224 líneas)</em></p>
+<p>Decodificación desde la IQ para cualquier satélite FSK, GFSK, GMSK o AFSK con perfil de gr_satellites. <em>(242 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -896,15 +944,19 @@
 <td>Corre todas las pruebas y después los controles de ruido; devuelve tramas únicas y controles.</td>
 </tr>
 <tr>
-<td><code>es_dudosa(datos, trama)</code> (167)</td>
+<td><code>admite_coherente(t)</code> (167)</td>
+<td>Dice si un transmisor es de los que lee el segundo lector (gmsk_coherente).</td>
+</tr>
+<tr>
+<td><code>es_dudosa(datos, trama)</code> (172)</td>
 <td>Dice si una trama AX.25 no tiene indicativos legibles.</td>
 </tr>
 <tr>
-<td><code>guardar(filas, carpeta, base)</code> (172)</td>
+<td><code>guardar(filas, carpeta, base)</code> (177)</td>
 <td>Escribe el CSV y el KISS de las tramas.</td>
 </tr>
 <tr>
-<td><code>analizar(nombre, pares, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (183)</td>
+<td><code>analizar(nombre, pares, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (188)</td>
 <td>Flujo completo de la ruta genérica desde la IQ y archivos de salida.</td>
 </tr>
 </tbody>
@@ -2182,7 +2234,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesso127py"><code>radiopases/so127.py</code></h2>
-<p>Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK 800 baudios desde la IQ. <em>(496 líneas)</em></p>
+<p>Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK 800 baudios desde la IQ. <em>(527 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2192,107 +2244,111 @@
 </thead>
 <tbody>
 <tr>
-<td><code>class Modo</code> (43)</td>
+<td><code>class Modo</code> (44)</td>
 <td>Cómo transmite un satélite de la familia HADES: baudios, tonos, dirección y largos.</td>
 </tr>
 <tr>
-<td><code>Modo.sps(self)</code> (54)</td>
+<td><code>Modo.sps(self)</code> (55)</td>
 <td>Muestras por símbolo.</td>
 </tr>
 <tr>
-<td><code>Modo.ventana_s(self)</code> (58)</td>
+<td><code>Modo.ventana_s(self)</code> (59)</td>
 <td>Duración de la ventana de análisis.</td>
 </tr>
 <tr>
-<td><code>es_so127(norad, nombre='')</code> (67)</td>
+<td><code>es_so127(norad, nombre='')</code> (68)</td>
 <td>Reconoce SO-127 (HADES-SA) por NORAD o nombre.</td>
 </tr>
 <tr>
-<td><code>_tonos(x, sep=SEP)</code> (74)</td>
+<td><code>_tonos(x, sep=SEP)</code> (75)</td>
 <td>Busca la pareja de tonos separados 1600 Hz de una ventana.</td>
 </tr>
 <tr>
-<td><code>_crc_ok(p)</code> (85)</td>
+<td><code>_crc_ok(p)</code> (86)</td>
 <td>Dice si el CRC32 de un paquete SSDV cierra.</td>
 </tr>
 <tr>
-<td><code>_blandos(x, lo, hi, desvios=(0.0,), largos=(720, 1200), mezcla=(), sps=SPS)</code> (92)</td>
+<td><code>_blandos(x, lo, hi, desvios=(0.0,), largos=(720, 1200), mezcla=(), sps=SPS)</code> (93)</td>
 <td>Demodula la FSK de forma no coherente y coherente.</td>
 </tr>
 <tr>
-<td><code>_bits1(v)</code> (114)</td>
+<td><code>_bits1(v)</code> (115)</td>
 <td>Cuenta los bits en uno de un valor.</td>
 </tr>
 <tr>
-<td><code>_cabeceras(v, modo=SA)</code> (118)</td>
+<td><code>_cabeceras(v, modo=SA)</code> (119)</td>
 <td>Busca sincronías seguidas de un largo y tipo conocidos.</td>
 </tr>
 <tr>
-<td><code>_ssdv(v, vistos, borrados=(0, 10, 18, 26))</code> (143)</td>
+<td><code>_ssdv(v, vistos, borrados=(0, 10, 18, 26))</code> (144)</td>
 <td>Acepta un paquete de imagen si cierra el CRC32, directo o tras Reed-Solomon con borrados.</td>
 </tr>
 <tr>
-<td><code>_ventana(z, a, n)</code> (164)</td>
+<td><code>_ventana(z, a, n)</code> (165)</td>
 <td>Trozo de la IQ normalizado.</td>
 </tr>
 <tr>
-<td><code>rastrear(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')</code> (169)</td>
+<td><code>rastrear(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')</code> (170)</td>
 <td>Recorre la IQ por ventanas y junta imagen, telemetría y posiciones de voz.</td>
 </tr>
 <tr>
-<td><code>_rejilla(z, r, progreso=lambda p: None)</code> (214)</td>
+<td><code>_rejilla(z, r, progreso=lambda p: None)</code> (217)</td>
 <td>Reintenta las posiciones de imagen cada 2,71 s.</td>
 </tr>
 <tr>
-<td><code>_voz(z, posiciones, progreso=lambda p: None, modo=SA)</code> (249)</td>
+<td><code>_voz(z, posiciones, progreso=lambda p: None, modo=SA)</code> (252)</td>
 <td>Arma los mensajes de voz paquete a paquete.</td>
 </tr>
 <tr>
-<td><code>buscar_paquetes(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')</code> (295)</td>
+<td><code>reloj_de_simbolos(z, fuertes, baud=BAUD, maximo=20)</code> (298)</td>
+<td>Mide el reloj de símbolos en las ventanas con dos tonos, para decir si hubo señal.</td>
+</tr>
+<tr>
+<td><code>buscar_paquetes(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')</code> (321)</td>
 <td>Junta el rastreo, la rejilla de imagen y la voz.</td>
 </tr>
 <tr>
-<td><code>_tablas_jpeg()</code> (309)</td>
+<td><code>_tablas_jpeg()</code> (335)</td>
 <td>Tablas Huffman y de cuantización estándar de JPEG.</td>
 </tr>
 <tr>
-<td><code>_construir(cnt, vals)</code> (327)</td>
+<td><code>_construir(cnt, vals)</code> (353)</td>
 <td>Arma la tabla de códigos Huffman.</td>
 </tr>
 <tr>
-<td><code>class _Fin</code> (336)</td>
+<td><code>class _Fin</code> (362)</td>
 <td>Aviso interno: se acabaron los bits del paquete.</td>
 </tr>
 <tr>
-<td><code>class _Bits</code> (340)</td>
+<td><code>class _Bits</code> (366)</td>
 <td>Lector de bits de la carga de un paquete SSDV.</td>
 </tr>
 <tr>
-<td><code>_Bits.__init__(self, data, pos)</code> (341)</td>
+<td><code>_Bits.__init__(self, data, pos)</code> (367)</td>
 <td>Prepara el lector en una posición de bit.</td>
 </tr>
 <tr>
-<td><code>_Bits.leer(self, k)</code> (344)</td>
+<td><code>_Bits.leer(self, k)</code> (370)</td>
 <td>Lee n bits; avisa al llegar al final.</td>
 </tr>
 <tr>
-<td><code>_Bits.huff(self, tab)</code> (352)</td>
+<td><code>_Bits.huff(self, tab)</code> (378)</td>
 <td>Lee un código Huffman con la tabla dada.</td>
 </tr>
 <tr>
-<td><code>_ext(v, n)</code> (361)</td>
+<td><code>_ext(v, n)</code> (387)</td>
 <td>Extiende el signo de un valor JPEG de n bits.</td>
 </tr>
 <tr>
-<td><code>_mcus_de(p, HT)</code> (365)</td>
+<td><code>_mcus_de(p, HT)</code> (391)</td>
 <td>Decodifica los macrobloques de un paquete SSDV.</td>
 </tr>
 <tr>
-<td><code>imagen(paquetes)</code> (395)</td>
+<td><code>imagen(paquetes)</code> (421)</td>
 <td>Arma la imagen parcial 320x240 con los paquetes válidos.</td>
 </tr>
 <tr>
-<td><code>analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (420)</td>
+<td><code>analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (446)</td>
 <td>Flujo completo de SO-127 y archivos de salida.</td>
 </tr>
 </tbody>

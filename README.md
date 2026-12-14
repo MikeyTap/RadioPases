@@ -15,7 +15,7 @@ Aplicación **local** para analizar grabaciones de pases de satélites de radioa
 | Out of the Box (402,36 MHz) | Paquetes con CRC y fragmentos de la «Oda a la alegría» | Sí | Un pase |
 | SO-127 y UNNE-1B | Telemetría, imagen y voz | Sí | Uno o dos pases |
 | KOSTKA, FO-126, CAS-2T | Balizas, **sin suma de comprobación o con señal débil** | Sí | Un pase |
-| Otros satélites FSK/GMSK hasta 9600 baudios con perfil en gr-satellites | Tramas con CRC o Reed-Solomon | Sí | Sobre todo señal sintética |
+| Otros satélites FSK/GMSK hasta 9600 baudios con perfil en gr-satellites | Tramas con CRC o Reed-Solomon; en AX.25 G3RUH 4800/9600 hay un segundo lector para señales débiles | Sí | Sobre todo señal sintética |
 
 La lista completa, con lo que se comprobó en cada caso, está en [Satélites soportados](wiki/md/22_satelites_soportados.md).
 

@@ -458,6 +458,10 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
         res["veredicto"] = f"{res['usp']['nombre']}: TELEMETRÍA DECODIFICADA ({res['usp']['n_tramas']} tramas USP)" + (" + SSTV" if res["sstv"] else "")
     elif (res.get("hades") or {}).get("n_tm"):
         res["veredicto"] = f"{res['hades']['nombre']}: TELEMETRÍA DECODIFICADA ({res['hades']['n_tm']} paquetes con CRC)" + (" + VOZ CODEC2" if res["hades"]["voz"] else "")
+    elif (res.get("iqfsk") or {}).get("cabeceras") and not res["iqfsk"]["n_tramas"] and not res["sstv"]:
+        res["veredicto"] = f"{res['iqfsk']['nombre']}: SEÑAL IDENTIFICADA ({', '.join(res['iqfsk']['cabeceras'])}), SIN PAQUETES CON CRC"
+    elif (res.get("so127") or {}).get("senal_oida") and not res["sstv"]:
+        res["veredicto"] = f"{res['so127']['nombre']}: SEÑAL OÍDA (FSK 800 Bd), SIN PAQUETES"
     elif (res.get("iqfsk") or {}).get("n_tramas") and not res["iqfsk"]["controles"]:
         res["veredicto"] = f"{res['iqfsk']['nombre']}: TRAMAS CON CRC ({res['iqfsk']['n_tramas']})" + (" + SSTV" if res["sstv"] else "")
     elif (res.get("hades") or {}).get("voz"):

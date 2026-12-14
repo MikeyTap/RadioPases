@@ -11,7 +11,7 @@ import csv
 import re
 import numpy as np
 from scipy.signal import firwin, oaconvolve
-from . import config as C, digital, kostka_pase as KP, sat
+from . import config as C, digital, gmsk_coherente as COH, kostka_pase as KP, sat
 
 FS = 48000
 FC_MAX = 8000                                       # desfase que busca el estimador (Hz)
@@ -164,6 +164,11 @@ def decodificar(z, pares, tmp, log=print, progreso=lambda p: None, nombre=""):
     return unicas, (tuple(controles) if controles else None), desf, len(variantes)
 
 
+def admite_coherente(t):
+    """FSK/GMSK AX.25 con G3RUH a 4800 o 9600 Bd: lo que sabe leer gmsk_coherente."""
+    return "AFSK" not in t["modulacion"] and int(t["baud"]) in (4800, 9600) and "G3RUH" in t["trama"].upper()
+
+
 def es_dudosa(datos, trama):
     """AX.25 sin indicativos legibles: el CRC de 16 bits deja pasar de vez en cuando basura del ruido."""
     return bool(re.search(r"AX\.?25", trama, re.I)) and not digital._indicativo_ax25(datos)
@@ -199,6 +204,16 @@ def analizar(nombre, pares, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, carpe
         unicas, controles, desf, n_var = decodificar(z, pares, tmp, log=log, progreso=progreso, nombre=nombre)
     finally:
         tmp.unlink(missing_ok=True)
+    cabeceras = {}
+    for baud in sorted({int(t["baud"]) for _, t in pares if admite_coherente(t)}):     # segundo lector, mas sensible
+        tx = next(t["nombre"] for _, t in pares if admite_coherente(t) and int(t["baud"]) == baud)
+        halladas, cabs = COH.buscar(z, baud, log=log, progreso=lambda p: progreso(0.99), nombre=nombre)
+        for datos in halladas:
+            unicas.setdefault(datos, {"tx": tx, "variantes": {("coherente", baud)}})
+        for c, veces in cabs.items():
+            if len(veces) >= 2:                     # leida en al menos dos rafagas distintas
+                cabeceras[c] = veces
+    out["cabeceras"] = cabeceras
     tramas = {t["nombre"]: t["trama"] for _, t in pares}
     out["controles"] = controles[0] if controles else None            # tramas que se habrian dado por buenas, salidas del ruido
     out["controles_dudosos"] = controles[1] if controles else None     # AX.25 sin indicativos que tambien sale del ruido
@@ -214,6 +229,9 @@ def analizar(nombre, pares, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, carpe
         out["archivos"] = guardar(out["tramas"], carpeta, re.sub(r"[^A-Za-z0-9._-]+", "-", nombre))
     else:
         out["avisos"].append(f"{nombre}: no salió ninguna trama comprobada desde la IQ. Eso no demuestra que no transmitiera: conserva la grabación.")
+    if cabeceras and not out["tramas"]:
+        out["avisos"].append(f"{nombre}: SE OYÓ SU SEÑAL. Cabecera AX.25 " + ", ".join(f"{c} en {len(v)} ráfagas (segundos {', '.join(f'{s:.0f}' for s in v[:6])})" for c, v in cabeceras.items())
+                             + ", pero ninguna trama pasó la comprobación CRC: no cuenta como paquete recibido.")
     if out["dudosas"]:
         out["avisos"].append(f"{nombre}: {out['dudosas']} trama(s) AX.25 sin indicativos legibles se apartaron como dudosas.")
     if controles and controles[0]:

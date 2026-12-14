@@ -33,6 +33,7 @@ SPS = FS // BAUD                                    # 60 muestras por simbolo
 SATELITES = {68446: {"nombre": "SO-127 (HADES-SA)", "alias": ("HADESSA", "SPINNYONE", "SO127", "HADESSASPINNYONE"), "f_hz": 436_875_000}}
 VENTANA_S, SALTO_S = 4.5, 1.5                       # en alguna ventana cabe entero cualquier paquete (hasta ~3 s)
 BUSCA_HZ = 6000.0                                   # desfase de sintonia/Doppler que se acepta
+RELOJ_MIN = 8.0                                     # el reloj de 800 Bd debe sobresalir estas veces para decir que habia señal
 UMBRAL = 8.0                                        # pareja de tonos / mediana de parejas (veces) para mirar la ventana
 PERIODO_SSDV = 2.71                                 # s entre paquetes de imagen seguidos
 SYNC = "1011111100110101"                           # BF35
@@ -170,6 +171,7 @@ def rastrear(z, log=print, progreso=lambda p: None, modo=SA, nombre="SO-127"):
     """Recorre la IQ por ventanas. Devuelve {ssdv: {paquete: (segundo, corregidos)}, tm: {cuerpo: segundo},
     pos_ssdv: [segundos], voz: [segundos], activas: n}."""
     ssdv, tm, vistos, pos_ssdv, voz = {}, {}, set(), [], []
+    fuertes = []
     sps = modo.sps; escala = sps / SPS; paso = max(1, sps // 15)
     ssdv_si = modo is SA                            # las imagenes solo van en el modo de 800 Bd de SO-127
     activas = 0; largo = int(modo.ventana_s * FS); salto = int(SALTO_S * modo.ventana_s / VENTANA_S * FS)
@@ -183,6 +185,7 @@ def rastrear(z, log=print, progreso=lambda p: None, modo=SA, nombre="SO-127"):
         if not t or t[2] < modo.umbral:
             continue
         activas += 1
+        fuertes.append((t[2], ini, t[0], t[1]))
         hechos = set()                                  # (tipo, instante) ya resueltos en esta ventana
         for s in _blandos(x, t[0], t[1], largos=(int(720 * escala), int(1200 * escala)), sps=sps):
             for fase in range(0, sps, paso):
@@ -208,7 +211,7 @@ def rastrear(z, log=print, progreso=lambda p: None, modo=SA, nombre="SO-127"):
                         if TM.abrir(cuerpo):
                             tm.setdefault(cuerpo, round(seg, 2)); hechos.add(clave)
         log(f"{nombre}: ventana en {ini / FS:.0f} s · {len(ssdv)} de imagen, {len(tm)} de telemetría")
-    return {"ssdv": ssdv, "tm": tm, "pos_ssdv": pos_ssdv, "voz": voz, "activas": activas, "vistos": vistos}
+    return {"ssdv": ssdv, "tm": tm, "pos_ssdv": pos_ssdv, "voz": voz, "activas": activas, "vistos": vistos, "fuertes": fuertes}
 
 
 def _rejilla(z, r, progreso=lambda p: None):
@@ -290,6 +293,29 @@ def _voz(z, posiciones, progreso=lambda p: None, modo=SA):
             out.append([cargas.get(k) for k in range(k0, k1 + 1)]); inicios.append(round(ref + k0 * dur, 1))
     progreso(1.0)
     return out, inicios
+
+
+def reloj_de_simbolos(z, fuertes, baud=BAUD, maximo=20):
+    """Cuanto sobresale el reloj de simbolos en las ventanas con dos tonos (veces sobre su entorno).
+
+    Una FSK con datos cambia de tono cada 1/baud segundos y deja una raya en esa frecuencia; dos portadoras sueltas o
+    el ruido no. Sirve para decir que habia señal aunque no salga ningun paquete."""
+    sps = FS // baud; caja = np.ones(sps) / sps; n = 1 << 18; fr = np.fft.rfftfreq(n, 1 / FS); zona = (fr > baud - 200) & (fr < baud + 200)
+    suma, usadas = 0.0, []
+    for _, ini, lo, hi in sorted(fuertes, reverse=True):
+        if any(abs(ini - u) < VENTANA_S * FS for u in usadas):
+            continue
+        x = _ventana(z, ini, int(VENTANA_S * FS)); k = np.arange(len(x)) / FS
+        m0, m1 = (fftconvolve(x * np.exp(-2j * np.pi * f * k), caja, "same") for f in (lo, hi))
+        d = np.abs(np.abs(m0) ** 2 - np.abs(m1) ** 2)
+        s = np.abs(np.fft.rfft(d - d.mean(), n)[zona]) ** 2
+        suma = suma + s / (np.median(s) + 1e-30); usadas.append(ini)
+        if len(usadas) >= maximo:
+            break
+    if len(usadas) < 3:
+        return 0.0
+    cerca = np.abs(fr[zona] - baud) < 2.5
+    return float(np.max(suma[cerca]) / (np.median(suma) + 1e-30))
 
 
 def buscar_paquetes(z, log=print, progreso=lambda p: None, modo=SA, nombre="SO-127"):
@@ -433,6 +459,9 @@ def analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None):
                 r["tm"] = q["tm"]; r["activas"] += q["activas"]; out["modo"] = f"FSK {m.baud} Bd: telemetría"
                 break
     out["ventanas_con_senal"] = r["activas"]
+    if not (r["ssdv"] or r["tm"] or r["voz_grupos"]):
+        out["reloj_800"] = round(reloj_de_simbolos(iq[1], r.get("fuertes") or []), 1)
+        out["senal_oida"] = out["reloj_800"] >= RELOJ_MIN
     if r["ssdv"] or r["tm"] or r["voz_grupos"]:
         carpeta.mkdir(parents=True, exist_ok=True)
 
@@ -490,6 +519,8 @@ def analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None):
             out["avisos"].append(f"{nom}: se vieron {n} paquetes de voz, pero falta el programa c2dec para oírlos.")
 
     if not (out["n_paquetes"] or out["n_tm"] or out["voz"]):
+        if out.get("senal_oida"):
+            out["avisos"].append(f"{nom}: SE OYÓ SU SEÑAL (dos tonos separados 1600 Hz con reloj de 800 baudios), pero demasiado débil para leer paquetes. No cuenta como recibido ningún dato.")
         out["avisos"].append(f"{nom}: no se leyó ningún paquete" + (f" (hubo {r['activas']} ventana(s) con dos tonos separados 1600 Hz)." if r["activas"] else ".")
                              + " Eso no demuestra que no transmitiera: conserva la grabación.")
     log(f"{nom}: {out['n_paquetes']} paquete(s) de imagen, {out['n_tm']} de telemetría, voz {(out['voz'] or {}).get('n_paquetes', 0)}")

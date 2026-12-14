@@ -34,6 +34,12 @@ Las franjas negras son tramos que no llegaron con suficiente señal: no se relle
 
 La app mide sola a qué distancia de 402,360 MHz llega la portadora (en la grabación probada, unos 2,8 kHz por debajo), así que no hace falta ajustar la sintonía para analizar. Los paquetes se demodulan en coherente y solo cuentan si el CRC cuadra; si hizo falta cambiar un símbolo dudoso se marca, y además deben empezar con la cabecera conocida del satélite. El contenido de los paquetes no está documentado. Entre ráfagas el satélite puede tocar la «Oda a la alegría»: la app reconoce el fragmento aunque sea corto, siempre que las notas sean exactas.
 
+## Señal débil: segundo lector y avisos
+
+- **AX.25 G3RUH a 4800 y 9600** (perfil de gr_satellites): además del lector normal, `gmsk_coherente.py` demodula de forma coherente. En señales de prueba con índice de modulación 0,5 leyó ráfagas unos 5 dB más débiles. Solo acepta CRC correcto con indicativos legibles y no cambia bits. Con índice 0,6 no lee nada: ahí queda el lector normal. **Todavía no ha sacado tramas de una grabación real.**
+- **Señal identificada, sin paquetes:** si la cabecera AX.25 se lee en dos ráfagas distintas pero ningún CRC cierra, la app lo dice. No es un paquete recibido.
+- **SO-127, señal oída:** si no sale ningún paquete pero hay dos tonos a 1600 Hz con reloj de 800 baudios, la app lo dice. Tampoco cuenta como datos recibidos.
+
 ## Reglas comunes
 
 - Un paquete o trama solo se da por bueno si **su comprobación de errores cierra** (CRC, o Reed-Solomon en USP). Lo que no la pasa se informa aparte como «sin verificar».

@@ -45,6 +45,7 @@ MODULOS = {
     "publicar_so127": "Publicación de Instagram de SO-127: carrusel, video y texto.",
     "usp_deframe": "Programa auxiliar: lector USP de gr_satellites.",
     "iq_generico": "Decodificación desde la IQ para cualquier satélite FSK, GFSK, GMSK o AFSK con perfil de gr_satellites.",
+    "gmsk_coherente": "Segundo lector, coherente, de FSK/GMSK AX.25 G3RUH a 4800 y 9600 baudios desde la IQ.",
     "perfiles": "Perfiles de gr_satellites que la versión instalada no trae (Geoscan 1 a 6, CANVAS, ARICA-2, etc.).",
     "hades": "Telemetría y voz de UNNE-1B y HADES-L (familia HADES de AMSAT EA) desde la IQ.",
     "geoscan_tm": "Campos de la baliza de telemetría Geoscan (según geoscan.ksy).",
@@ -415,6 +416,7 @@ _D = {
         "_tablas_jpeg": "Tablas Huffman y de cuantización estándar de JPEG.",
         "imagen": "Arma la imagen parcial 320x240 con los paquetes válidos.",
         "analizar": "Flujo completo de SO-127 y archivos de salida.",
+        "reloj_de_simbolos": "Mide el reloj de símbolos en las ventanas con dos tonos, para decir si hubo señal.",
     },
     "usp": {
         "es_usp": "Reconoce un satélite con trama USP por NORAD o nombre.",
@@ -587,6 +589,7 @@ _NUEVAS = {
         "centrar": "Quita la sintonía y el Doppler; si no se sabe si el SDR lo quitó, elige la versión que puntúa más.",
         "plan": "Lista de pruebas: sin mover y con el desfase estimado, tres filtros cada una.",
         "decodificar": "Corre todas las pruebas y después los controles de ruido; devuelve tramas únicas y controles.",
+        "admite_coherente": "Dice si un transmisor es de los que lee el segundo lector (gmsk_coherente).",
         "es_dudosa": "Dice si una trama AX.25 no tiene indicativos legibles.",
         "guardar": "Escribe el CSV y el KISS de las tramas.",
         "analizar": "Flujo completo de la ruta genérica desde la IQ y archivos de salida.",
@@ -594,6 +597,17 @@ _NUEVAS = {
     "perfiles": {
         "carpeta_perfiles": "Carpeta donde se escriben los perfiles propios, dentro de la carpeta de datos.",
         "escribir": "Escribe el perfil de un satélite de la tabla y devuelve su ruta.",
+    },
+    "gmsk_coherente": {
+        "fcs": "CRC-16 de AX.25.",
+        "_destuff": "Quita el relleno de bits HDLC.",
+        "_indicativo": "Indicativo legible de un campo de dirección AX.25, o nada.",
+        "direccion": "Origen y destino de una cabecera AX.25 legible.",
+        "tramas": "Des-mezclado G3RUH, NRZI y HDLC: tramas con CRC y cabeceras legibles.",
+        "candidatas": "Posibles ráfagas, por las dos rayas de la señal al cuadrado.",
+        "_portadora": "Desfase de portadora de un trozo.",
+        "demodular": "Demodulación coherente con varias portadoras, fases de reloj y memorias de fase.",
+        "buscar": "Recorre las ráfagas de la IQ y devuelve tramas y cabeceras.",
     },
     "hades": {
         "es_hades": "Reconoce UNNE-1B o HADES-L por NORAD o nombre.",
