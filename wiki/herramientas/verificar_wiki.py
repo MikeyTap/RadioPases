@@ -100,7 +100,7 @@ RESPALDO = {
     "sat#": [],
     "server": ["range(puerto, puerto + 20)", "puerto=8765", "(\"127.0.0.1\", pt)", "secrets.token_urlsafe(32)", "MAX_TERMINADOS = 20",
                "MAX_SUBIDA = 4 * 1024 ** 3", "MAX_JSON = 2 * 1024 ** 2", "HttpOnly; SameSite=Strict", "notas_historial.md", "borrador.eml"],
-    "app.js": ["},900)", "/SSTV RECIBIDA|TRAMA|TELEMETRÍA DECODIFICADA|IMAGEN SSDV|CW DECODIFICADA|TELEMETRÍA CW/", "cwA.confianza>=0.5", "c.correos.find(x=>x.auto!==false)", "t.length>1500", "<textarea id=\"notas\""],
+    "app.js": ["},900)", "/IMAGEN LRPT|SSTV RECIBIDA|TRAMA|TELEMETRÍA DECODIFICADA|IMAGEN SSDV|CW DECODIFICADA|TELEMETRÍA CW/", "cwA.confianza>=0.5", "c.correos.find(x=>x.auto!==false)", "t.length>1500", "<textarea id=\"notas\""],
 }
 n = 0
 for mod, frags in RESPALDO.items():

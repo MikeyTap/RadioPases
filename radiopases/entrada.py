@@ -4,7 +4,7 @@
 """Lo que el usuario carga: un audio suelto o el ZIP de SATCOM Tracker (audio crudo + IQ + pass.json)."""
 import datetime as dt, re, shutil, zipfile
 from pathlib import Path
-from . import audio, config as C
+from . import audio, config as C, lrpt
 
 MAX_BYTES = 2 * 1024 ** 3
 
@@ -75,7 +75,7 @@ def inspeccionar(nombre):
         p = abrir_zip(p)
     off = float(C.cargar_perfil().get("utc_offset_h", 0))
     utc, fuente = audio.hora_inicio(p, {"utc_offset_h": off})
-    info = {"archivo": p.resolve().relative_to(C.ENTRADA.resolve()).as_posix(), "iq": bool(iq_de(p)), "fuente_hora": fuente}
+    info = {"archivo": p.resolve().relative_to(C.ENTRADA.resolve()).as_posix(), "iq": bool(iq_de(p)) or lrpt.es_iq(p), "fuente_hora": fuente}
     if utc:
         info["inicio_utc"] = utc.isoformat(sep=" ", timespec="seconds")
         info["inicio_local"] = (utc + dt.timedelta(hours=off)).isoformat(sep=" ", timespec="seconds")
@@ -83,6 +83,8 @@ def inspeccionar(nombre):
     pj = audio.datos_pase(p); s = pj.get("satellite") or {}
     if s.get("norad"):
         info.update({"norad": int(s["norad"]), "satelite": str(s.get("id") or s.get("name") or ""), "freq_mhz": pj.get("frequency_mhz")})
+    elif lrpt.satelite_en_nombre(p.name):
+        info.update(lrpt.satelite_en_nombre(p.name))
     elif "KOSTKA" in p.name.upper():
         info.update({"norad": 69935, "satelite": "KOSTKA", "freq_mhz": 436.87})
     return info

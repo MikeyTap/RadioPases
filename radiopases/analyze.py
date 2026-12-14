@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.signal import spectrogram
-from . import audio, config as C, cw, cwglide, cubebel, digital, entrada, funcube, geoscan, hades, iq_generico, kostka, kostka_pase, informe, melodia, sat, sstv, tmicrosat, optisat, fm_ventanas, usp, so127, origami, camsat, nightjar
+from . import audio, config as C, cw, cwglide, cubebel, digital, entrada, funcube, geoscan, hades, iq_generico, kostka, kostka_pase, informe, melodia, sat, sstv, tmicrosat, optisat, fm_ventanas, usp, so127, origami, camsat, nightjar, lrpt
 
 FS = audio.FS
 
@@ -68,6 +68,11 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     log(f"TLE: {tle_info['fuente']}, fecha {tle_info['epoca_utc'][:16]} UTC ({dist:.1f} días de la grabación)"
         + (". AVISO: están lejos de la fecha; elevación, Doppler y comparación GPS pueden tener error." if dist > 3 else ""))
     nombre = nombre or s["name"]; seguro = re.sub(r"[^A-Za-z0-9._-]+", "-", nombre)
+    es_mt = lrpt.es_meteor(norad, nombre)           # Meteor-M: imagenes LRPT desde la I/Q ancha
+    f_nom = lrpt.frecuencia_en_nombre(ruta_audio.name)
+    if es_mt and f_nom and abs(f_nom - float(freq_mhz)) > 0.02:     # el nombre lo pone el grabador: es la sintonia real
+        log(f"AVISO: el nombre del archivo dice {f_nom:.3f} MHz y en el formulario hay {float(freq_mhz):.3f}: uso la del archivo")
+        freq_mhz = f_nom
     f_sint = float(freq_mhz) * 1e6
     tx_ref = min(txs, key=lambda t: abs(t["downlink_low"] - f_sint)) if txs else None
     f_sat = tx_ref["downlink_low"] if tx_ref else f_sint
@@ -88,7 +93,7 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     num_cs = camsat.es_camsat(norad, nombre)         # CAS-2T: baliza CW que deriva; se lee desde la IQ
     num_hd = hades.es_hades(norad, nombre)           # UNNE-1B y HADES-L: FSK de AMSAT EA, desde la IQ
     # cualquier otro satelite FSK/GMSK con perfil: ruta generica desde la IQ
-    dedicado = es_kos or es_datos or es_tm2 or num_gs or num_so or num_hd or num_or or num_cs
+    dedicado = es_kos or es_datos or es_tm2 or num_gs or num_so or num_hd or num_or or num_cs or es_mt
     pares_iq = []
     if not dedicado:
         ns = sat.norads_de(s); perfiles_iq = digital.perfiles_existentes(ns)
@@ -111,7 +116,7 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
                 destino = carpeta / "audio" / (re.sub(r"_?baseband.*$", "", ruta_iq.stem, flags=re.I) + "_audio_desde_IQ.wav"); cw.guardar_wav(y * 0.9, destino)
     iqd = kostka_pase.leer_iq(ruta_iq) if (es_tm2 or es_opt) and ruta_iq else None
     tm2_iq = bool(iqd and iqd[0] == FS); del iqd          # T.MicroSat-2 manda melodia Y datos: con IQ no se busca SSTV ni CW
-    sin_voz = es_datos or tm2_iq
+    sin_voz = es_datos or tm2_iq or es_mt
     progreso(0.05, "Leyendo audio")
     x = audio.leer(destino); niv = audio.niveles(x); dur = niv["duracion_s"]
     if dur < 3:
@@ -136,6 +141,26 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
         res["estacion"]["antena"] = (pj.get("station") or {}).get("antenna") or res["estacion"]["antena"]
 
     # ---------------- SSTV
+    if es_mt:
+        cortes = res["cortes_memoria"] = []
+        progreso(0.1, "Meteor: imagen LRPT")
+        if not lrpt.es_iq(destino):
+            aviso = ("Para decodificar Meteor hace falta la grabación I/Q ancha del SDR (WAV estéreo de 140 kHz o más, "
+                     "como *_137900kHz_160ksps.wav). El audio FM no sirve.")
+            res["avisos_datos"].append(aviso); log("AVISO: " + aviso)
+        else:
+            az0, az1 = tabla[0]["az"], tabla[-1]["az"]
+            norte = np.cos(np.radians(az1)) > np.cos(np.radians(az0))         # de sur a norte: la imagen sale al reves
+            try:
+                d = lrpt.decodificar(destino, res_dir / "Meteor", rotar=bool(norte), log=log,
+                                     progreso=lambda p: progreso(0.1 + 0.72 * p, f"Meteor LRPT: {p * 100:.0f} % (varios minutos, no cierres la app)"))
+                d["imagenes"] = [_rel(Path(v)) for v in d["imagenes"]]
+                res["meteor"] = d
+                if d["motivo"]:
+                    res["avisos_datos"].append("Meteor: " + d["motivo"]); log("Meteor: " + d["motivo"])
+            except Exception as e:
+                res["avisos_datos"].append(f"Meteor: la decodificación falló ({e})"); log(f"Meteor: error {e}")
+
     progreso(0.12, "Buscando SSTV (Robot 36)")
     segs = [] if sin_voz else sstv.detectar(x, progreso=lambda p: progreso(0.12 + 0.35 * p, "Buscando SSTV"))
     sstv_t = []
@@ -328,7 +353,7 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
                 y = tmicrosat.audio_del_iq(ruta_iq, desf)
                 if y is not None:
                     halladas = [(y, m, "iq") for m in melodia.detectar_iq(y)]
-        if not (es_kos or es_datos or num_or or num_cs or halladas):      # el morse de FO-126 y CAS-2T no es una melodia
+        if not (es_kos or es_datos or es_mt or num_or or num_cs or halladas):      # el morse de FO-126 y CAS-2T no es una melodia
             halladas = [(x, m, "audio") for m in melodia.detectar(x)]
         for k, (senal, m, origen) in enumerate(halladas):
             out = melodia.procesar(senal, m, res_dir, pref=f"melodia_{k + 1}")
@@ -343,12 +368,16 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
 
     # ---------------- ventana de sintonia (radios FM sin Doppler) y portadoras FM presentes en el audio
     try:
+        if es_mt:
+            raise LookupError("no aplica a LRPT")
         res["fm"] = {"ventana_sintonia": [list(v) for v in fm_ventanas.ventana_sintonia(tabla)], "episodios": fm_ventanas.episodios(x)}
         for e in res["fm"]["episodios"]:
             log(f"Portadora FM presente {e['t0']:.0f}-{e['t1']:.0f} s (ruido -{e['caida_db']} dB)" + (f", tono fijo {e['tono_hz']} Hz" if e["tono_hz"] else ""))
         log("Ventana de sintonia (satelite dentro de ±5 kHz de tu frecuencia): " + (", ".join(f"{a:.0f}-{b:.0f} s" for a, b, _ in res["fm"]["ventana_sintonia"]) or "ninguna"))
     except Exception as e:
-        res["fm"] = {"ventana_sintonia": [], "episodios": []}; log(f"Ventana de sintonia: error {e}")
+        res["fm"] = {"ventana_sintonia": [], "episodios": []}
+        if not es_mt:
+            log(f"Ventana de sintonia: error {e}")
 
     # ---------------- digital (opcional, lento)
     if digital_on:
@@ -359,9 +388,13 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     # ---------------- figuras y audios
     progreso(0.85, "Espectrograma y audios")
     titulo = f"{perfil['indicativo']} {C.grid_publico(perfil)} · {nombre} · {loc0:%Y-%m-%d %H:%M:%S} local ({utc0:%H:%M:%S} UTC) · sintonia {freq_mhz:.4f} MHz"
-    _espectrograma(x, res_dir / "espectrograma.png", titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)
-    audio.exportar_filtrado(destino, res_dir / "mejorado_completo.wav", hp=250, lp=4500)
-    res["archivos"].update({"espectrograma": _rel(res_dir / "espectrograma.png"), "mejorado_completo": _rel(res_dir / "mejorado_completo.wav")})
+    if es_mt and lrpt.es_iq(destino):                  # cascada de la I/Q completa; el "audio mejorado" no tiene sentido aqui
+        lrpt.cascada(destino, res_dir / "espectrograma.png", titulo)
+        res["archivos"]["espectrograma"] = _rel(res_dir / "espectrograma.png")
+    else:
+        _espectrograma(x, res_dir / "espectrograma.png", titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)
+        audio.exportar_filtrado(destino, res_dir / "mejorado_completo.wav", hp=250, lp=4500)
+        res["archivos"].update({"espectrograma": _rel(res_dir / "espectrograma.png"), "mejorado_completo": _rel(res_dir / "mejorado_completo.wav")})
 
     # ---------------- ficha del satelite (imagen informativa con su fotografia), guardada junto a los resultados
     try:
@@ -373,6 +406,8 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     fuertes = [f for r in res["digital"].values() for f in r["fuertes"]]
     if not visible:
         res["veredicto"] = "SIN SEÑAL POSIBLE: el satélite estaba bajo el horizonte"
+    elif es_mt:
+        res["veredicto"] = lrpt.veredicto(res.get("meteor"))
     elif (res.get("funcube") or {}).get("n_tramas"):
         res["veredicto"] = f"AO-73: TELEMETRÍA DECODIFICADA ({res['funcube']['n_tramas']} tramas)"
     elif (res.get("tmicrosat") or {}).get("n_tramas"):
@@ -454,6 +489,11 @@ def _resumen(r, p):
     L += [f"- #{s['n']}: {s['lineas_ok']}/240 líneas claras ({s['clase']}) · {s['utc_ini'][11:19]}–{s['utc_fin'][11:19]} UTC · elevación {s['elev_ini']}°→{s['elev_fin']}°" for s in r["sstv"]] or ["- ninguna"]
     L += ["", "## Melodías de baliza"] + [f"- #{m['n']}: {m['n_notas']} notas ({m['alturas']} alturas){' · SEÑAL DÉBIL (detección sensible)' if str(m.get('sensibilidad','')).startswith('alta') else ''}{' · demodulada del IQ' if m.get('origen') == 'iq' else ''} · {m['utc_ini'][11:19]} UTC · elevación {m['elev']}° · audio limpio `{Path(m['archivos']['limpia_mp3']).name}`" for m in r.get("melodias", [])] or ["- ninguna"]
     L += ["", "## CW con deriva (tono que se desplaza por el audio)"] + [f"- #{g['n']}: {g['t0']:.0f}–{g['t1']:.0f} s · {g['utc_ini'][11:19]} UTC · elevación {g['elev']}° · tono {g['f_ini']}→{g['f_fin']} Hz · ~{g['wpm']} ppm · lectura TENTATIVA: `{g['texto']}` · audio a tono fijo `{Path(g['archivos']['tono_fijo_mp3']).name}`" for g in r.get("cw_deriva", [])] or ["- ninguna"]
+    if r.get("meteor"):
+        m = r["meteor"]
+        L += ["", "## Meteor LRPT", f"- Modulación: {m.get('modulacion') or 'no detectada'} · tramas con Reed-Solomon correcto: {m.get('tramas', 0)}"]
+        L += [f"- Canal APID {a}: {c} % de la imagen" for a, c in (m.get("cobertura") or {}).items()]
+        L += [f"- {m['motivo']}"] if m.get("motivo") else []
     L += ["", "## CW"]
     if r["cw"]["analisis"]:
         a = r["cw"]["analisis"]; L.append(f"- {a['freq']:.0f} Hz · {a['marcas']} marcas · ~{a['wpm']} ppm · lectura TENTATIVA: `{a['texto']}` (confianza {a['confianza']})")

@@ -1,6 +1,6 @@
 # Referencia del código
 
-Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se **leen del código** al generar este wiki (2026-12-09); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.
+Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se **leen del código** al generar este wiki (2026-12-14); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.
 
 ## `run.py`
 
@@ -11,16 +11,16 @@ Punto de arranque: prepara la consola y abre el servidor. *(12 líneas)*
 
 ## `radiopases/analyze.py`
 
-Orquesta el análisis de una grabación y guarda los resultados. *(552 líneas)*
+Orquesta el análisis de una grabación y guarda los resultados. *(592 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `_rel(p)` (17) | Convierte una ruta en relativa a la carpeta de datos, con barras /. |
 | `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (21) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
 | `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (43) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
-| `_resumen(r, p)` (448) | Arma el resumen en Markdown. |
-| `_registrar(r, loc0, utc0)` (531) | Añade o reemplaza la fila de la captura en el registro CSV. |
-| `listar()` (543) | Lee todas las capturas para el diario. |
+| `_resumen(r, p)` (483) | Arma el resumen en Markdown. |
+| `_registrar(r, loc0, utc0)` (571) | Añade o reemplaza la fila de la captura en el registro CSV. |
+| `listar()` (583) | Lee todas las capturas para el diario. |
 
 ## `radiopases/audio.py`
 
@@ -184,7 +184,7 @@ Decodificación genérica con gr_satellites y controles de ruido. *(98 líneas)*
 
 ## `radiopases/entrada.py`
 
-Archivos subidos y ZIP de SATCOM Tracker. *(88 líneas)*
+Archivos subidos y ZIP de SATCOM Tracker. *(90 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -196,7 +196,7 @@ Archivos subidos y ZIP de SATCOM Tracker. *(88 líneas)*
 
 ## `radiopases/ficha.py`
 
-Imagen informativa del satélite y del pase. *(175 líneas)*
+Imagen informativa del satélite y del pase. *(178 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -206,7 +206,7 @@ Imagen informativa del satélite y del pase. *(175 líneas)*
 | `orbita(tle)` (47) | Tipo de órbita, altura, periodo y época a partir del TLE. |
 | `_pie_foto(im, d, caja, ruta, nombre)` (60) | Dibuja el recuadro de la foto o su aviso. |
 | `_recibido(r)` (73) | Filas con lo recibido en el audio. |
-| `crear(r, destino)` (132) | Compone la ficha PNG. |
+| `crear(r, destino)` (135) | Compone la ficha PNG. |
 
 ## `radiopases/fm_ventanas.py`
 
@@ -406,6 +406,38 @@ Telemetría de KOSTKA traducida campo por campo (Instagram e informe). *(373 lí
 | `texto_instagram(r, maximo=1500)` (253) | Líneas de Instagram con la telemetría creíble, sin indicativos ni hex. |
 | `markdown(r, idioma='es')` (287) | Informe completo de telemetría en español o inglés. |
 | `html_tablas(r, en)` (351) | Tablas de telemetría para el informe HTML y PDF. |
+
+## `radiopases/lrpt.py`
+
+Imágenes LRPT de Meteor-M desde la I/Q ancha. *(596 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `es_iq(ruta)` (37) | Dice si el WAV es una grabación I/Q ancha (estéreo, 100 kHz o más). |
+| `class _Wav` (47) | Lee trozos de la I/Q sin cargar todo el archivo en memoria. |
+| `_Wav.__init__(self, ruta)` (48) | Abre el WAV y localiza las muestras. |
+| `_Wav.leer(self, i, j)` (57) | Devuelve un tramo como números complejos. |
+| `_trozos(wav, rs, seg=8.0)` (62) | Remuestrea la señal a 4 muestras por símbolo, por tramos. |
+| `_rrc(alfa=0.6, medio=8)` (76) | Filtro adaptado (raíz de coseno alzado). |
+| `_sin_interferencia(y, fs)` (91) | Recorta rayas estrechas, como las que mete el USB. |
+| `demodular(ruta, rs=72000, fsuave=None, log=print, progreso=lambda p: None)` (116) | Demodulador OQPSK: portadora, fase y reloj sacados de la propia señal. |
+| `_viterbi(suaves)` (213) | Decodificador convolucional de GNU Radio. |
+| `_variante(I, Q, v)` (240) | Recompone los bits según la ambigüedad de fase. |
+| `_bits_diferenciales(octetos)` (255) | Deshace la codificación diferencial. |
+| `_sincronismos(bits, minimo=28)` (260) | Busca la palabra de sincronismo de trama. |
+| `_resolver_fase(I, Q, log)` (273) | Elige la variante que produce más sincronismos. |
+| `_pn(n)` (289) | Secuencia del aleatorizador CCSDS. |
+| `_tramas(bits, log, progreso)` (297) | Se queda con las tramas que pasan Reed-Solomon. |
+| `_paquetes(tramas)` (331) | Reconstruye los paquetes CCSDS de cada canal virtual. |
+| `_tablas_jpeg()` (361) | Tablas JPEG estándar. |
+| `_decodificar_mcus(datos, q, tablas)` (400) | Convierte un paquete del instrumento en bloques de imagen. |
+| `_imagenes(paquetes, carpeta, rotar, log)` (452) | Arma y guarda las imágenes por canal y la compuesta. |
+| `decodificar(ruta, carpeta, rotar=False, log=print, progreso=lambda p: None)` (505) | Flujo completo: de la grabación a las imágenes. |
+| `es_meteor(norad, nombre='')` (537) | Dice si el satélite es un Meteor. |
+| `frecuencia_en_nombre(nombre)` (541) | Lee la sintonía del nombre del archivo. |
+| `satelite_en_nombre(nombre)` (547) | Reconoce el Meteor por el nombre del archivo. |
+| `veredicto(res)` (555) | Frase de resultado para el diario. |
+| `cascada(ruta, png, titulo)` (566) | Dibuja la cascada de toda la I/Q. |
 
 ## `radiopases/melodia.py`
 

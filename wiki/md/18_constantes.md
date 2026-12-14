@@ -1,6 +1,6 @@
 # Constantes y umbrales
 
-Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-09). Los valores largos se recortan.
+Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-14). Los valores largos se recortan.
 
 > Muchos umbrales **no son constantes con nombre**: están escritos dentro de las funciones. Se explican en las páginas de cada algoritmo. Antes de cambiar uno, vuelve a ejecutar las [pruebas y controles](20_pruebas_limites.md): varios se ajustaron contra ruido y contra grabaciones reales.
 
@@ -235,6 +235,17 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `ORDEN` | 57 | <code>[&quot;U&quot;, &quot;MRG&quot;, &quot;OBC&quot;, &quot;EPS&quot;, &quot;SOL&quot;]</code> |
 | `EN_VALOR` | 58 | <code>{&quot;firme&quot;: &quot;firm&quot;, &quot;probable&quot;: &quot;probable&quot;, &quot;dudoso&quot;: &quot;doubtful&quot;, &quot;verificada&quot;: &quot;CRC-verified&quot;}</code> |
 | `OCULTOS` | 173 | <code>(&quot;Último usuario del digipeater&quot;, &quot;Tipo&quot;, &quot;Temporizador de vigilancia de tierra&quot;)</code> |
+
+## `radiopases/lrpt.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `ASM` | 30 | <code>0x1ACFFC1D</code> |
+| `SPS` | 31 | <code>4</code> |
+| `BLOQUE` | 32 | <code>1024 * SPS</code> |
+| `SUAVIZADO` | 33 | <code>17</code> |
+| `UMBRAL_RAYA` | 34 | <code>1.6</code> |
+| `NORADS` | 534 | <code>{59051: &quot;METEOR M2-4&quot;, 57166: &quot;METEOR M2-3&quot;}</code> |
 
 ## `radiopases/melodia.py`
 

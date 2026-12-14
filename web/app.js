@@ -68,7 +68,7 @@ $('#analizar').onclick=async()=>{if(!archivoSubido){$('#msgNueva').textContent='
   catch(e){$('#msgNueva').textContent='✖ '+e.message;$('#analizar').disabled=false}};
 
 /* ---------- diario / pases ---------- */
-function insignia(v){const ok=/SSTV RECIBIDA|TRAMA|TELEMETRÍA DECODIFICADA|IMAGEN SSDV|CW DECODIFICADA|TELEMETRÍA CW/.test(v),med=/CW|INDICIOS/.test(v);return `<span class="insignia ${ok?'ins-ok':med?'ins-med':'ins-no'}">${esc(v)}</span>`}
+function insignia(v){const ok=/IMAGEN LRPT|SSTV RECIBIDA|TRAMA|TELEMETRÍA DECODIFICADA|IMAGEN SSDV|CW DECODIFICADA|TELEMETRÍA CW/.test(v),med=/CW|INDICIOS/.test(v);return `<span class="insignia ${ok?'ins-ok':med?'ins-med':'ins-no'}">${esc(v)}</span>`}
 async function cargarDiario(){const r=await api('/api/capturas');$('#tablaDiario tbody').innerHTML=r.map(c=>`<tr class="clic" data-id="${esc(c.id)}"><td>${esc(c.inicio_local.replace('T',' ').slice(0,16))}</td><td>${esc(c.nombre)}</td><td>${c.elev_max}°</td><td>${insignia(c.veredicto)}</td></tr>`).join('')||'<tr><td colspan=4>Aún no hay capturas.</td></tr>';
   $$('#tablaDiario .clic').forEach(t=>t.onclick=async()=>mostrar(await api('/api/captura/'+t.dataset.id)))}
 async function pases(){const n=$('#pNorads').value||(perfil.favoritos||[25544]).join(',');$('#tablaPases tbody').innerHTML='<tr><td colspan=5>Calculando…</td></tr>';
@@ -222,17 +222,23 @@ function panelCamsat(s){let h=`<div class="panel"><h2>${esc(s.nombre)} · ${esc(
     h+=`<details><summary>Texto leído en cada transmisión</summary>`+s.transmisiones.map(t=>`<div style="overflow-wrap:anywhere;font:12px monospace;margin:6px 0">${t.segundo} s · ${esc(t.texto)}</div>`).join('')+`</details><div class="fila-aud"><a href="${U(s.archivos.csv)}" download>CSV</a></div><div class="aviso">Sin suma de comprobación. No se conoce qué mide cada grupo.</div><div class="aviso">Instagram: carrusel, video y texto en este orden: presentación del satélite, datos, tarjeta del satélite y conclusión. No publica nada.</div><div class="acciones"><button class="boton" data-pub="camsat" data-n="1">Generar paquete Instagram de CAS-2T</button></div>`}
   return h+'</div>'}
 
+function panelMeteor(m){const nom=p=>/color/.test(p)?'Color compuesto':'Canal APID '+(p.match(/apid(\d+)/)||[])[1];
+  let h=`<div class="panel"><h2>Meteor · imagen LRPT</h2><div>${esc(m.modulacion||'modulación no detectada')} · ${m.tramas} trama(s) con Reed-Solomon correcto${Object.entries(m.cobertura||{}).map(([a,c])=>` · APID ${a}: ${c} %`).join('')}</div>`;
+  if((m.imagenes||[]).length)h+='<div class="galeria">'+m.imagenes.map(p=>`<figure><a href="${U(p)}" target="_blank"><img src="${U(p)}"></a><figcaption>${nom(p)}</figcaption></figure>`).join('')+'</div><div class="aviso">Las zonas negras no llegaron: no se rellena ni se inventa nada. Los colores son una composición de canales, no una foto en color real.</div>';
+  return h+'</div>'}
+
 /* ---------- resultado ---------- */
 const U=p=>'/datos/'+p;
-function mostrar(r){actual=r;$('#tabRes').hidden=false;ver('resultado');const ok=/SSTV RECIBIDA|TRAMA|TELEMETRÍA DECODIFICADA|IMAGEN SSDV|CW DECODIFICADA|TELEMETRÍA CW|VOZ CODEC2/.test(r.veredicto);
+function mostrar(r){actual=r;$('#tabRes').hidden=false;ver('resultado');const ok=/IMAGEN LRPT|SSTV RECIBIDA|TRAMA|TELEMETRÍA DECODIFICADA|IMAGEN SSDV|CW DECODIFICADA|TELEMETRÍA CW|VOZ CODEC2/.test(r.veredicto);
   let h=`<div class="panel"><div class="veredicto ${ok?'ok':'no'}">${esc(r.veredicto)}</div>
   <div>${esc(r.nombre)} · NORAD ${r.norad} · ${esc(r.inicio_local.replace('T',' ').slice(0,19))} local · ${r.freq_mhz.toFixed(4)} MHz</div>
   <div class="nixie"><div class="disco"><b>${r.elev_max}°</b><small>elevación máx</small></div><div class="disco"><b>${Math.round(r.niveles.duracion_s)}s</b><small>duración</small></div>
   <div class="disco"><b>${r.sstv.length}</b><small>imágenes SSTV</small></div><div class="disco"><b>${r.cortes_memoria.length}</b><small>cambios de memoria</small></div></div>
   ${r.visible?'':'<div class="aviso">El satélite estaba BAJO EL HORIZONTE en esta grabación: no pudo recibirse. Revisa el satélite y la hora.</div>'}
   <div class="fila-aud">Audio original<audio controls src="${U(r.audio)}"></audio></div>
-  <div class="fila-aud">Audio mejorado (filtrado y normalizado)<audio controls src="${U(r.archivos.mejorado_completo)}"></audio></div></div>`;
+  ${r.archivos.mejorado_completo?`<div class="fila-aud">Audio mejorado (filtrado y normalizado)<audio controls src="${U(r.archivos.mejorado_completo)}"></audio></div>`:''}</div>`;
   h+=panelAvisos(r);
+  if(r.meteor)h+=panelMeteor(r.meteor);
   if(r.funcube)h+=panelFuncube(r.funcube);
   if(r.tmicrosat)h+=panelTms(r.tmicrosat);
   if(r.geoscan)h+=panelGeoscan(r.geoscan);

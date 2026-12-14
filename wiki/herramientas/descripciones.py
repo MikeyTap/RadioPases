@@ -4,6 +4,7 @@
 """Descripciones de modulos y funciones para la pagina de referencia. Los nombres y firmas se leen del codigo."""
 
 MODULOS = {
+    "lrpt": "Imágenes LRPT de Meteor-M desde la I/Q ancha.",
     "run": "Punto de arranque: prepara la consola y abre el servidor.",
     "__init__": "Paquete radiopases.",
     "analyze": "Orquesta el análisis de una grabación y guarda los resultados.",
@@ -54,6 +55,33 @@ MODULOS = {
 }
 
 _D = {
+    "lrpt": {
+        "es_iq": "Dice si el WAV es una grabación I/Q ancha (estéreo, 100 kHz o más).",
+        "_Wav": "Lee trozos de la I/Q sin cargar todo el archivo en memoria.",
+        "_Wav.__init__": "Abre el WAV y localiza las muestras.",
+        "_Wav.leer": "Devuelve un tramo como números complejos.",
+        "_trozos": "Remuestrea la señal a 4 muestras por símbolo, por tramos.",
+        "_rrc": "Filtro adaptado (raíz de coseno alzado).",
+        "_sin_interferencia": "Recorta rayas estrechas, como las que mete el USB.",
+        "demodular": "Demodulador OQPSK: portadora, fase y reloj sacados de la propia señal.",
+        "_viterbi": "Decodificador convolucional de GNU Radio.",
+        "_variante": "Recompone los bits según la ambigüedad de fase.",
+        "_bits_diferenciales": "Deshace la codificación diferencial.",
+        "_sincronismos": "Busca la palabra de sincronismo de trama.",
+        "_resolver_fase": "Elige la variante que produce más sincronismos.",
+        "_pn": "Secuencia del aleatorizador CCSDS.",
+        "_tramas": "Se queda con las tramas que pasan Reed-Solomon.",
+        "_paquetes": "Reconstruye los paquetes CCSDS de cada canal virtual.",
+        "_tablas_jpeg": "Tablas JPEG estándar.",
+        "_decodificar_mcus": "Convierte un paquete del instrumento en bloques de imagen.",
+        "_imagenes": "Arma y guarda las imágenes por canal y la compuesta.",
+        "decodificar": "Flujo completo: de la grabación a las imágenes.",
+        "es_meteor": "Dice si el satélite es un Meteor.",
+        "frecuencia_en_nombre": "Lee la sintonía del nombre del archivo.",
+        "satelite_en_nombre": "Reconoce el Meteor por el nombre del archivo.",
+        "veredicto": "Frase de resultado para el diario.",
+        "cascada": "Dibuja la cascada de toda la I/Q.",
+    },
     "analyze": {
         "_rel": "Convierte una ruta en relativa a la carpeta de datos, con barras /.",
         "_espectrograma": "Dibuja los cuatro paneles: audio, elevación, desfase y planitud.",

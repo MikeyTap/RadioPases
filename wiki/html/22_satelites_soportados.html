@@ -51,6 +51,15 @@
 <td><a href="09_kostka.html">KOSTKA</a></td>
 </tr>
 <tr>
+<td>Meteor-M N2-4 y N2-3</td>
+<td><code>lrpt.py</code></td>
+<td>LRPT OQPSK 72k/80k, 137 MHz</td>
+<td>I/Q ancha (140 kHz o más)</td>
+<td>Imagen por canales y compuesta; solo lo que pasa Reed-Solomon</td>
+<td>Un pase de N2-4 (72k)</td>
+<td><a href="22_satelites_soportados.html">Satélites soportados</a></td>
+</tr>
+<tr>
 <td>AO-73 (FUNcube-1)</td>
 <td><code>funcube.py</code></td>
 <td>BPSK 1200</td>
@@ -151,6 +160,13 @@
 </tr>
 </tbody>
 </table>
+<h2 id="meteor-imagen-de-la-tierra-lrpt">Meteor: imagen de la Tierra (LRPT)</h2>
+<ol>
+<li>Graba la <strong>banda base</strong> (I/Q) centrada en 137,900 o 137,100 MHz, a 140 000 muestras por segundo o más.</li>
+<li>Carga el WAV. Si el nombre trae el satélite y la sintonía (<code>METEOR-M2-4_..._137900kHz_160ksps.wav</code>), se rellenan solos.</li>
+<li>La app demodula, corrige errores y arma la imagen; tarda varios minutos.</li>
+</ol>
+<p>Las franjas negras son tramos que no llegaron con suficiente señal: no se rellenan. Para tener menos, usa una antena de polarización circular para 137 MHz (V-dipolo, QFH o turnstile) en lugar de una Yagi de otra banda, y evita ruido de USB cerca del receptor. No se ha probado con LRPT entrelazado (80k).</p>
 <h2 id="reglas-comunes">Reglas comunes</h2>
 <ul>
 <li>Un paquete o trama solo se da por bueno si <strong>su comprobación de errores cierra</strong> (CRC, o Reed-Solomon en USP). Lo que no la pasa se informa aparte como «sin verificar».</li>

@@ -9,6 +9,7 @@ Aplicación **local** para analizar grabaciones de pases de satélites de radioa
 | Señal o satélite | Qué obtiene | Necesita IQ | Probado con |
 |---|---|---|---|
 | SSTV (ISS y otros), telegrafía y melodías de baliza | Imágenes, texto y audio limpio | No | Grabaciones reales |
+| Meteor-M N2-4 y N2-3 (137 MHz, LRPT) | Imagen de la Tierra por canales | I/Q ancha (140 kHz o más) | Un pase de N2-4, con señal débil |
 | AO-73, T.MicroSat-1 y 2, OptiSat | Tramas verificadas y telemetría | Sí | Un pase de cada uno |
 | CubeBel-2, NIGHTJAR, Geoscan-2, Luča-1, UMKA-1 | Paquetes con CRC y telemetría | Sí | Uno o pocos pases |
 | SO-127 y UNNE-1B | Telemetría, imagen y voz | Sí | Uno o dos pases |
@@ -44,6 +45,8 @@ Probado con gr-satellites 5.8.0 y FFmpeg 9. No hay instrucciones probadas para L
 - **IQ** (banda base): hace falta para casi todos los paquetes de datos. Debe ser un **WAV de 2 canales (I y Q), 48 000 muestras por segundo, con el nombre terminado en `_IQ.wav`**, centrado en la frecuencia del satélite. Puedes subir solo ese archivo.
 
 Cómo obtener la IQ depende de tu programa de SDR: graba la banda base y, si sale a otra velocidad, conviértela a 48 kS/s. Si corriges el Doppler al grabar, la decodificación suele ser mejor. Más detalles en la [guía de uso](wiki/md/02_guia_uso.md).
+
+**Meteor** es la excepción: necesita la I/Q ancha, un WAV estéreo de 140 000 muestras por segundo o más (por ejemplo `METEOR-M2-4_20261213_145903_137900kHz_160ksps.wav`), tal como lo guarda el grabador de banda base.
 
 ## Privacidad
 

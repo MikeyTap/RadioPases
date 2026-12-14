@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Referencia del código · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html" class=act>Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Referencia -->
 <h1 id="referencia-del-codigo">Referencia del código</h1>
-<p>Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se <strong>leen del código</strong> al generar este wiki (2026-12-09); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.</p>
+<p>Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se <strong>leen del código</strong> al generar este wiki (2026-12-14); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.</p>
 <h2 id="runpy"><code>run.py</code></h2>
 <p>Punto de arranque: prepara la consola y abre el servidor. <em>(12 líneas)</em></p>
 <table>
@@ -18,7 +18,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(552 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(592 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -40,15 +40,15 @@
 <td>Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos.</td>
 </tr>
 <tr>
-<td><code>_resumen(r, p)</code> (448)</td>
+<td><code>_resumen(r, p)</code> (483)</td>
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (531)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (571)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (543)</td>
+<td><code>listar()</code> (583)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -550,7 +550,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesentradapy"><code>radiopases/entrada.py</code></h2>
-<p>Archivos subidos y ZIP de SATCOM Tracker. <em>(88 líneas)</em></p>
+<p>Archivos subidos y ZIP de SATCOM Tracker. <em>(90 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -582,7 +582,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesfichapy"><code>radiopases/ficha.py</code></h2>
-<p>Imagen informativa del satélite y del pase. <em>(175 líneas)</em></p>
+<p>Imagen informativa del satélite y del pase. <em>(178 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -616,7 +616,7 @@
 <td>Filas con lo recibido en el audio.</td>
 </tr>
 <tr>
-<td><code>crear(r, destino)</code> (132)</td>
+<td><code>crear(r, destino)</code> (135)</td>
 <td>Compone la ficha PNG.</td>
 </tr>
 </tbody>
@@ -1238,6 +1238,118 @@
 <tr>
 <td><code>html_tablas(r, en)</code> (351)</td>
 <td>Tablas de telemetría para el informe HTML y PDF.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopaseslrptpy"><code>radiopases/lrpt.py</code></h2>
+<p>Imágenes LRPT de Meteor-M desde la I/Q ancha. <em>(596 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>es_iq(ruta)</code> (37)</td>
+<td>Dice si el WAV es una grabación I/Q ancha (estéreo, 100 kHz o más).</td>
+</tr>
+<tr>
+<td><code>class _Wav</code> (47)</td>
+<td>Lee trozos de la I/Q sin cargar todo el archivo en memoria.</td>
+</tr>
+<tr>
+<td><code>_Wav.__init__(self, ruta)</code> (48)</td>
+<td>Abre el WAV y localiza las muestras.</td>
+</tr>
+<tr>
+<td><code>_Wav.leer(self, i, j)</code> (57)</td>
+<td>Devuelve un tramo como números complejos.</td>
+</tr>
+<tr>
+<td><code>_trozos(wav, rs, seg=8.0)</code> (62)</td>
+<td>Remuestrea la señal a 4 muestras por símbolo, por tramos.</td>
+</tr>
+<tr>
+<td><code>_rrc(alfa=0.6, medio=8)</code> (76)</td>
+<td>Filtro adaptado (raíz de coseno alzado).</td>
+</tr>
+<tr>
+<td><code>_sin_interferencia(y, fs)</code> (91)</td>
+<td>Recorta rayas estrechas, como las que mete el USB.</td>
+</tr>
+<tr>
+<td><code>demodular(ruta, rs=72000, fsuave=None, log=print, progreso=lambda p: None)</code> (116)</td>
+<td>Demodulador OQPSK: portadora, fase y reloj sacados de la propia señal.</td>
+</tr>
+<tr>
+<td><code>_viterbi(suaves)</code> (213)</td>
+<td>Decodificador convolucional de GNU Radio.</td>
+</tr>
+<tr>
+<td><code>_variante(I, Q, v)</code> (240)</td>
+<td>Recompone los bits según la ambigüedad de fase.</td>
+</tr>
+<tr>
+<td><code>_bits_diferenciales(octetos)</code> (255)</td>
+<td>Deshace la codificación diferencial.</td>
+</tr>
+<tr>
+<td><code>_sincronismos(bits, minimo=28)</code> (260)</td>
+<td>Busca la palabra de sincronismo de trama.</td>
+</tr>
+<tr>
+<td><code>_resolver_fase(I, Q, log)</code> (273)</td>
+<td>Elige la variante que produce más sincronismos.</td>
+</tr>
+<tr>
+<td><code>_pn(n)</code> (289)</td>
+<td>Secuencia del aleatorizador CCSDS.</td>
+</tr>
+<tr>
+<td><code>_tramas(bits, log, progreso)</code> (297)</td>
+<td>Se queda con las tramas que pasan Reed-Solomon.</td>
+</tr>
+<tr>
+<td><code>_paquetes(tramas)</code> (331)</td>
+<td>Reconstruye los paquetes CCSDS de cada canal virtual.</td>
+</tr>
+<tr>
+<td><code>_tablas_jpeg()</code> (361)</td>
+<td>Tablas JPEG estándar.</td>
+</tr>
+<tr>
+<td><code>_decodificar_mcus(datos, q, tablas)</code> (400)</td>
+<td>Convierte un paquete del instrumento en bloques de imagen.</td>
+</tr>
+<tr>
+<td><code>_imagenes(paquetes, carpeta, rotar, log)</code> (452)</td>
+<td>Arma y guarda las imágenes por canal y la compuesta.</td>
+</tr>
+<tr>
+<td><code>decodificar(ruta, carpeta, rotar=False, log=print, progreso=lambda p: None)</code> (505)</td>
+<td>Flujo completo: de la grabación a las imágenes.</td>
+</tr>
+<tr>
+<td><code>es_meteor(norad, nombre='')</code> (537)</td>
+<td>Dice si el satélite es un Meteor.</td>
+</tr>
+<tr>
+<td><code>frecuencia_en_nombre(nombre)</code> (541)</td>
+<td>Lee la sintonía del nombre del archivo.</td>
+</tr>
+<tr>
+<td><code>satelite_en_nombre(nombre)</code> (547)</td>
+<td>Reconoce el Meteor por el nombre del archivo.</td>
+</tr>
+<tr>
+<td><code>veredicto(res)</code> (555)</td>
+<td>Frase de resultado para el diario.</td>
+</tr>
+<tr>
+<td><code>cascada(ruta, png, titulo)</code> (566)</td>
+<td>Dibuja la cascada de toda la I/Q.</td>
 </tr>
 </tbody>
 </table>

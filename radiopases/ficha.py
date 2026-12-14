@@ -125,6 +125,9 @@ def _recibido(r):
     dig = r.get("digital") or {}
     if dig and (not nu or any(v.get("fuertes") for v in dig.values())):
         fuertes = sum(len(v.get("fuertes", [])) for v in dig.values()); F.append(("Digital (AX.25…)", f"{fuertes} trama(s) fiable(s)" if fuertes else "no detectado (0 tramas)", FG if fuertes else AM))
+    mt = r.get("meteor")
+    if mt:
+        F.append(("Imagen LRPT", f"{mt['tramas']} trama(s) con Reed-Solomon · {max(mt['cobertura'].values()):.0f} % de la imagen" if mt.get("imagenes") else mt.get("motivo", "sin imagen")[:44], FG if mt.get("imagenes") else AM))
     if not F: F.append(("Resultado", r.get("veredicto", "sin resultados"), AM))
     return F[:5]
 

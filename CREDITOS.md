@@ -18,6 +18,7 @@ Implementaciones propias en Python de formatos publicados por:
 
 - **SSDV**, de Philip Heron (fsphil): [codeberg.org/fsphil/ssdv](https://codeberg.org/fsphil/ssdv) (GPL-3.0). Su código Reed-Solomon es de Phil Karn, KA9Q; `rs_ccsds.py` implementa el mismo código CCSDS.
 - **KOSTKA (OK0KST)**: equipo YSpace (VUT, Chequia) y la página [cubesat.cz/telemetry-beacons](https://cubesat.cz/telemetry-beacons). Se usan los datos del formato; no se copia texto de la web.
+- **LRPT de Meteor-M** (OQPSK, códigos CCSDS y JPEG del instrumento MSU-MR): formato conocido gracias a [SatDump](https://github.com/SatDump/SatDump) (GPL-3.0) y [meteor_decode](https://github.com/dbdexter-dev/meteor_decode) de dbdexter (MIT). `lrpt.py` es una implementación propia, sin código de esos proyectos; usa el decodificador Viterbi de GNU Radio.
 - **AX.25**, **G3RUH**, **KISS**, **SSTV Robot 36**, código morse y Reed-Solomon CCSDS: especificaciones abiertas de la radioafición y del sector espacial.
 - **Antena Yagi de 10 elementos**: espaciado de tipo DL6WU; simulada con NEC-2 (PyNEC).
 

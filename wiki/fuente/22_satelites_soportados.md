@@ -9,6 +9,7 @@ Esta página reúne, en un solo lugar, **todo lo que la app decodifica o reconoc
 | Balizas CW | `cw.py`, `cwglide.py` | Telegrafía en audio | No | Texto, deriva del tono | Grabaciones reales | [CW](07_cw.md) |
 | Melodías de baliza | `melodia.py` | Notas en FM | Mejor con IQ | Secuencia de notas, audio limpio | Una melodía real | [Melodías, FM y digital](08_melodias_fm_digital.md) |
 | KOSTKA | `kostka*.py` | CW y 9600 baudios (señal débil) | Sí | Balizas **sin CRC verificado** | Un pase | [KOSTKA](09_kostka.md) |
+| Meteor-M N2-4 y N2-3 | `lrpt.py` | LRPT OQPSK 72k/80k, 137 MHz | I/Q ancha (140 kHz o más) | Imagen por canales y compuesta; solo lo que pasa Reed-Solomon | Un pase de N2-4 (72k) | [Satélites soportados](22_satelites_soportados.md) |
 | AO-73 (FUNcube-1) | `funcube.py` | BPSK 1200 | Sí | Tramas con CRC, mensaje y órbita | Un pase | [AO-73](11_ao73.md) |
 | T.MicroSat-1 y 2 | `tmicrosat.py` | AX.25 9600 | Sí | Tramas con CRC; melodía en el 2 | Un pase de cada uno | [T.MicroSat](12_tmicrosat1.md) |
 | OptiSat | `optisat.py` | GMSK 4800 AX.25 | Sí | Tramas con CRC | Un pase | [T.MicroSat](12_tmicrosat1.md) |
@@ -20,6 +21,14 @@ Esta página reúne, en un solo lugar, **todo lo que la app decodifica o reconoc
 | Cualquier satélite FSK, GFSK, GMSK o AFSK hasta 9600 con perfil | `iq_generico.py`, `perfiles.py` | AX.25, Geoscan, AX100, etc. | Sí | Tramas con CRC o Reed-Solomon, CSV y KISS; ARICA-2, CANVAS, INHA-RoSAT, SPIRONE, FRAMSAT-1, KOSEN-1 y NIGHTJAR con perfiles propios | Solo señal sintética; en grabaciones reales no inventó tramas | [Melodías, FM y digital](08_melodias_fm_digital.md) |
 | FO-126 (OrigamiSat-2) | `origami.py` | CW desde la IQ | Sí | Hora interna coherente (sin suma de comprobación) | Un pase | [Melodías, FM y digital](08_melodias_fm_digital.md) |
 | CAS-2T | `camsat.py` | CW desde la IQ | Sí | Repetición entre transmisiones (sin suma de comprobación) | Un pase | [Melodías, FM y digital](08_melodias_fm_digital.md) |
+
+## Meteor: imagen de la Tierra (LRPT)
+
+1. Graba la **banda base** (I/Q) centrada en 137,900 o 137,100 MHz, a 140 000 muestras por segundo o más.
+2. Carga el WAV. Si el nombre trae el satélite y la sintonía (`METEOR-M2-4_..._137900kHz_160ksps.wav`), se rellenan solos.
+3. La app demodula, corrige errores y arma la imagen; tarda varios minutos.
+
+Las franjas negras son tramos que no llegaron con suficiente señal: no se rellenan. Para tener menos, usa una antena de polarización circular para 137 MHz (V-dipolo, QFH o turnstile) en lugar de una Yagi de otra banda, y evita ruido de USB cerca del receptor. No se ha probado con LRPT entrelazado (80k).
 
 ## Reglas comunes
 
