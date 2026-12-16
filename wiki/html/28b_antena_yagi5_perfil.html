@@ -1,0 +1,181 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yagi UHF de 5 elementos para perfil metálico (437,6 MHz) · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><a href="28b_antena_yagi5_perfil.html" class=act>Yagi UHF de 5 elementos para perfil metálico (437,6 MHz)</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Antenas -->
+<h1 id="yagi-uhf-de-5-elementos-para-perfil-metalico-4376-mhz">Yagi UHF de 5 elementos para perfil metálico (437,6 MHz)</h1>
+<p>Yagi de recepción de 46 cm de largo, pensada para montarla sobre un perfil cuadrado de aluminio de 50 cm. Alimentación directa a 50 Ω. Diseño simulado con un programa propio, <strong>sin medir en una antena construida</strong>. <a href="anexos/pdf/Yagi-UHF-5-perfil-metalico.pdf">PDF para imprimir</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Ganancia</th>
+<th>Frente/atrás</th>
+<th>Ancho de haz E / H</th>
+<th>Impedancia</th>
+<th>Banda calculada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10,6 dBi</td>
+<td>unos 20 dB</td>
+<td>48° / 60°</td>
+<td>unos 19 Ω (ROE 2,6)</td>
+<td>435–440 MHz</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Plano general" src="anexos/img/Yagi-UHF-5-perfil-metalico_p1.png" /></p>
+<h2 id="medidas-mm">Medidas (mm)</h2>
+<p>Varilla de aluminio, cobre o latón de <strong>5 mm</strong>. Las marcas se miden desde un extremo del perfil, siempre desde el mismo.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Marca</th>
+<th>Largo total</th>
+<th>Cada lado</th>
+<th>Separación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R (reflector)</td>
+<td>20</td>
+<td>343</td>
+<td>171,5</td>
+<td>—</td>
+</tr>
+<tr>
+<td>DE (dipolo)</td>
+<td>125</td>
+<td>318</td>
+<td>159 (cada mitad mide 154)</td>
+<td>105</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>226</td>
+<td>296</td>
+<td>148</td>
+<td>101</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>341</td>
+<td>296</td>
+<td>148</td>
+<td>115</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>480</td>
+<td>296</td>
+<td>148</td>
+<td>139</td>
+</tr>
+</tbody>
+</table>
+<p>Quedan 20 mm libres en cada punta del perfil. Los tres directores miden lo mismo.</p>
+<h2 id="dipolo-y-balun">Dipolo y balun</h2>
+<ul>
+<li>Dos varillas de 154 mm en un taco de plástico (PVC o ABS) atornillado al perfil, con 10 mm de hueco entre ellas: 318 mm de punta a punta.</li>
+<li>Malla del coaxial a una mitad y conductor central a la otra.</li>
+<li>Un choque junto al dipolo: 5 o 6 vueltas del coaxial en un aro de unos 10 cm, o varias ferritas.</li>
+<li>El dipolo puede quedar de 1 a 3 cm por encima del plano de los demás elementos; con 30 mm el cálculo da la misma ganancia y 1 dB menos de frente/atrás.</li>
+</ul>
+<h2 id="montaje">Montaje</h2>
+<ol>
+<li>Marca 20, 125, 226, 341 y 480 mm en la línea central de una cara.</li>
+<li>Perfora de lado a lado con broca de 5,5 mm en 20, 226, 341 y 480 mm (taladro de columna o una guía, para que los agujeros queden alineados). En 125 mm va el taco, no un agujero.</li>
+<li>Corta las varillas con ±1 mm de error, lima las puntas y marca el centro de cada una.</li>
+<li>Pasa el reflector y los directores centrados y fíjalos con un punto de epoxi.</li>
+<li>Atornilla el taco en 125 mm y fija las dos mitades del dipolo con 10 mm de hueco.</li>
+<li>Suelda el coaxial y llévalo por detrás, hacia la cola, con el choque.</li>
+<li>Comprueba con escuadra que los elementos son perpendiculares al perfil y paralelos entre sí.</li>
+</ol>
+<p>Lista de corte: 1 de 343 mm, 2 de 154 mm y 3 de 296 mm (1 539 mm de varilla en total).</p>
+<p><img alt="Lista de corte, dipolo y montaje" src="anexos/img/Yagi-UHF-5-perfil-metalico_p2.png" /></p>
+<h2 id="rendimiento-simulado">Rendimiento simulado</h2>
+<table>
+<thead>
+<tr>
+<th>MHz</th>
+<th>435</th>
+<th>436</th>
+<th>437,6</th>
+<th>439</th>
+<th>440</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ganancia (dBi)</td>
+<td>10,4</td>
+<td>10,5</td>
+<td>10,6</td>
+<td>10,6</td>
+<td>10,7</td>
+</tr>
+<tr>
+<td>Frente/atrás (dB)</td>
+<td>22,4</td>
+<td>21,7</td>
+<td>19,8</td>
+<td>18,0</td>
+<td>16,8</td>
+</tr>
+<tr>
+<td>Impedancia (Ω)</td>
+<td>21 − j4</td>
+<td>20 − j2</td>
+<td>19 + j3</td>
+<td>18 + j6</td>
+<td>17 + j9</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cuanto-error-aguanta">Cuánto error aguanta</h2>
+<table>
+<thead>
+<tr>
+<th>Cambio</th>
+<th>Ganancia</th>
+<th>Frente/atrás</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Medidas exactas</td>
+<td>10,6 dBi</td>
+<td>19,9 dB</td>
+</tr>
+<tr>
+<td>Todos los elementos 4 mm más cortos</td>
+<td>10,4</td>
+<td>20,5</td>
+</tr>
+<tr>
+<td>Todos 4 mm más largos</td>
+<td>10,7</td>
+<td>13,9</td>
+</tr>
+<tr>
+<td>Cada largo ±1,5 mm y cada posición ±3 mm, al azar</td>
+<td>10,5 a 10,7</td>
+<td>17,5 a 23,1</td>
+</tr>
+</tbody>
+</table>
+<p>Pasarse de largo cuesta más frente/atrás que quedarse corto. Si dudas, corta corto y lima.</p>
+<h2 id="limites-leelos-antes-de-construirla">Límites: léelos antes de construirla</h2>
+<ul>
+<li><strong>Es un cálculo, no una medición.</strong> El simulador es propio (método de los momentos en Python), no NEC-2 como el de las otras antenas de esta sección. Con pocos segmentos el simulador se desplaza varios milímetros; las cifras de esta página se calcularon con 96 segmentos y se comprobaron con 128. Entre ambos, el frente/atrás cambia de 19,9 a 18,1 dB.</li>
+<li><strong>El perfil metálico no está en el cálculo.</strong> Es la mayor incógnita: un perfil que atraviesa los elementos modifica sus largos efectivos en pocos milímetros. Las medidas tolerantes de arriba cubren correcciones de ese tamaño, pero no es una medición. Compara con la <a href="27_antena_yagi10.html">yagi de 10 elementos</a>, que advierte lo mismo para boom metálico.</li>
+<li><strong>Impedancia de unos 19 Ω.</strong> Conectada a 50 Ω pierde cerca de 1 dB por desadaptación. Sirve para recibir; no la uses para transmitir.</li>
+<li><strong>Polarización lineal.</strong> Si el satélite gira, la señal puede caer varios decibelios en segundos y ninguna yagi lineal lo evita. Gira la antena sobre su eje durante los pases largos, entre una imagen y otra. Si necesitas polarización circular, mira la <a href="28_antena_helice.html">hélice</a>.</li>
+<li><strong>Frente a Colibrí 5.</strong> Esta yagi rinde parecido a la <a href="26_antena_colibri5.html">Colibrí 5</a> (10,6 contra 10,7 dBi) y cubre menos bandas. Úsala si quieres aprovechar un perfil metálico rígido.</li>
+</ul>
+<h2 id="comprobarla">Comprobarla</h2>
+<ul>
+<li>Con un NanoVNA, a 437,6 MHz debería verse una impedancia de unos 19 Ω con poca reactancia.</li>
+<li>Sin instrumentos: compara la señal de un transmisor terrestre fijo en UHF con esta antena y con otra conocida, en el mismo lugar y con la misma ganancia.</li>
+</ul>
+<h2 id="repetir-los-calculos">Repetir los cálculos</h2>
+<p>Los programas están en la carpeta antenas/yagi_uhf_5_perfil del repositorio: el simulador, el script que repite todas las tablas de esta página, el generador del plano y una explicación técnica más larga (cómo se ajustó el diseño, qué falló en los primeros intentos y las cifras de convergencia).</p><div class="pie"><a href="28_antena_helice.html">← Antena hélice circular (250–470 MHz, 5 vueltas)</a><a href="29_libros.html">Libros →</a></div></main><script src="indice.js"></script></body></html>

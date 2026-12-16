@@ -1,26 +1,27 @@
 <!-- grupo: Antenas -->
 # Antenas
 
-Tres planos para construir antenas. Cada uno tiene una página para leer en pantalla y su PDF para imprimir.
+Cuatro planos para construir antenas. Cada uno tiene una página para leer en pantalla y su PDF para imprimir.
 
 | Antena | Para qué | PDF |
 |---|---|---|
 | [Colibrí 5](26_antena_colibri5.md) | Yagi de 5 elementos, ligera, para 400–402 y 435–438 MHz | [descargar](anexos/pdf/Colibri-5.pdf) |
 | [Yagi de 10 elementos](27_antena_yagi10.md) | Más ganancia para 435–438 MHz | [descargar](anexos/pdf/Yagi-UHF-10-elementos.pdf) |
 | [Hélice circular](28_antena_helice.md) | Polarización circular derecha, de 250 a 470 MHz | [descargar](anexos/pdf/Helice-RHCP-250-470.pdf) |
+| [Yagi de 5 elementos para perfil metálico](28b_antena_yagi5_perfil.md) | Yagi de 46 cm sobre un perfil de aluminio de 50 cm, para 437,6 MHz | [descargar](anexos/pdf/Yagi-UHF-5-perfil-metalico.pdf) |
 
 ## ¿Qué antena construyo?
 
-| | Colibrí 5 | Yagi 10 | Hélice 5 vueltas |
-|---|---|---|---|
-| Bandas | 400–402 y 435–438 MHz | 435–438 MHz | 250–470 MHz |
-| Ganancia simulada | 10,7 dBi (435) · 9,4 dBi (400) | 14,0 dBi | 7,7 a 13,2 dBic |
-| Polarización | Lineal | Lineal | Circular derecha |
-| Tamaño | 58 × 36 cm | 155 cm de largo | 123 cm de largo y placa de 70 × 70 cm |
-| Peso | unos 210 g | unos 600 g | no indicado |
-| Dificultad | La más sencilla | Media | La más laboriosa |
-| Para | Llevar en la mano | Pases débiles, mejor con trípode | Varias bandas sin girar la antena |
+| | Colibrí 5 | Yagi 10 | Hélice 5 vueltas | Yagi 5 en perfil |
+|---|---|---|---|---|
+| Bandas | 400–402 y 435–438 MHz | 435–438 MHz | 250–470 MHz | 435–440 MHz |
+| Ganancia simulada | 10,7 dBi (435) · 9,4 dBi (400) | 14,0 dBi | 7,7 a 13,2 dBic | 10,6 dBi |
+| Polarización | Lineal | Lineal | Circular derecha | Lineal |
+| Tamaño | 58 × 36 cm | 155 cm de largo | 123 cm de largo y placa de 70 × 70 cm | 46 cm de largo, sobre perfil de 50 cm |
+| Peso | unos 210 g | unos 600 g | no indicado | depende del perfil |
+| Dificultad | La más sencilla | Media | La más laboriosa | Sencilla, con taladro |
+| Para | Llevar en la mano | Pases débiles, mejor con trípode | Varias bandas sin girar la antena | Aprovechar un perfil metálico rígido |
 
-> **Son diseños simulados** (NEC-2). Las cifras de ganancia y ROE salen del cálculo, no de medidas sobre antenas construidas. Comprueba la tuya con un NanoVNA.
+> **Son diseños simulados.** Tres con NEC-2 y la yagi de 5 elementos para perfil metálico con un simulador propio, que no incluye el perfil. Las cifras de ganancia y ROE salen del cálculo, no de medidas sobre antenas construidas. Comprueba la tuya con un NanoVNA.
 
 La hélice se mide en dBic (referencia circular): con una señal de polarización lineal rinde unos 3 dB menos que esa cifra. No compares los números de la tabla sin tenerlo en cuenta.

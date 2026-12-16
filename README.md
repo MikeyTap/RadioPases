@@ -62,7 +62,7 @@ Solo se da por recibida una trama cuya comprobación de errores cierra. Cuando u
 
 ## Documentación y ayuda
 
-El [wiki](wiki/md/01_inicio.md) explica el uso, la arquitectura y cada decodificador (también dentro de la app, en la pestaña **Wiki**). Para reportar errores o proponer mejoras, ver [CONTRIBUTING](CONTRIBUTING.md); para fallos de seguridad, [SECURITY](SECURITY.md).
+El [wiki](wiki/md/01_inicio.md) explica el uso, la arquitectura y cada decodificador (también dentro de la app, en la pestaña **Wiki**). Incluye [planos de antenas](wiki/md/25_antenas.md) para recibir (tres yagis y una hélice), con su PDF para imprimir; la última es una yagi de 5 elementos para un perfil metálico, con su simulador en la carpeta `antenas/`. Para reportar errores o proponer mejoras, ver [CONTRIBUTING](CONTRIBUTING.md); para fallos de seguridad, [SECURITY](SECURITY.md).
 
 ## Origen y licencia
 
