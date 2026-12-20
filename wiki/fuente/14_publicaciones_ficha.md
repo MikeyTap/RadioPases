@@ -3,14 +3,17 @@
 
 `publish.py` crea paquetes en `datos/publicaciones/`. La app **no publica nada**: deja los archivos listos.
 
-> **Antes de compartir un paquete, lee esto.** Las publicaciones y la ficha no siguen las reglas de privacidad del informe y el correo. El locator sí se limita a 4 caracteres, pero junto a la **hora** y la **ciudad** del perfil pueden aparecer datos que ayudan a ubicar la estación:
+## Un solo diseño
+
+Todas las publicaciones salen de `plantilla.py`: nombre del satélite, qué se recibió, frecuencia y fecha, la imagen o la señal con un cursor, una nota de lo que se le hizo y la firma «indicativo · ciudad · locator de 4 caracteres».
+
+> **Privacidad.** Las imágenes, los videos, los textos de Instagram y la ficha **no llevan hora del pase, elevación, distancia ni Doppler**. Otros archivos del paquete son **privados** y sí los pueden llevar:
 >
-> | Dato | Dónde aparece |
+> | Archivo | Qué lleva |
 > |---|---|
-> | Elevación del pase | SSTV, melodía, CW con deriva, video del pase, ficha, y el borrador de correo del paquete CW |
-> | Distancia al satélite | SSTV (tarjeta, texto y formulario de ARISS) |
-> | Altitud de la estación | Formulario de ARISS |
-> | Nombre y correo | Formulario de ARISS; el borrador de correo del paquete CW lleva el nombre |
+> | Formulario de ARISS (SSTV de la ISS) | Hora, elevación, distancia, altitud, nombre y correo |
+> | `05_datos/` de SSTV (informe y reporte para la comunidad) | Hora y elevación |
+> | Borrador de correo del paquete CW | Hora, elevación y nombre |
 
 ## Tipos de paquete
 
@@ -28,8 +31,6 @@ Cada paquete incluye `05_datos/sha256.txt` con la suma de cada archivo, para det
 
 Los textos salen de **plantillas con frases fijas** que no siempre corresponden a tu captura:
 
-- Las tarjetas de melodía y de CW con deriva dicen «recibida con radio de mano», aunque hayas grabado con un SDR.
-- El texto de melodía dice que recibir con un equipo de mano es posible.
 - El texto SSTV de una imagen *casi completa* afirma que se arregló el color con un filtro; el de una imagen *débil* afirma que se reconocen el marco y los logos.
 - El texto del paquete CW siempre dice que la señal es débil y que el mensaje no se ha leído completo.
 

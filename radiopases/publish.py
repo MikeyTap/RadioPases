@@ -8,52 +8,13 @@ import numpy as np
 from PIL import Image
 import matplotlib
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
-from . import audio, config as C
+from . import audio, config as C, plantilla as T
 
-BG = "#0b1020"; FG = "#e8ecf4"; AC = "#38bdf8"; MU = "#94a3b8"; GR = "#4ade80"; AM = "#fbbf24"
 DEST = {"ISS": 25544}
 
 
 def _cargar(cid):
     return C.leer_captura(cid)
-
-
-def _tarjeta(ruta, titulo, sub, kicker, datos, panel, pie_t, pie_1, pie_2, ok=True, tags="", ind="", grid=""):
-    """Tarjeta 1080x1350. panel = ('img', rgb_array) o ('traza', marcas, t0, t1). Devuelve la geometria del panel."""
-    fig = plt.figure(figsize=(10.8, 13.5), dpi=100, facecolor=BG)
-    T = lambda x, y, s, **k: fig.text(x, y, s, color=k.pop("c", FG), **k)
-    T(.06, .955, kicker, size=17, c=AC, weight="bold"); T(.06, .912, titulo, size=38 if len(titulo) < 22 else 31, weight="bold"); T(.06, .882, sub, size=14.5, c=MU)
-    y = .845
-    for k, v in datos:
-        T(.06, y, k.upper(), size=11.5, c=MU); T(.33, y, v, size=14, weight="bold" if k == "Operador" else None); y -= .0325
-    top = y - .02
-    if panel[0] == "img":
-        h = .70 * 0.75 * 10.8 / 13.5; T(.15, top, "Imagen decodificada del audio recibido", size=11.5)
-        ax = fig.add_axes([.15, top - .015 - h, .70, h]); ax.imshow(panel[1], aspect="auto", interpolation="bilinear"); ax.axis("off")
-    else:
-        h = .30; ax = fig.add_axes([.09, top - .03 - h, .84, h]); ax.set_facecolor("black")
-        for a, d in panel[1]:
-            ax.axvspan(a, a + max(d, .03), color=AC, lw=0)
-        ax.set_xlim(panel[2], panel[3]); ax.set_ylim(0, 1); ax.set_yticks([]); ax.tick_params(colors=MU); [s.set_color(MU) for s in ax.spines.values()]
-        ax.set_xlabel("segundos", color=MU); ax.set_title("Cada barra es un punto (corta) o una raya (larga) del morse recibido", color=FG, size=11)
-    fig.canvas.draw(); e = ax.get_window_extent(); geo = {"x0": round(e.x0), "w": round(e.width), "y_top": round(13.5 * 100 - e.y1), "h": round(e.height)}
-    fig.patches.append(FancyBboxPatch((.06, .062), .88, .075, boxstyle="round,pad=.008", transform=fig.transFigure, fc="#1e293b", ec=GR if ok else AM, lw=1.5))
-    T(.08, .115, pie_t, size=12.5, c=GR if ok else AM, weight="bold"); T(.08, .09, pie_1, size=11); T(.08, .068, pie_2, size=11)
-    T(.06, .025, f"{ind} · {grid}", size=13, c=AC, weight="bold"); T(.94, .025, tags, size=10.5, c=MU, ha="right")
-    fig.savefig(ruta, facecolor=BG); plt.close(fig); return geo
-
-
-def _video(tarjeta, geo, audio_ruta, salida, dur, fps, anim):
-    """Compone el video cuadro a cuadro: anim(t) devuelve la imagen a pegar en el panel o None."""
-    card = Image.open(tarjeta).convert("RGB"); blank = card.copy()
-    blank.paste((0, 0, 0), (geo["x0"], geo["y_top"], geo["x0"] + geo["w"], geo["y_top"] + geo["h"]))
-    p = subprocess.Popen([C.FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1350", "-r", str(fps), "-i", "-", "-i", str(audio_ruta),
-                          "-t", str(dur), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-c:a", "aac", "-b:a", "160k", str(salida)], stdin=subprocess.PIPE)
-    for i in range(int(fps * dur)):
-        p.stdin.write(anim(i / fps, card, blank).tobytes())
-    p.stdin.close(); p.wait()
 
 
 def _sha(carpeta):
@@ -78,41 +39,29 @@ def publicar_sstv(cid, n=1, correo_op=""):
     pie = {"casi completa": ("IMAGEN CASI COMPLETA, RECIBIDA DIRECTAMENTE DEL ESPACIO", "Recepción propia: 240 líneas, con algunas franjas ruidosas."),
            "parcial": ("IMAGEN PARCIAL, RECIBIDA DIRECTAMENTE DEL ESPACIO", "Recepción propia: parte de las líneas se perdió en el ruido."),
            "debil": ("RECEPCIÓN DÉBIL, PERO DIRECTA", "La señal llegó muy baja; se reconoce la estructura, no el detalle.")}[clase]
-    datos = [("Operador", ind), ("Locator", f"{grid} · {perfil.get('ciudad', '')}"), ("Fecha", f"{loc:%d/%m/%Y} (hora local {loc:%H:%M})"),
-             ("Hora de la imagen", f"{_fmt_utc(s['utc_ini'])} – {_fmt_utc(s['utc_fin'])} UTC"), ("Satélite en ese momento", f"elev {s['elev_ini']}° → {s['elev_fin']}° · {s['dist_fin_km']}–{s['dist_ini_km']} km"),
-             ("Frecuencia", f"{r['freq_mhz']:.3f} MHz FM · SSTV Robot 36"), ("Equipo", f"{r['estacion']['radio']} + {r['estacion']['antena']}"[:58])]
     tarj = P / "02_imagenes" / "tarjeta_1080x1350.png"
-    geo = _tarjeta(tarj, r["nombre"], f"NORAD {r['norad']} · recepción SSTV desde {perfil.get('ciudad', '')}", "RECEPCIÓN SSTV · ROBOT 36", datos, ("img", img), pie[0], pie[1], "Decodificado con software propio (RadioPases).", ok,
-                   f"#SSTV #hamradio #{r['nombre'].replace('-', '').replace(' ', '')} #radioaficion", ind, grid)
+    foto = Image.open(C.DATOS / s["archivos"]["publicar"]).convert("RGB")
+    base = T.pantalla(perfil, r, r["nombre"], f"Imagen SSTV recibida del espacio con {T.con_que(r)}", f"{T.mhz(r['freq_mhz'])} · {T.fecha(r)} · SSTV Robot 36",
+                      f"{s['clase'].capitalize().replace('Debil', 'Débil')}: {s['lineas_ok']} de 240 líneas claras", pie[1])
+    llena = base.copy(); T.pon(llena, foto, ajuste="encajar"); llena.save(tarj)
     for k, f in s["archivos"].items():
         if k in ("original_640", "color", "gris", "mejorada_640"):
             (P / "02_imagenes" / Path(f).name).write_bytes((C.DATOS / f).read_bytes())
     clip = C.DATOS / s["audio_mejorado"]; (P / "01_audio" / clip.name).write_bytes(clip.read_bytes())
     audio.a_flac(C.DATOS / r["audio"], P / "01_audio" / (Path(r["audio"]).stem + ".flac"))
-    dur = s["t_fin"] - s["t_inicio"] + 12; t0 = 6.0; t1 = t0 + 36.0; g = geo
+    dur = s["t_fin"] - s["t_inicio"] + 12; t0 = 6.0; t1 = t0 + 36.0
 
-    def anim(t, card, blank):
-        pr = min(1, max(0, (t - t0) / (t1 - t0))); h = int(g["h"] * pr); f = blank.copy()
-        if h > 0:
-            f.paste(card.crop((g["x0"], g["y_top"], g["x0"] + g["w"], g["y_top"] + h)), (g["x0"], g["y_top"]))
-        return f
-    _video(tarj, geo, clip, P / "03_instagram" / f"{ind}_{r['nombre']}_SSTV_instagram_1080x1350.mp4", dur, 12, anim)
+    def cuadro(t):
+        avance = min(1.0, max(0.0, (t - t0) / (t1 - t0)))
+        f = base.copy(); T.pon(f, T.revelado(foto, avance), ajuste="encajar"); return f
+    T.video(P / "03_instagram" / f"{ind}_{r['nombre']}_SSTV_instagram_1080x1350.mp4", cuadro, dur, clip)
     frase = {"casi completa": "una imagen casi completa", "parcial": "una imagen parcial", "debil": "una señal SSTV débil, con una imagen muy ruidosa"}[clase]
     lineas_nota = {"casi completa": "Algunas franjas quedaron con ruido (arreglé el color con un filtro, sin cambiar el dibujo).",
                    "parcial": "Se perdieron líneas por el ruido; lo mostrado es lo que llegó.", "debil": "La estación estaba baja: se reconoce el marco y los logos, pero el detalle se perdió en el ruido."}[clase]
-    texto = f"""🛰️ ¡Recibí {frase} de {r['nombre']}!
-
-El {loc:%d/%m/%Y} a las {loc:%H:%M} (hora local, {_fmt_utc(s['utc_ini'])} UTC) capté desde {perfil.get('ciudad', grid)} la transmisión SSTV (modo Robot 36) con {r['estacion']['radio']} y {r['estacion']['antena']}. 📡
-
-El satélite estaba a {s['elev_ini']}°–{s['elev_fin']}° de elevación, a unos {s['dist_fin_km']}–{s['dist_ini_km']} km. {lineas_nota}
-
-🔊 Sube el volumen: ese chirrido es la imagen viajando desde el espacio.
-
-📻 {r['freq_mhz']:.3f} MHz FM · decodificado con software propio en Python
-
-73 de {ind} · {grid}
-
-{C.hashtags(r['nombre'])}"""
+    texto = T.texto(perfil, f"🛰️ Una imagen desde el espacio: {r['nombre']}",
+                    [f"El {loc:%d/%m/%Y} capté la transmisión SSTV (modo Robot 36) de {r['nombre']} y recibí {frase}, con {T.equipo(r)}. 📡",
+                     "🔊 Sube el volumen: ese chirrido es la imagen viajando desde el espacio. En el video se va armando mientras suena.", lineas_nota],
+                    r["freq_mhz"], r["nombre"], "decodificado con software propio en Python")
     (P / "03_instagram" / "texto_publicacion_instagram.txt").write_text(texto, encoding="utf-8")
     if r["norad"] == 25544:
         _ariss(P, r, s, perfil, loc)
@@ -174,32 +123,19 @@ def publicar_cw(cid, correo_op=""):
     ind, grid = perfil["indicativo"], C.grid_publico(perfil); loc = dt.datetime.fromisoformat(r["inicio_local"])
     P = C.PUBLICACIONES / f"{loc:%Y-%m-%d}_{r['nombre']}_CW_{loc:%H%M}"; [(P / d).mkdir(parents=True, exist_ok=True) for d in ("01_audio", "02_imagenes", "03_instagram", "05_datos")]
     ms = a["lista_marcas"]; w0 = max(0, ms[0][0] - 2); w1 = min(r["niveles"]["duracion_s"], max(ms[-1][0] + ms[-1][1] + 2, w0 + 20), w0 + 60)
-    ms_v = [(t, d) for t, d in ms if w0 <= t <= w1]
-    datos = [("Operador", ind), ("Locator", f"{grid} · {perfil.get('ciudad', '')}"), ("Fecha", f"{loc:%d/%m/%Y} (hora local {loc:%H:%M})"),
-             ("Baliza", f"CW (morse) · {r['freq_mhz']:.3f} MHz"), ("Tono recibido", f"{a['freq']:.0f} Hz · ≈{a['wpm']} ppm"), ("Equipo", f"{r['estacion']['radio']} + {r['estacion']['antena']}"[:58])]
-    tarj = P / "02_imagenes" / "tarjeta_CW_1080x1350.png"
-    geo = _tarjeta(tarj, r["nombre"], f"NORAD {r['norad']} · baliza CW recibida desde {perfil.get('ciudad', '')}", "BALIZA CW · MORSE DESDE EL ESPACIO", datos, ("traza", [(t - w0, d) for t, d in ms_v], 0, w1 - w0),
-                   "CAPTURA PROPIA · AUDIO FILTRADO", "Audio con filtro estrecho y compuerta de ruido; no se añadió ninguna señal.", "Lectura del mensaje: no confirmada.", True, f"#CW #morse #hamradio #{r['nombre'].replace('-', '')}", ind, grid)
     clip = P / "01_audio" / f"{ind}_{r['nombre']}_CW_limpio.wav"; audio.exportar_filtrado(C.DATOS / r["archivos"]["cw_limpio"], clip, hp=300, lp=3500, ss=w0, dur=w1 - w0)
-    audio.a_flac(C.DATOS / r["audio"], P / "01_audio" / (Path(r["audio"]).stem + ".flac")); g = geo; dur = w1 - w0
-
-    def anim(t, card, blank):
-        f = card.copy(); x = int(g["x0"] + g["w"] * min(t / dur, 1)); f.paste((255, 255, 255), (x, g["y_top"], x + 3, g["y_top"] + g["h"])); return f
-    _video(tarj, geo, clip, P / "03_instagram" / f"{ind}_{r['nombre']}_CW_instagram_1080x1350.mp4", dur, 12, anim)
-    texto = f"""🛰️ Morse desde el espacio: la baliza CW de {r['nombre']}
-
-El {loc:%d/%m/%Y} a las {loc:%H:%M} (hora local) capté desde {perfil.get('ciudad', grid)} una señal en telegrafía (CW) de {r['nombre']} con {r['estacion']['radio']} y {r['estacion']['antena']}. 📡
-
-🔊 Sube el volumen: es un tono de {a['freq']:.0f} Hz en puntos y rayas (~{a['wpm']} palabras por minuto). Lo filtré con un filtro estrecho y una compuerta de ruido para oírlo mejor, sin añadir nada. Cada barra del gráfico es una marca real del morse.
-
-La señal es débil y con desvanecimientos: aún no he leído el mensaje completo.
-
-📻 {r['freq_mhz']:.3f} MHz · análisis con software propio en Python
-
-73 de {ind} · {grid}
-
-{C.hashtags(r['nombre'])}"""
-    (P / "03_instagram" / "texto_publicacion_instagram.txt").write_text(texto + "\n\nANTES DE PUBLICAR: confirma que el tono es del satelite (hora del pase y frecuencia).\n", encoding="utf-8")
+    audio.a_flac(C.DATOS / r["audio"], P / "01_audio" / (Path(r["audio"]).stem + ".flac")); dur = w1 - w0
+    fmin, fmax = max(0.0, a["freq"] - 500), a["freq"] + 500; x = audio.leer(clip)
+    base = T.pantalla(perfil, r, r["nombre"], f"Baliza CW (morse) recibida con {T.con_que(r)}", f"{T.mhz(r['freq_mhz'])} · {T.fecha(r)} · tono de {a['freq']:.0f} Hz",
+                      "Cada trazo es un punto o una raya del morse", "Audio: filtro estrecho y compuerta de ruido. Nada sintetizado.",
+                      T.espectrograma(x, audio.FS, fmin, fmax))
+    T.ejes(base, fmin, fmax); tarj = P / "02_imagenes" / "tarjeta_CW_1080x1350.png"; base.save(tarj)
+    T.video(P / "03_instagram" / f"{ind}_{r['nombre']}_CW_instagram_1080x1350.mp4", lambda t: T.cursor(base, t / dur), dur, clip)
+    texto = T.texto(perfil, f"🛰️ Morse desde el espacio: la baliza CW de {r['nombre']}",
+                    [f"El {loc:%d/%m/%Y} capté una señal en telegrafía (CW) de {r['nombre']} con {T.equipo(r)}. 📡",
+                     f"🔊 Sube el volumen: es un tono de {a['freq']:.0f} Hz en puntos y rayas (~{a['wpm']} palabras por minuto). Lo filtré para oírlo mejor, sin añadir nada.",
+                     "La señal es débil y con desvanecimientos: aún no he leído el mensaje completo."], r["freq_mhz"], r["nombre"])
+    (P / "03_instagram" / "texto_publicacion_instagram.txt").write_text(texto + "\nANTES DE PUBLICAR: confirma que el tono es del satelite (hora del pase y frecuencia).\n", encoding="utf-8")
     cor = correo_op or "[CORREO DEL OPERADOR]"
     (P / "05_datos" / "correo_al_operador.txt").write_text(f"""Para: {cor}
 Asunto: Reception report / Reporte de recepcion · {r['nombre']} · {ind}
@@ -234,49 +170,21 @@ def publicar_melodia(cid, n=1, correo_op=""):
         sr = w.getframerate(); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)
     dur = len(x) / sr; f, t, Z = stft(x, sr, nperseg=M.NPERSEG, noverlap=M.NPERSEG - 512); k = f < 2000
     D = 20 * np.log10(np.abs(Z[k]) + 1e-6); D = np.clip((D - np.percentile(D, 20)) / (np.percentile(D, 99.8) - np.percentile(D, 20)), 0, 1)[::-1]
-    W, H = 1080, 1350; x0, x1, y0, y1 = 60, 1020, 340, 1000
-    spec = Image.fromarray((cm.magma(D)[:, :, :3] * 255).astype(np.uint8)).resize((x1 - x0, y1 - y0))
-
-    def fnt(s):
-        for nme in ("arial.ttf", "C:/Windows/Fonts/arial.ttf", "DejaVuSans.ttf"):
-            try: return ImageFont.truetype(nme, s)
-            except Exception: pass
-        return ImageFont.load_default()
-    base = Image.new("RGB", (W, H), (14, 12, 18)); d = ImageDraw.Draw(base)
-    d.text((60, 70), r["nombre"].upper(), font=fnt(76), fill=(255, 214, 120))
+    spec = Image.fromarray((cm.magma(D)[:, :, :3] * 255).astype(np.uint8))
     del_iq = m.get("origen") == "iq"
-    d.text((60, 170), "Melodía de baliza recibida con SDR" if del_iq else "Melodía de baliza recibida con radio de mano", font=fnt(36), fill=(235, 235, 235))
-    d.text((60, 225), f"{r['freq_mhz']:.3f} MHz FM · {lm:%d-%m-%Y %H:%M} hora local · elevación {m['elev']}°", font=fnt(30), fill=(180, 180, 190))
-    base.paste(spec, (x0, y0)); d.rectangle((x0, y0, x1, y1), outline=(255, 214, 120), width=2)
-    for hz in (500, 1000, 1500):
-        yy = y1 - int(hz / 2000 * (y1 - y0)); d.text((x0 + 6, yy - 30), f"{hz} Hz", font=fnt(24), fill=(255, 255, 255))
-    d.text((60, 1030), f"Audio: filtro 280–{min(2200, max(h for *_, h in m['notas']) * 1.25 + 50):.0f} Hz + resta de ruido. Sin notas sintetizadas.", font=fnt(28), fill=(210, 210, 215))
-    d.text((60, 1080), f"{ind} · {grid} · {perfil.get('ciudad', '')}", font=fnt(40), fill=(255, 214, 120))
-    d.text((60, 1140), f"{r['estacion']['radio']} · {r['estacion']['antena']}"[:70], font=fnt(28), fill=(180, 180, 190))
+    base = T.pantalla(perfil, r, r["nombre"], f"Melodía de baliza recibida con {T.con_que(r)}", f"{T.mhz(r['freq_mhz'])} FM · {T.fecha(r, m['t0'])}",
+                      f"{m['n_notas']} notas que el satélite repite para que lo reconozcan",
+                      f"Audio: filtro 280–{min(2200, max(h for *_, h in m['notas']) * 1.25 + 50):.0f} Hz y resta de ruido. Sin notas sintetizadas.", spec)
+    T.ejes(base, 0, 2000)
     tarj = P / "02_imagenes" / "tarjeta_melodia_1080x1350.png"; base.save(tarj)
-    fps = 25; salida = P / "03_instagram" / f"{ind}_{r['nombre']}_melodia_instagram_1080x1350.mp4"
-    pr = subprocess.Popen([C.FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-i", str(src), "-c:v", "libx264",
-                           "-pix_fmt", "yuv420p", "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(salida)], stdin=subprocess.PIPE)
-    for i in range(int(dur * fps)):
-        fr = base.copy(); dd = ImageDraw.Draw(fr); cx = x0 + int(i / (dur * fps) * (x1 - x0)); dd.line((cx, y0, cx, y1), fill=(120, 255, 160), width=3)
-        pr.stdin.write(fr.tobytes())
-    pr.stdin.close(); pr.wait()
+    T.video(P / "03_instagram" / f"{ind}_{r['nombre']}_melodia_instagram_1080x1350.mp4", lambda t: T.cursor(base, t / dur), dur, src)
     import shutil
     shutil.copy2(C.DATOS / m["archivos"]["limpia_mp3"], P / "01_audio" / f"{ind}_{r['nombre']}_melodia_limpia.mp3"); shutil.copy2(C.DATOS / m["archivos"]["filtrada_wav"], P / "01_audio" / f"{ind}_{r['nombre']}_melodia_filtrada.wav")
-    texto = f"""🛰️🎶 {r['nombre']} suena en {'mi receptor SDR' if del_iq else 'mi radio de mano'}
-
-El {lm:%d de %m de %Y} a las {lm:%H:%M} (hora de {perfil.get('ciudad', grid)}), el satélite {r['nombre']} me envió su melodía de baliza en {r['freq_mhz']:.3f} MHz FM, con el pase a unos {m['elev']}° de elevación.
-
-Entre el ruido se distinguen {m['n_notas']} notas durante ~{m['t1'] - m['t0']:.0f} segundos. En el video ves el espectrograma y escuchas el audio con filtro y resta de ruido; no hay ninguna nota sintetizada.
-
-📻 {r['estacion']['radio']}
-📡 {r['estacion']['antena']}
-📍 {perfil.get('ciudad', '')} · {grid} · {ind}
-
-{'Se recuperó demodulando la grabación IQ.' if del_iq else 'Recibir un satélite con un equipo de mano es posible. ¡Anímate!'}
-
-{C.hashtags(r['nombre'])}"""
-    (P / "03_instagram" / "texto_publicacion_instagram.txt").write_text(texto + "\n\nANTES DE PUBLICAR: confirma la hora del pase y que reconoces la melodía.\n", encoding="utf-8")
+    texto = T.texto(perfil, f"🛰️🎶 Música desde el espacio: así suena {r['nombre']}",
+                    [f"El {lm:%d/%m/%Y} el satélite {r['nombre']} me envió su melodía de baliza. La recibí con {T.equipo(r)}. 📡",
+                     f"🔊 Sube el volumen: entre el ruido se distinguen {m['n_notas']} notas durante ~{m['t1'] - m['t0']:.0f} segundos. Solo filtro y resta de ruido; no hay ninguna nota sintetizada.",
+                     "Se recuperó demodulando la grabación IQ." if del_iq else "Recibir un satélite con un equipo de mano es posible. ¡Anímate!"], r["freq_mhz"], r["nombre"])
+    (P / "03_instagram" / "texto_publicacion_instagram.txt").write_text(texto + "\nANTES DE PUBLICAR: confirma que reconoces la melodía.\n", encoding="utf-8")
     _sha(P)
     return str(P.relative_to(C.DATOS)).replace("\\", "/")
 
@@ -303,48 +211,19 @@ def publicar_cw_deriva(cid, n=1, correo_op=""):
     f, t, Z = stft(xo, sr, nperseg=2048, noverlap=2048 - 512); k = (f >= 300) & (f <= 2000)
     D = 20 * np.log10(np.abs(Z[k]) + 1e-6); D = np.clip((D - np.percentile(D, 40)) / (np.percentile(D, 99.9) - np.percentile(D, 40)), 0, 1)[::-1]
     W, H = 1080, 1350; x0, x1, y0, y1 = 60, 1020, 340, 1000
-    spec = Image.fromarray((cm.magma(D)[:, :, :3] * 255).astype(np.uint8)).resize((x1 - x0, y1 - y0))
-
-    def fnt(s):
-        for nme in ("arial.ttf", "C:/Windows/Fonts/arial.ttf", "DejaVuSans.ttf"):
-            try: return ImageFont.truetype(nme, s)
-            except Exception: pass
-        return ImageFont.load_default()
-    base = Image.new("RGB", (W, H), (14, 12, 18)); d = ImageDraw.Draw(base)
-    d.text((60, 70), r["nombre"].upper(), font=fnt(76), fill=(255, 214, 120))
-    d.text((60, 170), "Baliza CW (morse) recibida con radio de mano", font=fnt(36), fill=(235, 235, 235))
-    d.text((60, 225), f"{r['freq_mhz']:.3f} MHz · {lm:%d-%m-%Y %H:%M} hora local · elevación {g['elev']}°", font=fnt(30), fill=(180, 180, 190))
-    d.text((60, 275), "El tono se desplaza por el Doppler; el audio del video está bajado a tono fijo", font=fnt(24), fill=(180, 180, 190))
-    base.paste(spec, (x0, y0)); d.rectangle((x0, y0, x1, y1), outline=(255, 214, 120), width=2)
-    for hz in (500, 1000, 1500):
-        yy = y1 - int((hz - 300) / 1700 * (y1 - y0)); d.text((x0 + 6, yy - 30), f"{hz} Hz", font=fnt(24), fill=(255, 255, 255))
-    d.text((60, 1030), "Audio: solo se desplaza la frecuencia del tono y se filtra. Nada sintetizado.", font=fnt(26), fill=(210, 210, 215))
-    d.text((60, 1080), f"{ind} · {grid} · {perfil.get('ciudad', '')}", font=fnt(40), fill=(255, 214, 120))
-    d.text((60, 1140), f"{r['estacion']['radio']} · {r['estacion']['antena']}"[:70], font=fnt(28), fill=(180, 180, 190))
+    base = T.pantalla(perfil, r, r["nombre"], f"Baliza CW (morse) recibida con {T.con_que(r)}", f"{T.mhz(r['freq_mhz'])} · {T.fecha(r, g['t0'])}",
+                      "El tono se desplaza por el Doppler; el audio del video está bajado a tono fijo",
+                      "Audio: solo se desplaza la frecuencia del tono y se filtra. Nada sintetizado.", Image.fromarray((cm.magma(D)[:, :, :3] * 255).astype(np.uint8)))
+    T.ejes(base, 300, 2000)
     tarj = P / "02_imagenes" / "tarjeta_CW_deriva_1080x1350.png"; base.save(tarj)
-    fps = 25; salida = P / "03_instagram" / f"{ind}_{r['nombre']}_CW_deriva_instagram_1080x1350.mp4"
-    pr = subprocess.Popen([C.FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-i", str(src), "-c:v", "libx264",
-                           "-pix_fmt", "yuv420p", "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(salida)], stdin=subprocess.PIPE)
-    for i in range(int(dur * fps)):
-        fr = base.copy(); dd = ImageDraw.Draw(fr); cx = x0 + int(i / (dur * fps) * (x1 - x0)); dd.line((cx, y0, cx, y1), fill=(120, 255, 160), width=3)
-        pr.stdin.write(fr.tobytes())
-    pr.stdin.close(); pr.wait()
+    T.video(P / "03_instagram" / f"{ind}_{r['nombre']}_CW_deriva_instagram_1080x1350.mp4", lambda t: T.cursor(base, t / dur), dur, src)
     shutil.copy2(C.DATOS / g["archivos"]["tono_fijo_mp3"], P / "01_audio" / f"{ind}_{r['nombre']}_CW_tono_fijo.mp3"); shutil.copy2(src, P / "01_audio" / f"{ind}_{r['nombre']}_CW_tono_fijo.wav")
     lect = g["texto"]; tiene = "OK0KST" in lect
-    texto = f"""🛰️ Morse desde el espacio: la baliza CW de {r['nombre']}
-
-El {lm:%d/%m/%Y} a las {lm:%H:%M} (hora de {perfil.get('ciudad', grid)}) capté la baliza en telegrafía (CW) de {r['nombre']} en {r['freq_mhz']:.3f} MHz con {r['estacion']['radio']} y {r['estacion']['antena']}, con el pase a unos {g['elev']}° de elevación. 📡
-
-🔊 Sube el volumen: puntos y rayas a ~{g['wpm']} palabras por minuto. Por el efecto Doppler el tono se va desplazando por el audio; para oírlo mejor lo bajé a una frecuencia fija (solo cambio de frecuencia y filtro, nada añadido). En el espectrograma se ve la rampa del tono.
-
-{'Se lee el indicativo OK0KST (el de KOSTKA) en el mensaje. ' if tiene else ''}Lectura automática (tentativa, con errores): {lect}
-
-📻 {r['freq_mhz']:.3f} MHz · análisis con software propio en Python
-
-73 de {ind} · {grid}
-
-{C.hashtags(r['nombre'])}"""
-    (P / "03_instagram" / "texto_publicacion_instagram.txt").write_text(texto + "\n\nANTES DE PUBLICAR: la lectura es automatica y tentativa; verificala de oido.\n", encoding="utf-8")
+    texto = T.texto(perfil, f"🛰️ Morse desde el espacio: la baliza CW de {r['nombre']}",
+                    [f"El {lm:%d/%m/%Y} capté la baliza en telegrafía (CW) de {r['nombre']} con {T.equipo(r)}. 📡",
+                     f"🔊 Sube el volumen: puntos y rayas a ~{g['wpm']} palabras por minuto. Por el efecto Doppler el tono se va desplazando; para oírlo mejor lo bajé a una frecuencia fija (solo cambio de frecuencia y filtro, nada añadido). En el espectrograma se ve la rampa del tono.",
+                     ('Se lee el indicativo OK0KST (el de KOSTKA) en el mensaje. ' if tiene else '') + f"Lectura automática (tentativa, con errores): {lect}"], r["freq_mhz"], r["nombre"])
+    (P / "03_instagram" / "texto_publicacion_instagram.txt").write_text(texto + "\nANTES DE PUBLICAR: la lectura es automatica y tentativa; verificala de oido.\n", encoding="utf-8")
     _sha(P)
     return str(P.relative_to(C.DATOS)).replace("\\", "/")
 
@@ -372,7 +251,7 @@ def _escenas_pase(r):
     for s in sorted(r.get("sstv", []), key=lambda q: -q["pct"])[:1]:
         y = wavf(s["audio_mejorado"])[:int(MAX * FS)]
         E.append({"t": f"Imagen SSTV recibida ({s['lineas_ok']}/240 líneas)", "m": "El chirrido del audio es la imagen viajando desde el espacio.", "y": norm(y), "img": C.DATOS / s["archivos"]["publicar"], "bars": False,
-                  "cap": f"{s['clase'].capitalize()} · elevación {s['elev_ini']}°–{s['elev_fin']}°", "tag": "SSTV"})
+                  "cap": f"{s['clase'].capitalize()} · {s['lineas_ok']}/240 líneas", "tag": "SSTV"})
     for m in r.get("melodias", [])[:2]:
         y = wavf(m["archivos"]["limpia_wav"])[:int(MAX * FS)]
         E.append({"t": f"Melodía de baliza #{m['n']} ({m['n_notas']} notas)", "m": "Audio limpio: solo filtro, resta de ruido y nivel.", "y": norm(y), "esp": norm(y), "fmax": 4000, "bars": False,
@@ -416,18 +295,12 @@ def publicar_pase(cid, n=1, correo_op=""):
         raise ValueError("No hay datos publicables en esta captura (SSTV, melodía o CW).")
     ind, grid = perfil["indicativo"], C.grid_publico(perfil); loc = dt.datetime.fromisoformat(r["inicio_local"])
     P = C.PUBLICACIONES / f"{loc:%Y-%m-%d}_{r['nombre']}_pase_{loc:%H%M}"; [(P / d).mkdir(parents=True, exist_ok=True) for d in ("01_audio", "02_imagenes", "03_instagram", "05_datos")]
-    FS = 48000; W, H = 1080, 1350; X0, X1, Y0, Y1 = 60, 1020, 380, 800; B0, B1 = 840, 1010
-
-    def fnt(s, b=False):
-        for nme in (("arialbd.ttf" if b else "arial.ttf"), "C:/Windows/Fonts/arial.ttf", "DejaVuSans.ttf"):
-            try: return ImageFont.truetype(nme, s)
-            except Exception: pass
-        return ImageFont.load_default()
+    FS = 48000; X0, X1, Y0, Y1 = 60, 1020, 340, 820; B0, B1 = 850, 1000
 
     def espec(y, fmax):
         f, t, Z = stft(y, FS, nperseg=2048, noverlap=2048 - 512); k = f <= fmax
         D = 20 * np.log10(np.abs(Z[k]) + 1e-6); D = np.clip((D - np.percentile(D, 40)) / (np.percentile(D, 99.8) - np.percentile(D, 40) + 1e-9), 0, 1)[::-1]
-        return Image.fromarray((cm.magma(D)[:, :, :3] * 255).astype(np.uint8)).resize((X1 - X0, Y1 - Y0))
+        return Image.fromarray((cm.magma(D)[:, :, :3] * 255).astype(np.uint8))
 
     def barras(y):
         env = np.abs(hilbert(y)); h = int(0.01 * FS); env = np.convolve(env, np.ones(h) / h, "same")[::240]
@@ -436,37 +309,27 @@ def publicar_pase(cid, n=1, correo_op=""):
     wav = P / "01_audio" / f"{ind}_{r['nombre']}_pase_audio_video.wav"; cwm.guardar_wav(A, wav)
     subprocess.run([C.FFMPEG, "-y", "-loglevel", "error", "-i", str(wav), "-b:a", "160k", str(wav.with_suffix(".mp3"))])
     salida = P / "03_instagram" / f"{ind}_{r['nombre']}_pase_instagram_1080x1350.mp4"
-    pr = subprocess.Popen([C.FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "20", "-i", "-", "-i", str(wav), "-c:v", "libx264", "-pix_fmt", "yuv420p",
-                           "-crf", "21", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(salida)], stdin=subprocess.PIPE)
-    ep = (r.get("paso") or {}).get("max_el", r.get("elev_max"))
+    pr = subprocess.Popen([C.FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{T.W}x{T.H}", "-r", "20", "-i", "-", "-i", str(wav), "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                           "-crf", "21", "-c:a", "aac", "-b:a", "192k", "-shortest", "-map_metadata", "-1", "-movflags", "+faststart", str(salida)], stdin=subprocess.PIPE)
     for k, e in enumerate(E):
-        b = Image.new("RGB", (W, H), (14, 12, 18)); d = ImageDraw.Draw(b)
-        d.text((60, 50), r["nombre"], font=fnt(78 if len(r["nombre"]) < 14 else 58, True), fill=(255, 214, 120))
-        d.text((60, 150), f"NORAD {r['norad']} · {r['freq_mhz']:.3f} MHz", font=fnt(32), fill=(235, 235, 235))
-        d.text((60, 198), f"{loc:%d-%m-%Y} {loc:%H:%M} hora local · elev. máx. {float(ep):.0f}°", font=fnt(28), fill=(180, 180, 190))
-        d.text((60, 252), f"{k + 1}/{len(E)} · " + e["t"], font=fnt(31 if len(e["t"]) > 44 else 35, True), fill=(120, 255, 160)); d.text((60, 312), e["m"], font=fnt(26), fill=(200, 200, 205))
-        if e.get("img"):
-            im = Image.open(e["img"]).convert("RGB"); im.thumbnail((X1 - X0, Y1 - Y0)); b.paste(im, (X0 + (X1 - X0 - im.width) // 2, Y0 + (Y1 - Y0 - im.height) // 2))
-        else:
-            b.paste(espec(e["esp"], e["fmax"]), (X0, Y0))
-            for hz in range(500, e["fmax"], 500 if e["fmax"] <= 3500 else 1000):
-                yy = Y1 - int(hz / e["fmax"] * (Y1 - Y0)); d.text((X0 + 6, yy - 26), f"{hz} Hz", font=fnt(20), fill=(255, 255, 255))
-        d.rectangle((X0, Y0, X1, Y1), outline=(255, 214, 120), width=2)
+        caja = (X0, Y0, X1, Y1 if e["bars"] else B1)
+        vis = Image.open(e["img"]).convert("RGB") if e.get("img") else espec(e["esp"], e["fmax"])
+        b = T.pantalla(perfil, r, r["nombre"], e["t"], f"{T.mhz(r['freq_mhz'])} · {T.fecha(r)}", f"{k + 1}/{len(E)} · {e['m']}", e["cap"], vis,
+                       "encajar" if e.get("img") else "estirar", caja)
+        if not e.get("img"):
+            T.ejes(b, 0, e["fmax"], caja)
         bar = None
         if e["bars"]:
-            bar = barras(e["y"]); im = Image.new("RGB", (X1 - X0, B1 - B0), (0, 0, 0)); dd = ImageDraw.Draw(im); N = len(bar)
+            d = ImageDraw.Draw(b); bar = barras(e["y"]); im = Image.new("RGB", (X1 - X0, B1 - B0), (0, 0, 0)); dd = ImageDraw.Draw(im); N = len(bar)
             for i in range(N):
                 if bar[i]: xx = int(i / N * (X1 - X0)); dd.rectangle((xx, 20, xx + int((X1 - X0) / N) + 1, B1 - B0 - 20), fill=(56, 189, 248))
-            b.paste(im, (X0, B0)); d.rectangle((X0, B0, X1, B1), outline=(120, 120, 130)); d.text((X0, B1 + 6), "Envolvente del tono: cada barra = punto o raya", font=fnt(20), fill=(150, 150, 160))
-        d.text((60, 1070), e["cap"], font=fnt(30, True), fill=(255, 214, 120))
-        d.text((60, 1200), f"{ind} · {grid} · {perfil.get('ciudad', '').split(',')[0]}", font=fnt(38, True), fill=(255, 214, 120))
-        d.text((60, 1255), f"{r['estacion']['radio']} · audio sin sintetizar"[:70], font=fnt(24), fill=(180, 180, 190))
+            b.paste(im, (X0, B0)); d.rectangle((X0, B0, X1, B1), outline=(120, 120, 130))
         dur = len(e["y"]) / FS
         for i in range(int((dur + 0.5) * 20)):
             fr = b.copy(); dd = ImageDraw.Draw(fr)
             if not e.get("img"):
-                cx = X0 + int(min(i / 20 / dur, 1) * (X1 - X0)); dd.line((cx, Y0, cx, Y1), fill=(120, 255, 160), width=3)
-                if bar is not None: dd.line((cx, B0, cx, B1), fill=(120, 255, 160), width=3)
+                cx = X0 + int(min(i / 20 / dur, 1) * (X1 - X0)); dd.line((cx, caja[1], cx, caja[3]), fill=T.CURSOR, width=3)
+                if bar is not None: dd.line((cx, B0, cx, B1), fill=T.CURSOR, width=3)
             pr.stdin.write(fr.tobytes())
     pr.stdin.close(); pr.wait()
     ficha.crear(r, P / "02_imagenes" / f"ficha_{r['nombre']}_1080x1350.png")
@@ -486,8 +349,8 @@ def publicar_pase(cid, n=1, correo_op=""):
     if nu: hallado.append(f"{nu} trama(s) de telemetría USP 9600")
     lect = [g["texto"] for g in sorted(cd, key=lambda g: -g.get("contraste_db", 0))[:2] if g.get("texto")]
     dig = r.get("digital") or {}; sin_dig = bool(dig) and not nu and not any(v.get("fuertes") for v in dig.values())
-    L = [f"🛰️ {r['nombre']} desde {perfil.get('ciudad', grid).split(',')[0]}: todo lo que captó mi estación, en un solo video", "",
-         f"El {loc:%d/%m/%Y} a las {loc:%H:%M} (hora local) capté a {r['nombre']} en {r['freq_mhz']:.3f} MHz con {r['estacion']['radio']} y {r['estacion']['antena']}, en un pase de unos {float(ep):.0f}° de elevación. 📡", "",
+    L = [f"🛰️ Desde el espacio: todo lo que me envió {r['nombre']}", "",
+         f"El {loc:%d/%m/%Y} capté a {r['nombre']} con {T.equipo(r)}. 📡", "",
          f"En este audio encontré: {', '.join(hallado)}. 🔊 Sube el volumen: el video muestra cada hallazgo con su espectrograma" + (", y el morse con el tono bajado a frecuencia fija para oír los puntos y rayas." if (cd or an) else ".")]
     if lect: L += ["", "🔢 Lectura automática, tentativa: " + " / ".join(lect)]
     if km and km["campos"]:
@@ -495,8 +358,8 @@ def publicar_pase(cid, n=1, correo_op=""):
         L += [f"• {t}: {km['campos'][c]}{u}" + ("" if km["detalle"][c]["literales"] else " (dudoso)")
               for c, t, u in (("uptime_min", "Tiempo encendido", " min"), ("reinicios", "Reinicios del radio", ""), ("temp_mcu_c", "Temperatura del microcontrolador", " °C"), ("temp_pa_c", "Temperatura del amplificador", " °C")) if c in km["campos"]]
     if sin_dig: L += ["", "❌ No encontré tramas digitales fiables en este audio."]
-    L += ["", "📊 La imagen informativa trae la foto del satélite, su órbita, lo que transmite y la geometría de este pase.", "",
-          "📻 Análisis con software propio en Python. Audio: solo recorte, filtro, cambio de frecuencia del tono y nivel; nada sintetizado.", "", f"73 de {ind} · {grid}", "",
+    L += ["", "📊 La imagen informativa trae la foto del satélite, su órbita y lo que transmite.", "",
+          f"📻 {T.mhz(r['freq_mhz'])} · análisis con software propio en Python. Audio: solo recorte, filtro, cambio de frecuencia del tono y nivel; nada sintetizado.", "", f"73 de {T.firma(perfil)}", "",
           C.hashtags(r['nombre'])]
     (P / "03_instagram" / "texto_publicacion_instagram.txt").write_text("\n".join(L) + "\n\nANTES DE PUBLICAR: las lecturas de morse son automáticas y tentativas; verifícalas de oído.\n", encoding="utf-8")
     _sha(P)

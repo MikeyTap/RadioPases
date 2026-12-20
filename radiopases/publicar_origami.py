@@ -10,7 +10,7 @@ import subprocess
 import wave
 import numpy as np
 from PIL import Image, ImageDraw
-from . import config as C, ficha, sat
+from . import config as C, ficha, plantilla as T, sat
 from .publicar_datos import BG, OR, FG, MU, W, H, _centro
 from .publish import _cargar, _sha
 
@@ -40,16 +40,11 @@ def valores(tramas):
 
 
 def _base(kicker, titulo, color=OR):
-    b = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(b)
-    d.rounded_rectangle((25, 25, W - 25, H - 25), 28, outline=OR, width=4)
-    _centro(d, 55, kicker, 28, MU, True)
-    _centro(d, 105, titulo, 52, color, True)
-    return b, d
+    return T.lamina(C.cargar_perfil(), kicker, titulo, "", color)
 
 
 def _pie(d, ind, lugar, extra):
-    _centro(d, 1225, extra, 22, MU)
-    _centro(d, 1275, " · ".join(x for x in (ind, lugar) if x), 28, FG, True)
+    _centro(d, 1250, extra, 22, MU)                             # la firma ya la pone la plantilla
 
 
 def _filas(d, y, vals, visibles, alto=118):
@@ -165,7 +160,7 @@ def _texto_visto(palabras, t0, t):
 
 def _video(salida, wav, dur, cuadro):
     p = subprocess.Popen([C.FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(wav),
-                          "-t", f"{dur:.2f}", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(salida)],
+                          "-t", f"{dur:.2f}", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-map_metadata", "-1", "-movflags", "+faststart", str(salida)],
                          stdin=subprocess.PIPE)
     for i in range(int(dur * FPS)):
         p.stdin.write(cuadro(i / FPS).tobytes())
@@ -176,7 +171,7 @@ def _video(salida, wav, dur, cuadro):
 
 def textos(nombre, freq, vals, n, fecha, ind, lugar):
     """{'cw': ..., 'telemetria': ..., 'conjunto': ...} con 5 hashtags cada uno."""
-    pie = ["", f"📻 {freq:.3f} MHz · CW".replace(".", ",", 1), f"📍 {lugar}", f"73 de {ind}", "", C.hashtags(nombre)]
+    pie = ["", f"📻 {T.mhz(freq)} · CW", "", "73 de " + " · ".join(x for x in (ind, lugar) if x), "", C.hashtags(nombre)]
     datos = [f"• {k}: {v}" for k, v in vals]
     cw = [f"🛰️ Morse desde el espacio: así suena {nombre}", "",
           f"El {fecha} capté su baliza CW. El satélite se presenta como {INDICATIVO} y luego envía sus datos letra por letra.", "",
@@ -192,7 +187,7 @@ def publicar_origami(cid):
     if not o.get("n_tramas"):
         raise ValueError("Esta captura no tiene tramas CW de FO-126. Vuelve a analizarla cargando la grabación IQ.")
     perfil = C.cargar_perfil(); ind = perfil["indicativo"]
-    lugar = " · ".join(x for x in (perfil.get("ciudad", ""), C.grid_publico(perfil)) if x)
+    lugar = T.lugar(perfil)
     nombre = r["nombre"]; tramas = o["tramas"]; vals = valores(tramas)
     local = dt.datetime.fromisoformat(r["inicio_local"]).replace(tzinfo=None); fecha = f"{local:%d/%m/%Y}"
     try:
@@ -226,11 +221,10 @@ def publicar_origami(cid):
     palabras = mejor.get("palabras", [])
 
     # ---------------- 1: solo CW
-    fondo, d = _base(f"{nombre} · {fecha}", "MORSE DESDE EL ESPACIO")
-    _centro(d, 200, f"{r['freq_mhz']:.3f} MHz · baliza CW".replace(".", ",", 1), 32, FG, True)
-    _centro(d, 300, "puntos y rayas, tal como llegaron", 28, MU)
-    _pie(d, ind, lugar, "Señal real: solo filtrada y nivelada.")
-    cuadro_cw = lambda t: _cuadro_cw(fondo, env, t, _texto_visto(palabras, t0, t), 420, 420)
+    fondo = T.pantalla_cw(perfil, r, nombre, clip, fs, que="Baliza en morse (CW) recibida del espacio")
+
+    def cuadro_cw(t):
+        im = T.cursor(fondo, t / dur); _centro(ImageDraw.Draw(im), 1225, _texto_visto(palabras, t0, t), 38, FG, True); return im
     cuadro_cw(min(8.0, dur)).save(D["cw"] / f"{base}_cw_tarjeta.png")
     _video(D["cw"] / f"{base}_cw_video.mp4", wav_cw, dur, cuadro_cw)
 
@@ -246,30 +240,22 @@ def publicar_origami(cid):
     intro = presentacion(nombre, fecha, ind, lugar, foto)
     sat_card = tarjeta_satelite(nombre, ind, lugar, foto, orb)
     fin = conclusion(nombre, len(tramas), vals, ind, lugar)
-    fondo3, d = _base(f"{nombre} · {fecha}", "ESCÚCHALO Y MIRA QUÉ DICE")
-    _pie(d, ind, lugar, NOTA)
     t_intro, t_tm, t_ficha, t_fin = 6.0, 5.0, 6.0, 6.0
 
-    def datos_cw(t):
-        im = _cuadro_cw(fondo3, env, t, _texto_visto(palabras, t0, t), 200, 300)
-        vis = min(len(vals), int(max(0.0, t - 6.0) / max(1.0, (dur - 12.0) / max(1, len(vals)))) + (1 if t >= 6.0 else 0))
-        _filas(ImageDraw.Draw(im), 600, vals, vis)
-        return im
-
-    def cuadro_junto(t):
+    def cuadro_junto(t):                             # abre con la señal y el morse sonando
+        if t < dur:
+            return cuadro_cw(t)
+        t -= dur
         if t < t_intro:
             return intro
         t -= t_intro
-        if t < dur:
-            return datos_cw(t)
-        t -= dur
         return tarj if t < t_tm else sat_card if t < t_tm + t_ficha else fin
     car = D["conjunto"] / "carrusel"; car.mkdir(exist_ok=True)
-    for i, im in enumerate((intro, datos_cw(dur - 1.0), tarj, sat_card, fin), 1):
+    for i, im in enumerate((intro, cuadro_cw(dur - 1.0), tarj, sat_card, fin), 1):
         im.save(car / f"{base}_{i:02d}.png")
     wav_junto = P / "01_audio" / f"{base}_conjunto.wav"
     cero = lambda seg: np.zeros(int(seg * fs), np.float32)
-    guardar(wav_junto, np.concatenate([cero(t_intro), clip, cero(t_tm + t_ficha + t_fin)]))
+    guardar(wav_junto, np.concatenate([clip, cero(t_intro + t_tm + t_ficha + t_fin)]))
     _video(D["conjunto"] / f"{base}_conjunto_video.mp4", wav_junto, t_intro + dur + t_tm + t_ficha + t_fin, cuadro_junto)
 
     for k, texto in textos(nombre, r["freq_mhz"], vals, len(tramas), fecha, ind, lugar).items():

@@ -247,7 +247,7 @@ La publicación de CAS-2T (`publicar_camsat.py`, botón en el panel de la captur
 
 ## Orden de las publicaciones de satélite
 
-La publicación de SO-127 (`publicar_so127.py`) y la conjunta de FO-126 siguen este orden: **presentación del satélite, datos recibidos, tarjeta del satélite y conclusión**. Salen como carrusel, video y texto. La tarjeta pública no lleva elevación, Doppler ni horas del pase (la ficha de la captura sí, así que no debe publicarse). La publicación de SO-127 no incluye la voz CODEC2.
+La publicación de SO-127 (`publicar_so127.py`) y la conjunta de FO-126 siguen este orden: **presentación del satélite, datos recibidos, tarjeta del satélite y conclusión**. Salen como carrusel, video y texto. La tarjeta pública no lleva elevación, Doppler ni horas del pase (tampoco la ficha de la captura). La publicación de SO-127 no incluye la voz CODEC2.
 
 ## Publicación de los datos (`publicar_datos.py`)
 

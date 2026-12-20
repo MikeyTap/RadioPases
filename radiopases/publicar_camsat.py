@@ -10,9 +10,9 @@ import datetime as dt
 import wave
 import numpy as np
 from PIL import ImageDraw
-from . import config as C, ficha, sat
+from . import config as C, ficha, plantilla as T, sat
 from .publicar_datos import OR, FG, MU, _centro
-from .publicar_origami import VE, CAJA, _base, _pie, _filas_ficha, _con_foto, _envolvente, _cuadro_cw, _video
+from .publicar_origami import VE, CAJA, _base, _pie, _filas_ficha, _con_foto, _video
 from .publish import _cargar, _sha
 
 DUR_CW = 39.0
@@ -82,7 +82,7 @@ def texto(nombre, fecha, n, repetidos, consenso, ind, lugar):
                       f"CubeSat chino de CAMSAT, en órbita desde 2016. El {fecha} capté su baliza: identifiqué {n} transmisiones. La trama empieza con CAS2T y termina con CAMSAT.", "",
                       "Desliza: quién es, qué envió, su tarjeta y mi conclusión 👉", "",
                       " ".join(_legibles(consenso)), "", f"{repetidos} de 13 grupos se repiten. ⚠️ {NOTA}", "",
-                      "📻 435,710 MHz · CW", f"📍 {lugar}", f"73 de {ind}", "", C.hashtags(nombre)]) + "\n"
+                      "📻 435,710 MHz · CW", "", "73 de " + " · ".join(x for x in (ind, lugar) if x), "", C.hashtags(nombre)]) + "\n"
 
 
 def publicar_camsat(cid):
@@ -90,7 +90,7 @@ def publicar_camsat(cid):
     if not o.get("n_tramas"):
         raise ValueError("Esta captura no tiene telemetría CW de CAS-2T. Vuelve a analizarla cargando la grabación IQ.")
     perfil = C.cargar_perfil(); ind = perfil["indicativo"]
-    lugar = " · ".join(x for x in (perfil.get("ciudad", ""), C.grid_publico(perfil)) if x)
+    lugar = T.lugar(perfil)
     nombre = o["nombre"]; consenso = o["consenso"]; n = o["n_tramas"]; rep = o["n_grupos_repetidos"]
     local = dt.datetime.fromisoformat(r["inicio_local"]).replace(tzinfo=None); fecha = f"{local:%d/%m/%Y}"
     try:
@@ -112,32 +112,29 @@ def publicar_camsat(cid):
         raise ValueError("El audio CW es demasiado corto para un video.")
     dur = len(clip) / fs
     rampa = np.linspace(0, 1, fs // 10); clip[:len(rampa)] *= rampa; clip[-len(rampa):] *= rampa[::-1]
-    env = _envolvente(clip, fs)
 
     intro = presentacion(nombre, fecha, ind, lugar, foto)
     tabla = datos(nombre, fecha, n, consenso, ind, lugar)
     ficha_sat = tarjeta_satelite(nombre, ind, lugar, foto, orb)
     fin = conclusion(nombre, n, rep, ind, lugar)
-    fondo, d = _base(f"{nombre} · {fecha}", "ASÍ SUENA SU BALIZA", VE)
-    _centro(d, 250, "puntos y rayas, tal como llegaron", 30, MU)
-    _pie(d, ind, lugar, "Señal real: solo filtrada y nivelada.")
-    cw = lambda t: _cuadro_cw(fondo, env, t, "", 420, 420)
+    fondo = T.pantalla_cw(perfil, r, nombre, clip, fs, que="Baliza en morse (CW) recibida del espacio")
+    cw = lambda t: T.cursor(fondo, t / dur)
     for i, im in enumerate((intro, cw(min(10.0, dur)), tabla, ficha_sat, fin), 1):
         im.save(car / f"{ind}_CAS-2T_{i:02d}.png")
 
     # ---------------- video: presentacion, morse y datos, tarjeta y conclusion
     t_intro, t_tm, t_ficha, t_fin = 6.0, 7.0, 6.0, 6.0
 
-    def cuadro(t):
-        if t < t_intro:
-            return intro
-        t -= t_intro
+    def cuadro(t):                                   # abre con la señal y el morse sonando, como el reel de referencia
         if t < dur:
             return cw(t)
         t -= dur
+        if t < t_intro:
+            return intro
+        t -= t_intro
         return tabla if t < t_tm else ficha_sat if t < t_tm + t_ficha else fin
     cero = lambda seg: np.zeros(int(seg * fs), np.float32)
-    y = np.concatenate([cero(t_intro), clip, cero(t_tm + t_ficha + t_fin)])
+    y = np.concatenate([clip, cero(t_intro + t_tm + t_ficha + t_fin)])
     wav = au / f"{ind}_CAS-2T_conjunto.wav"
     with wave.open(str(wav), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(fs); w.writeframes((np.clip(y, -1, 1) * 32767).astype("<i2").tobytes())

@@ -58,9 +58,9 @@ El informe y el correo la cumplen para el locator y, por defecto, no dicen la el
 
 | N.º | Salida | Qué lleva |
 |---|---|---|
-| P1 | Publicaciones, ficha y espectrograma | Hora exacta y elevación (el espectrograma, la curva completa) |
-| P2 | Paquete SSTV | Además, distancia al satélite |
-| P3 | Publicaciones, ficha e informe | Ciudad |
+| P1 | Espectrograma del análisis | Hora exacta y curva completa de elevación |
+| P2 | Archivos privados del paquete SSTV y del paquete CW | Hora, elevación y, en SSTV, distancia |
+| P3 | Publicaciones, ficha e informe | Ciudad (las publicaciones, solo ciudad y locator de 4) |
 | P4 | Formulario de ARISS | Altitud de la estación |
 | P5 | Borrador y LEEME del reporte KOSTKA | Elevación de cada baliza |
 | P6 | CSV y KISS de T.MicroSat-1 y 2; su tabla en el PDF | Bytes con el GPS del satélite (en el PDF, solo el inicio de cada trama). El CSV incluye tu hora local |

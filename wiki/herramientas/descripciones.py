@@ -50,6 +50,7 @@ MODULOS = {
     "hades": "Telemetría y voz de UNNE-1B y HADES-L (familia HADES de AMSAT EA) desde la IQ.",
     "geoscan_tm": "Campos de la baliza de telemetría Geoscan (según geoscan.ksy).",
     "publish": "Paquetes para publicar o reportar.",
+    "plantilla": "Diseño único de las publicaciones de Instagram.",
     "sat": "Datos de SatNOGS, TLE, órbita y pases.",
     "server": "Servidor local y API.",
     "sstv": "SSTV Robot 36.",
@@ -305,8 +306,6 @@ _D = {
     },
     "publish": {
         "_cargar": "Lee el resultado de una captura.",
-        "_tarjeta": "Compone una tarjeta de 1080×1350.",
-        "_video": "Genera un video cuadro a cuadro con ffmpeg.",
         "_sha": "Escribe las sumas SHA-256 del paquete.",
         "_fmt_utc": "Formatea una hora.",
         "publicar_sstv": "Paquete de una imagen SSTV.",
@@ -378,6 +377,7 @@ _D = {
         "clasificar": "Clase según la fracción de líneas claras.",
     },
     "geoscan": {
+        "_trozo": "Lee un trozo de foto dentro de una trama.", "armar_fotos": "Arma las fotos con los trozos recibidos.", "recuperar_trozos": "Busca en la grabación los trozos que faltan.",
         "es_geoscan": "Reconoce un satélite con trama Geoscan por NORAD o nombre.",
         "_pn9": "Secuencia PN9 con la que se mezclan los datos de la trama Geoscan.",
         "ubicar": "Localiza en la IQ el segundo en que sonó cada trama, comparándola con la señal que debió producir.",
@@ -436,6 +436,7 @@ _D = {
         "main": "Lee tramas USP con GNU Radio y las escribe en la salida.",
     },
     "publicar_datos": {
+        "foto_recibida": "Foto armada de las tramas, aclarada si llegó casi negra.",
         "_num": "Número con coma decimal.",
         "_rango": "Primer y último valor de una serie, con su unidad.",
         "_seg": "Segundo de la grabación que corresponde a una hora UTC.",
@@ -614,7 +615,17 @@ _NUEVAS = {
         "analizar": "Flujo completo de UNNE-1B y HADES-L: telemetría con CRC, voz y archivos.",
     },
     "geoscan_tm": {"leer": "Campos de una trama de baliza Geoscan, o nada si no lo es."},
-    "publicar_geoscan": {"carrusel": "Dibuja las cinco láminas: presentación, telemetría, transmisiones, tarjeta y resumen."},
+    "publicar_geoscan": {"carrusel": "Dibuja las láminas: presentación, telemetría, foto, transmisiones, tarjeta y resumen."},
+    "plantilla": {
+        "fnt": "Fuente del tamaño pedido.", "texto_ajustado": "Escribe una línea y reduce la letra hasta que quepa.",
+        "lugar": "Ciudad y locator de 4 caracteres.", "firma": "Indicativo, ciudad y locator de 4 caracteres.",
+        "radio": "Radio de la captura, sin el modo.", "antena": "Antena de la captura, si está descrita.", "equipo": "Radio y antena.",
+        "con_que": "Frase según se recibiera con SDR o con radio de mano.", "fecha": "Fecha local, sin hora.", "mhz": "Frecuencia con coma decimal.",
+        "pantalla": "La pantalla estándar: nombre, qué es, línea técnica, señal, nota y firma.", "pon": "Coloca una imagen en el recuadro de la señal.",
+        "espectrograma": "Espectrograma de un audio como imagen.", "ejes": "Escribe las frecuencias sobre el espectrograma.",
+        "revelado": "Imagen en penumbra que se va descubriendo.", "pantalla_cw": "La pantalla estándar de una baliza CW.",
+        "cursor": "Copia con el cursor en la posición pedida.", "video": "Une los cuadros con el audio en un MP4 sin metadatos.",
+        "lamina": "Base de una lámina de carrusel, con cabecera y firma.", "texto": "Texto de la publicación con frecuencia, firma y 5 etiquetas."},
     "ootb": {
         "es_ootb": "Reconoce a Out of the Box por NORAD o nombre.",
         "melodias": "Fragmentos de la melodía en el audio demodulado del IQ; exige notas exactas.",

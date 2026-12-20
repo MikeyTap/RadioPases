@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from matplotlib import cm
 from scipy.signal import butter, sosfiltfilt, spectrogram
-from . import audio, config as C, ficha, geoscan, kostka_pase as KP, kostka_tm, publicar_geoscan, sat
+from . import audio, config as C, ficha, geoscan, kostka_pase as KP, kostka_tm, plantilla as T, publicar_geoscan, sat
 from .publish import _cargar, _sha
 
 FS = 48000
@@ -154,46 +154,44 @@ def _centro(d, y, texto, tam, color, negrita=False, x=W // 2, ancho=W - 110):
     d.text((x, y), texto, font=f, fill=color, anchor="ma")
 
 
-def _tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora):
-    """Devuelve (imagen, rectangulos de los paneles de cada rafaga)."""
-    b = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(b)
-    d.rounded_rectangle((25, 25, W - 25, H - 25), 28, outline=OR, width=4)
-    _centro(d, 50, perfil["indicativo"], 66, OR, True); _centro(d, 128, "TARJETA DE RECEPCIÓN SATELITAL", 27, MU, True)
-    cajas_r = []
-    y = 185
-    if foto:
-        im = Image.open(foto).convert("RGB"); im.thumbnail((900, 290)); ficha.acreditar(im); b.paste(im, ((W - im.width) // 2, y + (290 - im.height) // 2)); y += 305
-    _centro(d, y, nombre, 56, OR, True); _centro(d, y + 72, R["titular"], 31, FG, True)
-    _centro(d, y + 116, R["estado"], 25, VE if R["verificado"] else AM, True); y += 165
-    fin = 1030
-    if R["valores"]:
-        n = len(R["valores"]); ancho = 960 // n
-        d.rounded_rectangle((60, fin - 150, 1020, fin), 18, outline=(90, 80, 110), width=2)
-        _centro(d, fin - 138, "LO QUE CONTÓ EL SATÉLITE" if R["verificado"] else "LO QUE SE LEYÓ (POR CONFIRMAR)", 21, OR, True)
-        for i, (k, v) in enumerate(R["valores"]):
-            x = 60 + ancho * i + ancho // 2
-            _centro(d, fin - 93, k, 19, MU, x=x, ancho=ancho - 14); _centro(d, fin - 55, v, 29, FG, True, x=x, ancho=ancho - 14)
-        fin -= 165
-    alto = fin - y - 34
-    if tiempos and alto > 90:
+def foto_recibida(r):
+    """(imagen para mostrar, nota) con la primera foto armada de las tramas, o None. Si llego casi negra se aclara y se dice."""
+    g = r.get("geoscan") or {}
+    if not g.get("fotos"):
+        return None
+    f = g["fotos"][0]; im = Image.open(C.DATOS / g["archivos"][f["archivo"]]).convert("RGB")
+    llego = "completa" if f["completa"] else f"incompleta: {f['trozos']} de {f['total']} trozos"
+    if np.asarray(im).mean() < 40:
+        return im.point(lambda v: min(255, v * 5)), f"Foto {llego}. Llegó casi negra: aquí está aclarada 5 veces."
+    return im, f"Foto {llego}, tal como llegó del satélite."
+
+
+def _tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido=None):
+    """La pantalla estandar de los datos. Devuelve (imagen, rectangulos de los paneles de cada rafaga o de la foto)."""
+    propia = foto_recibida(r)
+    que = f"Una foto recibida desde el espacio con {T.con_que(r)}" if propia else f"{R['titular'][:1].upper() + R['titular'][1:]} desde el espacio"
+    nota = propia[1] if propia else ("Las ráfagas, tal como llegaron en mi grabación" if tiempos else (R["notas"][0] if R["notas"] else ("El audio de mi grabación" if sonido is not None else "")))
+    b = T.pantalla(perfil, r, nombre, que, f"{T.mhz(r['freq_mhz'])} · {hora:%d-%m-%Y} · {R['modo']}", R["estado"], nota)
+    d = ImageDraw.Draw(b); y1 = 850 if R["valores"] else 1000; caja = (60, 340, 1020, y1); cajas = []
+    if propia:
+        T.pon(b, propia[0], caja, "encajar"); cajas = [caja]
+    elif tiempos:
         n = len(tiempos); hueco = 8; ancho = (960 - hueco * (n - 1)) // n
         for i, t in enumerate(tiempos):
-            x = 60 + i * (ancho + hueco); b.paste(_panel(senal, es_iq, t, ancho, alto), (x, y))
-            d.rectangle((x, y, x + ancho - 1, y + alto - 1), outline=(90, 80, 110), width=1); cajas_r.append((x, y, x + ancho - 1, y + alto - 1))
-        _centro(d, y + alto + 6, "Las ráfagas, tal como llegaron en mi grabación", 20, MU)
-    elif R["notas"]:
-        _centro(d, y + 20, R["notas"][0], 26, AZ)
-    datos = [("Fecha", f"{hora:%d/%m/%Y}"), ("Hora local", f"{hora:%H:%M}"), ("Frecuencia", f"{r['freq_mhz']:.3f} MHz".replace(".", ",")), ("Modo", R["modo"]),
-             ("Receptor", "RTL-SDR" if "SDR" in r["estacion"]["radio"] else r["estacion"]["radio"]),
-             ("Ubicación", " · ".join(x for x in (C.grid_publico(perfil), perfil.get("ciudad", "").split(",")[0]) if x))]
-    for i, (k, v) in enumerate(datos):
-        x = 60 + (i % 3) * 325; yy = 1055 + (i // 3) * 86
-        d.rounded_rectangle((x, yy, x + 310, yy + 76), 14, fill=CAJA)
-        _centro(d, yy + 8, k, 19, MU, x=x + 155, ancho=290); _centro(d, yy + 36, v, 26, FG, True, x=x + 155, ancho=290)
-    if R["valores"] and R["notas"]:
-        _centro(d, 1240, R["notas"][0], 24, AZ)
-    _centro(d, 1284, f"Antena {r['estacion']['antena']} · análisis propio · 73 de {perfil['indicativo']}", 19, MU)
-    return b, cajas_r
+            x = 60 + i * (ancho + hueco); b.paste(_panel(senal, es_iq, t, ancho, y1 - 340), (x, 340))
+            cajas.append((x, 340, x + ancho - 1, y1 - 1)); d.rectangle(cajas[-1], outline=T.ORO, width=2)
+    elif sonido is not None and len(sonido) > FS:
+        b.paste(T.espectrograma(sonido, FS, 0, 6000, 2048).resize((960, y1 - 340)), (60, 340)); d.rectangle(caja, outline=T.ORO, width=2)
+    else:
+        d.rectangle(caja, outline=T.ORO, width=2)
+        _centro(d, (340 + y1) // 2 - 30, R["titular"], 40, FG, True)
+    if R["valores"]:
+        n = len(R["valores"]); ancho = 960 // n
+        for i, (k, v) in enumerate(R["valores"]):
+            x = 60 + ancho * i
+            d.rounded_rectangle((x + 4, 868, x + ancho - 4, 1008), 14, fill=CAJA)
+            _centro(d, 890, k, 22, MU, x=x + ancho // 2, ancho=ancho - 22); _centro(d, 940, v, 32, FG, True, x=x + ancho // 2, ancho=ancho - 22)
+    return b, cajas
 
 
 def _sonido(sonido, tiempos):
@@ -222,12 +220,8 @@ def _txt(d, x, y, texto, tam, color, ancho, negrita=False, anchor="la"):
 
 def _escena(R, esc, k, n_esc, filas, omit, panel, nombre, perfil):
     """Imagen de la escena de un subsistema con las primeras 'filas' filas visibles. Devuelve (imagen, caja del espectrograma)."""
-    b = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(b); col = COLOR_SUB.get(esc["cod"], OR)
-    d.rounded_rectangle((25, 25, W - 25, H - 25), 28, outline=OR, width=4)
-    _centro(d, 48, f"{nombre} · telemetría traducida", 26, MU, True)
-    d.rounded_rectangle((60, 95, 1020, 205), 18, fill=CAJA); d.rounded_rectangle((60, 95, 76, 205), 8, fill=col)
-    _centro(d, 106, esc["titulo"].upper(), 44, col, True, ancho=900)
-    _centro(d, 163, f"{esc['n_mensajes']} {'mensaje' if esc['n_mensajes'] == 1 else 'mensajes'} en este pase" + (" · se muestra el rango" if esc["n_mensajes"] > 1 else ""), 22, MU, ancho=900)
+    col = COLOR_SUB.get(esc["cod"], OR)
+    b, d = T.lamina(perfil, nombre, esc["titulo"].upper(), f"{esc['n_mensajes']} {'mensaje' if esc['n_mensajes'] == 1 else 'mensajes'} en este pase" + (" · se muestra el rango" if esc["n_mensajes"] > 1 else ""), col)
     caja = (60, 225, 1020, 415)
     b.paste(panel, (60, 225)); d.rectangle(caja, outline=(90, 80, 110), width=1)
     _centro(d, 421, "La ráfaga de este mensaje, tal como llegó", 20, MU)
@@ -244,7 +238,6 @@ def _escena(R, esc, k, n_esc, filas, omit, panel, nombre, perfil):
     for i in range(n_esc):
         cx = W // 2 + (i - (n_esc - 1) / 2) * 34
         d.ellipse((cx - 8, 1262, cx + 8, 1278), fill=col if i == k else (70, 66, 86))
-    _centro(d, 1296, f"73 de {perfil['indicativo']}", 19, MU)
     return b, caja
 
 
@@ -257,25 +250,14 @@ def carrusel(r, R, perfil, nombre, foto, hora):
     n_sl = 3 + len(esc); imgs = []
 
     def base(titulo, sub=None, color=OR, k=0):
-        b = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(b)
-        d.rounded_rectangle((25, 25, W - 25, H - 25), 28, outline=OR, width=4)
-        _centro(d, 48, f"{nombre} · informe de telemetría", 26, MU, True)
-        fin = 205 if sub else 170
-        d.rounded_rectangle((60, 95, 1020, fin), 18, fill=CAJA); d.rounded_rectangle((60, 95, 76, fin), 8, fill=color)
-        _centro(d, 106, titulo, 44, color, True, ancho=900)
-        if sub:
-            _centro(d, 163, sub, 22, MU, ancho=900)
-        _centro(d, 1296, f"{k + 1} / {n_sl}  ·  73 de {perfil['indicativo']}", 19, MU)
-        return b, d
+        return T.lamina(perfil, nombre, titulo, sub or "", color, k + 1, n_sl)
 
     # 1. portada
-    b = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(b)
-    d.rounded_rectangle((25, 25, W - 25, H - 25), 28, outline=OR, width=4)
-    _centro(d, 50, perfil["indicativo"], 66, OR, True); _centro(d, 128, "INFORME DE TELEMETRÍA", 34, MU, True)
-    y = 200
+    b, d = base("INFORME DE TELEMETRÍA", "Desde el espacio a mi receptor", OR, 0)
+    y = 230
     if foto:
         im = Image.open(foto).convert("RGB"); im.thumbnail((900, 330)); ficha.acreditar(im); b.paste(im, ((W - im.width) // 2, y + (330 - im.height) // 2)); y += 350
-    _centro(d, y, nombre, 76, OR, True); _centro(d, y + 100, "todo lo que contó el satélite, traducido", 32, FG, True); y += 190
+    _centro(d, y + 20, "todo lo que contó el satélite, traducido", 34, FG, True); y += 100
     for i, (n, t) in enumerate([(len(bs), "mensajes de telemetría"), (len(esc), "subsistemas"), (creibles, "valores creíbles")]):
         x = 60 + i * 330; d.rounded_rectangle((x, y, x + 300, y + 190), 18, fill=CAJA)
         _centro(d, y + 28, str(n), 74, VE, True, x=x + 150, ancho=280); _centro(d, y + 128, t, 23, MU, x=x + 150, ancho=280)
@@ -284,7 +266,7 @@ def carrusel(r, R, perfil, nombre, foto, hora):
         _centro(d, y, "Lectura SIN CRC verificado · por confirmar", 28, AM, True); y += 50
     _centro(d, y, f"{hora:%d/%m/%Y} · {r['freq_mhz']:.3f} MHz · {R['modo']}".replace(".", ",", 1), 26, FG)
     _centro(d, y + 44, "Desliza para ver cada subsistema  →", 26, AZ, True)
-    _centro(d, 1296, f"1 / {n_sl}  ·  73 de {perfil['indicativo']}", 19, MU); imgs.append(b)
+    imgs.append(b)
     # 2. como leer
     b, d = base("CÓMO LEER ESTE INFORME", "Un satélite, cuatro sistemas que hablan en turnos", k=1)
     y = 240
@@ -340,13 +322,18 @@ def _video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perf
         with wave.open(str(wav), "wb") as o:
             o.setnchannels(1); o.setsampwidth(2); o.setframerate(FS); o.writeframes((audio_total * 32767).astype("<i2").tobytes())
     orden = [C.FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-i", str(wav),
-             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(salida)]
+             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-shortest", "-map_metadata", "-1", "-movflags", "+faststart", str(salida)]
     p = subprocess.Popen(orden, stdin=subprocess.PIPE)
     try:
         for i in range(n_ini):
             en = i / fps / (ANTES + DESPUES); k = min(int(en), len(tiempos) - 1)
             cuadro = tarjeta.copy()
-            if cajas:
+            if cajas and (r.get("geoscan") or {}).get("fotos"):
+                x0, y0, x1, y1 = cajas[0]; recorte = tarjeta.crop((x0 + 2, y0 + 2, x1 - 2, y1 - 2))
+                T_ = min(1.0, (i + 1) / max(1, n_ini * 0.85)); cuadro.paste(T.revelado(recorte, T_), (x0 + 2, y0 + 2))
+                if T_ < 1:
+                    corte = y0 + 2 + int((y1 - y0 - 4) * T_); ImageDraw.Draw(cuadro).line((x0, corte, x1, corte), fill=VE, width=3)
+            elif cajas:
                 d = ImageDraw.Draw(cuadro); x0, y0, x1, y1 = cajas[k]
                 d.rectangle((x0 - 2, y0 - 2, x1 + 2, y1 + 2), outline=VE, width=4)
                 cx = x0 + int((x1 - x0) * min(en - k, 1.0)); d.line((cx, y0, cx, y1), fill=VE, width=3)
@@ -374,12 +361,11 @@ def _video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perf
 
 
 def texto_publicacion(r, R, perfil, nombre, hora, con_video):
-    ind = perfil["indicativo"]; ciudad = perfil.get("ciudad", "").split(",")[0]
-
     def armar(completa, omit):
-        L = [f"🛰️ ¡Datos de {nombre} desde {ciudad or C.grid_publico(perfil)}!", "",
-             f"El {hora:%d/%m/%Y} a las {hora:%H:%M} (hora local) grabé su pase con {'un RTL-SDR' if 'SDR' in r['estacion']['radio'] else r['estacion']['radio']} y antena {r['estacion']['antena']}.",
-             "", f"📊 {R['titular']}."]
+        foto = (r.get("geoscan") or {}).get("fotos")
+        L = [f"🛰️ Una foto desde el espacio: {nombre}" if foto else f"🛰️ Datos desde el espacio: esto me contó {nombre}", "",
+             f"El {hora:%d/%m/%Y} grabé su pase con {T.equipo(r)}. 📡",
+             "", f"📊 {R['titular']}." + (f" Entre ellos, una foto armada con {foto[0]['trozos']} de {foto[0]['total']} trozos." if foto else "")]
         L += [("✅ " if R["verificado"] else "⚠️ ") + R["estado"] + ("." if R["verificado"] else ". Son lecturas de señal débil: no las doy por seguras hasta que se confirmen.")]
         if completa:
             L += ["", "Toda la telemetría que entregó el satélite, traducida:" if R["verificado"] else "Toda la telemetría que se pudo leer, traducida:", ""] + completa
@@ -393,8 +379,7 @@ def texto_publicacion(r, R, perfil, nombre, hora, con_video):
             L += [""] + [f"🕒 {n}." for n in R["notas"]]
         if con_video:
             L += ["", "🔊 En el video suenan las ráfagas de datos, una tras otra, como llegaron al receptor. Solo están recortadas, filtradas y niveladas; no hay sonidos añadidos."]
-        L += ["", f"📻 {r['freq_mhz']:.3f} MHz · {R['modo']}".replace(".", ",", 1), f"📍 {' · '.join(x for x in (ciudad, C.grid_publico(perfil)) if x)}", f"73 de {ind}", "",
-              C.hashtags(nombre)]
+        L += ["", f"📻 {T.mhz(r['freq_mhz'])} · {R['modo']}", "", f"73 de {T.firma(perfil)}", "", C.hashtags(nombre)]
         return "\n".join(L) + "\n"
 
     if not r.get("kostka"):
@@ -441,7 +426,7 @@ def publicar_datos(cid, n=1, correo_op=""):
     P = C.PUBLICACIONES / f"{local:%Y-%m-%d}_{seguro}_datos_{local:%H%M}"
     for sub in ("01_audio", "03_instagram"):
         (P / sub).mkdir(parents=True, exist_ok=True)
-    tarjeta, cajas = _tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora)
+    tarjeta, cajas = _tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido)
     base = f"{perfil['indicativo']}_{seguro}"
     tarjeta.save(P / "03_instagram" / f"{base}_tarjeta.png")
     if r.get("kostka") or censo:

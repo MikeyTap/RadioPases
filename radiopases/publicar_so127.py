@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from matplotlib import cm
 from scipy.signal import butter, sosfiltfilt, spectrogram
-from . import audio, config as C, entrada, ficha, kostka_pase as KP, sat, so127 as S
+from . import audio, config as C, entrada, ficha, kostka_pase as KP, plantilla as T, sat, so127 as S
 from .publicar_datos import AZ, BG, FG, MU, OR, W, H, _centro, _txt
 from .publish import _cargar, _sha
 
@@ -26,13 +26,7 @@ FS = 48000
 
 
 def _base(k, n, titulo, sub, color):
-    b = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(b)
-    d.rounded_rectangle((25, 25, W - 25, H - 25), 28, outline=OR, width=4)
-    _centro(d, 48, "SO-127 · HADES-SA", 26, MU, True)
-    d.rounded_rectangle((60, 95, 1020, 205), 18, fill=CAJA); d.rounded_rectangle((60, 95, 76, 205), 8, fill=color)
-    _centro(d, 106, titulo, 44, color, True, ancho=900); _centro(d, 163, sub, 23, MU, ancho=900)
-    _centro(d, 1296, f"{k} / {n}", 19, MU)
-    return b, d
+    return T.lamina(C.cargar_perfil(), "SO-127 · HADES-SA", titulo, sub, color, k, n)
 
 
 def _tarjetas(d, y, filas, color, alto=128):
@@ -190,7 +184,6 @@ def diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha):
     y = _tarjetas(d, y, falta, RO)
     _centro(d, y + 50, "¿Tú también escuchas satélites?", 38, FG, True)
     _centro(d, y + 130, "Gracias, AMSAT-EA, por este satélite.", 30, OR, True)
-    _centro(d, y + 200, " · ".join(x for x in (ind, lugar) if x), 28, MU)
     out.append(("fin", b))
     return out
 
@@ -203,24 +196,22 @@ def texto(o, n_bloques, fecha, freq, ind, lugar, nombre, id0):
         L += [f"✅ {o['n_paquetes']} paquetes de imagen con CRC32 correcto",
               f"🧩 {n_bloques} de {o['mcus_total']} bloques: la imagen está incompleta" + (" (AMSAT-EA indica que el identificador 0 puede ser su imagen interna de respaldo)" if id0 else "")]
     L += ["", "Desliza: quién es, qué datos recibí, su ficha y mi conclusión 👉", "",
-          f"📻 {freq:.3f} MHz · FSK 800 bps".replace(".", ",", 1), f"📍 {lugar}", f"73 de {ind}", "", C.hashtags(nombre)]
+          f"📻 {T.mhz(freq)} · FSK 800 bps", "", "73 de " + " · ".join(x for x in (ind, lugar) if x), "", C.hashtags(nombre)]
     return "\n".join(L) + "\n"
 
 
-def _video(salida, wav, laminas, paquetes, o, x, total_bloques):
+def _video(salida, wav, laminas, paquetes, o, x, total_bloques, gancho=None):
     """Las diapositivas en orden; en la de la imagen esta se arma paquete a paquete. Suena la recepcion real."""
     armado = []
     for k in range(1, len(paquetes) + 1):
         rgb, n = S.imagen(paquetes[:k])
-        b = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(b)
-        d.rounded_rectangle((25, 25, W - 25, H - 25), 28, outline=OR, width=4)
-        _centro(d, 110, "ASÍ SE ARMA LA IMAGEN", 52, VE, True)
+        b, d = T.lamina(C.cargar_perfil(), "SO-127 · HADES-SA", "ASÍ SE ARMA LA IMAGEN", "Paquete a paquete, con CRC32 correcto", VE)
         b.paste(Image.fromarray(rgb).resize((960, 720), Image.NEAREST), (60, 260)); d.rectangle((60, 260, 1019, 979), outline=VE, width=3)
         _centro(d, 1030, f"Paquete {k} de {len(paquetes)}", 56, OR, True)
         _centro(d, 1110, f"{n} de {total_bloques} bloques", 36, FG, True)
         armado.append(b)
     seg = _segundos(o)
-    escenas = []                                                # (imagen o lista, segundos, segundo de audio o None)
+    escenas = [] if gancho is None else [(gancho, 5.0, float(seg[len(seg) // 2]))]     # (imagen o lista, segundos, segundo de audio o None)
     for clave, im in laminas:
         if clave == "imagen":
             escenas.append((armado, 8.5, float(seg[0])))
@@ -238,7 +229,7 @@ def _video(salida, wav, laminas, paquetes, o, x, total_bloques):
     with wave.open(str(wav), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(FS); w.writeframes((np.concatenate(pista) * 32767).astype("<i2").tobytes())
     p = subprocess.Popen([C.FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(wav),
-                          "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(salida)], stdin=subprocess.PIPE)
+                          "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-shortest", "-map_metadata", "-1", "-movflags", "+faststart", str(salida)], stdin=subprocess.PIPE)
     previa = Image.new("RGB", (W, H), BG)
     for im, dur, _ in escenas:
         total = int(round(dur * FPS))
@@ -265,7 +256,7 @@ def publicar_so127(cid):
             raise ValueError("No encuentro los paquetes guardados de esta captura: vuelve a analizarla.")
         imagen = Image.open(ruta_img).convert("RGB")
     perfil = C.cargar_perfil(); ind = perfil["indicativo"]
-    lugar = " · ".join(x for x in (perfil.get("ciudad", "").split(",")[0], C.grid_publico(perfil)) if x)
+    lugar = T.lugar(perfil)
     local = dt.datetime.fromisoformat(r["inicio_local"]).replace(tzinfo=None); fecha = f"{local:%d/%m/%Y}"
     foto = orb = None
     try:
@@ -277,6 +268,11 @@ def publicar_so127(cid):
     iq = KP.leer_iq(ruta_iq) if ruta_iq else None
     iq = iq[1] if iq and iq[0] == FS else None
     laminas = diapositivas(o, paquetes, imagen, foto, iq, orb, ind, lugar, fecha)
+    seg = _segundos(o); x = audio.leer(ruta_audio); s0 = int(max(0.0, seg[len(seg) // 2] - 0.3) * FS)
+    vista = imagen if imagen is not None else T.espectrograma(x[s0:s0 + 2 * FS], FS, 0, 6000, 1024)
+    gancho = T.pantalla(perfil, r, "SO-127", "Una imagen parcial recibida desde el espacio" if imagen is not None else "Datos recibidos desde el espacio",
+                        f"{T.mhz(r['freq_mhz'])} · {T.fecha(r)} · FSK 800 bps", f"{o.get('n_tm', 0) + len(paquetes)} paquetes con CRC correcto",
+                        "Lo que suena es la señal real de mi grabación.", vista, "encajar" if imagen is not None else "estirar")
 
     P = C.PUBLICACIONES / f"{local:%Y-%m-%d}_SO-127_datos_{local:%H%M}"
     for sub in ("01_audio", "03_instagram/carrusel"):
@@ -285,7 +281,7 @@ def publicar_so127(cid):
         viejo.unlink()
     for i, (_, im) in enumerate(laminas, 1):
         im.save(P / "03_instagram" / "carrusel" / f"SO127_{i:02d}.png")
-    _video(P / "03_instagram" / "SO127_video_instagram.mp4", P / "01_audio" / "SO127_video.wav", laminas, paquetes, o, audio.leer(ruta_audio), o["mcus_total"])
+    _video(P / "03_instagram" / "SO127_video_instagram.mp4", P / "01_audio" / "SO127_video.wav", laminas, paquetes, o, x, o["mcus_total"], gancho)
     (P / "03_instagram" / "texto_publicacion_instagram.txt").write_text(
         texto(o, len(bloques(paquetes)), fecha, r["freq_mhz"], ind, lugar, r["nombre"], bool(paquetes) and all(p[6] == 0 for p in paquetes)), encoding="utf-8")
     _sha(P)

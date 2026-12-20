@@ -1,6 +1,6 @@
 # Constantes y umbrales
 
-Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-16). Los valores largos se recortan.
+Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-20). Los valores largos se recortan.
 
 > Muchos umbrales **no son constantes con nombre**: están escritos dentro de las funciones. Se explican en las páginas de cada algoritmo. Antes de cambiar uno, vuelve a ejecutar las [pruebas y controles](20_pruebas_limites.md): varios se ajustaron contra ruido y contra grabaciones reales.
 
@@ -144,6 +144,7 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `FS` | 14 | <code>48000</code> |
 | `SATELITES` | 15 | <code>{61785: {&quot;nombre&quot;: &quot;RTU MIREA1&quot;, &quot;alias&quot;: (&quot;RTUMIREA1&quot;, &quot;RS51S&quot;), &quot;f_hz&quot;: 436_200_000}}</code> |
 | `CORTES_HZ` | 18 | <code>(6000, 7500, 10000)</code> |
+| `TROZO` | 71 | <code>54</code> |
 
 ## `radiopases/geoscan_tm.py`
 
@@ -341,6 +342,21 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `_GEOSCAN` | 13 | <code>[(9600, 2400, &quot;GEOSCAN&quot;), (9600, 4800, &quot;GEOSCAN&quot;)]</code> |
 | `EXTRA` | 16 | <code>{ 64880: (&quot;Geoscan-1&quot;, 435.970, _GEOSCAN, 74), 64890: (&quot;Geoscan-2&quot;, 436.160, _GEOSCAN, 74), 64893: (&quot;Geosca…</code> |
 
+## `radiopases/plantilla.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `W` | 21 | <code>1080</code> |
+| `H` | 21 | <code>1350</code> |
+| `FPS` | 21 | <code>25</code> |
+| `BG` | 22 | <code>(14, 12, 18)</code> |
+| `ORO` | 22 | <code>(255, 214, 120)</code> |
+| `TXT` | 22 | <code>(235, 235, 235)</code> |
+| `GRIS` | 22 | <code>(180, 180, 190)</code> |
+| `CURSOR` | 22 | <code>(120, 255, 160)</code> |
+| `CAJA` | 22 | <code>(30, 27, 38)</code> |
+| `CAJA_VISUAL` | 23 | <code>(60, 340, 1020, 1000)</code> |
+
 ## `radiopases/publicar_camsat.py`
 
 | Constante | Línea | Valor en el código |
@@ -366,11 +382,11 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `ANTES` | 24 | <code>0.45</code> |
 | `DESPUES` | 24 | <code>0.75</code> |
 | `MAX_RAFAGAS` | 25 | <code>8</code> |
-| `COLOR_SUB` | 210 | <code>{&quot;U&quot;: (56, 189, 248), &quot;MRG&quot;: (56, 189, 248), &quot;OBC&quot;: (167, 139, 250), &quot;EPS&quot;: (250, 204, 21), &quot;SOL&quot;: (251, 14…</code> |
-| `FILA` | 211 | <code>(22, 20, 30)</code> |
-| `FPS` | 212 | <code>25</code> |
-| `T_FILA0` | 213 | <code>0.3</code> |
-| `T_FILA` | 213 | <code>0.2</code> |
+| `COLOR_SUB` | 208 | <code>{&quot;U&quot;: (56, 189, 248), &quot;MRG&quot;: (56, 189, 248), &quot;OBC&quot;: (167, 139, 250), &quot;EPS&quot;: (250, 204, 21), &quot;SOL&quot;: (251, 14…</code> |
+| `FILA` | 209 | <code>(22, 20, 30)</code> |
+| `FPS` | 210 | <code>25</code> |
+| `T_FILA0` | 211 | <code>0.3</code> |
+| `T_FILA` | 211 | <code>0.2</code> |
 
 ## `radiopases/publicar_geoscan.py`
 
@@ -405,13 +421,7 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `BG` | 15 | <code>&quot;#0b1020&quot;</code> |
-| `FG` | 15 | <code>&quot;#e8ecf4&quot;</code> |
-| `AC` | 15 | <code>&quot;#38bdf8&quot;</code> |
-| `MU` | 15 | <code>&quot;#94a3b8&quot;</code> |
-| `GR` | 15 | <code>&quot;#4ade80&quot;</code> |
-| `AM` | 15 | <code>&quot;#fbbf24&quot;</code> |
-| `DEST` | 16 | <code>{&quot;ISS&quot;: 25544}</code> |
+| `DEST` | 13 | <code>{&quot;ISS&quot;: 25544}</code> |
 
 ## `radiopases/rs_ccsds.py`
 

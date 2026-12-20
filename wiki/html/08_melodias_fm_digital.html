@@ -80,7 +80,8 @@
 <li>Pasa cada resultado a <code>gr_satellites</code> con el perfil <code>RTU-MIREA1.yml</code>: sincronía de 32 bits, aleatorización PN9 y CRC-16. Solo salen tramas que pasan ese CRC.</li>
 <li>Junta las tramas distintas y guarda CSV y KISS. Las tramas no llevan hora.</li>
 </ol>
-<p>Sin IQ prueba el audio, que solo sirve si es audio FM sin filtrar. No reconstruye imágenes.</p>
+<p>Sin IQ prueba el audio, que solo sirve si es audio FM sin filtrar.</p>
+<p><strong>Fotos.</strong> Si entre las tramas de 72 bytes llegan trozos de imagen (9 bytes de cabecera, posición de 32 bits múltiplo de 54, 2 bytes que distinguen la imagen, 54 bytes de JPEG y 3 ceros), la app arma el JPEG. Solo lo hace si llegó el primer trozo con la cabecera JPEG. Con IQ, repasa en tramos cortos y con otros filtros los momentos de los trozos que faltan; lo que no pase el CRC no se rellena. El formato se dedujo de un pase real de Geoscan-4 del 19-12-2026 (foto de 640×480, 134 de 134 trozos); no está comprobado con otros satélites de la plataforma.</p>
 <p><strong>Pruebas (solo señal sintética, ninguna grabación real):</strong> con 6 tramas fabricadas según ese formato, ruido y 900 Hz de error de frecuencia, recuperó 6 con señal clara (Eb/N0 de 18 dB), 6 con desviación de 4800 Hz, 4 a 12 dB y 0 a 10 dB. Solo audio a 18 dB: 5. Con puro ruido: 0 tramas. Esto comprueba la cadena frente al formato que define <code>gr_satellites</code>, no frente al satélite.</p>
 <p><strong>Órbita muy baja.</strong> Si el movimiento medio del TLE llega a 16 vueltas por día, «Próximos pases» avisa de que los horarios pueden fallar y pide actualizar los datos.</p>
 <blockquote>
@@ -289,7 +290,7 @@
 <p><strong>Límites:</strong> no trae suma de comprobación y no se encontró el documento de formato de CAS-2T, así que los grupos no se convierten a magnitudes. El número que sale en el resumen y el CSV es una hipótesis (abreviaturas morse habituales). El lector se ajustó y probó con un solo pase; con ruido, frecuencias vecinas y la IQ invertida no identificó nada.</p>
 <p>La publicación de CAS-2T (<code>publicar_camsat.py</code>, botón en el panel de la captura) crea carrusel, video y texto en el orden de abajo. Muestra los 13 grupos tal como llegaron, sin elevación ni horas del pase.</p>
 <h2 id="orden-de-las-publicaciones-de-satelite">Orden de las publicaciones de satélite</h2>
-<p>La publicación de SO-127 (<code>publicar_so127.py</code>) y la conjunta de FO-126 siguen este orden: <strong>presentación del satélite, datos recibidos, tarjeta del satélite y conclusión</strong>. Salen como carrusel, video y texto. La tarjeta pública no lleva elevación, Doppler ni horas del pase (la ficha de la captura sí, así que no debe publicarse). La publicación de SO-127 no incluye la voz CODEC2.</p>
+<p>La publicación de SO-127 (<code>publicar_so127.py</code>) y la conjunta de FO-126 siguen este orden: <strong>presentación del satélite, datos recibidos, tarjeta del satélite y conclusión</strong>. Salen como carrusel, video y texto. La tarjeta pública no lleva elevación, Doppler ni horas del pase (tampoco la ficha de la captura). La publicación de SO-127 no incluye la voz CODEC2.</p>
 <h2 id="publicacion-de-los-datos-publicar_datospy">Publicación de los datos (<code>publicar_datos.py</code>)</h2>
 <p>Cuando un pase trae tramas o balizas de datos, la pantalla del resultado ofrece <strong>Generar paquete Instagram de los datos</strong>. Antes, un pase sin SSTV, melodía ni CW no tenía cómo publicarse.</p>
 <ul>

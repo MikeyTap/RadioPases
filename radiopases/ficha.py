@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Software libre sin garantía. Conserva la atribución de origen: ver NOTICE y LICENSE.
 """Imagen informativa del satelite (1080x1350) con su fotografia (SatNOGS DB, con cache local), datos de orbita,
-transmisores, geometria del pase y lo que se recibio en el audio. Se genera sola al analizar y se puede rehacer al publicar."""
+transmisores y lo que se recibio en el audio (sin horas ni geometria del pase). Se genera sola al analizar y se puede rehacer al publicar."""
 import datetime as dt, math, urllib.request
 from pathlib import Path
 import ephem
 from PIL import Image, ImageDraw, ImageFont
-from . import config as C, sat
+from . import config as C, plantilla, sat
 
 BG = (14, 12, 18); AC = (56, 189, 248); OR = (255, 214, 120); FG = (235, 235, 240); MU = (150, 150, 165); AM = (251, 191, 36)
 MEDIA = ("https://db-satnogs.freetls.fastly.net/media/", "https://db.satnogs.org/media/")
@@ -139,7 +139,7 @@ def crear(r, destino):
     perfil = C.cargar_perfil(); s, txs, tle = sat.buscar_satelite(int(r["norad"]))
     im = Image.new("RGB", (1080, 1350), BG); d = ImageDraw.Draw(im)
     nombre = s.get("name") or r["nombre"]; otros = [n.strip() for n in (s.get("names") or "").split(",") if n.strip()]
-    d.text((60, 36), nombre, font=_fnt(70 if len(nombre) < 18 else 54, True), fill=OR); d.text((60, 122), "Ficha del satélite y de este pase", font=_fnt(28), fill=MU)
+    d.text((60, 36), nombre, font=_fnt(70 if len(nombre) < 18 else 54, True), fill=OR); d.text((60, 122), "Ficha del satélite", font=_fnt(28), fill=MU)
     _pie_foto(im, d, (60, 168, 1020, 380), foto(s), nombre)
     y = [402]
 
@@ -165,16 +165,9 @@ def crear(r, destino):
     for k, v in vistos[:3]: row(k, v)
     if len(vistos) > 3: row("…", f"y {len(vistos) - 3} transmisor(es) más")
     if not vistos: row("Transmisores", "no listados", AM)
-    loc = dt.datetime.fromisoformat(r["inicio_local"]); utc = dt.datetime.fromisoformat(r["inicio_utc"]); off = loc - utc; p = r.get("paso") or {}
-    sec(f"Este pase · {loc:%d-%m-%Y}")
-    def hl(iso): u = dt.datetime.fromisoformat(iso); return f"{u + off:%H:%M:%S} local · {u:%H:%M:%S} UTC"
-    if p.get("aos"): row("Salida (AOS)", hl(p["aos"])); row("Culminación", f"{(dt.datetime.fromisoformat(p['tca']) + off):%H:%M:%S} local · elev. {p['max_el']:.1f}°"); row("Puesta (LOS)", hl(p["los"]))
-    else: row("Elevación máx.", f"{r.get('elev_max')}°")
-    tab = r.get("orbita") or []
-    if tab: row("Doppler", f"{tab[0]['doppler_khz']:+.1f} kHz → {tab[-1]['doppler_khz']:+.1f} kHz")
-    row("Grabación", f"{loc:%H:%M:%S} local · {r['niveles']['duracion_s'] // 60:.0f} min {r['niveles']['duracion_s'] % 60:.0f} s")
-    sec("Qué emitió, según lo recibido")
+    loc = dt.datetime.fromisoformat(r["inicio_local"])        # sin horas, elevacion ni Doppler: ubican la estacion
+    sec(f"Qué emitió, según lo recibido · {loc:%d-%m-%Y}")
     for k, v, col in _recibido(r): row(k, v, col)
-    d.text((60, 1284), f"{perfil['indicativo']} · {C.grid_publico(perfil)} · {perfil.get('ciudad', '').split(',')[0]}", font=_fnt(30, True), fill=OR)
+    d.text((60, 1284), f"{plantilla.firma(perfil)}", font=_fnt(30, True), fill=OR)
     d.text((60, 1322), "Foto y datos: SatNOGS DB (CC BY-SA 4.0). TLE y análisis propio." + (" Lecturas CW tentativas." if (r.get("kostka") or {}).get("cw") or r.get("cw_deriva") or (r.get("cw") or {}).get("analisis") else ""), font=_fnt(19), fill=MU)
     destino = Path(destino); destino.parent.mkdir(parents=True, exist_ok=True); im.save(destino); return destino
