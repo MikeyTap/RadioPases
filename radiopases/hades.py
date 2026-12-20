@@ -10,7 +10,7 @@ HADES-L: 800 Bd, 1600 Hz, con byte de largo, direccion 5, voz tipo 11.
 Un paquete de telemetria solo se acepta si su CRC-16 cierra. Se muestran el tipo y los bytes descifrados: las tablas de
 campos de estos dos satelites no estan incluidas. Formato segun HADESx-Decoder de N6RFM (MIT) y AMSAT EA (CC BY 4.0)."""
 import csv
-from . import kostka_pase as KP, so127 as SO, so127_tm as TM, so127_voz as VOZ
+from . import kostka_pase as KP, so127 as SO, so127_tm as TM, so127_voz as VOZ, publicar_voz
 
 NOMBRES_UNNE = {1: "Energía", 2: "Temperaturas", 3: "Estado", 4: "Estadísticas de energía", 5: "Estadísticas de temperatura",
                 6: "Sensores solares", 8: "Despliegue de antena", 9: "Energía detallada", 10: "Juego Nebrija (Space Cowboy II)",
@@ -65,7 +65,7 @@ def analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None):
             dur = VOZ.a_wav(r["voz_grupos"], wav)
         except Exception as e:
             dur = 0.0; out["avisos"].append(f"{nom}: la voz CODEC2 no se pudo decodificar ({e}).")
-        out["voz"] = {"n_paquetes": n, "segundos": dur, "mensajes": len(r["voz_grupos"]), "inicios": r["voz_inicios"]}
+        out["voz"] = {"n_paquetes": n, "segundos": dur, "mensajes": len(r["voz_grupos"]), "inicios": r["voz_inicios"], "mensaje": publicar_voz.reconocer(r["voz_grupos"])}
         if dur:
             out["archivos"]["voz"] = wav
             out["avisos"].append(f"{nom}: voz CODEC2 ({n} paquetes, {dur} s). No tiene suma de comprobación: puede oírse deformada.")

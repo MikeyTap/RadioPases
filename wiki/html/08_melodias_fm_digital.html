@@ -290,7 +290,15 @@
 <p><strong>Límites:</strong> no trae suma de comprobación y no se encontró el documento de formato de CAS-2T, así que los grupos no se convierten a magnitudes. El número que sale en el resumen y el CSV es una hipótesis (abreviaturas morse habituales). El lector se ajustó y probó con un solo pase; con ruido, frecuencias vecinas y la IQ invertida no identificó nada.</p>
 <p>La publicación de CAS-2T (<code>publicar_camsat.py</code>, botón en el panel de la captura) crea carrusel, video y texto en el orden de abajo. Muestra los 13 grupos tal como llegaron, sin elevación ni horas del pase.</p>
 <h2 id="orden-de-las-publicaciones-de-satelite">Orden de las publicaciones de satélite</h2>
-<p>La publicación de SO-127 (<code>publicar_so127.py</code>) y la conjunta de FO-126 siguen este orden: <strong>presentación del satélite, datos recibidos, tarjeta del satélite y conclusión</strong>. Salen como carrusel, video y texto. La tarjeta pública no lleva elevación, Doppler ni horas del pase (tampoco la ficha de la captura). La publicación de SO-127 no incluye la voz CODEC2.</p>
+<p>La publicación de SO-127 (<code>publicar_so127.py</code>) y la conjunta de FO-126 siguen este orden: <strong>presentación del satélite, datos recibidos, tarjeta del satélite y conclusión</strong>. Salen como carrusel, video y texto. La tarjeta pública no lleva elevación, Doppler ni horas del pase (tampoco la ficha de la captura). La publicación de SO-127 no incluye la voz CODEC2: la voz tiene su propio paquete.</p>
+<h2 id="publicacion-de-la-voz-digital-publicar_vozpy">Publicación de la voz digital (<code>publicar_voz.py</code>)</h2>
+<p>Cuando un análisis recupera voz CODEC2 (UNNE-1B, HADES-L o SO-127) con al menos 8 paquetes, unos 3 segundos, la app deja listo en <code>datos/publicaciones</code> un video, la portada, el carrusel y el texto. El botón del panel de la voz lo vuelve a generar.</p>
+<ul>
+<li>Si la voz es la grabación conocida del comienzo del Quijote, la reconoce comparando paquetes y usa un diseño propio. Para cualquier otra usa un diseño genérico.</li>
+<li>Escucha la voz antes de publicar: puede llevar indicativos o nombres de otras personas. La voz no tiene suma de comprobación.</li>
+<li>La app no publica nada.</li>
+</ul>
+<p>Probado con una grabación de UNNE-1B. El diseño genérico solo se probó con esa misma voz bajo otro nombre.</p>
 <h2 id="publicacion-de-los-datos-publicar_datospy">Publicación de los datos (<code>publicar_datos.py</code>)</h2>
 <p>Cuando un pase trae tramas o balizas de datos, la pantalla del resultado ofrece <strong>Generar paquete Instagram de los datos</strong>. Antes, un pase sin SSTV, melodía ni CW no tenía cómo publicarse.</p>
 <ul>

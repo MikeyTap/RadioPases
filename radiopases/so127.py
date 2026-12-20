@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 from scipy.signal import fftconvolve, welch
 from scipy.ndimage import uniform_filter1d
-from . import config as C, kostka_pase as KP, rs_ccsds, so127_tm as TM, so127_voz as VOZ
+from . import config as C, kostka_pase as KP, rs_ccsds, so127_tm as TM, so127_voz as VOZ, publicar_voz
 
 FS = 48000
 BAUD = 800
@@ -511,7 +511,7 @@ def analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None):
             dur = VOZ.a_wav(r["voz_grupos"], wav)
         except Exception as e:
             dur = 0.0; out["avisos"].append(f"{nom}: la voz CODEC2 no se pudo decodificar ({e}).")
-        out["voz"] = {"n_paquetes": n, "segundos": dur, "mensajes": len(r["voz_grupos"]), "inicios": r["voz_inicios"]}
+        out["voz"] = {"n_paquetes": n, "segundos": dur, "mensajes": len(r["voz_grupos"]), "inicios": r["voz_inicios"], "mensaje": publicar_voz.reconocer(r["voz_grupos"])}
         if dur:
             out["archivos"]["voz"] = wav
             out["avisos"].append(f"{nom}: voz CODEC2 ({n} paquetes, {dur} s). No tiene suma de comprobación: puede oírse deformada.")

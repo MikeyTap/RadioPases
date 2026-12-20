@@ -192,11 +192,14 @@ function panelOotb(o){let h=`<div class="panel"><h2>${esc(o.nombre)} · paquetes
     h+=`<div class="fila-aud"><a href="${U(o.archivos.csv)}" download>CSV</a></div><div class="aviso">No se sabe qué contienen los datos: compártelos solo con el operador del satélite.</div>`}
   return h+'</div>'}
 
+function pubVoz(v){const p=actual&&actual.paquete_voz;
+  return `<div class="aviso">${v.mensaje==='quijote'?'<b>Mensaje reconocido: el comienzo de Don Quijote de la Mancha.</b> ':''}Instagram: video con la voz, portada, carrusel y texto. ${p?`Se creó solo al analizar: está en <code>datos/${esc(p)}</code>. `:''}Escucha la voz antes de publicar. No publica nada.</div><div class="acciones"><button class="boton" data-pub="voz" data-n="1">${p?'Volver a generar':'Generar'} paquete Instagram de la voz</button></div>`}
+
 function panelHades(s){const tm=s.telemetria||[],a=s.archivos||{};
   let h=`<div class="panel"><h2>${esc(s.nombre)} · ${esc(s.modo)}</h2><div>${tm.length} paquete(s) de telemetría con CRC-16${s.voz?` · ${s.voz.n_paquetes} de voz`:''}</div>`;
   if(tm.length){h+=`<div style="overflow-x:auto"><table><tr><th>seg.</th><th>tipo</th><th>paquete</th><th>datos descifrados (hex)</th></tr>`+tm.map(t=>`<tr><td>${t.segundo}</td><td>${t.tipo}</td><td>${esc(t.nombre)}</td><td style="overflow-wrap:anywhere;font:12px monospace">${esc(t.hex)}</td></tr>`).join('')+`</table></div><div class="aviso">Los campos de este satélite todavía no se interpretan: se muestran el tipo y los bytes. El CSV es privado: compártelo solo con el operador del satélite.</div>`;
     if(a.csv)h+=`<div class="fila-aud"><a href="${U(a.csv)}" download>CSV</a></div>`}
-  if(a.voz)h+=`<div class="fila-aud">Voz CODEC2<audio controls src="${U(a.voz)}"></audio></div><div class="aviso">La voz no tiene suma de comprobación: puede oírse deformada. Puede llevar indicativos de otras personas.</div>`;
+  if(a.voz)h+=`<div class="fila-aud">Voz CODEC2<audio controls src="${U(a.voz)}"></audio></div><div class="aviso">La voz no tiene suma de comprobación: puede oírse deformada. Puede llevar indicativos de otras personas.</div>`;if(a.voz&&s.voz&&s.voz.n_paquetes>=8)h+=pubVoz(s.voz);
   return h+'</div>'}
 
 function panelUsp(u){let h=`<div class="panel"><h2>${esc(u.nombre)} · telemetría ${esc(u.modo)}</h2><div>${u.n_tramas} trama(s) con corrección de errores Viterbi y Reed-Solomon</div>`;
@@ -211,7 +214,7 @@ function panelSo127(s){const tm=s.telemetria||[],a=s.archivos||{},hay=s.n_paquet
   let h=`<div class="panel"><h2>${esc(s.nombre)} · ${esc(s.modo)}</h2><div>${tm.length} paquete(s) de telemetría con CRC · ${s.n_paquetes} de imagen con CRC32 (${s.n_mcus} de ${s.mcus_total} bloques)${s.voz?` · ${s.voz.n_paquetes} de voz`:''}</div>`;
   if(tm.length){h+=`<div style="overflow-x:auto"><table><tr><th>seg.</th><th>paquete</th><th>datos</th></tr>`+tm.map(t=>`<tr><td>${t.segundo}</td><td>${esc(t.nombre)}</td><td>${t.campos.map(c=>esc(c[0])+': '+esc(c[1])).join('<br>')}</td></tr>`).join('')+`</table></div>`;
     if(a.csv)h+=`<div class="fila-aud"><a href="${U(a.csv)}" download>CSV</a></div><div class="aviso">El CSV incluye los datos en hex: compártelo solo con el operador del satélite.</div>`}
-  if(a.voz)h+=`<div class="fila-aud">Voz CODEC2<audio controls src="${U(a.voz)}"></audio></div><div class="aviso">La voz no tiene suma de comprobación: puede oírse deformada. Puede llevar indicativos de otras personas.</div>`;
+  if(a.voz)h+=`<div class="fila-aud">Voz CODEC2<audio controls src="${U(a.voz)}"></audio></div><div class="aviso">La voz no tiene suma de comprobación: puede oírse deformada. Puede llevar indicativos de otras personas.</div>`;if(a.voz&&s.voz&&s.voz.n_paquetes>=8)h+=pubVoz(s.voz);
   if(s.n_paquetes)h+=`<div class="galeria"><figure><img src="${U(a.imagen)}"><figcaption>Imagen parcial (lo que falta queda gris)</figcaption></figure></div><div class="aviso">${s.n_con_rs||0} paquete(s) recuperados con Reed-Solomon. La calidad de cuantización se supuso máxima, así que brillo y color pueden variar.</div>`;
   if(hay)h+=`<div class="aviso">Instagram: carrusel, video y texto en este orden: presentación del satélite, datos, tarjeta del satélite y conclusión. No muestra elevación, horas ni datos en hex, y no incluye la voz. No publica nada.</div><div class="acciones"><button class="boton" data-pub="so127" data-n="1">Generar paquete Instagram de SO-127</button></div>`;
   return h+'</div>'}

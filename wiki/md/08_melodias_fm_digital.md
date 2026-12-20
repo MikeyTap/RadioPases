@@ -247,7 +247,17 @@ La publicación de CAS-2T (`publicar_camsat.py`, botón en el panel de la captur
 
 ## Orden de las publicaciones de satélite
 
-La publicación de SO-127 (`publicar_so127.py`) y la conjunta de FO-126 siguen este orden: **presentación del satélite, datos recibidos, tarjeta del satélite y conclusión**. Salen como carrusel, video y texto. La tarjeta pública no lleva elevación, Doppler ni horas del pase (tampoco la ficha de la captura). La publicación de SO-127 no incluye la voz CODEC2.
+La publicación de SO-127 (`publicar_so127.py`) y la conjunta de FO-126 siguen este orden: **presentación del satélite, datos recibidos, tarjeta del satélite y conclusión**. Salen como carrusel, video y texto. La tarjeta pública no lleva elevación, Doppler ni horas del pase (tampoco la ficha de la captura). La publicación de SO-127 no incluye la voz CODEC2: la voz tiene su propio paquete.
+
+## Publicación de la voz digital (`publicar_voz.py`)
+
+Cuando un análisis recupera voz CODEC2 (UNNE-1B, HADES-L o SO-127) con al menos 8 paquetes, unos 3 segundos, la app deja listo en `datos/publicaciones` un video, la portada, el carrusel y el texto. El botón del panel de la voz lo vuelve a generar.
+
+- Si la voz es la grabación conocida del comienzo del Quijote, la reconoce comparando paquetes y usa un diseño propio. Para cualquier otra usa un diseño genérico.
+- Escucha la voz antes de publicar: puede llevar indicativos o nombres de otras personas. La voz no tiene suma de comprobación.
+- La app no publica nada.
+
+Probado con una grabación de UNNE-1B. El diseño genérico solo se probó con esa misma voz bajo otro nombre.
 
 ## Publicación de los datos (`publicar_datos.py`)
 

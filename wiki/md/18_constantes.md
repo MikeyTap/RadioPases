@@ -417,6 +417,19 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `FPS` | 24 | <code>25</code> |
 | `FS` | 25 | <code>48000</code> |
 
+## `radiopases/publicar_voz.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `MIN_PAQUETES` | 17 | <code>8</code> |
+| `FS` | 18 | <code>48000</code> |
+| `BLANCO` | 19 | <code>T.TXT</code> |
+| `GRIS` | 19 | <code>T.GRIS</code> |
+| `ORO` | 19 | <code>T.ORO</code> |
+| `VERDE` | 19 | <code>T.CURSOR</code> |
+| `REF_QUIJOTE` | 22 | <code>tuple(bytes.fromhex(h) for h in ( &quot;758088c90aecfbcefcc3abd91e3530d85e1a274abc76159d6e6e07deaa5a19b55ca40d&quot;,…</code> |
+| `SATS` | 65 | <code>{ 101101: ((&quot;Quién&quot;, &quot;Satélite de AMSAT-EA, radioaficionados de España&quot;), (&quot;Tamaño&quot;, &quot;PocketQube 1,5P: unos…</code> |
+
 ## `radiopases/publish.py`
 
 | Constante | Línea | Valor en el código |

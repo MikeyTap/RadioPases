@@ -18,7 +18,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(625 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(634 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -40,15 +40,15 @@
 <td>Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos.</td>
 </tr>
 <tr>
-<td><code>_resumen(r, p)</code> (509)</td>
+<td><code>_resumen(r, p)</code> (518)</td>
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (604)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (613)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (616)</td>
+<td><code>listar()</code> (625)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -2061,6 +2061,50 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopasespublicar_vozpy"><code>radiopases/publicar_voz.py</code></h2>
+<p>Paquete de Instagram cuando un análisis recupera voz digital CODEC2. <em>(263 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reconocer(grupos)</code> (37)</td>
+<td>Dice si los paquetes son de la grabación conocida del Quijote.</td>
+</tr>
+<tr>
+<td><code>fuente(r)</code> (50)</td>
+<td>Datos de voz de una captura.</td>
+</tr>
+<tr>
+<td><code>hay_voz(r)</code> (59)</td>
+<td>Dice si hay voz suficiente para publicar.</td>
+</tr>
+<tr>
+<td><code>escena_quijote(w, h)</code> (71)</td>
+<td>Ilustración propia de molinos y satélite.</td>
+</tr>
+<tr>
+<td><code>_leer_voz(ruta)</code> (110)</td>
+<td>Filtra y nivela la voz.</td>
+</tr>
+<tr>
+<td><code>_tonos(carpeta_audio, inicio, sep)</code> (119)</td>
+<td>Recorta los dos tonos de la señal desde la IQ.</td>
+</tr>
+<tr>
+<td><code>paquete(r, log=print)</code> (137)</td>
+<td>Crea el video, la portada, el carrusel y el texto.</td>
+</tr>
+<tr>
+<td><code>publicar_voz(cid)</code> (262)</td>
+<td>Crea el paquete de voz de una captura.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopasespublishpy"><code>radiopases/publish.py</code></h2>
 <p>Paquetes para publicar o reportar. <em>(366 líneas)</em></p>
 <table>
@@ -2230,7 +2274,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesserverpy"><code>radiopases/server.py</code></h2>
-<p>Servidor local y API. <em>(306 líneas)</em></p>
+<p>Servidor local y API. <em>(307 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2324,11 +2368,11 @@
 <td>Rutas de acción.</td>
 </tr>
 <tr>
-<td><code>class Servidor</code> (288)</td>
+<td><code>class Servidor</code> (289)</td>
 <td>Servidor HTTP que no comparte puerto con otra copia en Windows.</td>
 </tr>
 <tr>
-<td><code>main(puerto=8765, abrir=True)</code> (293)</td>
+<td><code>main(puerto=8765, abrir=True)</code> (294)</td>
 <td>Abre el servidor en el primer puerto libre y el navegador.</td>
 </tr>
 </tbody>

@@ -11,16 +11,16 @@ Punto de arranque: prepara la consola y abre el servidor. *(12 líneas)*
 
 ## `radiopases/analyze.py`
 
-Orquesta el análisis de una grabación y guarda los resultados. *(625 líneas)*
+Orquesta el análisis de una grabación y guarda los resultados. *(634 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `_rel(p)` (17) | Convierte una ruta en relativa a la carpeta de datos, con barras /. |
 | `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (21) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
 | `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (43) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
-| `_resumen(r, p)` (509) | Arma el resumen en Markdown. |
-| `_registrar(r, loc0, utc0)` (604) | Añade o reemplaza la fila de la captura en el registro CSV. |
-| `listar()` (616) | Lee todas las capturas para el diario. |
+| `_resumen(r, p)` (518) | Arma el resumen en Markdown. |
+| `_registrar(r, loc0, utc0)` (613) | Añade o reemplaza la fila de la captura en el registro CSV. |
+| `listar()` (625) | Lee todas las capturas para el diario. |
 
 ## `radiopases/audio.py`
 
@@ -672,6 +672,21 @@ Publicación de Instagram de SO-127: carrusel, video y texto. *(288 líneas)*
 | `_video(salida, wav, laminas, paquetes, o, x, total_bloques, gancho=None)` (203) | Video con las diapositivas y el sonido real. |
 | `publicar_so127(cid)` (247) | Crea el paquete de publicación de SO-127. |
 
+## `radiopases/publicar_voz.py`
+
+Paquete de Instagram cuando un análisis recupera voz digital CODEC2. *(263 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `reconocer(grupos)` (37) | Dice si los paquetes son de la grabación conocida del Quijote. |
+| `fuente(r)` (50) | Datos de voz de una captura. |
+| `hay_voz(r)` (59) | Dice si hay voz suficiente para publicar. |
+| `escena_quijote(w, h)` (71) | Ilustración propia de molinos y satélite. |
+| `_leer_voz(ruta)` (110) | Filtra y nivela la voz. |
+| `_tonos(carpeta_audio, inicio, sep)` (119) | Recorta los dos tonos de la señal desde la IQ. |
+| `paquete(r, log=print)` (137) | Crea el video, la portada, el carrusel y el texto. |
+| `publicar_voz(cid)` (262) | Crea el paquete de voz de una captura. |
+
 ## `radiopases/publish.py`
 
 Paquetes para publicar o reportar. *(366 líneas)*
@@ -728,7 +743,7 @@ Datos de SatNOGS, TLE, órbita y pases. *(231 líneas)*
 
 ## `radiopases/server.py`
 
-Servidor local y API. *(306 líneas)*
+Servidor local y API. *(307 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -753,8 +768,8 @@ Servidor local y API. *(306 líneas)*
 | `H._subir(self, nombre)` (180) | Guarda una carga completa; si se corta, no deja nada a medias. |
 | `H.do_GET(self)` (203) | Rutas de consulta y archivos. |
 | `H.do_POST(self)` (241) | Rutas de acción. |
-| `class Servidor` (288) | Servidor HTTP que no comparte puerto con otra copia en Windows. |
-| `main(puerto=8765, abrir=True)` (293) | Abre el servidor en el primer puerto libre y el navegador. |
+| `class Servidor` (289) | Servidor HTTP que no comparte puerto con otra copia en Windows. |
+| `main(puerto=8765, abrir=True)` (294) | Abre el servidor en el primer puerto libre y el navegador. |
 
 ## `radiopases/so127.py`
 

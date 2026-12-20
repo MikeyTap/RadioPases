@@ -502,6 +502,15 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
         (carpeta / "notas.md").write_text(f"# {nombre} · {loc0:%Y-%m-%d %H:%M}\n\nRadio: {res['estacion']['radio']}\nAntena: {res['estacion']['antena']}\n\n## Notas\n\n", encoding="utf-8")
     (carpeta / "resultado.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
     _registrar(res, loc0, utc0)
+    # ---------------- voz digital recibida: el paquete de Instagram se deja listo solo (no publica nada)
+    try:
+        from . import publicar_voz
+        if publicar_voz.hay_voz(res):
+            progreso(0.99, "Voz recibida: creando el paquete de Instagram")
+            res["paquete_voz"] = publicar_voz.paquete(res, log=log)
+            (carpeta / "resultado.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    except Exception as e:
+        log(f"Paquete de voz: error {e}")
     progreso(1.0, "Listo"); log("Veredicto: " + res["veredicto"])
     return res
 
