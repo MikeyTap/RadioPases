@@ -534,6 +534,8 @@ def _resumen(r, p):
     L += ["", "## Otros satélites cerca de la sintonía"] + [f"- {v['nombre']} ({v['norad']}) {v['mhz']} MHz {v['modo']}: máx {v['elev_max']}° desfase {v['desfase_khz']:+} kHz" for v in r["vecinos"]]
     if not r["vecinos"]:
         L.append("- ninguno")
+    if (r.get("geoscan") or {}).get("fotos"):
+        L += ["", "## Fotos recibidas (tramas Geoscan con CRC)"] + [f"- `{Path(r['geoscan']['archivos'][f['archivo']]).name}`: {f['trozos']} de {f['total']} trozos{', completa' if f['completa'] else ', incompleta (lo que falta no se rellena)'}" for f in r["geoscan"]["fotos"]]
     if (r.get("geoscan") or {}).get("tramas"):
         L += ["", f"## Paquetes Geoscan (con CRC, desde {r['geoscan']['fuente']})", "| n | bytes | indicativos | datos (hex) |", "|---|---|---|---|"]
         L += [f"| {t['n']} | {t['bytes']} | {t['indicativos']} | {t['hex']} |" for t in r["geoscan"]["tramas"]]

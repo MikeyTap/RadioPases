@@ -74,7 +74,9 @@ RTU MIREA1 (RS51S, NORAD 61785) transmite en 436,200 MHz paquetes GFSK de 9600 b
 3. Pasa cada resultado a `gr_satellites` con el perfil `RTU-MIREA1.yml`: sincronía de 32 bits, aleatorización PN9 y CRC-16. Solo salen tramas que pasan ese CRC.
 4. Junta las tramas distintas y guarda CSV y KISS. Las tramas no llevan hora.
 
-Sin IQ prueba el audio, que solo sirve si es audio FM sin filtrar. No reconstruye imágenes.
+Sin IQ prueba el audio, que solo sirve si es audio FM sin filtrar.
+
+**Fotos.** Si entre las tramas de 72 bytes llegan trozos de imagen (9 bytes de cabecera, posición de 32 bits múltiplo de 54, 2 bytes que distinguen la imagen, 54 bytes de JPEG y 3 ceros), la app arma el JPEG. Solo lo hace si llegó el primer trozo con la cabecera JPEG. Con IQ, repasa en tramos cortos y con otros filtros los momentos de los trozos que faltan; lo que no pase el CRC no se rellena. El formato se dedujo de un pase real de Geoscan-4 del 19-12-2026 (foto de 640×480, 134 de 134 trozos); no está comprobado con otros satélites de la plataforma.
 
 **Pruebas (solo señal sintética, ninguna grabación real):** con 6 tramas fabricadas según ese formato, ruido y 900 Hz de error de frecuencia, recuperó 6 con señal clara (Eb/N0 de 18 dB), 6 con desviación de 4800 Hz, 4 a 12 dB y 0 a 10 dB. Solo audio a 18 dB: 5. Con puro ruido: 0 tramas. Esto comprueba la cadena frente al formato que define `gr_satellites`, no frente al satélite.
 

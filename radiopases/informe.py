@@ -134,6 +134,11 @@ def hallazgos(r, idioma="en"):
         l.append("Field layout from cubebel2.ksy (satnogs-decoders); units marked «aprox.» are inferred." if en
                  else "Estructura de los campos según cubebel2.ksy (satnogs-decoders); las unidades marcadas «aprox.» son deducidas.")
         out.append(("CubeBel-2 beacons" if en else "Balizas de CubeBel-2", l, True))
+    gf = (r.get("geoscan") or {}).get("fotos") or []
+    if gf:
+        l = [(f"JPEG image rebuilt from frames passing CRC: {f['trozos']} of {f['total']} chunks{' (complete)' if f['completa'] else ' (incomplete)'}." if en
+              else f"Imagen JPEG armada con tramas que pasan el CRC: {f['trozos']} de {f['total']} trozos{' (completa)' if f['completa'] else ' (incompleta)'}.") for f in gf]
+        out.append(("Geoscan image" if en else "Foto Geoscan", l, False))
     gt = (r.get("geoscan") or {}).get("telemetria") or []
     if gt:
         l = [f"{len(gt)} beacon frame(s) of the Geoscan platform; fields follow geoscan.ksy (satnogs-decoders), values as received." if en
@@ -142,7 +147,7 @@ def hallazgos(r, idioma="en"):
         out.append(("Geoscan telemetry" if en else "Telemetría Geoscan", l, True))
     cs = (r.get("geoscan") or {}).get("censo") or {}
     if cs.get("series"):
-        l = [(f"{'Telemetry beacon' if s['clave'] == 'baliza' else 'Second packet (undocumented)'}: {s['oidas']} transmissions heard, {s['leidas']} passing CRC, about one every {s['cada_s']} s." if en
+        l = [(f"{'Telemetry beacon' if s['clave'] == 'baliza' else 'Image chunks' if (r.get('geoscan') or {}).get('fotos') else 'Second packet (undocumented)'}: {s['oidas']} transmissions heard, {s['leidas']} passing CRC, about one every {s['cada_s']} s." if en
               else f"{s['nombre']}: {s['oidas']} transmisiones oídas, {s['leidas']} con CRC correcto, una cada {s['cada_s']} s aproximadamente.") for s in cs["series"]]
         l.append("Heard-only transmissions are recognised by their header; their contents are not used." if en else "Las que solo se oyeron se reconocen por su cabecera; su contenido no se usa.")
         out.append(("Transmissions heard" if en else "Transmisiones oídas", l, True))

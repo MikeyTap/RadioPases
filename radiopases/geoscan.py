@@ -68,6 +68,9 @@ def ubicar(z, tramas_hex, minimo=0.6):
     return out
 
 
+TROZO = 54                                             # bytes de imagen por trama
+
+
 def censo(z, tramas, minimo=0.55):
     """Cuenta las transmisiones oidas, aunque no pasen el CRC: busca preambulo y sincronia y compara la cabecera con la de
     las tramas ya comprobadas (85 % de bits iguales). Un tipo del que no salio ninguna trama no se puede reconocer."""
@@ -116,6 +119,90 @@ def censo(z, tramas, minimo=0.55):
             if 1_600_000_000_000 < ms < 2_500_000_000_000:
                 out["horas_otro"].append(dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc).strftime("%H:%M:%S"))
     return out
+
+
+def _trozo(d):
+    """(imagen, posicion, datos) si la trama tiene la forma de un trozo de foto; si no, None.
+    72 bytes: 9 de cabecera, posicion de 32 bits (multiplo de 54), 2 que distinguen la imagen, 54 de JPEG y 3 ceros."""
+    if len(d) != 72 or d[69:] != b"\0\0\0" or d[:2] == b"\x84\x8a":
+        return None
+    pos = int.from_bytes(d[9:13], "little")
+    return (d[:9] + d[13:15], pos, d[15:69]) if pos % TROZO == 0 and pos < 4_000_000 else None
+
+
+def armar_fotos(tramas):
+    """tramas: [(bytes, segundo o None)]. Devuelve [{jpg, trozos {pos: (datos, segundo)}, faltan [pos], total}].
+    Solo sale una foto si llego el primer trozo con la cabecera JPEG. Los trozos que no llegan quedan en cero."""
+    grupos = {}
+    for d, seg in sorted(tramas, key=lambda t: (t[1] is None, t[1] or 0)):
+        t = _trozo(d)
+        if t:
+            clave, pos, datos = t
+            versiones = grupos.setdefault(clave, [])
+            v = next((v for v in reversed(versiones) if v.get(pos, (datos,))[0] == datos), None)
+            if v is None:                                   # misma posicion con otros datos: es otra foto
+                v = {}; versiones.append(v)
+            v.setdefault(pos, (datos, seg))
+    fotos = []
+    for versiones in grupos.values():
+        for v in versiones:
+            if len(v) < 3 or 0 not in v or not v[0][0].startswith(b"\xff\xd8\xff"):
+                continue
+            raw = bytearray(max(v) + TROZO)
+            for pos, (datos, _) in v.items():
+                raw[pos:pos + TROZO] = datos
+            fin = raw.find(b"\xff\xd9")
+            largo = fin + 2 if fin >= 0 else len(raw.rstrip(b"\0"))
+            nec = range(0, largo, TROZO)
+            fotos.append({"jpg": bytes(raw[:largo]), "trozos": v, "faltan": [p for p in nec if p not in v], "total": len(nec), "con_final": fin >= 0})
+    return fotos
+
+
+def recuperar_trozos(z, perfil, unicas, tmp, segundos, log=print, max_pruebas=150):
+    """Repasa en tramos cortos, con varios filtros y desfases, los momentos en que debieron sonar los trozos que
+    faltan. Solo añade tramas que gr_satellites entrega, es decir, con CRC correcto. Ubicar una trama en la
+    grabacion es lento, asi que solo se ubican los trozos vecinos al que falta (segundos guarda los ya hechos)."""
+    pruebas = 0; intentados = set()
+    while pruebas < max_pruebas:
+        fotos = armar_fotos([(k, None) for k in unicas if _trozo(k)])
+        pendiente = next(((f, p) for f in fotos for p in f["faltan"] if (f["trozos"][0][0], p) not in intentados), None)
+        if not pendiente:
+            return
+        f, pos = pendiente; intentados.add((f["trozos"][0][0], pos))
+        llave = {_trozo(k)[1]: k for k in unicas if _trozo(k) and f["trozos"].get(_trozo(k)[1], (None,))[0] == _trozo(k)[2]}
+        vecinos = sorted(p for p in llave if p < pos)[-2:] + sorted(p for p in llave if p > pos)[:2]
+        nuevos = [llave[p] for p in vecinos if llave[p] not in segundos]
+        if nuevos:
+            segundos.update(zip(nuevos, ubicar(z, [k.hex() for k in nuevos])))
+        oidos = [(p, segundos[llave[p]]) for p in vecinos if segundos[llave[p]] is not None]
+        if not oidos:
+            continue
+        antes = [x for x in oidos if x[0] < pos]; despues = [x for x in oidos if x[0] > pos]
+        if antes and despues:
+            (p0, s0), (p1, s1) = antes[-1], despues[0]
+            t = s0 + (s1 - s0) * (pos - p0) / (p1 - p0)
+        else:
+            t = (antes or despues)[0][1]
+        log(f"Geoscan: busco el trozo de foto que falta hacia el segundo {t:.0f}")
+        hallado = False
+        for atras in (2.0, 1.0, 0.3):
+            a = max(0, int((t - atras) * FS)); tramo = z[a:a + int(2.5 * FS)]; n = np.arange(len(tramo)) / FS
+            for df in (0, -500, -1000, 500, -1500):
+                zc = (tramo * np.exp(-2j * np.pi * df * n)).astype(np.complex64)
+                for corte in (5000, 6500, 8000):
+                    if hallado or pruebas >= max_pruebas or len(zc) < FS:
+                        break
+                    pruebas += 1
+                    for tr in digital._correr(perfil, _fm(zc, corte), tmp)[0]:
+                        b = tr["bytes"]
+                        if b:
+                            unicas.setdefault(b, set()).add("repaso")
+                            x = _trozo(b)
+                            hallado = hallado or bool(x and x[1] == pos)
+                if hallado:
+                    break
+            if hallado:
+                break
 
 
 def resumen_telemetria(tele):
@@ -174,7 +261,7 @@ def analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=Non
         out["fuente"] = "audio"
         out["avisos"].append(f"{nom}: sin IQ solo se prueba el audio. Sirve únicamente si es audio FM sin filtrar; guarda la IQ del SDR.")
         senales.append(("audio", lambda: np.asarray(audio, np.float32)))
-    carpeta.mkdir(exist_ok=True); tmp = carpeta / "_tmp.raw"; unicas = {}
+    carpeta.mkdir(exist_ok=True); tmp = carpeta / "_tmp.raw"; unicas = {}; segundos = {}
     try:
         for hechos, (etiqueta, hacer) in enumerate(senales, 1):
             tramas, _ = digital._correr(perfiles[0], hacer(), tmp)
@@ -183,14 +270,18 @@ def analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=Non
                     unicas.setdefault(t["bytes"], set()).add(etiqueta)
             progreso(hechos / len(senales))
             log(f"{nom}: prueba {hechos}/{len(senales)}, {len(unicas)} trama(s) distinta(s)")
+        if z0 is not None:
+            recuperar_trozos(z0, perfiles[0], unicas, tmp, segundos, log=log)
     finally:
         tmp.unlink(missing_ok=True)
     out["n_tramas"] = len(unicas)
     out["tramas"] = [{"n": k, "bytes": len(d), "indicativos": digital._indicativo_ax25(d) or "", "variantes": len(v), "segundo": "", "hex": d.hex()}
                      for k, (d, v) in enumerate(unicas.items(), 1)]
     if unicas and out["fuente"] == "IQ":
-        for f, s in zip(out["tramas"], ubicar(z0, [f["hex"] for f in out["tramas"]])):
-            f["segundo"] = "" if s is None else s
+        nuevos = [k for k in unicas if k not in segundos]
+        segundos.update(zip(nuevos, ubicar(z0, [k.hex() for k in nuevos])))
+        for f, k in zip(out["tramas"], unicas):
+            f["segundo"] = "" if segundos[k] is None else segundos[k]
         out["censo"] = censo(z0, out["tramas"])
     out["telemetria"] = [{"n": f["n"], **t} for f, d in zip(out["tramas"], unicas) if (t := TM.leer(d))]
     out["resumen"] = resumen_telemetria(out["telemetria"])
@@ -202,6 +293,16 @@ def analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=Non
         kss = carpeta / f"{base}_tramas.kss"
         kss.write_bytes(b"".join(b"\xc0\x00" + d.replace(b"\xdb", b"\xdb\xdd").replace(b"\xc0", b"\xdb\xdc") + b"\xc0" for d in unicas))
         out["archivos"] = {"csv": ruta, "kiss": kss}
+        seg = [f["segundo"] if f["segundo"] != "" else None for f in out["tramas"]]
+        for k, foto in enumerate(armar_fotos(list(zip(unicas, seg))), 1):
+            jpg = carpeta / f"{base}_foto{k}.jpg"; jpg.write_bytes(foto["jpg"])
+            out["archivos"][f"foto{k}"] = jpg
+            out.setdefault("fotos", []).append({"archivo": f"foto{k}", "trozos": foto["total"] - len(foto["faltan"]), "total": foto["total"],
+                                                "completa": not foto["faltan"] and foto["con_final"], "bytes": len(foto["jpg"])})
+        if out.get("fotos"):
+            for s in (out.get("censo") or {}).get("series", []):
+                if s["clave"] == "otro":
+                    s["nombre"] = "Trozos de foto"
         if out["telemetria"]:
             tm = carpeta / f"{base}_telemetria.csv"
             with open(tm, "w", newline="", encoding="utf-8-sig") as fh:

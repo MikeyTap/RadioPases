@@ -71,8 +71,8 @@ def _indicativo_ax25(b):
     def call(c):
         s = "".join(chr(v >> 1) for v in c[:6]).strip()
         return s if re.fullmatch(r"[A-Za-z0-9]{2,6}", s or "") else None
-    d, o = call(b[0:7]), call(b[7:14])
-    return f"{d}>{o}" if d and o else None
+    d, o = call(b[0:7]), call(b[7:14])                  # en la trama va primero el destino
+    return f"{o}>{d}" if d and o else None            # se muestra ORIGEN>DESTINO, como en el resto de la app
 
 
 def decodificar(x, norads, nombre, txs, f_sint_hz, carpeta, controles=2, log=print):
