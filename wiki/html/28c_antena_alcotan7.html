@@ -1,0 +1,97 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ALCOTÁN 7 · Yagi UHF de mano (400–440 MHz) · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><a href="28b_antena_yagi5_perfil.html">Yagi UHF de 5 elementos para perfil metálico (437,6 MHz)</a><a href="28c_antena_alcotan7.html" class=act>ALCOTÁN 7 · Yagi UHF de mano (400–440 MHz)</a><a href="28d_antena_prototipo2.html">Prototipo 2 · dipolos cruzados con reflector</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Antenas -->
+<h1 id="alcotan-7-yagi-uhf-de-mano-400440-mhz">ALCOTÁN 7 · Yagi UHF de mano (400–440 MHz)</h1>
+<p>Siete elementos de <strong>cinta métrica de 22 mm</strong> sobre un boom de madera, para llevar en la mano. Un solo juego de medidas cubre 400–402 MHz y 435–438 MHz. <a href="anexos/pdf/ALCOTAN-7.pdf">PDF de construcción</a>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>401 MHz</th>
+<th>437 MHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ganancia simulada, sin pérdidas</td>
+<td>10,8 dBi</td>
+<td>12,1 dBi</td>
+</tr>
+<tr>
+<td>Ganancia esperada con pérdidas</td>
+<td>unos 10 dBi</td>
+<td>unos 11 dBi</td>
+</tr>
+<tr>
+<td>ROE medida con NanoVNA</td>
+<td>1,58</td>
+<td>1,63</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Usa las cifras de esta página.</strong> El PDF anuncia 13,5 dBi y ROE ≤ 1,37: una segunda simulación independiente y la medición no lo confirman. Las medidas de construcción del PDF sí son correctas.</p>
+</blockquote>
+<h2 id="medidas-mm">Medidas (mm)</h2>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Largo total</th>
+<th>Centro desde el extremo trasero</th>
+<th>Separación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R (reflector)</td>
+<td>362,0</td>
+<td>40</td>
+<td>—</td>
+</tr>
+<tr>
+<td>DE (dipolo)</td>
+<td>372,5 (2 mitades de 181,25 y hueco de 10)</td>
+<td>141</td>
+<td>101</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>302,0</td>
+<td>173</td>
+<td>32</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>292,0</td>
+<td>293</td>
+<td>120</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>282,0</td>
+<td>480</td>
+<td>187</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>286,5</td>
+<td>695</td>
+<td>215</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>266,5</td>
+<td>884</td>
+<td>189</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Boom de madera de 20 × 20 × 925 mm. Cinta necesaria: unos 2,2 m.</li>
+<li>RG58 de 0,6 a 0,8 m directo al dipolo, con 4 a 6 ferritas junto a la alimentación.</li>
+<li>D1 es el que fija la impedancia: respeta su separación de 32 mm.</li>
+</ul>
+<h2 id="medicion-y-simulacion">Medición y simulación</h2>
+<p><img alt="ROE medida y simulada, y ganancia" src="anexos/img/ALCOTAN-7_roe_ganancia.png" /></p>
+<p>En la antena construida la ROE está entre 1,32 (427 MHz) y 1,72 (440 MHz) en toda la banda de 400–440 MHz. La pérdida por desadaptación es menor de 0,3 dB. La simulación no reproduce la forma exacta de la curva medida: <strong>vale la medición</strong>. La ganancia solo está simulada, no medida en el aire.</p>
+<h2 id="archivos">Archivos</h2>
+<p>En <code>antenas/alcotan7/</code>: el modelo <code>ALCOTAN-7.nec</code> y la medición <code>medicion_nanovna.s1p</code>.</p><div class="pie"><a href="28b_antena_yagi5_perfil.html">← Yagi UHF de 5 elementos para perfil metálico (437,6 MHz)</a><a href="28d_antena_prototipo2.html">Prototipo 2 · dipolos cruzados con reflector →</a></div></main><script src="indice.js"></script></body></html>

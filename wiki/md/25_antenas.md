@@ -1,6 +1,6 @@
 # Antenas
 
-Cuatro planos para construir antenas. Cada uno tiene una página para leer en pantalla y su PDF para imprimir.
+Seis planos para construir antenas. Cada uno tiene una página para leer en pantalla y su PDF para imprimir.
 
 | Antena | Para qué | PDF |
 |---|---|---|
@@ -8,6 +8,8 @@ Cuatro planos para construir antenas. Cada uno tiene una página para leer en pa
 | [Yagi de 10 elementos](27_antena_yagi10.md) | Más ganancia para 435–438 MHz | [descargar](anexos/pdf/Yagi-UHF-10-elementos.pdf) |
 | [Hélice circular](28_antena_helice.md) | Polarización circular derecha, de 250 a 470 MHz | [descargar](anexos/pdf/Helice-RHCP-250-470.pdf) |
 | [Yagi de 5 elementos para perfil metálico](28b_antena_yagi5_perfil.md) | Yagi de 46 cm sobre un perfil de aluminio de 50 cm, para 437,6 MHz | [descargar](anexos/pdf/Yagi-UHF-5-perfil-metalico.pdf) |
+| [ALCOTÁN 7](28c_antena_alcotan7.md) | Yagi de mano de cinta métrica, para 400–440 MHz (12,1 dBi a 437 MHz, construida y medida) | [descargar](anexos/pdf/ALCOTAN-7.pdf) |
+| [Prototipo 2](28d_antena_prototipo2.md) | Dipolos cruzados con reflector, sin verificar | [descargar](anexos/pdf/Prototipo-2-cruzada.pdf) |
 
 ## ¿Qué antena construyo?
 
@@ -21,6 +23,8 @@ Cuatro planos para construir antenas. Cada uno tiene una página para leer en pa
 | Dificultad | La más sencilla | Media | La más laboriosa | Sencilla, con taladro |
 | Para | Llevar en la mano | Pases débiles, mejor con trípode | Varias bandas sin girar la antena | Aprovechar un perfil metálico rígido |
 
-> **Son diseños simulados.** Tres con NEC-2 y la yagi de 5 elementos para perfil metálico con un simulador propio, que no incluye el perfil. Las cifras de ganancia y ROE salen del cálculo, no de medidas sobre antenas construidas. Comprueba la tuya con un NanoVNA.
+ALCOTÁN 7 y el prototipo 2 no están en la tabla comparativa: la primera tiene sus cifras en su página y el segundo no tiene cifras.
+
+> **Son diseños simulados** (ALCOTÁN 7 además tiene la ROE medida). Tres con NEC-2 y la yagi de 5 elementos para perfil metálico con un simulador propio, que no incluye el perfil. Las cifras de ganancia y ROE salen del cálculo, no de medidas sobre antenas construidas. Comprueba la tuya con un NanoVNA.
 
 La hélice se mide en dBic (referencia circular): con una señal de polarización lineal rinde unos 3 dB menos que esa cifra. No compares los números de la tabla sin tenerlo en cuenta.

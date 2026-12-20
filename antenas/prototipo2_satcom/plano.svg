@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 2570" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#c96a1f"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="2570" fill="#ffffff"/>
+
+  <!-- HEADER -->
+  <rect x="0" y="0" width="1000" height="100" fill="#0b2545"/>
+  <text x="500" y="42" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="bold">PROTOTIPO 2 — ANTENA SATCOM (cuarto/media onda)</text>
+  <text x="500" y="70" text-anchor="middle" fill="#a9c4e0" font-size="15">Pletinas 25,5 cm · arnés 24,1/48,2 cm · montaje a tornillo · choque de RF</text>
+
+  <!-- ============ 1. MATERIALES ============ -->
+  <text x="30" y="140" font-size="21" font-weight="bold" fill="#0b2545">1 · MATERIALES</text>
+  <line x1="30" y1="150" x2="970" y2="150" stroke="#0b2545" stroke-width="2"/>
+
+  <g font-size="13.5" fill="#222">
+    <circle cx="42" cy="180" r="4" fill="#0b2545"/><text x="55" y="185">4× Pletina aluminio 20 mm × 2 mm, 25,5 cm de largo</text>
+    <circle cx="42" cy="206" r="4" fill="#0b2545"/><text x="55" y="211">1× Disco central (PVC plano, acrílico o baquelita), ~12 cm Ø</text>
+    <circle cx="42" cy="232" r="4" fill="#0b2545"/><text x="55" y="237">4× Tornillo inox M4 o M5 + tuerca</text>
+    <circle cx="42" cy="258" r="4" fill="#0b2545"/><text x="55" y="263">4× Arandela dentada (de presión)</text>
+    <circle cx="42" cy="284" r="4" fill="#0b2545"/><text x="55" y="289">4× Terminal de anillo para cable</text>
+
+    <circle cx="522" cy="180" r="4" fill="#0b2545"/><text x="535" y="185">Cable RG-6 (75 Ω, dieléctrico espuma): 24,1 cm + 48,2 cm</text>
+    <circle cx="522" cy="206" r="4" fill="#0b2545"/><text x="535" y="211">Cable RG58 al receptor (el largo que necesites)</text>
+    <circle cx="522" cy="232" r="4" fill="#0b2545"/><text x="535" y="237">Tubo PVC 1", 46 cm (mástil, como ya tienes)</text>
+    <circle cx="522" cy="258" r="4" fill="#0b2545"/><text x="535" y="263">Malla metálica 90×90 cm (reflector, ya construido)</text>
+    <circle cx="522" cy="284" r="4" fill="#0b2545"/><text x="535" y="289">Herram.: taladro, brocas, cautín, cinta aislante</text>
+  </g>
+
+  <!-- ============ 2. PALETA — FORMA Y DIMENSIONES ============ -->
+  <text x="30" y="350" font-size="21" font-weight="bold" fill="#0b2545">2 · PALETA — FORMA Y DIMENSIONES</text>
+  <line x1="30" y1="360" x2="970" y2="360" stroke="#0b2545" stroke-width="2"/>
+
+  <g transform="translate(500,470)">
+    <rect x="-300" y="-30" width="600" height="60" fill="#c96a1f" rx="4"/>
+    <circle cx="-270" cy="0" r="9" fill="#0b2545"/>
+    <text x="-270" y="6" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">⌀5mm</text>
+
+    <line x1="-300" y1="-55" x2="300" y2="-55" stroke="#c96a1f" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+    <text x="0" y="-68" text-anchor="middle" font-size="14" fill="#c96a1f" font-weight="bold">25,5 cm</text>
+
+    <line x1="-330" y1="-30" x2="-330" y2="30" stroke="#c96a1f" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+    <text x="-355" y="5" text-anchor="middle" font-size="13" fill="#c96a1f" font-weight="bold" transform="rotate(-90 -355 5)">2 cm</text>
+
+    <line x1="-270" y1="-30" x2="-270" y2="-70" stroke="#333" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="-270" y="-85" text-anchor="middle" font-size="12" fill="#333">hueco a 1,5 cm del borde interior</text>
+  </g>
+
+  <g font-size="13.5" fill="#333">
+    <text x="30" y="580">• Rectangular simple, sin doblar ni ahusar — solo redondea la punta exterior por seguridad.</text>
+    <text x="30" y="606">• Ancho 20 mm, grosor 2 mm — este ancho ya amplía el ancho de banda de fábrica.</text>
+    <text x="30" y="632">• Un solo hueco de 5 mm en el extremo interior, a 1,5 cm del borde.</text>
+  </g>
+
+  <!-- ============ 3. MONTAJE MECANICO ============ -->
+  <text x="30" y="700" font-size="21" font-weight="bold" fill="#0b2545">3 · MONTAJE MECÁNICO (sin soldar aluminio)</text>
+  <line x1="30" y1="710" x2="970" y2="710" stroke="#0b2545" stroke-width="2"/>
+  <text x="30" y="734" font-size="13.5" fill="#444">Vista lateral, explotada, de un solo punto de fijación:</text>
+
+  <g transform="translate(500,880)">
+    <!-- exploded stack: paddle, toothed washer, ring terminal, screw+nut -->
+    <rect x="-260" y="-15" width="180" height="30" fill="#c96a1f" rx="3"/>
+    <text x="-320" y="5" text-anchor="end" font-size="13" fill="#333">Pletina</text>
+
+    <circle cx="-40" cy="0" r="22" fill="none" stroke="#555" stroke-width="4"/>
+    <circle cx="-40" cy="0" r="22" fill="none" stroke="#555" stroke-width="1" stroke-dasharray="2,3"/>
+    <text x="-40" y="50" text-anchor="middle" font-size="12" fill="#333">Arandela</text>
+    <text x="-40" y="66" text-anchor="middle" font-size="12" fill="#333">dentada</text>
+
+    <circle cx="60" cy="0" r="18" fill="none" stroke="#1c7c3f" stroke-width="5"/>
+    <rect x="75" y="-6" width="60" height="12" fill="#1c7c3f"/>
+    <text x="60" y="90" text-anchor="middle" font-size="12" fill="#1c7c3f" font-weight="bold">Terminal de</text>
+    <text x="60" y="106" text-anchor="middle" font-size="12" fill="#1c7c3f" font-weight="bold">anillo (cable)</text>
+
+    <rect x="200" y="-10" width="14" height="20" fill="#0b2545"/>
+    <rect x="195" y="10" width="24" height="10" fill="#0b2545"/>
+    <text x="207" y="50" text-anchor="middle" font-size="12" fill="#333">Tornillo</text>
+    <text x="207" y="66" text-anchor="middle" font-size="12" fill="#333">+ tuerca</text>
+
+    <path d="M -260,130 L 250,130" stroke="#a01414" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+    <text x="-5" y="155" text-anchor="middle" font-size="13" fill="#a01414" font-weight="bold">Orden de armado, de adentro hacia afuera</text>
+  </g>
+
+  <g font-size="13.5" fill="#333">
+    <text x="30" y="1080">1. Pletina primero, con el hueco alineado.</text>
+    <text x="30" y="1104">2. Arandela dentada — sus dientes rompen el óxido del aluminio y garantizan contacto eléctrico.</text>
+    <text x="30" y="1128">3. Terminal de anillo del cable (vivo o malla, según corresponda a esa paleta).</text>
+    <text x="30" y="1152">4. Tornillo + tuerca, apretado firme — este mismo punto sostiene y conecta a la vez.</text>
+  </g>
+
+  <!-- ============ 4. DISTRIBUCION EN X + ARNES ============ -->
+  <text x="30" y="1220" font-size="21" font-weight="bold" fill="#0b2545">4 · DISTRIBUCIÓN EN X Y ARNÉS DE FASE</text>
+  <line x1="30" y1="1230" x2="970" y2="1230" stroke="#0b2545" stroke-width="2"/>
+
+  <g transform="translate(700,1400)">
+    <circle r="120" fill="#eef3f9" stroke="#0b2545" stroke-width="2"/>
+    <g stroke="#c96a1f" stroke-width="14" stroke-linecap="round">
+      <line x1="-100" y1="-100" x2="-18" y2="-18"/>
+      <line x1="100" y1="-100" x2="18" y2="-18"/>
+      <line x1="-100" y1="100" x2="-18" y2="18"/>
+      <line x1="100" y1="100" x2="18" y2="18"/>
+    </g>
+    <circle r="10" fill="#0b2545"/>
+    <text x="-108" y="-104" font-size="17" font-weight="bold" fill="#0b2545">A</text>
+    <text x="96" y="-104" font-size="17" font-weight="bold" fill="#0b2545">B</text>
+    <text x="-108" y="118" font-size="17" font-weight="bold" fill="#0b2545">D</text>
+    <text x="96" y="118" font-size="17" font-weight="bold" fill="#0b2545">C</text>
+  </g>
+
+  <g font-size="13.5" fill="#333">
+    <text x="30" y="1310" font-weight="bold" fill="#1c7c3f">Cable 1 — 24,1 cm (cuarto de onda)</text>
+    <text x="30" y="1334">Malla → paleta A · Vivo → paleta B</text>
+    <text x="30" y="1370" font-weight="bold" fill="#a01414">Cable 2 — 48,2 cm (media onda)</text>
+    <text x="30" y="1394">Malla → paleta D · Vivo → paleta C</text>
+
+    <text x="30" y="1450" font-weight="bold" fill="#0b2545">Unión final:</text>
+    <text x="30" y="1474">Extremos libres de Cable 1 y Cable 2</text>
+    <text x="30" y="1498">se unen EN PARALELO — vivo con vivo,</text>
+    <text x="30" y="1522">malla con malla — y de ahí sale el</text>
+    <text x="30" y="1546">RG58 hacia el receptor (ver nudo</text>
+    <text x="30" y="1570">soldado explicado antes).</text>
+  </g>
+
+  <!-- ============ 5. CHOQUE DE RF ============ -->
+  <text x="30" y="1650" font-size="21" font-weight="bold" fill="#0b2545">5 · CHOQUE DE RF (balun de modo común)</text>
+  <line x1="30" y1="1660" x2="970" y2="1660" stroke="#0b2545" stroke-width="2"/>
+
+  <g transform="translate(500,1820)">
+    <!-- vertical PVC mast with coiled cable -->
+    <rect x="-15" y="-140" width="30" height="280" fill="#d8dee6" stroke="#0b2545" stroke-width="2"/>
+    <text x="60" y="-100" font-size="13" fill="#333">Tubo PVC 2"</text>
+    <text x="60" y="-82" font-size="13" fill="#333">(solo como guía</text>
+    <text x="60" y="-64" font-size="13" fill="#333">temporal para enrollar)</text>
+
+    <!-- coax coil around it -->
+    <ellipse cx="0" cy="-80" rx="45" ry="14" fill="none" stroke="#c96a1f" stroke-width="5"/>
+    <ellipse cx="0" cy="-55" rx="45" ry="14" fill="none" stroke="#c96a1f" stroke-width="5"/>
+    <ellipse cx="0" cy="-30" rx="45" ry="14" fill="none" stroke="#c96a1f" stroke-width="5"/>
+
+    <line x1="0" y1="-140" x2="0" y2="-108" stroke="#c96a1f" stroke-width="6"/>
+    <text x="70" y="-140" font-size="13" fill="#333">viene de las paletas</text>
+
+    <line x1="0" y1="-16" x2="0" y2="60" stroke="#c96a1f" stroke-width="6"/>
+    <text x="70" y="40" font-size="13" fill="#333">sigue hacia el receptor</text>
+
+    <line x1="-100" y1="-95" x2="-46" y2="-80" stroke="#0b2545" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+    <text x="-105" y="-95" text-anchor="end" font-size="13" fill="#0b2545" font-weight="bold">2-3 vueltas</text>
+    <text x="-105" y="-77" text-anchor="end" font-size="13" fill="#0b2545" font-weight="bold">Ø 5 cm</text>
+  </g>
+
+  <g font-size="13.5" fill="#333">
+    <text x="30" y="2000">• Ubícalo en el cable principal, justo debajo del punto donde se unen los dos cables del arnés.</text>
+    <text x="30" y="2026">• Enrolla el cable mismo (no un cable aparte) dándole 2-3 vueltas sobre un tubo o cilindro de 5 cm</text>
+    <text x="30" y="2048">  de diámetro, y luego retira el tubo-guía o déjalo puesto como soporte permanente.</text>
+    <text x="30" y="2074">• Asegura la bobina con cinta o una brida para que no se abra ni se aplaste.</text>
+  </g>
+
+  <!-- ============ 6. VISTA DE CONJUNTO ============ -->
+  <text x="30" y="2140" font-size="21" font-weight="bold" fill="#0b2545">6 · VISTA DE CONJUNTO FINAL</text>
+  <line x1="30" y1="2150" x2="970" y2="2150" stroke="#0b2545" stroke-width="2"/>
+
+  <g transform="translate(220,2200)">
+    <!-- reflector -->
+    <rect x="-150" y="330" width="440" height="14" fill="#8a8f98"/>
+    <text x="70" y="368" font-size="13" fill="#333" text-anchor="middle">Malla reflectora 90×90 cm</text>
+    <!-- mast -->
+    <rect x="53" y="30" width="20" height="300" fill="#d8dee6" stroke="#0b2545" stroke-width="2"/>
+    <text x="100" y="185" font-size="13" fill="#333">46 cm</text>
+    <!-- choke coil partway up -->
+    <ellipse cx="63" cy="120" rx="26" ry="8" fill="none" stroke="#c96a1f" stroke-width="4"/>
+    <ellipse cx="63" cy="105" rx="26" ry="8" fill="none" stroke="#c96a1f" stroke-width="4"/>
+    <text x="105" y="112" font-size="12" fill="#c96a1f">choque RF</text>
+    <!-- X paddles on top -->
+    <g transform="translate(63,20)">
+      <line x1="-90" y1="-18" x2="90" y2="18" stroke="#c96a1f" stroke-width="8" stroke-linecap="round"/>
+      <line x1="-90" y1="18" x2="90" y2="-18" stroke="#c96a1f" stroke-width="8" stroke-linecap="round"/>
+      <circle r="9" fill="#0b2545"/>
+    </g>
+    <text x="200" y="15" font-size="12.5" fill="#333">paletas (visto de canto)</text>
+  </g>
+
+  <g font-size="13.5" fill="#333">
+    <text x="590" y="2230" font-weight="bold" fill="#0b2545">Especificaciones finales:</text>
+    <text x="590" y="2260">Pletinas: 25,5 cm × 20 mm × 2 mm</text>
+    <text x="590" y="2284">Cable 1: 24,1 cm RG-6</text>
+    <text x="590" y="2308">Cable 2: 48,2 cm RG-6</text>
+    <text x="590" y="2332">Choque RF: 2-3 vueltas, Ø 5 cm</text>
+    <text x="590" y="2356">Mástil: 46 cm</text>
+    <text x="590" y="2380">Reflector: 90×90 cm</text>
+  </g>
+
+  <!-- FOOTER -->
+  <rect x="0" y="2510" width="1000" height="60" fill="#0b2545"/>
+  <text x="500" y="2535" text-anchor="middle" fill="#a9c4e0" font-size="13">Verifica con el NanoVNA antes de dar por terminado — recuerda que el SWR puede moverse un poco al cambiar de método</text>
+  <text x="500" y="2555" text-anchor="middle" fill="#a9c4e0" font-size="13">Antena de solo recepción — no transmitas con ella</text>
+</svg>
