@@ -869,7 +869,7 @@ SSTV Robot 36. *(188 líneas)*
 
 ## `radiopases/telemetria_completa.py`
 
-Reúne todos los datos recibidos para las láminas, el video y el texto de Instagram. *(164 líneas)*
+Reúne todos los datos recibidos para las láminas, el video y el texto de Instagram. *(171 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -880,12 +880,13 @@ Reúne todos los datos recibidos para las láminas, el video y el texto de Insta
 | `_funcube(d)` (59) | Todos los campos de AO-73. |
 | `_hades(d)` (64) | Paquetes de UNNE-1B y HADES-L por tipo. |
 | `_tmicrosat(d)` (75) | Tramas y comprobación GPS de T.MicroSat. |
-| `bloques(r)` (84) | Reúne los datos publicables de una captura. |
-| `basico(r, R)` (96) | Lámina de paquetes recibidos cuando los campos aún no se interpretan. |
-| `laminas(perfil, nombre, bs, k0, n_total)` (111) | Dibuja las láminas de datos. |
-| `n_laminas(bs)` (130) | Cuántas láminas hacen falta. |
-| `texto(bs, tope)` (134) | Líneas de datos para el pie, con tope de caracteres. |
-| `carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, titular, estado)` (145) | Carrusel para satélites sin diseño propio. |
+| `_iqfsk(d)` (84) | Traduce las tramas SputniX que saca la ruta genérica. |
+| `bloques(r)` (91) | Reúne los datos publicables de una captura. |
+| `basico(r, R)` (103) | Lámina de paquetes recibidos cuando los campos aún no se interpretan. |
+| `laminas(perfil, nombre, bs, k0, n_total)` (118) | Dibuja las láminas de datos. |
+| `n_laminas(bs)` (137) | Cuántas láminas hacen falta. |
+| `texto(bs, tope)` (141) | Líneas de datos para el pie, con tope de caracteres. |
+| `carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, titular, estado)` (152) | Carrusel para satélites sin diseño propio. |
 
 ## `radiopases/tmicrosat.py`
 
@@ -906,22 +907,22 @@ Tramas de T.MicroSat-1 y T.MicroSat-2. *(271 líneas)*
 
 ## `radiopases/usp.py`
 
-Telemetría USP 9600 de Luča-1 (RS90S) desde la IQ. *(233 líneas)*
+Telemetría USP 9600 de Luča-1 (RS90S) desde la IQ. *(238 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `es_usp(norad, nombre='')` (41) | Reconoce un satélite con trama USP por NORAD o nombre. |
-| `telemetria(trama)` (49) | Separa los campos de los bloques conocidos de una trama. |
-| `candidatas(z, maximo=MAX_CANDIDATAS, progreso=lambda p: None)` (64) | Busca las posibles ráfagas de 9600 baudios en la IQ. |
-| `_portadora_fina(y)` (95) | Afina la portadora de una ráfaga. |
-| `variantes(y, fc)` (103) | Demodula un trozo con varias combinaciones de ajustes. |
-| `simbolos(z, centro, fc_gruesa)` (120) | Junta todos los símbolos de una ráfaga candidata. |
-| `_leer_bloque(rutas)` (136) | Llama al lector USP en un proceso aparte. |
-| `buscar_tramas(z, log=print, progreso=lambda p: None, maximo=MAX_CANDIDATAS)` (149) | De una IQ centrada a las tramas distintas. |
-| `_doppler(tle, utc0, n, perfil, f_hz)` (169) | Doppler en cada muestra según la órbita. |
-| `_centrar(z, tle, utc0, perfil, f_sat, sintonia, corregido, avisos)` (175) | Deja el satélite cerca de 0 Hz en la IQ. |
-| `_guardar(filas, tramas, carpeta, base)` (192) | Escribe el CSV y el KISS. |
-| `analizar(num, ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (204) | Flujo completo USP y archivos de salida. |
+| `es_usp(norad, nombre='')` (46) | Reconoce un satélite con trama USP por NORAD o nombre. |
+| `telemetria(trama)` (54) | Separa los campos de los bloques conocidos de una trama. |
+| `candidatas(z, maximo=MAX_CANDIDATAS, progreso=lambda p: None)` (69) | Busca las posibles ráfagas de 9600 baudios en la IQ. |
+| `_portadora_fina(y)` (100) | Afina la portadora de una ráfaga. |
+| `variantes(y, fc)` (108) | Demodula un trozo con varias combinaciones de ajustes. |
+| `simbolos(z, centro, fc_gruesa)` (125) | Junta todos los símbolos de una ráfaga candidata. |
+| `_leer_bloque(rutas)` (141) | Llama al lector USP en un proceso aparte. |
+| `buscar_tramas(z, log=print, progreso=lambda p: None, maximo=MAX_CANDIDATAS)` (154) | De una IQ centrada a las tramas distintas. |
+| `_doppler(tle, utc0, n, perfil, f_hz)` (174) | Doppler en cada muestra según la órbita. |
+| `_centrar(z, tle, utc0, perfil, f_sat, sintonia, corregido, avisos)` (180) | Deja el satélite cerca de 0 Hz en la IQ. |
+| `_guardar(filas, tramas, carpeta, base)` (197) | Escribe el CSV y el KISS. |
+| `analizar(num, ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (209) | Flujo completo USP y archivos de salida. |
 
 ## `radiopases/usp_deframe.py`
 

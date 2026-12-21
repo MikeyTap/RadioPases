@@ -90,6 +90,8 @@ Sin IQ prueba el audio, que solo sirve si es audio FM sin filtrar.
 
 ## Luča-1 (RS90S), RS95S, UMKA-1 y la trama USP (`usp.py`)
 
+El mismo lector atiende además a RS57S (Monitor-4), RS58S (Monitor-3), RS38S (VIZARD-meteo), RS27S (UTMN2) y RS18S, que SatNOGS lista con trama USP. **Probado con grabación real solo en RS57S** (21-12-2026: 9 tramas, frente a 6 de la ruta genérica). Los sensores de temperatura de la placa de energía se muestran como valores crudos porque la fuente no da su escala.
+
 **Desde v8.5** también UMKA-1 (RS40S, NORAD 57172, 437,625 MHz; 3 tramas USP en su pase del 5-12-2026) y RS95S (QMR-KWT-2, NORAD 67291, 436,950 MHz). Es la misma plataforma USP; SatNOGS lista casi todo lo reciente a 9600. La lectura de 9600 es la de abajo; si no sale nada, corre además la ruta genérica con el perfil `QMR-KWT.yml` de `gr_satellites`, que también cubre 2400. La estructura de telemetría es la general de la plataforma: no se comprobó que encaje con este satélite. Los archivos se llaman `RS95S_*` en lugar de `RS90S_*`.
 
 Luča-1 (RS90S, NORAD 67287) transmite en 437,180 MHz. SatNOGS lista ahí GMSK a 2400 y 9600 baudios con trama USP, y SSTV. La app lee la telemetría **a 9600** sola, sin marcar ninguna casilla, y además sigue buscando SSTV, CW y melodías. **Necesita la IQ de 48 kS/s.** No busca la trama de 2400 baudios.

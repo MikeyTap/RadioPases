@@ -2682,7 +2682,7 @@
 </tbody>
 </table>
 <h2 id="radiopasestelemetria_completapy"><code>radiopases/telemetria_completa.py</code></h2>
-<p>Reúne todos los datos recibidos para las láminas, el video y el texto de Instagram. <em>(164 líneas)</em></p>
+<p>Reúne todos los datos recibidos para las láminas, el video y el texto de Instagram. <em>(171 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2720,27 +2720,31 @@
 <td>Tramas y comprobación GPS de T.MicroSat.</td>
 </tr>
 <tr>
-<td><code>bloques(r)</code> (84)</td>
+<td><code>_iqfsk(d)</code> (84)</td>
+<td>Traduce las tramas SputniX que saca la ruta genérica.</td>
+</tr>
+<tr>
+<td><code>bloques(r)</code> (91)</td>
 <td>Reúne los datos publicables de una captura.</td>
 </tr>
 <tr>
-<td><code>basico(r, R)</code> (96)</td>
+<td><code>basico(r, R)</code> (103)</td>
 <td>Lámina de paquetes recibidos cuando los campos aún no se interpretan.</td>
 </tr>
 <tr>
-<td><code>laminas(perfil, nombre, bs, k0, n_total)</code> (111)</td>
+<td><code>laminas(perfil, nombre, bs, k0, n_total)</code> (118)</td>
 <td>Dibuja las láminas de datos.</td>
 </tr>
 <tr>
-<td><code>n_laminas(bs)</code> (130)</td>
+<td><code>n_laminas(bs)</code> (137)</td>
 <td>Cuántas láminas hacen falta.</td>
 </tr>
 <tr>
-<td><code>texto(bs, tope)</code> (134)</td>
+<td><code>texto(bs, tope)</code> (141)</td>
 <td>Líneas de datos para el pie, con tope de caracteres.</td>
 </tr>
 <tr>
-<td><code>carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, titular, estado)</code> (145)</td>
+<td><code>carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, titular, estado)</code> (152)</td>
 <td>Carrusel para satélites sin diseño propio.</td>
 </tr>
 </tbody>
@@ -2798,7 +2802,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesusppy"><code>radiopases/usp.py</code></h2>
-<p>Telemetría USP 9600 de Luča-1 (RS90S) desde la IQ. <em>(233 líneas)</em></p>
+<p>Telemetría USP 9600 de Luča-1 (RS90S) desde la IQ. <em>(238 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2808,51 +2812,51 @@
 </thead>
 <tbody>
 <tr>
-<td><code>es_usp(norad, nombre='')</code> (41)</td>
+<td><code>es_usp(norad, nombre='')</code> (46)</td>
 <td>Reconoce un satélite con trama USP por NORAD o nombre.</td>
 </tr>
 <tr>
-<td><code>telemetria(trama)</code> (49)</td>
+<td><code>telemetria(trama)</code> (54)</td>
 <td>Separa los campos de los bloques conocidos de una trama.</td>
 </tr>
 <tr>
-<td><code>candidatas(z, maximo=MAX_CANDIDATAS, progreso=lambda p: None)</code> (64)</td>
+<td><code>candidatas(z, maximo=MAX_CANDIDATAS, progreso=lambda p: None)</code> (69)</td>
 <td>Busca las posibles ráfagas de 9600 baudios en la IQ.</td>
 </tr>
 <tr>
-<td><code>_portadora_fina(y)</code> (95)</td>
+<td><code>_portadora_fina(y)</code> (100)</td>
 <td>Afina la portadora de una ráfaga.</td>
 </tr>
 <tr>
-<td><code>variantes(y, fc)</code> (103)</td>
+<td><code>variantes(y, fc)</code> (108)</td>
 <td>Demodula un trozo con varias combinaciones de ajustes.</td>
 </tr>
 <tr>
-<td><code>simbolos(z, centro, fc_gruesa)</code> (120)</td>
+<td><code>simbolos(z, centro, fc_gruesa)</code> (125)</td>
 <td>Junta todos los símbolos de una ráfaga candidata.</td>
 </tr>
 <tr>
-<td><code>_leer_bloque(rutas)</code> (136)</td>
+<td><code>_leer_bloque(rutas)</code> (141)</td>
 <td>Llama al lector USP en un proceso aparte.</td>
 </tr>
 <tr>
-<td><code>buscar_tramas(z, log=print, progreso=lambda p: None, maximo=MAX_CANDIDATAS)</code> (149)</td>
+<td><code>buscar_tramas(z, log=print, progreso=lambda p: None, maximo=MAX_CANDIDATAS)</code> (154)</td>
 <td>De una IQ centrada a las tramas distintas.</td>
 </tr>
 <tr>
-<td><code>_doppler(tle, utc0, n, perfil, f_hz)</code> (169)</td>
+<td><code>_doppler(tle, utc0, n, perfil, f_hz)</code> (174)</td>
 <td>Doppler en cada muestra según la órbita.</td>
 </tr>
 <tr>
-<td><code>_centrar(z, tle, utc0, perfil, f_sat, sintonia, corregido, avisos)</code> (175)</td>
+<td><code>_centrar(z, tle, utc0, perfil, f_sat, sintonia, corregido, avisos)</code> (180)</td>
 <td>Deja el satélite cerca de 0 Hz en la IQ.</td>
 </tr>
 <tr>
-<td><code>_guardar(filas, tramas, carpeta, base)</code> (192)</td>
+<td><code>_guardar(filas, tramas, carpeta, base)</code> (197)</td>
 <td>Escribe el CSV y el KISS.</td>
 </tr>
 <tr>
-<td><code>analizar(num, ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (204)</td>
+<td><code>analizar(num, ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (209)</td>
 <td>Flujo completo USP y archivos de salida.</td>
 </tr>
 </tbody>

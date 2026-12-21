@@ -26,7 +26,12 @@ FS2 = 96000
 SPS = 10                                            # muestras por simbolo a 96 kS/s
 SATELITES = {67287: {"nombre": "Luca-1 (RS90S)", "alias": ("RS90S", "LUCA1", "LUČA1"), "f_hz": 437_180_000, "base": "RS90S"},
              67291: {"nombre": "RS95S (QMR-KWT-2)", "alias": ("RS95S", "QMRKWT2"), "f_hz": 436_950_000, "base": "RS95S"},
-             57172: {"nombre": "UMKA-1 (RS40S)", "alias": ("UMKA1", "RS40S"), "f_hz": 437_625_000, "base": "UMKA1"}}
+             57172: {"nombre": "UMKA-1 (RS40S)", "alias": ("UMKA1", "RS40S"), "f_hz": 437_625_000, "base": "UMKA1"},
+             57182: {"nombre": "RS57S (Monitor-4)", "alias": ("RS57S", "MONITOR4"), "f_hz": 436_080_000, "base": "RS57S"},
+             57180: {"nombre": "RS58S (Monitor-3)", "alias": ("RS58S", "MONITOR3"), "f_hz": 435_290_000, "base": "RS58S"},
+             57189: {"nombre": "RS38S (VIZARD-meteo)", "alias": ("RS38S", "VIZARD"), "f_hz": 437_825_000, "base": "RS38S"},
+             57203: {"nombre": "RS27S (UTMN2)", "alias": ("RS27S", "UTMN2"), "f_hz": 435_680_000, "base": "RS27S"},
+             67290: {"nombre": "RS18S (Cholbon)", "alias": ("RS18S", "SAKHACUBE"), "f_hz": 437_350_000, "base": "RS18S"}}
 FC_MAX = 3000                                       # Hz: desfase de portadora que se busca
 VENTANA_S = 1.1                                     # trozo que se demodula alrededor de cada candidata
 MAX_CANDIDATAS = 40

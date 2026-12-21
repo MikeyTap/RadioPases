@@ -13,8 +13,8 @@ USP = (("t_amp", "Temperatura del amplificador", "°C", 1), ("t_uhf", "Temperatu
        ("current_uhf", "Corriente del radio", "mA", 1), ("pf", "Potencia directa", "dBm", 1), ("pb", "Potencia reflejada", "dBm", 1),
        ("rss_rx", "RSSI de recepción (crudo)", "", 1), ("rssi_idle", "RSSI sin señal (crudo)", "", 1), ("rxbitrate", "Velocidad de recepción", "bit/s", 1),
        ("uptime_uhf", "Radio encendida", "h", 3600), ("nres_uhf", "Reinicios del radio", "", 1), ("uab_mv", "Tensión de batería", "V", 1000),
-       ("iab", "Corriente de batería", "mA", 1), ("t1", "Temperatura de energía 1", "°C", 1), ("t2", "Temperatura de energía 2", "°C", 1),
-       ("t3", "Temperatura de energía 3", "°C", 1), ("t4", "Temperatura de energía 4", "°C", 1), ("nres_ps", "Reinicios de la placa de energía", "", 1))
+       ("iab", "Corriente de batería", "mA", 1), ("t1", "Sensor de temperatura 1 (crudo)", "", 1), ("t2", "Sensor de temperatura 2 (crudo)", "", 1),
+       ("t3", "Sensor de temperatura 3 (crudo)", "", 1), ("t4", "Sensor de temperatura 4 (crudo)", "", 1), ("nres_ps", "Reinicios de la placa de energía", "", 1))
 
 
 def _n(x, dec=0):
@@ -81,9 +81,16 @@ def _tmicrosat(d):
     return [("LO QUE ENVIÓ", filas, "Del GPS solo se muestran velocidad y diferencia, nunca la posición")] if gps else []
 
 
+def _iqfsk(d):
+    """La ruta generica tambien puede traer tramas de la plataforma SputniX: se traducen con la misma estructura."""
+    from . import usp
+    tm = [usp.telemetria(bytes.fromhex(t["hex"])) for t in d.get("tramas") or [] if t.get("hex")]
+    return _usp({"tramas": [{"telemetria": m} for m in tm if m]}) if any(tm) else []
+
+
 def bloques(r):
     out = []
-    for clave, f in (("geoscan", _geoscan), ("usp", _usp), ("funcube", _funcube), ("hades", _hades), ("tmicrosat", _tmicrosat)):
+    for clave, f in (("geoscan", _geoscan), ("usp", _usp), ("funcube", _funcube), ("hades", _hades), ("tmicrosat", _tmicrosat), ("iqfsk", _iqfsk)):
         d = r.get(clave) or {}
         if d.get("n_tramas") or d.get("n_tm"):
             out += f(d)

@@ -569,14 +569,14 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `FS2` | 25 | <code>96000</code> |
 | `SPS` | 26 | <code>10</code> |
 | `SATELITES` | 27 | <code>{67287: {&quot;nombre&quot;: &quot;Luca-1 (RS90S)&quot;, &quot;alias&quot;: (&quot;RS90S&quot;, &quot;LUCA1&quot;, &quot;LUČA1&quot;), &quot;f_hz&quot;: 437_180_000, &quot;base&quot;: &quot;RS…</code> |
-| `FC_MAX` | 30 | <code>3000</code> |
-| `VENTANA_S` | 31 | <code>1.1</code> |
-| `MAX_CANDIDATAS` | 32 | <code>40</code> |
-| `POR_BLOQUE` | 33 | <code>8</code> |
-| `SCRIPT` | 34 | <code>Path(__file__).with_name(&quot;usp_deframe.py&quot;)</code> |
-| `BALIZA` | 36 | <code>(&quot;&lt;bbBBbbBBIIIHHB&quot;, &quot;t_amp t_uhf rss_rx rssi_idle pf pb nres_uhf fl_uhf time_uhf uptime_uhf rxbitrate curre…</code> |
-| `ENERGIA` | 37 | <code>(&quot;&lt;3H3Hh5H4hBBBBHIIBB&quot;, &quot;usb1 usb2 usb3 isb1 isb2 isb3 iab ich1 ich2 ich3 ich4 ich5 t1 t2 t3 t4 flags1 flag…</code> |
-| `BLOQUES` | 38 | <code>{0x4246: BALIZA, 0xED21: ENERGIA}</code> |
+| `FC_MAX` | 35 | <code>3000</code> |
+| `VENTANA_S` | 36 | <code>1.1</code> |
+| `MAX_CANDIDATAS` | 37 | <code>40</code> |
+| `POR_BLOQUE` | 38 | <code>8</code> |
+| `SCRIPT` | 39 | <code>Path(__file__).with_name(&quot;usp_deframe.py&quot;)</code> |
+| `BALIZA` | 41 | <code>(&quot;&lt;bbBBbbBBIIIHHB&quot;, &quot;t_amp t_uhf rss_rx rssi_idle pf pb nres_uhf fl_uhf time_uhf uptime_uhf rxbitrate curre…</code> |
+| `ENERGIA` | 42 | <code>(&quot;&lt;3H3Hh5H4hBBBBHIIBB&quot;, &quot;usb1 usb2 usb3 isb1 isb2 isb3 iab ich1 ich2 ich3 ich4 ich5 t1 t2 t3 t4 flags1 flag…</code> |
+| `BLOQUES` | 43 | <code>{0x4246: BALIZA, 0xED21: ENERGIA}</code> |
 
 ## `radiopases/uvsq.py`
 
