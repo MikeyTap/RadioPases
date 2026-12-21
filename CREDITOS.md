@@ -6,7 +6,7 @@ RadioPases existe gracias al trabajo de muchas personas y equipos. Esta página 
 
 | Origen | Qué se tomó y qué se cambió | Dónde | Licencia |
 |---|---|---|---|
-| [satnogs-decoders](https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders), Libre Space Foundation y colaboradores | Nombres, orden y tipos de los campos de telemetría de `sputnixusp.ksy`, `geoscan.ksy`, `cubebel2.ksy` y `kostka.ksy`, reescritos en Python. `optisat.ksy` se cita como comparación | `usp.py`, `geoscan_tm.py`, `cubebel.py`, `kostka.py`, `kostka_tm.py`, `optisat_tm.py` | AGPL-3.0 ([texto](LICENCIAS/AGPL-3.0-satnogs-decoders.txt)) |
+| [satnogs-decoders](https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders), Libre Space Foundation y colaboradores | Nombres, orden y tipos de los campos de telemetría de `sputnixusp.ksy`, `geoscan.ksy`, `cubebel2.ksy`, `arica2.ksy` y `kostka.ksy`, reescritos en Python. `optisat.ksy` se cita como comparación | `usp.py`, `geoscan_tm.py`, `cubebel.py`, `kostka.py`, `kostka_tm.py`, `optisat_tm.py` | AGPL-3.0 ([texto](LICENCIAS/AGPL-3.0-satnogs-decoders.txt)) |
 | [HADES-SA_SpinnyONE](https://github.com/AMSAT-EA/HADES-SA_SpinnyONE), © AMSAT EA | Formato de paquetes, conversiones de telemetría, revolvedor y clave de la voz; adaptados a Python y **modificados** | `so127.py`, `so127_tm.py`, `so127_voz.py`, `hades.py` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), citando a AMSAT EA como fuente |
 | [HADESx-Decoder](https://github.com/N6RFM/HADESx-Decoder), © 2026 N6RFM | Referencia del formato de SO-127, UNNE-1B y HADES-L | `so127*.py`, `hades.py` | MIT ([texto](LICENCIAS/MIT-HADESx-Decoder.txt)) |
 

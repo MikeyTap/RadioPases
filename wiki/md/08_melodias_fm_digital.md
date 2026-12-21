@@ -155,6 +155,10 @@ Formato según HADESx-Decoder de N6RFM (MIT) y los documentos de AMSAT EA (CC BY
 
 UVSQ-SAT NG (NORAD 63251, LATMOS) transmite en 401,850 MHz paquetes AX.25 con G3RUH por BPSK. **Necesita la IQ de 48 kS/s** y se reconoce solo. En la primera grabación la velocidad real era de unos 9570 baudios, no 9600: el decodificador de `gr_satellites` sacaba 1 trama y el lector propio, que prueba varias velocidades, 3. Solo se aceptan tramas con CRC correcto y no se corrigen bits. La hora Unix que trae cada trama coincidió con la de la grabación con menos de 2 s de diferencia. **Los campos de telemetría no están documentados**, así que se muestran en hexadecimal. **Probado con una sola grabación real** (13 ráfagas detectadas, 3 tramas).
 
+## ARICA-2: baliza en Morse (`arica2.py`)
+
+ARICA-2 (NORAD 68796, JS1YSD) alterna en 436,830 MHz su indicativo y tres bloques de telemetría en hexadecimal (CW1 de 8 bytes, CW2 de 6 y CW3 de 7), en Morse. **Necesita la IQ de 48 kS/s**. El lector localiza las transmisiones y las demodula con un decodificador de duración variable. El Morse no tiene suma de comprobación: un bloque se acepta solo si tiene la longitud exacta y dos demodulaciones distintas coinciden, y el primer carácter, que suele taparse con el arranque de la portadora, se marca con «?». Las posiciones de los campos y sus fórmulas son las de `arica2.ksy` (satnogs-decoders). **Probado con dos grabaciones reales:** 21-12-2026 (indicativo y un bloque CW1) y 10-12-2026 (indicativo y un bloque CW3); los demás llegaron cortados y no se interpretan. CW2 no se ha probado con una lectura completa.
+
 ## Decodificación desde la IQ para cualquier satélite (`iq_generico.py`)
 
 **Desde v8.5.** Antes solo había IQ para una lista fija de satélites; para los demás, `digital.py` trabajaba sobre el **audio** y solo si marcabas la casilla. Ahora, si la grabación trae IQ y hay un perfil de `gr_satellites` con un transmisor FSK, GFSK, GMSK o AFSK de hasta 9600 baudios, la app lo decodifica **sola**. Los satélites con módulo propio (KOSTKA, AO-73, T.MicroSat, OptiSat, Geoscan, SO-127, UNNE-1B, FO-126, CAS-2T y USP) siguen con el suyo. BPSK no se trata aquí.

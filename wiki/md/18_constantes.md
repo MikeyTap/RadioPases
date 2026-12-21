@@ -10,6 +10,21 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 |---|---|---|
 | `FS` | 14 | <code>audio.FS</code> |
 
+## `radiopases/arica2.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 20 | <code>48000</code> |
+| `NORAD` | 21 | <code>68796</code> |
+| `PASO` | 22 | <code>240</code> |
+| `HEX` | 23 | <code>&quot;0123456789ABCDEF&quot;</code> |
+| `MORSE` | 24 | <code>{&quot;A&quot;: &quot;.-&quot;, &quot;B&quot;: &quot;-...&quot;, &quot;C&quot;: &quot;-.-.&quot;, &quot;D&quot;: &quot;-..&quot;, &quot;E&quot;: &quot;.&quot;, &quot;F&quot;: &quot;..-.&quot;, &quot;G&quot;: &quot;--.&quot;, &quot;H&quot;: &quot;....&quot;, &quot;I&quot;: &quot;..&quot;…</code> |
+| `LARGOS` | 28 | <code>{16: &quot;CW1&quot;, 12: &quot;CW2&quot;, 14: &quot;CW3&quot;}</code> |
+| `VARIANTES` | 29 | <code>[(ancho, umbral) for ancho in (15, 25, 35) for umbral in (0.4, 0.55)]</code> |
+| `CW1` | 173 | <code>[(&quot;mando&quot;, 4), (&quot;configurado&quot;, 1), (&quot;antena&quot;, 1)] + [(f&quot;s1_{i}&quot;, 1) for i in (1, 2, 3, 4, 5)] + [(f&quot;s2_{i}&quot;…</code> |
+| `CW2` | 177 | <code>[(None, 4), (&quot;miniatura&quot;, 1), (&quot;jpeg&quot;, 1), (&quot;gps_nuevo&quot;, 1), (&quot;hora&quot;, 5), (&quot;minuto&quot;, 6), (&quot;segundo&quot;, 6), (N…</code> |
+| `CW3` | 178 | <code>[(&quot;t_bateria&quot;, 9), (&quot;calefactor&quot;, 1), (&quot;flujo&quot;, 1)] + [(None, 8), (&quot;ultimo_mando&quot;, 4), (&quot;t_uhf&quot;, 9), (&quot;subi…</code> |
+
 ## `radiopases/audio.py`
 
 | Constante | Línea | Valor en el código |
@@ -398,11 +413,11 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `ANTES` | 24 | <code>0.45</code> |
 | `DESPUES` | 24 | <code>0.75</code> |
 | `MAX_RAFAGAS` | 25 | <code>8</code> |
-| `COLOR_SUB` | 206 | <code>{&quot;U&quot;: (56, 189, 248), &quot;MRG&quot;: (56, 189, 248), &quot;OBC&quot;: (167, 139, 250), &quot;EPS&quot;: (250, 204, 21), &quot;SOL&quot;: (251, 14…</code> |
-| `FILA` | 207 | <code>(22, 20, 30)</code> |
-| `FPS` | 208 | <code>25</code> |
-| `T_FILA0` | 209 | <code>0.3</code> |
-| `T_FILA` | 209 | <code>0.2</code> |
+| `COLOR_SUB` | 215 | <code>{&quot;U&quot;: (56, 189, 248), &quot;MRG&quot;: (56, 189, 248), &quot;OBC&quot;: (167, 139, 250), &quot;EPS&quot;: (250, 204, 21), &quot;SOL&quot;: (251, 14…</code> |
+| `FILA` | 216 | <code>(22, 20, 30)</code> |
+| `FPS` | 217 | <code>25</code> |
+| `T_FILA0` | 218 | <code>0.3</code> |
+| `T_FILA` | 218 | <code>0.2</code> |
 
 ## `radiopases/publicar_geoscan.py`
 

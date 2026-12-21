@@ -88,9 +88,15 @@ def _iqfsk(d):
     return _usp({"tramas": [{"telemetria": m} for m in tm if m]}) if any(tm) else []
 
 
+def _arica2(d):
+    ind = d.get("indicativo")
+    out = [("TELEMETRÍA LEÍDA", [tuple(c) for c in bq["campos"]], f"Bloque {bq['tipo']} en Morse, sin suma de comprobación") for bq in d.get("bloques") or [] if bq.get("campos")]
+    return out or ([("LO QUE ENVIÓ", [("Indicativo", ind["texto"])], "Morse, sin suma de comprobación")] if ind else [])
+
+
 def bloques(r):
     out = []
-    for clave, f in (("geoscan", _geoscan), ("usp", _usp), ("funcube", _funcube), ("hades", _hades), ("tmicrosat", _tmicrosat), ("iqfsk", _iqfsk)):
+    for clave, f in (("geoscan", _geoscan), ("usp", _usp), ("funcube", _funcube), ("hades", _hades), ("tmicrosat", _tmicrosat), ("iqfsk", _iqfsk), ("arica2", _arica2)):
         d = r.get(clave) or {}
         if d.get("n_tramas") or d.get("n_tm"):
             out += f(d)

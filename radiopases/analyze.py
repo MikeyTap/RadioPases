@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.signal import spectrogram
-from . import audio, config as C, cw, cwglide, cubebel, digital, entrada, funcube, geoscan, hades, iq_generico, kostka, kostka_pase, informe, melodia, sat, sstv, tmicrosat, optisat, fm_ventanas, usp, so127, origami, camsat, nightjar, lrpt, ootb, uvsq
+from . import audio, config as C, cw, cwglide, cubebel, digital, entrada, funcube, geoscan, hades, iq_generico, kostka, kostka_pase, informe, melodia, sat, sstv, tmicrosat, optisat, fm_ventanas, usp, so127, origami, camsat, nightjar, lrpt, ootb, uvsq, arica2
 
 FS = audio.FS
 
@@ -92,6 +92,7 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     es_nj = nightjar.es_nightjar(norad, nombre)        # NIGHTJAR: paquetes 4800 desde la IQ
     es_cb = cubebel.es_cubebel2(norad, nombre)         # CubeBel-2: balizas 9600 desde la IQ
     es_uv = uvsq.es_uvsq(norad, nombre)                # UVSQ-SAT NG: paquetes BPSK desde la IQ
+    es_ar = arica2.es_arica2(norad, nombre)            # ARICA-2: baliza en Morse desde la IQ; ademas intenta la ruta generica
     es_datos = es_fc or es_tm or es_opt or es_nj or es_cb or es_uv              # satelites de datos: no tiene sentido buscar SSTV, CW ni melodias
     es_ob = ootb.es_ootb(norad, nombre)               # Out of the Box: paquetes 9600 y melodia, desde la IQ
     num_gs = geoscan.es_geoscan(norad, nombre)          # Geoscan: paquetes ademas de baliza CW, asi que lo demas se busca igual
@@ -109,12 +110,12 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
             g = digital.generar_perfil(nombre, ns[0], txs, str(res_dir / "perfil_generado.yml"), f_sint)
             perfiles_iq = [g] if g else []
         pares_iq = iq_generico.utiles(perfiles_iq, f_sat)
-    ruta_iq = entrada.iq_de(ruta_audio) if dedicado or num_usp or pares_iq else None
+    ruta_iq = entrada.iq_de(ruta_audio) if dedicado or num_usp or pares_iq or es_ar else None
     pref = re.sub(r"_(audio_raw|audio_clean|audio_desde_IQ)$", "", ruta_audio.stem, flags=re.I)
     for extra in [ruta_iq, ruta_original.with_name(re.sub(r"_(audio_raw|audio_clean|audio_desde_IQ)$", "", ruta_original.stem, flags=re.I) + "_pass.json")]:     # viajan con la captura, para poder re-analizar
         if extra and extra.is_file() and extra.resolve() != (carpeta / "audio" / extra.name).resolve():
             shutil.copy2(extra, carpeta / "audio" / extra.name)
-    if es_kos or es_datos or es_tm2 or num_gs or num_usp or num_so or num_hd or es_ob or pares_iq:
+    if es_kos or es_datos or es_tm2 or num_gs or num_usp or num_so or num_hd or es_ob or es_ar or pares_iq:
         if ruta_iq:
             ruta_iq = carpeta / "audio" / ruta_iq.name
         if ruta_iq and ruta_iq.resolve() == destino.resolve():      # cargaron solo el IQ: se deriva el audio (parte real = USB)
@@ -328,6 +329,16 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
         except Exception as e:
             res["avisos_datos"].append(f"Out of the Box: la decodificación falló ({e})"); log(f"Out of the Box: error {e}")
 
+    # ---------------- ARICA-2: baliza en Morse
+    if es_ar:
+        progreso(0.58, "Baliza Morse de ARICA-2")
+        try:
+            d = arica2.analizar(ruta_iq, res_dir / "ARICA2", log=log, progreso=lambda p: progreso(0.58 + 0.01 * p, f"ARICA-2 CW: {p * 100:.0f} %"))
+            d["archivos"] = {k: _rel(v) for k, v in (d.get("archivos") or {}).items()}
+            res["arica2"] = d; res["avisos_datos"] += d.get("avisos") or []
+        except Exception as e:
+            res["avisos_datos"].append(f"ARICA-2: la lectura del Morse falló ({e})"); log(f"ARICA-2: error {e}")
+
     # ---------------- UVSQ-SAT NG
     if es_uv:
         progreso(0.59, "Paquetes de UVSQ-SAT NG")
@@ -455,6 +466,9 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     elif (res.get("cubebel") or {}).get("n_tramas"):
         cb = res["cubebel"]
         res["veredicto"] = f"CubeBel-2: BALIZAS CON CRC ({cb['n_tramas']})" + (f" · {cb['corregidas']} TRAS CORREGIR BITS" if cb["corregidas"] else "")
+    elif (res.get("arica2") or {}).get("n_tramas") and not (res.get("iqfsk") or {}).get("n_tramas"):
+        ar = res["arica2"]; partes = (["INDICATIVO"] if ar["indicativo"] else []) + ([f"{len(ar['bloques'])} BLOQUE(S) DE TELEMETRÍA"] if ar["bloques"] else [])
+        res["veredicto"] = f"ARICA-2: BALIZA CW · {' Y '.join(partes)} (sin suma de comprobación)"
     elif (res.get("uvsq") or {}).get("n_tramas"):
         res["veredicto"] = f"UVSQ-SAT NG: TRAMAS AX.25 CON CRC ({res['uvsq']['n_tramas']})"
     elif (res.get("ootb") or {}).get("n_tramas"):
@@ -573,6 +587,15 @@ def _resumen(r, p):
         for t in r["usp"]["tramas"]:
             m = t["telemetria"]; bat = f"{m['uab_mv'] / 1000:.2f}" if "uab_mv" in m else ""
             L.append(f"| {t['hora_local']} | {t['indicativos']} | {t['bytes']} | {bat} | {m.get('t_amp', '')} | {m.get('uptime_uhf', '')} | {t['hex']} |")
+    ar = r.get("arica2") or {}
+    if ar.get("n_tramas") or ar.get("parciales"):
+        L += ["", "## Baliza en Morse de ARICA-2 (sin suma de comprobación)"]
+        if ar.get("indicativo"):
+            L.append(f"- Segundo {ar['indicativo']['segundo']}: `{ar['indicativo']['texto']}`")
+        for bq in ar.get("bloques", []):
+            L.append(f"- Segundo {bq['segundo']}: {bq['tipo']} `{bq['hex']}`")
+            L += [f"  - {c}: {v}" for c, v in bq["campos"]]
+        L += [f"- Segundo {p['segundo']}: lectura incompleta, no interpretada: `{p['lectura']}`" for p in ar.get("parciales", [])]
     uv = r.get("uvsq") or {}
     if uv.get("tramas"):
         L += ["", "## Paquetes de UVSQ-SAT NG (BPSK AX.25, desde la IQ)", "Campos de telemetría sin documentar.", "",

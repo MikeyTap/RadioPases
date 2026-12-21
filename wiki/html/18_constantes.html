@@ -21,6 +21,68 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopasesarica2py"><code>radiopases/arica2.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>20</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>NORAD</code></td>
+<td>21</td>
+<td><code>68796</code></td>
+</tr>
+<tr>
+<td><code>PASO</code></td>
+<td>22</td>
+<td><code>240</code></td>
+</tr>
+<tr>
+<td><code>HEX</code></td>
+<td>23</td>
+<td><code>&quot;0123456789ABCDEF&quot;</code></td>
+</tr>
+<tr>
+<td><code>MORSE</code></td>
+<td>24</td>
+<td><code>{&quot;A&quot;: &quot;.-&quot;, &quot;B&quot;: &quot;-...&quot;, &quot;C&quot;: &quot;-.-.&quot;, &quot;D&quot;: &quot;-..&quot;, &quot;E&quot;: &quot;.&quot;, &quot;F&quot;: &quot;..-.&quot;, &quot;G&quot;: &quot;--.&quot;, &quot;H&quot;: &quot;....&quot;, &quot;I&quot;: &quot;..&quot;…</code></td>
+</tr>
+<tr>
+<td><code>LARGOS</code></td>
+<td>28</td>
+<td><code>{16: &quot;CW1&quot;, 12: &quot;CW2&quot;, 14: &quot;CW3&quot;}</code></td>
+</tr>
+<tr>
+<td><code>VARIANTES</code></td>
+<td>29</td>
+<td><code>[(ancho, umbral) for ancho in (15, 25, 35) for umbral in (0.4, 0.55)]</code></td>
+</tr>
+<tr>
+<td><code>CW1</code></td>
+<td>173</td>
+<td><code>[(&quot;mando&quot;, 4), (&quot;configurado&quot;, 1), (&quot;antena&quot;, 1)] + [(f&quot;s1_{i}&quot;, 1) for i in (1, 2, 3, 4, 5)] + [(f&quot;s2_{i}&quot;…</code></td>
+</tr>
+<tr>
+<td><code>CW2</code></td>
+<td>177</td>
+<td><code>[(None, 4), (&quot;miniatura&quot;, 1), (&quot;jpeg&quot;, 1), (&quot;gps_nuevo&quot;, 1), (&quot;hora&quot;, 5), (&quot;minuto&quot;, 6), (&quot;segundo&quot;, 6), (N…</code></td>
+</tr>
+<tr>
+<td><code>CW3</code></td>
+<td>178</td>
+<td><code>[(&quot;t_bateria&quot;, 9), (&quot;calefactor&quot;, 1), (&quot;flujo&quot;, 1)] + [(None, 8), (&quot;ultimo_mando&quot;, 4), (&quot;t_uhf&quot;, 9), (&quot;subi…</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopasesaudiopy"><code>radiopases/audio.py</code></h2>
 <table>
 <thead>
@@ -1524,27 +1586,27 @@
 </tr>
 <tr>
 <td><code>COLOR_SUB</code></td>
-<td>206</td>
+<td>215</td>
 <td><code>{&quot;U&quot;: (56, 189, 248), &quot;MRG&quot;: (56, 189, 248), &quot;OBC&quot;: (167, 139, 250), &quot;EPS&quot;: (250, 204, 21), &quot;SOL&quot;: (251, 14…</code></td>
 </tr>
 <tr>
 <td><code>FILA</code></td>
-<td>207</td>
+<td>216</td>
 <td><code>(22, 20, 30)</code></td>
 </tr>
 <tr>
 <td><code>FPS</code></td>
-<td>208</td>
+<td>217</td>
 <td><code>25</code></td>
 </tr>
 <tr>
 <td><code>T_FILA0</code></td>
-<td>209</td>
+<td>218</td>
 <td><code>0.3</code></td>
 </tr>
 <tr>
 <td><code>T_FILA</code></td>
-<td>209</td>
+<td>218</td>
 <td><code>0.2</code></td>
 </tr>
 </tbody>

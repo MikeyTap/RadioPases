@@ -56,6 +56,15 @@ def resumen(r):
             s = con("uptime_uhf")[-1]; v.append(("Radio encendida", f"{s // 3600} h {s % 3600 // 60} min"))
         return {"titular": f"{us['n_tramas']} tramas de telemetría recibidas", "estado": "Con corrección de errores Viterbi y Reed-Solomon", "verificado": True,
                 "modo": "GMSK 9600 USP", "tiempos": [t["segundo"] for t in us["tramas"]], "valores": v, "notas": []}
+    ar = r.get("arica2") or {}
+    if ar.get("n_tramas"):
+        ind = ar.get("indicativo"); bl = ar.get("bloques") or []
+        ini = (ind or bl[0])                                # trozos seguidos: se oye el Morse sin cortes
+        n = min(MAX_RAFAGAS, int((ini["fin"] - ini["segundo"] - 1) / (ANTES + DESPUES)))
+        partes = (["su indicativo"] if ind else []) + ([f"{len(bl)} {'bloque' if len(bl) == 1 else 'bloques'} de telemetría"] if bl else [])
+        return {"titular": "Su baliza en Morse: " + " y ".join(partes), "estado": "Morse sin suma de comprobación", "verificado": False, "modo": "CW (Morse)",
+                "tiempos": [round(ini["segundo"] + 0.5 + ANTES + k * (ANTES + DESPUES), 2) for k in range(max(n, 1))],
+                "valores": [("Indicativo", ind["texto"])] if ind else [], "notas": []}
     fc = r.get("funcube") or {}
     if fc.get("n_tramas"):
         return {"titular": f"{fc['n_tramas']} tramas de telemetría recibidas", "estado": "Aceptadas por la corrección Reed-Solomon", "verificado": True,
@@ -377,7 +386,7 @@ def texto_publicacion(r, R, perfil, nombre, hora, con_video):
             if omit:
                 L += ["", f"({omit} valores quedaron fuera porque el ruido los dañó o no son creíbles.)"]
         elif todo:
-            L += ["", "Toda la telemetría que entregó el satélite:"] + TC.texto(bs, 1100)
+            L += ["", "Toda la telemetría que entregó el satélite:" if R["verificado"] else "Telemetría que se pudo leer:"] + TC.texto(bs, 1100)
         elif R["valores"]:
             L += ["", "Lo que contó el satélite:" if R["verificado"] else "Lo que se pudo leer:"] + [f"• {k}: {v}" for k, v in R["valores"]]
         if R.get("extra"):
