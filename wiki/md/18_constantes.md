@@ -541,6 +541,13 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `P_NOM` | 17 | <code>0.150</code> |
 | `_SOS` | 18 | <code>butter(6, [1000, 2600], btype=&quot;band&quot;, fs=FS, output=&quot;sos&quot;)</code> |
 
+## `radiopases/telemetria_completa.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `POR_LAMINA` | 10 | <code>13</code> |
+| `USP` | 12 | <code>((&quot;t_amp&quot;, &quot;Temperatura del amplificador&quot;, &quot;°C&quot;, 1), (&quot;t_uhf&quot;, &quot;Temperatura del radio UHF&quot;, &quot;°C&quot;, 1), (&quot;uuh…</code> |
+
 ## `radiopases/tmicrosat.py`
 
 | Constante | Línea | Valor en el código |

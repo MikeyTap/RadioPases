@@ -6,7 +6,7 @@
 No muestra elevacion, Doppler, horas por mensaje ni datos en hexadecimal."""
 from PIL import Image, ImageDraw
 
-from . import config as C, ficha, geoscan, plantilla as T
+from . import config as C, ficha, geoscan, plantilla as T, telemetria_completa as TC
 
 TEXTOS = {
     "geoscan": {"quien": "Un CubeSat de la empresa rusa Geoscan", "como": "Transmite telemetría digital a 9600 baudios en UHF",
@@ -23,7 +23,8 @@ def carrusel(r, perfil, nombre, foto, hora, censo, tarjeta, dur):
     clave = "nightjar" if r.get("nightjar") else "geoscan"; X = TEXTOS[clave]
     g = r[clave]; datos = g.get("resumen") if clave == "nightjar" else geoscan.resumen_telemetria(g.get("telemetria"))
     oidas = sum(s["oidas"] for s in censo["series"]); propia = PD.foto_recibida(r)
-    n_sl = 3 + bool(datos) + bool(censo["series"]) + bool(propia)
+    bs = [] if clave == "nightjar" else TC.bloques({"geoscan": g})     # todos los campos de la baliza
+    n_sl = 3 + (TC.n_laminas(bs) if bs else bool(datos)) + bool(censo["series"]) + bool(propia)
 
     def base(titulo, k):
         return T.lamina(perfil, nombre, titulo, "", T.ORO, k, n_sl)
@@ -37,7 +38,9 @@ def carrusel(r, perfil, nombre, foto, hora, censo, tarjeta, dur):
     PD._centro(d, y + 150, f"Lo escuché el {hora:%d/%m/%Y} con {T.con_que(r)}", 32, PD.FG)
     PD._centro(d, y + 230, "Desliza para ver qué contó  →", 30, PD.AZ, True); imgs.append(b)
 
-    if datos:
+    if bs:
+        imgs += TC.laminas(perfil, nombre, bs, len(imgs) + 1, n_sl)
+    elif datos:
         b, d = base("LO QUE CONTÓ EL SATÉLITE", len(imgs) + 1); y = 215
         alto = min(80, 1000 // len(datos))
         for i, (k, v) in enumerate(datos):

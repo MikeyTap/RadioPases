@@ -617,7 +617,7 @@ Publicación de Instagram de CAS-2T: carrusel, video y texto. *(145 líneas)*
 
 ## `radiopases/publicar_datos.py`
 
-Publicación de Instagram para pases que solo traen datos. *(448 líneas)*
+Publicación de Instagram para pases que solo traen datos. *(464 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -636,13 +636,13 @@ Publicación de Instagram para pases que solo traen datos. *(448 líneas)*
 | `_txt(d, x, y, texto, tam, color, ancho, negrita=False, anchor='la')` (214) | Escribe un texto reduciendo la letra hasta que quepa. |
 | `_escena(R, esc, k, n_esc, filas, omit, panel, nombre, perfil)` (221) | Dibuja la escena del video de un subsistema. |
 | `carrusel(r, R, perfil, nombre, foto, hora)` (244) | Genera el informe de telemetría en imágenes para un carrusel. |
-| `_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini)` (310) | Arma el video con las ráfagas, una escena por subsistema y el cierre. |
-| `texto_publicacion(r, R, perfil, nombre, hora, con_video)` (363) | Redacta el texto de Instagram. |
-| `publicar_datos(cid, n=1, correo_op='')` (395) | Crea la tarjeta, el video y el texto de los datos de un pase. |
+| `_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=())` (310) | Arma el video con las ráfagas, una escena por subsistema y el cierre. |
+| `texto_publicacion(r, R, perfil, nombre, hora, con_video)` (369) | Redacta el texto de Instagram. |
+| `publicar_datos(cid, n=1, correo_op='')` (404) | Crea la tarjeta, el video y el texto de los datos de un pase. |
 
 ## `radiopases/publicar_geoscan.py`
 
-Carrusel de Instagram de un pase Geoscan. *(86 líneas)*
+Carrusel de Instagram de un pase Geoscan. *(89 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -866,6 +866,25 @@ SSTV Robot 36. *(188 líneas)*
 | `mejorar_gris(gris)` (156) | Filtra la imagen en blanco y negro. |
 | `guardar_imagenes(res, carpeta, prefijo)` (163) | Guarda las versiones de la imagen. |
 | `clasificar(pct)` (185) | Clase según la fracción de líneas claras. |
+
+## `radiopases/telemetria_completa.py`
+
+Reúne todos los datos recibidos para las láminas, el video y el texto de Instagram. *(147 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `_n(x, dec=0)` (20) | Número con coma decimal. |
+| `_rango(v, unidad='', dec=0)` (24) | Valor o rango con su unidad. |
+| `_geoscan(g)` (29) | Todos los campos de las balizas Geoscan. |
+| `_usp(d)` (50) | Todos los campos de la telemetría USP. |
+| `_funcube(d)` (59) | Todos los campos de AO-73. |
+| `_hades(d)` (64) | Paquetes de UNNE-1B y HADES-L por tipo. |
+| `_tmicrosat(d)` (75) | Tramas y comprobación GPS de T.MicroSat. |
+| `bloques(r)` (84) | Reúne los datos publicables de una captura. |
+| `laminas(perfil, nombre, bs, k0, n_total)` (96) | Dibuja las láminas de datos. |
+| `n_laminas(bs)` (115) | Cuántas láminas hacen falta. |
+| `texto(bs, tope)` (119) | Líneas de datos para el pie, con tope de caracteres. |
+| `carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, titular, estado)` (130) | Carrusel para satélites sin diseño propio. |
 
 ## `radiopases/tmicrosat.py`
 

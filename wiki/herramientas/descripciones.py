@@ -33,6 +33,7 @@ MODULOS = {
     "so127_voz": "Voz CODEC2 700C de SO-127.",
     "publicar_datos": "Publicación de Instagram para pases que solo traen datos.",
     "publicar_geoscan": "Carrusel de Instagram de un pase Geoscan.",
+    "telemetria_completa": "Reúne todos los datos recibidos para las láminas, el video y el texto de Instagram.",
     "nightjar": "Paquetes de NIGHTJAR (FSK 4800, AX.25 G3RUH) desde la IQ.",
     "cubebel": "Balizas de CubeBel-2 (FSK 9600, AX.25 G3RUH) desde la IQ.",
     "ootb": "Paquetes y melodía de Out of the Box desde la IQ.",
@@ -629,6 +630,7 @@ _NUEVAS = {
         "analizar": "Flujo completo de UNNE-1B y HADES-L: telemetría con CRC, voz y archivos.",
     },
     "geoscan_debil": {"_bits": "Convierte un texto hexadecimal en bits.", "pn9": "Secuencia PN9 de mezcla de la trama.", "crc": "CRC-16 de la trama.", "hora_coherente": "Comprueba que la hora de a bordo coincida con la de la grabación.", "rafagas": "Localiza las ráfagas cortas en toda la banda.", "_plantillas": "Plantillas GFSK de un bit según sus dos vecinos.", "_suaves": "Valor suave de cada bit, coherente o no coherente.", "_leer_rafaga": "Demodula una ráfaga y, si la cabecera coincide, corrige los bits dudosos.", "buscar": "Recorre las ráfagas y devuelve las tramas comprobadas."},
+    "telemetria_completa": {"_n": "Número con coma decimal.", "_rango": "Valor o rango con su unidad.", "_geoscan": "Todos los campos de las balizas Geoscan.", "_usp": "Todos los campos de la telemetría USP.", "_funcube": "Todos los campos de AO-73.", "_hades": "Paquetes de UNNE-1B y HADES-L por tipo.", "_tmicrosat": "Tramas y comprobación GPS de T.MicroSat.", "bloques": "Reúne los datos publicables de una captura.", "laminas": "Dibuja las láminas de datos.", "n_laminas": "Cuántas láminas hacen falta.", "texto": "Líneas de datos para el pie, con tope de caracteres.", "carrusel": "Carrusel para satélites sin diseño propio."},
     "geoscan_tm": {"leer": "Campos de una trama de baliza Geoscan, o nada si no lo es."},
     "publicar_geoscan": {"carrusel": "Dibuja las láminas: presentación, telemetría, foto, transmisiones, tarjeta y resumen."},
     "plantilla": {

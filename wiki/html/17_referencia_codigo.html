@@ -1882,7 +1882,7 @@
 </tbody>
 </table>
 <h2 id="radiopasespublicar_datospy"><code>radiopases/publicar_datos.py</code></h2>
-<p>Publicación de Instagram para pases que solo traen datos. <em>(448 líneas)</em></p>
+<p>Publicación de Instagram para pases que solo traen datos. <em>(464 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -1952,21 +1952,21 @@
 <td>Genera el informe de telemetría en imágenes para un carrusel.</td>
 </tr>
 <tr>
-<td><code>_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini)</code> (310)</td>
+<td><code>_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=())</code> (310)</td>
 <td>Arma el video con las ráfagas, una escena por subsistema y el cierre.</td>
 </tr>
 <tr>
-<td><code>texto_publicacion(r, R, perfil, nombre, hora, con_video)</code> (363)</td>
+<td><code>texto_publicacion(r, R, perfil, nombre, hora, con_video)</code> (369)</td>
 <td>Redacta el texto de Instagram.</td>
 </tr>
 <tr>
-<td><code>publicar_datos(cid, n=1, correo_op='')</code> (395)</td>
+<td><code>publicar_datos(cid, n=1, correo_op='')</code> (404)</td>
 <td>Crea la tarjeta, el video y el texto de los datos de un pase.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_geoscanpy"><code>radiopases/publicar_geoscan.py</code></h2>
-<p>Carrusel de Instagram de un pase Geoscan. <em>(86 líneas)</em></p>
+<p>Carrusel de Instagram de un pase Geoscan. <em>(89 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2678,6 +2678,66 @@
 <tr>
 <td><code>clasificar(pct)</code> (185)</td>
 <td>Clase según la fracción de líneas claras.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasestelemetria_completapy"><code>radiopases/telemetria_completa.py</code></h2>
+<p>Reúne todos los datos recibidos para las láminas, el video y el texto de Instagram. <em>(147 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_n(x, dec=0)</code> (20)</td>
+<td>Número con coma decimal.</td>
+</tr>
+<tr>
+<td><code>_rango(v, unidad='', dec=0)</code> (24)</td>
+<td>Valor o rango con su unidad.</td>
+</tr>
+<tr>
+<td><code>_geoscan(g)</code> (29)</td>
+<td>Todos los campos de las balizas Geoscan.</td>
+</tr>
+<tr>
+<td><code>_usp(d)</code> (50)</td>
+<td>Todos los campos de la telemetría USP.</td>
+</tr>
+<tr>
+<td><code>_funcube(d)</code> (59)</td>
+<td>Todos los campos de AO-73.</td>
+</tr>
+<tr>
+<td><code>_hades(d)</code> (64)</td>
+<td>Paquetes de UNNE-1B y HADES-L por tipo.</td>
+</tr>
+<tr>
+<td><code>_tmicrosat(d)</code> (75)</td>
+<td>Tramas y comprobación GPS de T.MicroSat.</td>
+</tr>
+<tr>
+<td><code>bloques(r)</code> (84)</td>
+<td>Reúne los datos publicables de una captura.</td>
+</tr>
+<tr>
+<td><code>laminas(perfil, nombre, bs, k0, n_total)</code> (96)</td>
+<td>Dibuja las láminas de datos.</td>
+</tr>
+<tr>
+<td><code>n_laminas(bs)</code> (115)</td>
+<td>Cuántas láminas hacen falta.</td>
+</tr>
+<tr>
+<td><code>texto(bs, tope)</code> (119)</td>
+<td>Líneas de datos para el pie, con tope de caracteres.</td>
+</tr>
+<tr>
+<td><code>carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, titular, estado)</code> (130)</td>
+<td>Carrusel para satélites sin diseño propio.</td>
 </tr>
 </tbody>
 </table>

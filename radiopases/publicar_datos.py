@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from matplotlib import cm
 from scipy.signal import butter, sosfiltfilt, spectrogram
-from . import audio, config as C, ficha, geoscan, kostka_pase as KP, kostka_tm, plantilla as T, publicar_geoscan, sat
+from . import audio, config as C, ficha, geoscan, kostka_pase as KP, kostka_tm, plantilla as T, publicar_geoscan, sat, telemetria_completa as TC
 from .publish import _cargar, _sha
 
 FS = 48000
@@ -307,7 +307,7 @@ def carrusel(r, R, perfil, nombre, foto, hora):
     return imgs
 
 
-def _video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini):
+def _video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=()):
     """Video: la tarjeta con las rafagas, una escena por subsistema con sus valores y la tarjeta como cierre."""
     fps = FPS; salida = P / "03_instagram" / f"{base}_video.mp4"
     n_ini = int(len(y) / FS * fps); trozos = [y]; escenas_dur = []
@@ -315,10 +315,12 @@ def _video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perf
         dur = T_FILA0 + T_FILA * len(e["items"]) + 2.6; escenas_dur.append(dur)
         t = max(0.0, (e["utc"] - ini).total_seconds()); z = np.zeros(int(dur * FS)); sb = _sonido(sonido, [t]); z[:len(sb)] = sb * 0.9
         trozos.append(z)
+    T_FICHA = 5.0; trozos += [np.zeros(int(T_FICHA * FS)) for _ in fichas]   # una pausa por cada lamina de datos
+    largo = bool(esc or fichas)
     cierre = 2.5; trozos.append(np.zeros(int(cierre * FS)))
     audio_total = np.concatenate(trozos)
-    wav = P / "01_audio" / "_audio_video.tmp.wav" if esc else wav_burst
-    if esc:
+    wav = P / "01_audio" / "_audio_video.tmp.wav" if largo else wav_burst
+    if largo:
         with wave.open(str(wav), "wb") as o:
             o.setnchannels(1); o.setsampwidth(2); o.setframerate(FS); o.writeframes((audio_total * 32767).astype("<i2").tobytes())
     orden = [C.FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-i", str(wav),
@@ -348,7 +350,11 @@ def _video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perf
                 if seg < ANTES + DESPUES:
                     cuadro = base_img.copy(); d = ImageDraw.Draw(cuadro); cx = caja[0] + int((caja[2] - caja[0]) * seg / (ANTES + DESPUES)); d.line((cx, caja[1], cx, caja[3]), fill=VE, width=3)
                 p.stdin.write(cuadro.tobytes())
-        if esc:
+        for im in fichas:
+            crudo = im.tobytes()
+            for _ in range(int(T_FICHA * fps)):
+                p.stdin.write(crudo)
+        if largo:
             crudo = tarjeta.tobytes()
             for _ in range(int(cierre * fps)):
                 p.stdin.write(crudo)
@@ -356,11 +362,12 @@ def _video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perf
         p.stdin.close()
     if p.wait():
         raise RuntimeError("ffmpeg no pudo crear el video")
-    if esc:
+    if largo:
         wav.unlink(missing_ok=True)
 
 
 def texto_publicacion(r, R, perfil, nombre, hora, con_video):
+    bs = TC.bloques(r); todo = bool(bs) and not r.get("kostka")
     def armar(completa, omit):
         foto = (r.get("geoscan") or {}).get("fotos")
         L = [f"🛰️ Una foto desde el espacio: {nombre}" if foto else f"🛰️ Datos desde el espacio: esto me contó {nombre}", "",
@@ -371,6 +378,8 @@ def texto_publicacion(r, R, perfil, nombre, hora, con_video):
             L += ["", "Toda la telemetría que entregó el satélite, traducida:" if R["verificado"] else "Toda la telemetría que se pudo leer, traducida:", ""] + completa
             if omit:
                 L += ["", f"({omit} valores quedaron fuera porque el ruido los dañó o no son creíbles.)"]
+        elif todo:
+            L += ["", "Toda la telemetría que entregó el satélite:"] + TC.texto(bs, 1100)
         elif R["valores"]:
             L += ["", "Lo que contó el satélite:" if R["verificado"] else "Lo que se pudo leer:"] + [f"• {k}: {v}" for k, v in R["valores"]]
         if R.get("extra"):
@@ -429,8 +438,14 @@ def publicar_datos(cid, n=1, correo_op=""):
     tarjeta, cajas = _tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido)
     base = f"{perfil['indicativo']}_{seguro}"
     tarjeta.save(P / "03_instagram" / f"{base}_tarjeta.png")
-    if r.get("kostka") or censo:
-        sl = carrusel(r, R, perfil, nombre, foto, hora) if r.get("kostka") else publicar_geoscan.carrusel(r, perfil, nombre, foto, hora, censo, tarjeta, len(sonido) / FS)
+    bs = [] if r.get("kostka") else TC.bloques(r)
+    if r.get("kostka") or censo or bs:
+        if r.get("kostka"):
+            sl = carrusel(r, R, perfil, nombre, foto, hora)
+        elif censo:
+            sl = publicar_geoscan.carrusel(r, perfil, nombre, foto, hora, censo, tarjeta, len(sonido) / FS)
+        else:
+            sl = TC.carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, R["titular"], R["estado"])
         if sl:
             (P / "03_instagram" / "carrusel").mkdir(exist_ok=True)
             for i, im in enumerate(sl, 1):
@@ -441,7 +456,8 @@ def publicar_datos(cid, n=1, correo_op=""):
         with wave.open(str(wav), "wb") as o:
             o.setnchannels(1); o.setsampwidth(2); o.setframerate(FS); o.writeframes((y * 32767).astype("<i2").tobytes())
         esc, omit = kostka_tm.escenas(r) if r.get("kostka") else ([], 0)
-        _video(P, base, wav, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, dt.datetime.fromisoformat(r["inicio_utc"]).replace(tzinfo=None))
+        _video(P, base, wav, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, dt.datetime.fromisoformat(r["inicio_utc"]).replace(tzinfo=None),
+               fichas=TC.laminas(perfil, nombre, bs, None, None) if bs else ())
     aviso = "ANTES DE PUBLICAR: revisa las cifras" + ("." if R["verificado"] else "; son lecturas sin CRC verificado, por confirmar.")
     (P / "03_instagram" / "texto_publicacion_instagram.txt").write_text(texto_publicacion(r, R, perfil, nombre, hora, bool(tiempos)) + "\n" + aviso + "\n", encoding="utf-8")
     _sha(P)
