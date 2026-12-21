@@ -11,16 +11,16 @@ Punto de arranque: prepara la consola y abre el servidor. *(12 líneas)*
 
 ## `radiopases/analyze.py`
 
-Orquesta el análisis de una grabación y guarda los resultados. *(640 líneas)*
+Orquesta el análisis de una grabación y guarda los resultados. *(659 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `_rel(p)` (17) | Convierte una ruta en relativa a la carpeta de datos, con barras /. |
 | `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (21) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
 | `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (43) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
-| `_resumen(r, p)` (524) | Arma el resumen en Markdown. |
-| `_registrar(r, loc0, utc0)` (619) | Añade o reemplaza la fila de la captura en el registro CSV. |
-| `listar()` (631) | Lee todas las capturas para el diario. |
+| `_resumen(r, p)` (538) | Arma el resumen en Markdown. |
+| `_registrar(r, loc0, utc0)` (638) | Añade o reemplaza la fila de la captura en el registro CSV. |
+| `listar()` (650) | Lee todas las capturas para el diario. |
 
 ## `radiopases/audio.py`
 
@@ -930,4 +930,19 @@ Programa auxiliar: lector USP de gr_satellites. *(29 líneas)*
 | Función (línea) | Qué hace |
 |---|---|
 | `main(rutas)` (15) | Lee tramas USP con GNU Radio y las escribe en la salida. |
+
+## `radiopases/uvsq.py`
+
+Paquetes BPSK AX.25 de UVSQ-SAT NG desde la IQ. *(196 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `es_uvsq(norad, nombre)` (27) | Reconoce a UVSQ-SAT NG. |
+| `rafagas(z)` (32) | Localiza las ráfagas en la IQ. |
+| `_rrc(a, sps, span=8)` (54) | Filtro adaptado de raíz de coseno alzado. |
+| `crc_ok(b)` (71) | Comprueba el CRC-16 de AX.25. |
+| `tramas(simbolos)` (78) | Tramas HDLC con CRC en una fila de símbolos. |
+| `leer_rafaga(z, t, dur)` (118) | Demodula una ráfaga BPSK. |
+| `_indicativo(c)` (147) | Indicativo de un campo AX.25. |
+| `analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (151) | Flujo completo y archivos de salida. |
 

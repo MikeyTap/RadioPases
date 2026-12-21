@@ -51,6 +51,7 @@ MODULOS = {
     "perfiles": "Perfiles de gr_satellites que la versión instalada no trae (Geoscan 1 a 6, CANVAS, ARICA-2, etc.).",
     "hades": "Telemetría y voz de UNNE-1B y HADES-L (familia HADES de AMSAT EA) desde la IQ.",
     "geoscan_debil": "Lector de señal débil para la trama Geoscan, ráfaga por ráfaga desde la IQ.",
+    "uvsq": "Paquetes BPSK AX.25 de UVSQ-SAT NG desde la IQ.",
     "geoscan_tm": "Campos de la baliza de telemetría Geoscan (según geoscan.ksy).",
     "publish": "Paquetes para publicar o reportar.",
     "plantilla": "Diseño único de las publicaciones de Instagram.",
@@ -631,6 +632,7 @@ _NUEVAS = {
     },
     "geoscan_debil": {"_bits": "Convierte un texto hexadecimal en bits.", "pn9": "Secuencia PN9 de mezcla de la trama.", "crc": "CRC-16 de la trama.", "hora_coherente": "Comprueba que la hora de a bordo coincida con la de la grabación.", "rafagas": "Localiza las ráfagas cortas en toda la banda.", "_plantillas": "Plantillas GFSK de un bit según sus dos vecinos.", "_suaves": "Valor suave de cada bit, coherente o no coherente.", "_leer_rafaga": "Demodula una ráfaga y, si la cabecera coincide, corrige los bits dudosos.", "buscar": "Recorre las ráfagas y devuelve las tramas comprobadas."},
     "telemetria_completa": {"_n": "Número con coma decimal.", "_rango": "Valor o rango con su unidad.", "_geoscan": "Todos los campos de las balizas Geoscan.", "_usp": "Todos los campos de la telemetría USP.", "_funcube": "Todos los campos de AO-73.", "_hades": "Paquetes de UNNE-1B y HADES-L por tipo.", "_tmicrosat": "Tramas y comprobación GPS de T.MicroSat.", "bloques": "Reúne los datos publicables de una captura.", "basico": "Lámina de paquetes recibidos cuando los campos aún no se interpretan.", "laminas": "Dibuja las láminas de datos.", "n_laminas": "Cuántas láminas hacen falta.", "texto": "Líneas de datos para el pie, con tope de caracteres.", "carrusel": "Carrusel para satélites sin diseño propio."},
+    "uvsq": {"es_uvsq": "Reconoce a UVSQ-SAT NG.", "rafagas": "Localiza las ráfagas en la IQ.", "_rrc": "Filtro adaptado de raíz de coseno alzado.", "crc_ok": "Comprueba el CRC-16 de AX.25.", "tramas": "Tramas HDLC con CRC en una fila de símbolos.", "leer_rafaga": "Demodula una ráfaga BPSK.", "_indicativo": "Indicativo de un campo AX.25.", "analizar": "Flujo completo y archivos de salida."},
     "geoscan_tm": {"leer": "Campos de una trama de baliza Geoscan, o nada si no lo es."},
     "publicar_geoscan": {"carrusel": "Dibuja las láminas: presentación, telemetría, foto, transmisiones, tarjeta y resumen."},
     "plantilla": {

@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.signal import spectrogram
-from . import audio, config as C, cw, cwglide, cubebel, digital, entrada, funcube, geoscan, hades, iq_generico, kostka, kostka_pase, informe, melodia, sat, sstv, tmicrosat, optisat, fm_ventanas, usp, so127, origami, camsat, nightjar, lrpt, ootb
+from . import audio, config as C, cw, cwglide, cubebel, digital, entrada, funcube, geoscan, hades, iq_generico, kostka, kostka_pase, informe, melodia, sat, sstv, tmicrosat, optisat, fm_ventanas, usp, so127, origami, camsat, nightjar, lrpt, ootb, uvsq
 
 FS = audio.FS
 
@@ -91,7 +91,8 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     es_opt = optisat.es_optisat(norad, nombre)
     es_nj = nightjar.es_nightjar(norad, nombre)        # NIGHTJAR: paquetes 4800 desde la IQ
     es_cb = cubebel.es_cubebel2(norad, nombre)         # CubeBel-2: balizas 9600 desde la IQ
-    es_datos = es_fc or es_tm or es_opt or es_nj or es_cb              # satelites de datos: no tiene sentido buscar SSTV, CW ni melodias
+    es_uv = uvsq.es_uvsq(norad, nombre)                # UVSQ-SAT NG: paquetes BPSK desde la IQ
+    es_datos = es_fc or es_tm or es_opt or es_nj or es_cb or es_uv              # satelites de datos: no tiene sentido buscar SSTV, CW ni melodias
     es_ob = ootb.es_ootb(norad, nombre)               # Out of the Box: paquetes 9600 y melodia, desde la IQ
     num_gs = geoscan.es_geoscan(norad, nombre)          # Geoscan: paquetes ademas de baliza CW, asi que lo demas se busca igual
     num_usp = usp.es_usp(norad, nombre)                # USP (Luca-1): telemetria 9600 y tambien SSTV, asi que lo demas se busca igual
@@ -327,6 +328,17 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
         except Exception as e:
             res["avisos_datos"].append(f"Out of the Box: la decodificación falló ({e})"); log(f"Out of the Box: error {e}")
 
+    # ---------------- UVSQ-SAT NG
+    if es_uv:
+        progreso(0.59, "Paquetes de UVSQ-SAT NG")
+        try:
+            d = uvsq.analizar(ruta_iq, utc0, tle, perfil, f_sint, res_dir / "UVSQ", rx=rx, log=log,
+                              progreso=lambda p: progreso(0.59 + 0.01 * p, f"UVSQ-SAT NG: {p * 100:.0f} %"))
+            d["archivos"] = {k: _rel(v) for k, v in (d.get("archivos") or {}).items()}
+            res["uvsq"] = d; res["avisos_datos"] += d.get("avisos") or []
+        except Exception as e:
+            res["avisos_datos"].append(f"UVSQ-SAT NG: la decodificación falló ({e})"); log(f"UVSQ-SAT NG: error {e}")
+
     # ---------------- cualquier otro satelite FSK/GMSK: desde la IQ
     if pares_iq and ruta_iq and not (res.get("usp") or {}).get("n_tramas"):
         progreso(0.59, "Paquetes desde la IQ")
@@ -443,6 +455,8 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     elif (res.get("cubebel") or {}).get("n_tramas"):
         cb = res["cubebel"]
         res["veredicto"] = f"CubeBel-2: BALIZAS CON CRC ({cb['n_tramas']})" + (f" · {cb['corregidas']} TRAS CORREGIR BITS" if cb["corregidas"] else "")
+    elif (res.get("uvsq") or {}).get("n_tramas"):
+        res["veredicto"] = f"UVSQ-SAT NG: TRAMAS AX.25 CON CRC ({res['uvsq']['n_tramas']})"
     elif (res.get("ootb") or {}).get("n_tramas"):
         ob = res["ootb"]
         res["veredicto"] = f"Out of the Box: TRAMAS CON CRC ({ob['n_tramas']})" + (f" · {ob['corregidas']} TRAS CORREGIR 1 SÍMBOLO" if ob["corregidas"] else "")
@@ -559,6 +573,11 @@ def _resumen(r, p):
         for t in r["usp"]["tramas"]:
             m = t["telemetria"]; bat = f"{m['uab_mv'] / 1000:.2f}" if "uab_mv" in m else ""
             L.append(f"| {t['hora_local']} | {t['indicativos']} | {t['bytes']} | {bat} | {m.get('t_amp', '')} | {m.get('uptime_uhf', '')} | {t['hex']} |")
+    uv = r.get("uvsq") or {}
+    if uv.get("tramas"):
+        L += ["", "## Paquetes de UVSQ-SAT NG (BPSK AX.25, desde la IQ)", "Campos de telemetría sin documentar.", "",
+              "| segundo | bytes | indicativos | reloj de a bordo (UTC) | datos (hex) |", "|---|---|---|---|---|"]
+        L += [f"| {t['segundo']} | {t['bytes']} | {t['indicativos']} | {t['reloj_utc']} | {t['hex']} |" for t in uv["tramas"]]
     ob = r.get("ootb") or {}
     if ob.get("tramas"):
         L += ["", "## Paquetes de Out of the Box (GMSK 9600, desde la IQ)", f"Portadora medida a {ob['desfase_hz']:+} Hz de la frecuencia nominal. Contenido sin documentar.", "",

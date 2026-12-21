@@ -95,7 +95,7 @@ def bloques(r):
 
 def basico(r, R):
     """Para los satelites cuyos campos aun no se interpretan: lo que si consta de sus paquetes."""
-    for clave in ("tmicrosat", "geoscan", "nightjar", "cubebel", "iqfsk", "ootb", "hades", "usp", "funcube"):
+    for clave in ("tmicrosat", "geoscan", "nightjar", "cubebel", "iqfsk", "ootb", "uvsq", "hades", "usp", "funcube"):
         d = r.get(clave) or {}
         n = d.get("n_tramas") or d.get("n_tm")
         if n:

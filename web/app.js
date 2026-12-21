@@ -192,6 +192,11 @@ function panelOotb(o){let h=`<div class="panel"><h2>${esc(o.nombre)} · paquetes
     h+=`<div class="fila-aud"><a href="${U(o.archivos.csv)}" download>CSV</a></div><div class="aviso">No se sabe qué contienen los datos: compártelos solo con el operador del satélite.</div>`}
   return h+'</div>'}
 
+function panelUvsq(o){let h=`<div class="panel"><h2>${esc(o.nombre)} · paquetes ${esc(o.modo)}</h2><div>${o.n_tramas} paquete(s) con CRC correcto · ${o.n_rafagas} ráfaga(s) detectadas</div>`;
+  if(o.n_tramas){h+='<div style="overflow-x:auto"><table class="tabla"><thead><tr><th>segundo</th><th>bytes</th><th>indicativos</th><th>reloj de a bordo (UTC)</th><th>datos (hex)</th></tr></thead><tbody>'+o.tramas.map(t=>`<tr><td>${t.segundo}</td><td>${t.bytes}</td><td>${esc(t.indicativos)}</td><td>${esc(t.reloj_utc)}</td><td style="overflow-wrap:anywhere;font:12px monospace">${esc(t.hex)}</td></tr>`).join('')+'</tbody></table></div>';
+    h+=`<div class="fila-aud"><a href="${U(o.archivos.csv)}" download>CSV</a> <a href="${U(o.archivos.kiss)}" download>KISS</a></div><div class="aviso">Sus campos aún no se interpretan: comparte los datos solo con el operador del satélite.</div>`}
+  return h+'</div>'}
+
 function pubVoz(v){const p=actual&&actual.paquete_voz;
   return `<div class="aviso">${v.mensaje==='quijote'?'<b>Mensaje reconocido: el comienzo de Don Quijote de la Mancha.</b> ':''}Instagram: video con la voz, portada, carrusel y texto. ${p?`Se creó solo al analizar: está en <code>datos/${esc(p)}</code>. `:''}Escucha la voz antes de publicar. No publica nada.</div><div class="acciones"><button class="boton" data-pub="voz" data-n="1">${p?'Volver a generar':'Generar'} paquete Instagram de la voz</button></div>`}
 
@@ -255,6 +260,7 @@ function mostrar(r){actual=r;$('#tabRes').hidden=false;ver('resultado');const ok
   if(r.cubebel)h+=panelGeoscan(r.cubebel);
   if(r.iqfsk)h+=panelGeoscan(r.iqfsk);
   if(r.ootb)h+=panelOotb(r.ootb);
+  if(r.uvsq)h+=panelUvsq(r.uvsq);
   if(r.hades)h+=panelHades(r.hades);
   if(r.usp)h+=panelUsp(r.usp);
   if(r.so127)h+=panelSo127(r.so127);
@@ -272,7 +278,7 @@ function mostrar(r){actual=r;$('#tabRes').hidden=false;ver('resultado');const ok
   <div class="galeria"><figure><img src="${U(m.archivos.espectrograma)}"><figcaption>Espectrograma: filtrada vs. limpia</figcaption></figure></div>
   <div class="fila-aud">Melodía limpia<audio controls src="${U(m.archivos.limpia_mp3)}"></audio></div><div class="fila-aud">Solo filtrada<audio controls src="${U(m.archivos.filtrada_wav)}"></audio></div>
   <div class="acciones"><button class="boton" data-pub="melodia" data-n="${m.n}">Generar paquete Instagram (video + texto)</button></div></div>`});
-  if((r.usp&&r.usp.n_tramas)||(r.funcube&&r.funcube.n_tramas)||(r.tmicrosat&&r.tmicrosat.n_tramas)||(r.geoscan&&r.geoscan.n_tramas)||(r.nightjar&&r.nightjar.n_tramas)||(r.cubebel&&r.cubebel.n_tramas)||(r.iqfsk&&r.iqfsk.n_tramas)||(r.ootb&&r.ootb.n_tramas)||(r.hades&&r.hades.n_tm)||(r.kostka&&((r.kostka.tramas||[]).length||(((r.kostka.debil||{}).rafagas)||[]).length)))
+  if((r.usp&&r.usp.n_tramas)||(r.funcube&&r.funcube.n_tramas)||(r.tmicrosat&&r.tmicrosat.n_tramas)||(r.geoscan&&r.geoscan.n_tramas)||(r.nightjar&&r.nightjar.n_tramas)||(r.cubebel&&r.cubebel.n_tramas)||(r.iqfsk&&r.iqfsk.n_tramas)||(r.ootb&&r.ootb.n_tramas)||(r.uvsq&&r.uvsq.n_tramas)||(r.hades&&r.hades.n_tm)||(r.kostka&&((r.kostka.tramas||[]).length||(((r.kostka.debil||{}).rafagas)||[]).length)))
     h+=`<div class="panel"><h2>Publicación de los datos</h2><div class="aviso">Crea la tarjeta, el video y el texto para Instagram con los datos de este pase. No muestra la elevación ni datos en hex. Si las lecturas no tienen CRC verificado, la publicación lo dice. No publica nada: solo deja los archivos en tu computador.</div><div class="acciones"><button class="boton" data-pub="datos" data-n="1">Generar paquete Instagram de los datos</button></div></div>`;
   {const nd=(r.sstv||[]).length+(r.melodias||[]).length+(r.cw_deriva||[]).length+((r.cw&&r.cw.analisis)?1:0);
    if(r.archivos&&r.archivos.ficha){h+=`<div class="panel"><h2>Ficha del satélite</h2><img src="${U(r.archivos.ficha)}" style="max-width:360px;width:100%;border-radius:8px"></div>`;}

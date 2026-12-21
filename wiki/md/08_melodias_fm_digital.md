@@ -149,6 +149,10 @@ UNNE-1B (HADES-E2, SO-131, NORAD 101101, 436,888 MHz, Universidad Nebrija y AMSA
 
 Formato según HADESx-Decoder de N6RFM (MIT) y los documentos de AMSAT EA (CC BY 4.0). Hay una discrepancia que el propio proyecto de referencia anota: el documento de AMSAT EA dice 1125 Hz de separación para UNNE-1B y lo medido son unos 1640 Hz. SatNOGS lista UNNE-1B como BPSK 200; aquí se trata como FSK, que es lo que dicen la universidad y el decodificador de referencia.
 
+## UVSQ-SAT NG (`uvsq.py`)
+
+UVSQ-SAT NG (NORAD 63251, LATMOS) transmite en 401,850 MHz paquetes AX.25 con G3RUH por BPSK. **Necesita la IQ de 48 kS/s** y se reconoce solo. En la primera grabación la velocidad real era de unos 9570 baudios, no 9600: el decodificador de `gr_satellites` sacaba 1 trama y el lector propio, que prueba varias velocidades, 3. Solo se aceptan tramas con CRC correcto y no se corrigen bits. La hora Unix que trae cada trama coincidió con la de la grabación con menos de 2 s de diferencia. **Los campos de telemetría no están documentados**, así que se muestran en hexadecimal. **Probado con una sola grabación real** (13 ráfagas detectadas, 3 tramas).
+
 ## Decodificación desde la IQ para cualquier satélite (`iq_generico.py`)
 
 **Desde v8.5.** Antes solo había IQ para una lista fija de satélites; para los demás, `digital.py` trabajaba sobre el **audio** y solo si marcabas la casilla. Ahora, si la grabación trae IQ y hay un perfil de `gr_satellites` con un transmisor FSK, GFSK, GMSK o AFSK de hasta 9600 baudios, la app lo decodifica **sola**. Los satélites con módulo propio (KOSTKA, AO-73, T.MicroSat, OptiSat, Geoscan, SO-127, UNNE-1B, FO-126, CAS-2T y USP) siguen con el suyo. BPSK no se trata aquí.

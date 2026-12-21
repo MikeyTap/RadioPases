@@ -578,3 +578,17 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `ENERGIA` | 37 | <code>(&quot;&lt;3H3Hh5H4hBBBBHIIBB&quot;, &quot;usb1 usb2 usb3 isb1 isb2 isb3 iab ich1 ich2 ich3 ich4 ich5 t1 t2 t3 t4 flags1 flag…</code> |
 | `BLOQUES` | 38 | <code>{0x4246: BALIZA, 0xED21: ENERGIA}</code> |
 
+## `radiopases/uvsq.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 18 | <code>48000</code> |
+| `NORAD` | 19 | <code>63251</code> |
+| `F_HZ` | 19 | <code>401_850_000</code> |
+| `U` | 20 | <code>4</code> |
+| `BAUDIOS` | 21 | <code>(9570, 9573, 9567, 9600)</code> |
+| `BANDERA` | 22 | <code>bytes([0, 1, 1, 1, 1, 1, 1, 0])</code> |
+| `CABECERA` | 23 | <code>bytes.fromhex(&quot;8286a4924040e2aaaca6a240406103f0&quot;)</code> |
+| `MAX_RAFAGAS` | 24 | <code>60</code> |
+| `_TABLA` | 63 | <code>[]</code> |
+

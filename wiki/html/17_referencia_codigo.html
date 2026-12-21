@@ -18,7 +18,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(640 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(659 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -40,15 +40,15 @@
 <td>Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos.</td>
 </tr>
 <tr>
-<td><code>_resumen(r, p)</code> (524)</td>
+<td><code>_resumen(r, p)</code> (538)</td>
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (619)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (638)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (631)</td>
+<td><code>listar()</code> (650)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -2870,6 +2870,50 @@
 <tr>
 <td><code>main(rutas)</code> (15)</td>
 <td>Lee tramas USP con GNU Radio y las escribe en la salida.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesuvsqpy"><code>radiopases/uvsq.py</code></h2>
+<p>Paquetes BPSK AX.25 de UVSQ-SAT NG desde la IQ. <em>(196 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>es_uvsq(norad, nombre)</code> (27)</td>
+<td>Reconoce a UVSQ-SAT NG.</td>
+</tr>
+<tr>
+<td><code>rafagas(z)</code> (32)</td>
+<td>Localiza las ráfagas en la IQ.</td>
+</tr>
+<tr>
+<td><code>_rrc(a, sps, span=8)</code> (54)</td>
+<td>Filtro adaptado de raíz de coseno alzado.</td>
+</tr>
+<tr>
+<td><code>crc_ok(b)</code> (71)</td>
+<td>Comprueba el CRC-16 de AX.25.</td>
+</tr>
+<tr>
+<td><code>tramas(simbolos)</code> (78)</td>
+<td>Tramas HDLC con CRC en una fila de símbolos.</td>
+</tr>
+<tr>
+<td><code>leer_rafaga(z, t, dur)</code> (118)</td>
+<td>Demodula una ráfaga BPSK.</td>
+</tr>
+<tr>
+<td><code>_indicativo(c)</code> (147)</td>
+<td>Indicativo de un campo AX.25.</td>
+</tr>
+<tr>
+<td><code>analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (151)</td>
+<td>Flujo completo y archivos de salida.</td>
 </tr>
 </tbody>
 </table><div class="pie"><a href="16_datos.html">← Datos y archivos</a><a href="18_constantes.html">Constantes y umbrales →</a></div></main><script src="indice.js"></script></body></html>

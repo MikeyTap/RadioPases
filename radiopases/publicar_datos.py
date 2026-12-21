@@ -60,7 +60,7 @@ def resumen(r):
     if fc.get("n_tramas"):
         return {"titular": f"{fc['n_tramas']} tramas de telemetría recibidas", "estado": "Aceptadas por la corrección Reed-Solomon", "verificado": True,
                 "modo": "BPSK 1200 FUNcube", "tiempos": [], "valores": [], "notas": []}
-    for clave in ("tmicrosat", "geoscan", "nightjar", "cubebel", "iqfsk", "ootb"):
+    for clave in ("tmicrosat", "geoscan", "nightjar", "cubebel", "iqfsk", "ootb", "uvsq"):
         d = r.get(clave) or {}
         if d.get("n_tramas"):
             modo = d.get("modo") or "GFSK 9600"
