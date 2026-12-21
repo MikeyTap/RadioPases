@@ -398,11 +398,11 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `ANTES` | 24 | <code>0.45</code> |
 | `DESPUES` | 24 | <code>0.75</code> |
 | `MAX_RAFAGAS` | 25 | <code>8</code> |
-| `COLOR_SUB` | 208 | <code>{&quot;U&quot;: (56, 189, 248), &quot;MRG&quot;: (56, 189, 248), &quot;OBC&quot;: (167, 139, 250), &quot;EPS&quot;: (250, 204, 21), &quot;SOL&quot;: (251, 14…</code> |
-| `FILA` | 209 | <code>(22, 20, 30)</code> |
-| `FPS` | 210 | <code>25</code> |
-| `T_FILA0` | 211 | <code>0.3</code> |
-| `T_FILA` | 211 | <code>0.2</code> |
+| `COLOR_SUB` | 206 | <code>{&quot;U&quot;: (56, 189, 248), &quot;MRG&quot;: (56, 189, 248), &quot;OBC&quot;: (167, 139, 250), &quot;EPS&quot;: (250, 204, 21), &quot;SOL&quot;: (251, 14…</code> |
+| `FILA` | 207 | <code>(22, 20, 30)</code> |
+| `FPS` | 208 | <code>25</code> |
+| `T_FILA0` | 209 | <code>0.3</code> |
+| `T_FILA` | 209 | <code>0.2</code> |
 
 ## `radiopases/publicar_geoscan.py`
 

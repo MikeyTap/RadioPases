@@ -93,6 +93,21 @@ def bloques(r):
     return out
 
 
+def basico(r, R):
+    """Para los satelites cuyos campos aun no se interpretan: lo que si consta de sus paquetes."""
+    for clave in ("tmicrosat", "geoscan", "nightjar", "cubebel", "iqfsk", "ootb", "hades", "usp", "funcube"):
+        d = r.get(clave) or {}
+        n = d.get("n_tramas") or d.get("n_tm")
+        if n:
+            filas = [("Paquetes recibidos", str(n))]
+            largo = sum(t.get("bytes") or 0 for t in d.get("tramas") or [] if isinstance(t.get("bytes"), int))
+            if largo:
+                filas.append(("Bytes de datos recibidos", str(largo)))
+            filas += [("Modulación", R["modo"]), ("Frecuencia", T.mhz(r["freq_mhz"]))] + [(k, str(v)) for k, v in R["valores"]]
+            return [("LO QUE ENVIÓ", filas, R["estado"])]
+    return []
+
+
 def laminas(perfil, nombre, bs, k0, n_total):
     """Una o varias laminas 1080x1350 por bloque; k0 es el numero de la primera."""
     from . import publicar_datos as PD
@@ -141,7 +156,9 @@ def carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, titular, estado):
     imgs = [b] + laminas(perfil, nombre, bs, 2, n) + [tarjeta.copy()]
     b, d = T.lamina(perfil, nombre, "EN RESUMEN", "", T.ORO, n, n)
     d.rounded_rectangle((60, 260, 1020, 520), 18, fill=PD.CAJA)
-    PD._centro(d, 320, str(sum(len(f) for _, f, _ in bs)), 90, PD.VE, True); PD._centro(d, 450, "datos del satélite en esta publicación", 28, PD.FG)
+    paquetes = next((v for _, f, _ in bs for k, v in f if k == "Paquetes recibidos"), None)     # lamina basica: cuentan los paquetes
+    grande, que = (paquetes, "paquetes recibidos") if paquetes else (str(sum(len(f) for _, f, _ in bs)), "datos del satélite en esta publicación")
+    PD._centro(d, 320, grande, 90, PD.VE, True); PD._centro(d, 450, que, 28, PD.FG)
     PD._centro(d, 600, titular, 32, PD.FG, True); PD._centro(d, 670, estado, 26, PD.MU)
     PD._centro(d, 800, T.equipo(r), 28, PD.MU, ancho=900)
     return imgs + [b]

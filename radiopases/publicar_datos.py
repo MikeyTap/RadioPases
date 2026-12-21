@@ -60,7 +60,7 @@ def resumen(r):
     if fc.get("n_tramas"):
         return {"titular": f"{fc['n_tramas']} tramas de telemetría recibidas", "estado": "Aceptadas por la corrección Reed-Solomon", "verificado": True,
                 "modo": "BPSK 1200 FUNcube", "tiempos": [], "valores": [], "notas": []}
-    for clave in ("tmicrosat", "geoscan", "nightjar", "cubebel", "iqfsk"):
+    for clave in ("tmicrosat", "geoscan", "nightjar", "cubebel", "iqfsk", "ootb"):
         d = r.get(clave) or {}
         if d.get("n_tramas"):
             modo = d.get("modo") or "GFSK 9600"
@@ -170,7 +170,7 @@ def _tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido=Non
     """La pantalla estandar de los datos. Devuelve (imagen, rectangulos de los paneles de cada rafaga o de la foto)."""
     propia = foto_recibida(r)
     que = f"Una foto recibida desde el espacio con {T.con_que(r)}" if propia else f"{R['titular'][:1].upper() + R['titular'][1:]} desde el espacio"
-    nota = propia[1] if propia else ("Las ráfagas, tal como llegaron en mi grabación" if tiempos else (R["notas"][0] if R["notas"] else ("El audio de mi grabación" if sonido is not None else "")))
+    nota = propia[1] if propia else ("Las ráfagas, tal como llegaron en mi grabación" if tiempos else (R["notas"][0] if R["notas"] else ""))
     b = T.pantalla(perfil, r, nombre, que, f"{T.mhz(r['freq_mhz'])} · {hora:%d-%m-%Y} · {R['modo']}", R["estado"], nota)
     d = ImageDraw.Draw(b); y1 = 850 if R["valores"] else 1000; caja = (60, 340, 1020, y1); cajas = []
     if propia:
@@ -180,9 +180,7 @@ def _tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido=Non
         for i, t in enumerate(tiempos):
             x = 60 + i * (ancho + hueco); b.paste(_panel(senal, es_iq, t, ancho, y1 - 340), (x, 340))
             cajas.append((x, 340, x + ancho - 1, y1 - 1)); d.rectangle(cajas[-1], outline=T.ORO, width=2)
-    elif sonido is not None and len(sonido) > FS:
-        b.paste(T.espectrograma(sonido, FS, 0, 6000, 2048).resize((960, y1 - 340)), (60, 340)); d.rectangle(caja, outline=T.ORO, width=2)
-    else:
+    else:                                       # sin hora de cada rafaga no se dibuja el audio: seria solo ruido
         d.rectangle(caja, outline=T.ORO, width=2)
         _centro(d, (340 + y1) // 2 - 30, R["titular"], 40, FG, True)
     if R["valores"]:
@@ -438,7 +436,7 @@ def publicar_datos(cid, n=1, correo_op=""):
     tarjeta, cajas = _tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido)
     base = f"{perfil['indicativo']}_{seguro}"
     tarjeta.save(P / "03_instagram" / f"{base}_tarjeta.png")
-    bs = [] if r.get("kostka") else TC.bloques(r)
+    bs = [] if r.get("kostka") else TC.bloques(r) or TC.basico(r, R)     # todo satelite lleva su lamina de datos
     if r.get("kostka") or censo or bs:
         if r.get("kostka"):
             sl = carrusel(r, R, perfil, nombre, foto, hora)
@@ -458,6 +456,9 @@ def publicar_datos(cid, n=1, correo_op=""):
         esc, omit = kostka_tm.escenas(r) if r.get("kostka") else ([], 0)
         _video(P, base, wav, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, dt.datetime.fromisoformat(r["inicio_utc"]).replace(tzinfo=None),
                fichas=TC.laminas(perfil, nombre, bs, None, None) if bs else ())
+    elif bs:                                                # sin rafagas ubicadas: video en silencio con la tarjeta y los datos
+        _video(P, base, None, np.zeros(4 * FS), tarjeta, [], [], [], 0, r, R, perfil, nombre, senal, es_iq, sonido,
+               dt.datetime.fromisoformat(r["inicio_utc"]).replace(tzinfo=None), fichas=TC.laminas(perfil, nombre, bs, None, None))
     aviso = "ANTES DE PUBLICAR: revisa las cifras" + ("." if R["verificado"] else "; son lecturas sin CRC verificado, por confirmar.")
     (P / "03_instagram" / "texto_publicacion_instagram.txt").write_text(texto_publicacion(r, R, perfil, nombre, hora, bool(tiempos)) + "\n" + aviso + "\n", encoding="utf-8")
     _sha(P)

@@ -617,7 +617,7 @@ Publicación de Instagram de CAS-2T: carrusel, video y texto. *(145 líneas)*
 
 ## `radiopases/publicar_datos.py`
 
-Publicación de Instagram para pases que solo traen datos. *(464 líneas)*
+Publicación de Instagram para pases que solo traen datos. *(465 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -632,13 +632,13 @@ Publicación de Instagram para pases que solo traen datos. *(464 líneas)*
 | `_centro(d, y, texto, tam, color, negrita=False, x=W // 2, ancho=W - 110)` (150) | Escribe texto centrado que quepa en su espacio. |
 | `foto_recibida(r)` (157) | Foto armada de las tramas, aclarada si llegó casi negra. |
 | `_tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido=None)` (169) | Dibuja la tarjeta de 1080 por 1350. |
-| `_sonido(sonido, tiempos)` (197) | Une las ráfagas del audio real, filtradas y niveladas. |
-| `_txt(d, x, y, texto, tam, color, ancho, negrita=False, anchor='la')` (214) | Escribe un texto reduciendo la letra hasta que quepa. |
-| `_escena(R, esc, k, n_esc, filas, omit, panel, nombre, perfil)` (221) | Dibuja la escena del video de un subsistema. |
-| `carrusel(r, R, perfil, nombre, foto, hora)` (244) | Genera el informe de telemetría en imágenes para un carrusel. |
-| `_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=())` (310) | Arma el video con las ráfagas, una escena por subsistema y el cierre. |
-| `texto_publicacion(r, R, perfil, nombre, hora, con_video)` (369) | Redacta el texto de Instagram. |
-| `publicar_datos(cid, n=1, correo_op='')` (404) | Crea la tarjeta, el video y el texto de los datos de un pase. |
+| `_sonido(sonido, tiempos)` (195) | Une las ráfagas del audio real, filtradas y niveladas. |
+| `_txt(d, x, y, texto, tam, color, ancho, negrita=False, anchor='la')` (212) | Escribe un texto reduciendo la letra hasta que quepa. |
+| `_escena(R, esc, k, n_esc, filas, omit, panel, nombre, perfil)` (219) | Dibuja la escena del video de un subsistema. |
+| `carrusel(r, R, perfil, nombre, foto, hora)` (242) | Genera el informe de telemetría en imágenes para un carrusel. |
+| `_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=())` (308) | Arma el video con las ráfagas, una escena por subsistema y el cierre. |
+| `texto_publicacion(r, R, perfil, nombre, hora, con_video)` (367) | Redacta el texto de Instagram. |
+| `publicar_datos(cid, n=1, correo_op='')` (402) | Crea la tarjeta, el video y el texto de los datos de un pase. |
 
 ## `radiopases/publicar_geoscan.py`
 
@@ -869,7 +869,7 @@ SSTV Robot 36. *(188 líneas)*
 
 ## `radiopases/telemetria_completa.py`
 
-Reúne todos los datos recibidos para las láminas, el video y el texto de Instagram. *(147 líneas)*
+Reúne todos los datos recibidos para las láminas, el video y el texto de Instagram. *(164 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -881,10 +881,11 @@ Reúne todos los datos recibidos para las láminas, el video y el texto de Insta
 | `_hades(d)` (64) | Paquetes de UNNE-1B y HADES-L por tipo. |
 | `_tmicrosat(d)` (75) | Tramas y comprobación GPS de T.MicroSat. |
 | `bloques(r)` (84) | Reúne los datos publicables de una captura. |
-| `laminas(perfil, nombre, bs, k0, n_total)` (96) | Dibuja las láminas de datos. |
-| `n_laminas(bs)` (115) | Cuántas láminas hacen falta. |
-| `texto(bs, tope)` (119) | Líneas de datos para el pie, con tope de caracteres. |
-| `carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, titular, estado)` (130) | Carrusel para satélites sin diseño propio. |
+| `basico(r, R)` (96) | Lámina de paquetes recibidos cuando los campos aún no se interpretan. |
+| `laminas(perfil, nombre, bs, k0, n_total)` (111) | Dibuja las láminas de datos. |
+| `n_laminas(bs)` (130) | Cuántas láminas hacen falta. |
+| `texto(bs, tope)` (134) | Líneas de datos para el pie, con tope de caracteres. |
+| `carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, titular, estado)` (145) | Carrusel para satélites sin diseño propio. |
 
 ## `radiopases/tmicrosat.py`
 

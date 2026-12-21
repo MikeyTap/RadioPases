@@ -31,6 +31,8 @@ Cada paquete incluye `05_datos/sha256.txt` con la suma de cada archivo, para det
 
 Las publicaciones de datos de Geoscan, USP, AO-73, CubeBel-2, T.MicroSat, UNNE-1B y HADES-L no se quedan en un resumen: añaden láminas con todos los datos que entrega el decodificador (13 por lámina), las muestran en el video 5 segundos cada una y las listan en el texto. Si la lista no cabe, el texto dice cuántos datos quedan en las imágenes. No se ponen horas por mensaje, relojes de a bordo ni posición. De UNNE-1B y HADES-L solo se cuentan los paquetes por tipo, porque sus campos aún no se interpretan. KOSTKA, SO-127, CAS-2T y FO-126 conservan su diseño propio.
 
+Los satélites cuyos campos todavía no se interpretan (por ejemplo Out of the Box, OptiSat o los de la decodificación genérica) llevan la lámina «Lo que envió»: paquetes, bytes, modulación y frecuencia. Así toda publicación de datos tiene la misma estructura: presentación, datos, tarjeta y resumen. Cuando no se sabe en qué segundo llegó cada paquete, la tarjeta no dibuja el audio (sería solo ruido) y el video va en silencio.
+
 ## Revisa siempre los textos
 
 Los textos salen de **plantillas con frases fijas** que no siempre corresponden a tu captura:
