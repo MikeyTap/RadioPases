@@ -1,6 +1,6 @@
 # Referencia del código
 
-Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se **leen del código** al generar este wiki (2026-12-20); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.
+Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se **leen del código** al generar este wiki (2026-12-21); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.
 
 ## `run.py`
 
@@ -11,16 +11,16 @@ Punto de arranque: prepara la consola y abre el servidor. *(12 líneas)*
 
 ## `radiopases/analyze.py`
 
-Orquesta el análisis de una grabación y guarda los resultados. *(634 líneas)*
+Orquesta el análisis de una grabación y guarda los resultados. *(640 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `_rel(p)` (17) | Convierte una ruta en relativa a la carpeta de datos, con barras /. |
 | `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (21) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
 | `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (43) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
-| `_resumen(r, p)` (518) | Arma el resumen en Markdown. |
-| `_registrar(r, loc0, utc0)` (613) | Añade o reemplaza la fila de la captura en el registro CSV. |
-| `listar()` (625) | Lee todas las capturas para el diario. |
+| `_resumen(r, p)` (524) | Arma el resumen en Markdown. |
+| `_registrar(r, loc0, utc0)` (619) | Añade o reemplaza la fila de la captura en el registro CSV. |
+| `listar()` (631) | Lee todas las capturas para el diario. |
 
 ## `radiopases/audio.py`
 
@@ -184,15 +184,17 @@ Decodificación genérica con gr_satellites y controles de ruido. *(98 líneas)*
 
 ## `radiopases/entrada.py`
 
-Archivos subidos y ZIP de SATCOM Tracker. *(90 líneas)*
+Archivos subidos y ZIP de SATCOM Tracker. *(132 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `ruta_entrada(nombre)` (12) | Valida que un nombre quede dentro de la carpeta de entrada. |
-| `abrir_zip(ruta)` (22) | Reúne las partes, extrae y elige el audio. |
-| `_extraer(ruta, dest)` (42) | Extrae solo WAV y pass.json con nombres saneados y límite de tamaño. |
-| `iq_de(ruta)` (61) | Localiza el WAV IQ que acompaña al audio. |
-| `inspeccionar(nombre)` (71) | Informa lo reconocido en un archivo subido. |
+| `ruta_entrada(nombre)` (13) | Valida que un nombre quede dentro de la carpeta de entrada. |
+| `abrir_zip(ruta)` (23) | Reúne las partes, extrae y elige el audio. |
+| `_extraer(ruta, dest)` (43) | Extrae solo WAV y pass.json con nombres saneados y límite de tamaño. |
+| `es_iq_estereo(ruta)` (62) | Reconoce un WAV estéreo que es una I/Q de SDR aunque el nombre no lo diga. |
+| `iq_a_48k(ruta, carpeta)` (89) | Copia una I/Q a 48 kHz sin tocar el original. |
+| `iq_de(ruta)` (103) | Localiza el WAV IQ que acompaña al audio. |
+| `inspeccionar(nombre)` (113) | Informa lo reconocido en un archivo subido. |
 
 ## `radiopases/ficha.py`
 
@@ -243,7 +245,7 @@ Telemetría de AO-73 / FUNcube-1. *(351 líneas)*
 
 ## `radiopases/geoscan.py`
 
-Paquetes con trama Geoscan (RTU MIREA1). *(315 líneas)*
+Paquetes con trama Geoscan (RTU MIREA1). *(325 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -258,6 +260,22 @@ Paquetes con trama Geoscan (RTU MIREA1). *(315 líneas)*
 | `recuperar_trozos(z, perfil, unicas, tmp, segundos, log=print, max_pruebas=150)` (161) | Busca en la grabación los trozos que faltan. |
 | `resumen_telemetria(tele)` (208) | Rango de cada medida de las balizas del pase, para el panel y la publicación. |
 | `analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (229) | Flujo completo Geoscan y archivos de salida. |
+
+## `radiopases/geoscan_debil.py`
+
+Lector de señal débil para la trama Geoscan, ráfaga por ráfaga desde la IQ. *(204 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `_bits(h)` (23) | Convierte un texto hexadecimal en bits. |
+| `pn9(n)` (27) | Secuencia PN9 de mezcla de la trama. |
+| `crc(datos)` (44) | CRC-16 de la trama. |
+| `hora_coherente(trama, utc)` (51) | Comprueba que la hora de a bordo coincida con la de la grabación. |
+| `rafagas(z)` (62) | Localiza las ráfagas cortas en toda la banda. |
+| `_plantillas(dev, bt)` (89) | Plantillas GFSK de un bit según sus dos vecinos. |
+| `_suaves(cor, modo, ancho)` (104) | Valor suave de cada bit, coherente o no coherente. |
+| `_leer_rafaga(z, t, dur, utc, tam, plantillas)` (119) | Demodula una ráfaga y, si la cabecera coincide, corrige los bits dudosos. |
+| `buscar(z, utc0, tam=74, log=print)` (191) | Recorre las ráfagas y devuelve las tramas comprobadas. |
 
 ## `radiopases/geoscan_tm.py`
 

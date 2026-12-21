@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Referencia del código · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html" class=act>Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><a href="28b_antena_yagi5_perfil.html">Yagi UHF de 5 elementos para perfil metálico (437,6 MHz)</a><a href="28c_antena_alcotan7.html">ALCOTÁN 7 · Yagi UHF de mano (400–440 MHz)</a><a href="28d_antena_prototipo2.html">Prototipo 2 · dipolos cruzados con reflector</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Referencia -->
 <h1 id="referencia-del-codigo">Referencia del código</h1>
-<p>Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se <strong>leen del código</strong> al generar este wiki (2026-12-20); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.</p>
+<p>Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se <strong>leen del código</strong> al generar este wiki (2026-12-21); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.</p>
 <h2 id="runpy"><code>run.py</code></h2>
 <p>Punto de arranque: prepara la consola y abre el servidor. <em>(12 líneas)</em></p>
 <table>
@@ -18,7 +18,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(634 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(640 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -40,15 +40,15 @@
 <td>Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos.</td>
 </tr>
 <tr>
-<td><code>_resumen(r, p)</code> (518)</td>
+<td><code>_resumen(r, p)</code> (524)</td>
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (613)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (619)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (625)</td>
+<td><code>listar()</code> (631)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -550,7 +550,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesentradapy"><code>radiopases/entrada.py</code></h2>
-<p>Archivos subidos y ZIP de SATCOM Tracker. <em>(90 líneas)</em></p>
+<p>Archivos subidos y ZIP de SATCOM Tracker. <em>(132 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -560,23 +560,31 @@
 </thead>
 <tbody>
 <tr>
-<td><code>ruta_entrada(nombre)</code> (12)</td>
+<td><code>ruta_entrada(nombre)</code> (13)</td>
 <td>Valida que un nombre quede dentro de la carpeta de entrada.</td>
 </tr>
 <tr>
-<td><code>abrir_zip(ruta)</code> (22)</td>
+<td><code>abrir_zip(ruta)</code> (23)</td>
 <td>Reúne las partes, extrae y elige el audio.</td>
 </tr>
 <tr>
-<td><code>_extraer(ruta, dest)</code> (42)</td>
+<td><code>_extraer(ruta, dest)</code> (43)</td>
 <td>Extrae solo WAV y pass.json con nombres saneados y límite de tamaño.</td>
 </tr>
 <tr>
-<td><code>iq_de(ruta)</code> (61)</td>
+<td><code>es_iq_estereo(ruta)</code> (62)</td>
+<td>Reconoce un WAV estéreo que es una I/Q de SDR aunque el nombre no lo diga.</td>
+</tr>
+<tr>
+<td><code>iq_a_48k(ruta, carpeta)</code> (89)</td>
+<td>Copia una I/Q a 48 kHz sin tocar el original.</td>
+</tr>
+<tr>
+<td><code>iq_de(ruta)</code> (103)</td>
 <td>Localiza el WAV IQ que acompaña al audio.</td>
 </tr>
 <tr>
-<td><code>inspeccionar(nombre)</code> (71)</td>
+<td><code>inspeccionar(nombre)</code> (113)</td>
 <td>Informa lo reconocido en un archivo subido.</td>
 </tr>
 </tbody>
@@ -722,7 +730,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesgeoscanpy"><code>radiopases/geoscan.py</code></h2>
-<p>Paquetes con trama Geoscan (RTU MIREA1). <em>(315 líneas)</em></p>
+<p>Paquetes con trama Geoscan (RTU MIREA1). <em>(325 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -774,6 +782,54 @@
 <tr>
 <td><code>analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (229)</td>
 <td>Flujo completo Geoscan y archivos de salida.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesgeoscan_debilpy"><code>radiopases/geoscan_debil.py</code></h2>
+<p>Lector de señal débil para la trama Geoscan, ráfaga por ráfaga desde la IQ. <em>(204 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_bits(h)</code> (23)</td>
+<td>Convierte un texto hexadecimal en bits.</td>
+</tr>
+<tr>
+<td><code>pn9(n)</code> (27)</td>
+<td>Secuencia PN9 de mezcla de la trama.</td>
+</tr>
+<tr>
+<td><code>crc(datos)</code> (44)</td>
+<td>CRC-16 de la trama.</td>
+</tr>
+<tr>
+<td><code>hora_coherente(trama, utc)</code> (51)</td>
+<td>Comprueba que la hora de a bordo coincida con la de la grabación.</td>
+</tr>
+<tr>
+<td><code>rafagas(z)</code> (62)</td>
+<td>Localiza las ráfagas cortas en toda la banda.</td>
+</tr>
+<tr>
+<td><code>_plantillas(dev, bt)</code> (89)</td>
+<td>Plantillas GFSK de un bit según sus dos vecinos.</td>
+</tr>
+<tr>
+<td><code>_suaves(cor, modo, ancho)</code> (104)</td>
+<td>Valor suave de cada bit, coherente o no coherente.</td>
+</tr>
+<tr>
+<td><code>_leer_rafaga(z, t, dur, utc, tam, plantillas)</code> (119)</td>
+<td>Demodula una ráfaga y, si la cabecera coincide, corrige los bits dudosos.</td>
+</tr>
+<tr>
+<td><code>buscar(z, utc0, tam=74, log=print)</code> (191)</td>
+<td>Recorre las ráfagas y devuelve las tramas comprobadas.</td>
 </tr>
 </tbody>
 </table>

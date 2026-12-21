@@ -78,6 +78,12 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     f_sat = tx_ref["downlink_low"] if tx_ref else f_sint
     carpeta = C.CAPTURAS / f"{loc0:%Y-%m-%d_%H%M}_{seguro}"; (carpeta / "audio").mkdir(parents=True, exist_ok=True)
     res_dir = carpeta / "resultados"; res_dir.mkdir(exist_ok=True)
+    # I/Q de SDR guardada como WAV estereo (otra tasa, o sin "IQ" en el nombre): sin esto se leeria como audio
+    ruta_original = ruta_audio
+    if not es_mt and entrada.es_iq_estereo(ruta_audio):
+        log("El archivo es una I/Q de SDR: se convierte a 48 kHz para analizarla")
+        progreso(0.02, "Convirtiendo la I/Q a 48 kHz")
+        ruta_audio = entrada.iq_a_48k(ruta_audio, carpeta / "audio")
     destino = carpeta / "audio" / ruta_audio.name
     if ruta_audio.resolve() != destino.resolve():
         shutil.copy2(ruta_audio, destino)
@@ -104,7 +110,7 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
         pares_iq = iq_generico.utiles(perfiles_iq, f_sat)
     ruta_iq = entrada.iq_de(ruta_audio) if dedicado or num_usp or pares_iq else None
     pref = re.sub(r"_(audio_raw|audio_clean|audio_desde_IQ)$", "", ruta_audio.stem, flags=re.I)
-    for extra in [ruta_iq, ruta_audio.with_name(pref + "_pass.json")]:     # viajan con la captura, para poder re-analizar
+    for extra in [ruta_iq, ruta_original.with_name(re.sub(r"_(audio_raw|audio_clean|audio_desde_IQ)$", "", ruta_original.stem, flags=re.I) + "_pass.json")]:     # viajan con la captura, para poder re-analizar
         if extra and extra.is_file() and extra.resolve() != (carpeta / "audio" / extra.name).resolve():
             shutil.copy2(extra, carpeta / "audio" / extra.name)
     if es_kos or es_datos or es_tm2 or num_gs or num_usp or num_so or num_hd or es_ob or pares_iq:

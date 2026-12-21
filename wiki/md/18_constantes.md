@@ -1,6 +1,6 @@
 # Constantes y umbrales
 
-Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-20). Los valores largos se recortan.
+Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-21). Los valores largos se recortan.
 
 > Muchos umbrales **no son constantes con nombre**: están escritos dentro de las funciones. Se explican en las páginas de cada algoritmo. Antes de cambiar uno, vuelve a ejecutar las [pruebas y controles](20_pruebas_limites.md): varios se ajustaron contra ruido y contra grabaciones reales.
 
@@ -105,8 +105,8 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `MAX_BYTES` | 9 | <code>2 * 1024 ** 3</code> |
-| `PARTE` | 19 | <code>re.compile(r&quot;^(.*?)_\d+_(datos&#124;audio&#124;baseband)(?: ?\(\d+\))?$&quot;, re.I)</code> |
+| `MAX_BYTES` | 10 | <code>2 * 1024 ** 3</code> |
+| `PARTE` | 20 | <code>re.compile(r&quot;^(.*?)_\d+_(datos&#124;audio&#124;baseband)(?: ?\(\d+\))?$&quot;, re.I)</code> |
 
 ## `radiopases/ficha.py`
 
@@ -145,6 +145,22 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `SATELITES` | 15 | <code>{61785: {&quot;nombre&quot;: &quot;RTU MIREA1&quot;, &quot;alias&quot;: (&quot;RTUMIREA1&quot;, &quot;RS51S&quot;), &quot;f_hz&quot;: 436_200_000}}</code> |
 | `CORTES_HZ` | 18 | <code>(6000, 7500, 10000)</code> |
 | `TROZO` | 71 | <code>54</code> |
+
+## `radiopases/geoscan_debil.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS_IQ` | 15 | <code>48000</code> |
+| `UP` | 16 | <code>4</code> |
+| `FS` | 16 | <code>FS_IQ * UP</code> |
+| `T` | 16 | <code>20</code> |
+| `MARGEN_HORA_S` | 17 | <code>300</code> |
+| `MAX_RAFAGAS` | 18 | <code>40</code> |
+| `BALIZA` | 19 | <code>bytes.fromhex(&quot;848a&quot;)</code> |
+| `OTRO` | 20 | <code>bytes.fromhex(&quot;0c984605bd42&quot;)</code> |
+| `_TABLA` | 36 | <code>[]</code> |
+| `UNOS` | 101 | <code>[i for i in range(8) if i &amp; 2]</code> |
+| `CEROS` | 101 | <code>[i for i in range(8) if not i &amp; 2]</code> |
 
 ## `radiopases/geoscan_tm.py`
 

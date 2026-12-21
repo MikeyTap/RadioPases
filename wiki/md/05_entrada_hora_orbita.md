@@ -31,6 +31,8 @@ Protecciones de la extracción: se descartan las rutas internas del ZIP (solo qu
 
 `entrada.iq_de` localiza el IQ: el propio archivo si su nombre termina en `IQ`, o el WAV del mismo prefijo que termine en `IQ`.
 
+Un WAV estéreo también se trata como I/Q aunque su nombre no termine en `IQ` (`entrada.es_iq_estereo`): debe ser de 16 bits, de 96 kS/s o más (o de 48 kS/s en adelante si el nombre dice `ksps` o `baseband`), con dos canales de potencia parecida y casi independientes. El audio estéreo con los dos canales iguales o uno en silencio no cumple. Antes de analizarlo, `entrada.iq_a_48k` hace una copia a 48 kS/s en la carpeta de la captura; el original no se toca.
+
 > **Importante en grabaciones SDR:** el `audio_raw` depende del modo y del filtro que usaste. En una grabación de prueba de AO-73 la señal quedó fuera del audio USB y solo estaba en el IQ (**comprobado**). Para AO-73 y T.MicroSat-1 la app decodifica siempre desde el IQ.
 
 ## Hora de inicio

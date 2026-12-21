@@ -2,7 +2,7 @@
 
 RadioPases es una aplicación **local** para analizar grabaciones de pases de satélites de radioaficionado: calcula la órbita, busca señales en el audio o en la grabación IQ, decodifica lo que puede y prepara informes y publicaciones. Está escrita en Python (servidor y procesado) y JavaScript sin librerías (interfaz).
 
-Este wiki describe la versión **8.5** del código. Generado el 2026-12-20.
+Este wiki describe la versión **8.5** del código. Generado el 2026-12-21.
 
 ## Por dónde empezar
 

@@ -9,7 +9,7 @@ import csv
 import datetime as dt
 import numpy as np
 from scipy.signal import firwin, fftconvolve
-from . import config as C, digital, geoscan_tm as TM, iq_generico as IQG, kostka_pase as KP, perfiles as P, sat
+from . import config as C, digital, geoscan_debil, geoscan_tm as TM, iq_generico as IQG, kostka_pase as KP, perfiles as P, sat
 
 FS = 48000
 SATELITES = {61785: {"nombre": "RTU MIREA1", "alias": ("RTUMIREA1", "RS51S"), "f_hz": 436_200_000}}
@@ -272,6 +272,16 @@ def analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=Non
             log(f"{nom}: prueba {hechos}/{len(senales)}, {len(unicas)} trama(s) distinta(s)")
         if z0 is not None:
             recuperar_trozos(z0, perfiles[0], unicas, tmp, segundos, log=log)
+            # señal debil: segundo lector, rafaga por rafaga (solo acepta con CRC y hora de a bordo coherente)
+            tam = P.EXTRA[num][3] if num in P.EXTRA else 0
+            if tam:
+                extra = [x for x in geoscan_debil.buscar(iq[1], utc0, tam, log=log) if x[1] not in unicas]
+                for t, d, corregidos in extra:
+                    unicas[d] = {"sensible"}; segundos[d] = t
+                if extra:
+                    n_c = sum(1 for x in extra if x[2])
+                    out["avisos"].append(f"{nom}: {len(extra)} trama(s) las recuperó el lector de señal débil"
+                                         + (f" ({n_c} corrigiendo bits dudosos)" if n_c else "") + "; pasan el CRC y su hora coincide con la de la grabación.")
     finally:
         tmp.unlink(missing_ok=True)
     out["n_tramas"] = len(unicas)
