@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.signal import spectrogram
-from . import audio, config as C, cw, cwglide, cubebel, digital, entrada, funcube, geoscan, hades, iq_generico, kostka, kostka_pase, informe, melodia, sat, sstv, tmicrosat, optisat, fm_ventanas, usp, so127, origami, camsat, nightjar, lrpt, ootb, uvsq, arica2
+from . import voz_fm, marina, audio, config as C, cw, cwglide, cubebel, digital, entrada, funcube, geoscan, hades, iq_generico, kostka, kostka_pase, informe, melodia, sat, sstv, tmicrosat, optisat, fm_ventanas, usp, so127, origami, camsat, nightjar, lrpt, ootb, uvsq, arica2
 
 FS = audio.FS
 
@@ -93,7 +93,8 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     es_cb = cubebel.es_cubebel2(norad, nombre)         # CubeBel-2: balizas 9600 desde la IQ
     es_uv = uvsq.es_uvsq(norad, nombre)                # UVSQ-SAT NG: paquetes BPSK desde la IQ
     es_ar = arica2.es_arica2(norad, nombre)            # ARICA-2: baliza en Morse desde la IQ; ademas intenta la ruta generica
-    es_datos = es_fc or es_tm or es_opt or es_nj or es_cb or es_uv              # satelites de datos: no tiene sentido buscar SSTV, CW ni melodias
+    es_ma = marina.es_marina(norad, nombre)            # MARINA: baliza en Morse y telemetria 9600, desde la IQ
+    es_datos = es_fc or es_tm or es_opt or es_nj or es_cb or es_uv or es_ma     # satelites de datos: no tiene sentido buscar SSTV, CW ni melodias
     es_ob = ootb.es_ootb(norad, nombre)               # Out of the Box: paquetes 9600 y melodia, desde la IQ
     num_gs = geoscan.es_geoscan(norad, nombre)          # Geoscan: paquetes ademas de baliza CW, asi que lo demas se busca igual
     num_usp = usp.es_usp(norad, nombre)                # USP (Luca-1): telemetria 9600 y tambien SSTV, asi que lo demas se busca igual
@@ -111,11 +112,16 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
             perfiles_iq = [g] if g else []
         pares_iq = iq_generico.utiles(perfiles_iq, f_sat)
     ruta_iq = entrada.iq_de(ruta_audio) if dedicado or num_usp or pares_iq or es_ar else None
+    pj = audio.datos_pase(ruta_audio)
+    senal = pj.get("captured_signal") or pj.get("selected_signal") or {}
+    es_fm = voz_fm.es_repetidor(senal, freq_mhz)        # repetidor FM de voz: se limpian las voces desde la IQ
+    if es_fm and not ruta_iq:
+        ruta_iq = entrada.iq_de(ruta_audio)
     pref = re.sub(r"_(audio_raw|audio_clean|audio_desde_IQ)$", "", ruta_audio.stem, flags=re.I)
     for extra in [ruta_iq, ruta_original.with_name(re.sub(r"_(audio_raw|audio_clean|audio_desde_IQ)$", "", ruta_original.stem, flags=re.I) + "_pass.json")]:     # viajan con la captura, para poder re-analizar
         if extra and extra.is_file() and extra.resolve() != (carpeta / "audio" / extra.name).resolve():
             shutil.copy2(extra, carpeta / "audio" / extra.name)
-    if es_kos or es_datos or es_tm2 or num_gs or num_usp or num_so or num_hd or es_ob or es_ar or pares_iq:
+    if es_kos or es_datos or es_tm2 or num_gs or num_usp or num_so or num_hd or es_ob or es_ar or es_fm or pares_iq:
         if ruta_iq:
             ruta_iq = carpeta / "audio" / ruta_iq.name
         if ruta_iq and ruta_iq.resolve() == destino.resolve():      # cargaron solo el IQ: se deriva el audio (parte real = USB)
@@ -329,6 +335,16 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
         except Exception as e:
             res["avisos_datos"].append(f"Out of the Box: la decodificación falló ({e})"); log(f"Out of the Box: error {e}")
 
+    # ---------------- MARINA: baliza en Morse y telemetria AX.25
+    if es_ma:
+        progreso(0.58, "MARINA: baliza y telemetría")
+        try:
+            d = marina.analizar(ruta_iq, res_dir / "MARINA", log=log, progreso=lambda p: progreso(0.58 + 0.01 * p, f"MARINA: {p * 100:.0f} %"))
+            d["archivos"] = {k: _rel(v) for k, v in (d.get("archivos") or {}).items()}
+            res["marina"] = d; res["avisos_datos"] += d.get("avisos") or []
+        except Exception as e:
+            res["avisos_datos"].append(f"MARINA: la decodificación falló ({e})"); log(f"MARINA: error {e}")
+
     # ---------------- ARICA-2: baliza en Morse
     if es_ar:
         progreso(0.58, "Baliza Morse de ARICA-2")
@@ -412,6 +428,17 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     except Exception as e:
         log(f"Melodias: error {e}")
 
+    # ---------------- repetidor FM: solo las voces, sin ruido
+    if es_fm:
+        progreso(0.88, "Limpiando las voces del repetidor")
+        try:
+            d = voz_fm.analizar(ruta_iq, res_dir / "VOCES_FM", log=log, progreso=lambda p: progreso(0.88 + 0.01 * p, f"Voces: {p * 100:.0f} %"))
+            d["archivos"] = {k: _rel(v) for k, v in (d.get("archivos") or {}).items()}
+            d["detalle"] = senal.get("detail") or ""
+            res["voz_fm"] = d; res["avisos_datos"] += d.get("avisos") or []
+        except Exception as e:
+            res["avisos_datos"].append(f"Repetidor FM: la limpieza de voces falló ({e})"); log(f"Repetidor FM: error {e}")
+
     # ---------------- ventana de sintonia (radios FM sin Doppler) y portadoras FM presentes en el audio
     try:
         if es_mt:
@@ -466,6 +493,9 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     elif (res.get("cubebel") or {}).get("n_tramas"):
         cb = res["cubebel"]
         res["veredicto"] = f"CubeBel-2: BALIZAS CON CRC ({cb['n_tramas']})" + (f" · {cb['corregidas']} TRAS CORREGIR BITS" if cb["corregidas"] else "")
+    elif (res.get("marina") or {}).get("n_tramas"):
+        ma = res["marina"]; partes = (["BALIZA CW"] if ma["balizas"] else []) + ([f"TRAMAS CON CRC ({len(ma['paquetes'])})"] if ma["paquetes"] else [])
+        res["veredicto"] = f"MARINA: {' Y '.join(partes)}"
     elif (res.get("arica2") or {}).get("n_tramas") and not (res.get("iqfsk") or {}).get("n_tramas"):
         ar = res["arica2"]; partes = (["INDICATIVO"] if ar["indicativo"] else []) + ([f"{len(ar['bloques'])} BLOQUE(S) DE TELEMETRÍA"] if ar["bloques"] else [])
         res["veredicto"] = f"ARICA-2: BALIZA CW · {' Y '.join(partes)} (sin suma de comprobación)"
@@ -530,12 +560,25 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
                 res["kostka"]["reporte"] = _rel(rep)
         except Exception as e:
             log(f"Reporte KOSTKA: error {e}")
+    vf = res.get("voz_fm") or {}                        # las voces mandan salvo que haya imagenes o paquetes
+    if vf.get("n_voces", 0) >= 2 and not res["sstv"] and not (res.get("iqfsk") or {}).get("n_tramas"):
+        res["cw_deriva"] = []                            # el habla se confunde con Morse: no es una baliza
+        res["veredicto"] = f"REPETIDOR FM: VOCES RECIBIDAS ({vf['n_voces']} intervenciones, {vf['segundos_voz']:.0f} s)"
     res["resumen_md"] = _resumen(res, perfil)
     (res_dir / "resumen.md").write_text(res["resumen_md"], encoding="utf-8")
     if not (carpeta / "notas.md").exists():
         (carpeta / "notas.md").write_text(f"# {nombre} · {loc0:%Y-%m-%d %H:%M}\n\nRadio: {res['estacion']['radio']}\nAntena: {res['estacion']['antena']}\n\n## Notas\n\n", encoding="utf-8")
     (carpeta / "resultado.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
     _registrar(res, loc0, utc0)
+    # ---------------- voces de un repetidor FM: el paquete de Instagram se deja listo solo (no publica nada)
+    try:
+        from . import publicar_fm
+        if publicar_fm.hay_voces(res):
+            progreso(0.99, "Voces recibidas: creando el paquete de Instagram")
+            res["paquete_fm"] = publicar_fm.paquete(res, log=log)
+            (carpeta / "resultado.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    except Exception as e:
+        log(f"Paquete del repetidor: error {e}")
     # ---------------- voz digital recibida: el paquete de Instagram se deja listo solo (no publica nada)
     try:
         from . import publicar_voz
@@ -596,6 +639,23 @@ def _resumen(r, p):
             L.append(f"- Segundo {bq['segundo']}: {bq['tipo']} `{bq['hex']}`")
             L += [f"  - {c}: {v}" for c, v in bq["campos"]]
         L += [f"- Segundo {p['segundo']}: lectura incompleta, no interpretada: `{p['lectura']}`" for p in ar.get("parciales", [])]
+    ma = r.get("marina") or {}
+    if ma.get("n_tramas") or ma.get("parciales"):
+        L += ["", "## MARINA (baliza en Morse y telemetría, desde la IQ)",
+              "El orden de los campos es el de satnogs-decoders; las unidades no están publicadas y van marcadas como supuestas."]
+        for b in ma.get("balizas", []):
+            L.append(f"- Segundo {b['segundo']} · Morse (sin suma de comprobación): `{b['texto']}`")
+            L += [f"  - {c}: {v}" for c, v in b["campos"]]
+        L += [f"- Segundo {p['segundo']} · Morse incompleto, no interpretado" + (f": `{p['lectura']}`" if p["lectura"] else "") for p in ma.get("parciales", [])]
+        for q in ma.get("paquetes", []):
+            L.append(f"- Segundo {q['segundo']} · {q['nombre']} (CRC correcto): `{q['texto'][:90]}`")
+            L += [f"  - {c}: {v}" for c, v in q["campos"]]
+    vf = r.get("voz_fm") or {}
+    if vf.get("n_voces"):
+        L += ["", "## Voces del repetidor FM (desde la IQ, sin ruido)",
+              f"{vf['n_voces']} intervenciones de voz, {vf['segundos_voz']} s. Puede llevar indicativos y nombres de otras personas.", "",
+              "| inicio (s) | fin (s) | calidad |", "|---|---|---|"]
+        L += [f"| {t['t0']} | {t['t1']} | {t['calidad']} |" for t in vf["transmisiones"] if t["es_voz"]]
     uv = r.get("uvsq") or {}
     if uv.get("tramas"):
         L += ["", "## Paquetes de UVSQ-SAT NG (BPSK AX.25, desde la IQ)", "Campos de telemetría sin documentar.", "",

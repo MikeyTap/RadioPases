@@ -102,9 +102,20 @@ def _arica2(d):
     return out or ([("LO QUE ENVIÓ", [("Indicativo", ind["texto"])], "Morse, sin suma de comprobación")] if ind else [])
 
 
+def _marina(d):
+    out = [("BALIZA EN MORSE", [tuple(c) for c in b["campos"]], "Baliza en Morse, sin suma de comprobación") for b in (d.get("balizas") or [])[:1]]
+    vistos = set()
+    for q in d.get("paquetes") or []:
+        if q["campos"] and q["nombre"] not in vistos and q["nombre"] != "Fragmento de imagen":
+            vistos.add(q["nombre"])
+            out.append((q["nombre"].upper(), [(c, v.replace(" (supuesto)", "").replace(" (sin unidad)", "")) for c, v in q["campos"]],
+                        "Con CRC · unidades no publicadas, supuestas"))
+    return out
+
+
 def bloques(r):
     out = []
-    for clave, f in (("geoscan", _geoscan), ("usp", _usp), ("funcube", _funcube), ("hades", _hades), ("tmicrosat", _tmicrosat), ("iqfsk", _iqfsk), ("arica2", _arica2)):
+    for clave, f in (("geoscan", _geoscan), ("usp", _usp), ("funcube", _funcube), ("hades", _hades), ("tmicrosat", _tmicrosat), ("iqfsk", _iqfsk), ("arica2", _arica2), ("marina", _marina)):
         d = r.get(clave) or {}
         if d.get("n_tramas") or d.get("n_tm"):
             out += f(d)

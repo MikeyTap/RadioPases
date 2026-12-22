@@ -18,7 +18,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(686 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(746 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -40,15 +40,15 @@
 <td>Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos.</td>
 </tr>
 <tr>
-<td><code>_resumen(r, p)</code> (552)</td>
+<td><code>_resumen(r, p)</code> (595)</td>
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (665)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (725)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (677)</td>
+<td><code>listar()</code> (737)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -1601,6 +1601,78 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopasesmarinapy"><code>radiopases/marina.py</code></h2>
+<p>Baliza en Morse y telemetría AX.25 de MARINA desde la IQ. <em>(287 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>es_marina(norad, nombre='')</code> (34)</td>
+<td>Reconoce a MARINA.</td>
+</tr>
+<tr>
+<td><code>portadoras_cw(z)</code> (40)</td>
+<td>Localiza las transmisiones en Morse de la IQ.</td>
+</tr>
+<tr>
+<td><code>_morse(z, desfase, corte, umbral)</code> (70)</td>
+<td>Lee un tramo de Morse por umbral y duraciones.</td>
+</tr>
+<tr>
+<td><code>baliza(z)</code> (96)</td>
+<td>Lee la baliza y acepta solo las que dos demodulaciones leen igual.</td>
+</tr>
+<tr>
+<td><code>_crc(b)</code> (117)</td>
+<td>CRC-16 de AX.25.</td>
+</tr>
+<tr>
+<td><code>_indicativos(trama)</code> (126)</td>
+<td>Indicativos de la cabecera AX.25.</td>
+</tr>
+<tr>
+<td><code>_tramas_de_bits(bits)</code> (135)</td>
+<td>Separa las tramas HDLC con CRC correcto.</td>
+</tr>
+<tr>
+<td><code>_rafagas(z)</code> (150)</td>
+<td>Localiza las ráfagas de datos.</td>
+</tr>
+<tr>
+<td><code>paquetes(z, max_segundos=90, progreso=lambda p: None)</code> (169)</td>
+<td>Demodula 9600 G3RUH con varios filtros, desfases y fases.</td>
+</tr>
+<tr>
+<td><code>_dur(s)</code> (199)</td>
+<td>Escribe una duración en días, horas y minutos.</td>
+</tr>
+<tr>
+<td><code>_n(x, dec)</code> (205)</td>
+<td>Número con coma decimal.</td>
+</tr>
+<tr>
+<td><code>_temp(v)</code> (209)</td>
+<td>Temperatura en centésimas.</td>
+</tr>
+<tr>
+<td><code>_ejes(v)</code> (213)</td>
+<td>Junta los tres ejes de un sensor.</td>
+</tr>
+<tr>
+<td><code>campos(linea)</code> (217)</td>
+<td>Traduce una línea de telemetría.</td>
+</tr>
+<tr>
+<td><code>analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (254)</td>
+<td>Análisis completo de MARINA y CSV.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopasesmelodiapy"><code>radiopases/melodia.py</code></h2>
 <p>Melodías de baliza: detección y limpieza. <em>(163 líneas)</em></p>
 <table>
@@ -2010,7 +2082,7 @@
 </tbody>
 </table>
 <h2 id="radiopasespublicar_datospy"><code>radiopases/publicar_datos.py</code></h2>
-<p>Publicación de Instagram para pases que solo traen datos. <em>(474 líneas)</em></p>
+<p>Publicación de Instagram para pases que solo traen datos. <em>(504 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2040,56 +2112,84 @@
 <td>Reúne lo publicable de los datos de una captura.</td>
 </tr>
 <tr>
-<td><code>_kostka_debil(r, raf)</code> (109)</td>
+<td><code>_marina(r, ma)</code> (112)</td>
+<td>Valores de la publicación de MARINA.</td>
+</tr>
+<tr>
+<td><code>_kostka_debil(r, raf)</code> (139)</td>
 <td>Resumen de las balizas KOSTKA sin CRC verificado.</td>
 </tr>
 <tr>
-<td><code>_trozos(r)</code> (136)</td>
+<td><code>_trozos(r)</code> (166)</td>
 <td>Carga la IQ y el audio para dibujar y hacer sonar las ráfagas.</td>
 </tr>
 <tr>
-<td><code>_panel(senal, es_iq, t, ancho, alto)</code> (147)</td>
+<td><code>_panel(senal, es_iq, t, ancho, alto)</code> (177)</td>
 <td>Espectrograma de una sola ráfaga.</td>
 </tr>
 <tr>
-<td><code>_centro(d, y, texto, tam, color, negrita=False, x=W // 2, ancho=W - 110)</code> (159)</td>
+<td><code>_centro(d, y, texto, tam, color, negrita=False, x=W // 2, ancho=W - 110)</code> (189)</td>
 <td>Escribe texto centrado que quepa en su espacio.</td>
 </tr>
 <tr>
-<td><code>foto_recibida(r)</code> (166)</td>
+<td><code>foto_recibida(r)</code> (196)</td>
 <td>Foto armada de las tramas, aclarada si llegó casi negra.</td>
 </tr>
 <tr>
-<td><code>_tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido=None)</code> (178)</td>
+<td><code>_tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido=None)</code> (208)</td>
 <td>Dibuja la tarjeta de 1080 por 1350.</td>
 </tr>
 <tr>
-<td><code>_sonido(sonido, tiempos)</code> (204)</td>
+<td><code>_sonido(sonido, tiempos)</code> (234)</td>
 <td>Une las ráfagas del audio real, filtradas y niveladas.</td>
 </tr>
 <tr>
-<td><code>_txt(d, x, y, texto, tam, color, ancho, negrita=False, anchor='la')</code> (221)</td>
+<td><code>_txt(d, x, y, texto, tam, color, ancho, negrita=False, anchor='la')</code> (251)</td>
 <td>Escribe un texto reduciendo la letra hasta que quepa.</td>
 </tr>
 <tr>
-<td><code>_escena(R, esc, k, n_esc, filas, omit, panel, nombre, perfil)</code> (228)</td>
+<td><code>_escena(R, esc, k, n_esc, filas, omit, panel, nombre, perfil)</code> (258)</td>
 <td>Dibuja la escena del video de un subsistema.</td>
 </tr>
 <tr>
-<td><code>carrusel(r, R, perfil, nombre, foto, hora)</code> (251)</td>
+<td><code>carrusel(r, R, perfil, nombre, foto, hora)</code> (281)</td>
 <td>Genera el informe de telemetría en imágenes para un carrusel.</td>
 </tr>
 <tr>
-<td><code>_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=())</code> (317)</td>
+<td><code>_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=())</code> (347)</td>
 <td>Arma el video con las ráfagas, una escena por subsistema y el cierre.</td>
 </tr>
 <tr>
-<td><code>texto_publicacion(r, R, perfil, nombre, hora, con_video)</code> (376)</td>
+<td><code>texto_publicacion(r, R, perfil, nombre, hora, con_video)</code> (406)</td>
 <td>Redacta el texto de Instagram.</td>
 </tr>
 <tr>
-<td><code>publicar_datos(cid, n=1, correo_op='')</code> (411)</td>
+<td><code>publicar_datos(cid, n=1, correo_op='')</code> (441)</td>
 <td>Crea la tarjeta, el video y el texto de los datos de un pase.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasespublicar_fmpy"><code>radiopases/publicar_fm.py</code></h2>
+<p>Publicación de Instagram de un pase por un repetidor FM. <em>(134 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hay_voces(r)</code> (21)</td>
+<td>Dice si hay voces suficientes para publicar.</td>
+</tr>
+<tr>
+<td><code>paquete(r, log=print)</code> (27)</td>
+<td>Crea el video, las láminas y el texto.</td>
+</tr>
+<tr>
+<td><code>publicar_fm(cid)</code> (133)</td>
+<td>Crea el paquete de una captura.</td>
 </tr>
 </tbody>
 </table>
@@ -2458,7 +2558,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesserverpy"><code>radiopases/server.py</code></h2>
-<p>Servidor local y API. <em>(307 líneas)</em></p>
+<p>Servidor local y API. <em>(308 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2552,11 +2652,11 @@
 <td>Rutas de acción.</td>
 </tr>
 <tr>
-<td><code>class Servidor</code> (289)</td>
+<td><code>class Servidor</code> (290)</td>
 <td>Servidor HTTP que no comparte puerto con otra copia en Windows.</td>
 </tr>
 <tr>
-<td><code>main(puerto=8765, abrir=True)</code> (294)</td>
+<td><code>main(puerto=8765, abrir=True)</code> (295)</td>
 <td>Abre el servidor en el primer puerto libre y el navegador.</td>
 </tr>
 </tbody>
@@ -2810,7 +2910,7 @@
 </tbody>
 </table>
 <h2 id="radiopasestelemetria_completapy"><code>radiopases/telemetria_completa.py</code></h2>
-<p>Reúne todos los datos recibidos para las láminas, el video y el texto de Instagram. <em>(185 líneas)</em></p>
+<p>Reúne todos los datos recibidos para las láminas, el video y el texto de Instagram. <em>(196 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2856,27 +2956,31 @@
 <td>Láminas de la telemetría en Morse de ARICA-2.</td>
 </tr>
 <tr>
-<td><code>bloques(r)</code> (105)</td>
+<td><code>_marina(d)</code> (105)</td>
+<td>Láminas de la telemetría de MARINA.</td>
+</tr>
+<tr>
+<td><code>bloques(r)</code> (116)</td>
 <td>Reúne los datos publicables de una captura.</td>
 </tr>
 <tr>
-<td><code>basico(r, R)</code> (117)</td>
+<td><code>basico(r, R)</code> (128)</td>
 <td>Lámina de paquetes recibidos cuando los campos aún no se interpretan.</td>
 </tr>
 <tr>
-<td><code>laminas(perfil, nombre, bs, k0, n_total)</code> (132)</td>
+<td><code>laminas(perfil, nombre, bs, k0, n_total)</code> (143)</td>
 <td>Dibuja las láminas de datos.</td>
 </tr>
 <tr>
-<td><code>n_laminas(bs)</code> (151)</td>
+<td><code>n_laminas(bs)</code> (162)</td>
 <td>Cuántas láminas hacen falta.</td>
 </tr>
 <tr>
-<td><code>texto(bs, tope)</code> (155)</td>
+<td><code>texto(bs, tope)</code> (166)</td>
 <td>Líneas de datos para el pie, con tope de caracteres.</td>
 </tr>
 <tr>
-<td><code>carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, titular, estado)</code> (166)</td>
+<td><code>carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, titular, estado)</code> (177)</td>
 <td>Carrusel para satélites sin diseño propio.</td>
 </tr>
 </tbody>
@@ -3050,6 +3154,54 @@
 <tr>
 <td><code>analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (151)</td>
 <td>Flujo completo y archivos de salida.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesvoz_fmpy"><code>radiopases/voz_fm.py</code></h2>
+<p>Voces de un repetidor FM, sin ruido, desde la IQ. <em>(168 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>es_repetidor(s, freq_mhz)</code> (25)</td>
+<td>Dice si la señal elegida es un repetidor de voz FM.</td>
+</tr>
+<tr>
+<td><code>_discriminador(z)</code> (31)</td>
+<td>Demodulador FM de la IQ.</td>
+</tr>
+<tr>
+<td><code>transmisiones(z)</code> (37)</td>
+<td>Localiza los tramos con portadora por el silenciamiento del ruido.</td>
+</tr>
+<tr>
+<td><code>demodular(z, t0, t1, portadora_hz)</code> (56)</td>
+<td>Audio de voz de un tramo, sin chasquidos.</td>
+</tr>
+<tr>
+<td><code>reducir_ruido(y, suelo_db=-20)</code> (70)</td>
+<td>Resta el ruido de fondo (Ephraim-Malah).</td>
+</tr>
+<tr>
+<td><code>medir_voz(y)</code> (89)</td>
+<td>Mide si el tramo tiene tono de voz.</td>
+</tr>
+<tr>
+<td><code>nivelar(y, objetivo=0.16)</code> (110)</td>
+<td>Iguala el volumen de cada intervención.</td>
+</tr>
+<tr>
+<td><code>_guardar(ruta, y)</code> (122)</td>
+<td>Escribe el WAV.</td>
+</tr>
+<tr>
+<td><code>analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (130)</td>
+<td>Junta las voces limpias y la lista de transmisiones.</td>
 </tr>
 </tbody>
 </table><div class="pie"><a href="16_datos.html">← Datos y archivos</a><a href="18_constantes.html">Constantes y umbrales →</a></div></main><script src="indice.js"></script></body></html>

@@ -11,16 +11,16 @@ Punto de arranque: prepara la consola y abre el servidor. *(12 líneas)*
 
 ## `radiopases/analyze.py`
 
-Orquesta el análisis de una grabación y guarda los resultados. *(686 líneas)*
+Orquesta el análisis de una grabación y guarda los resultados. *(746 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `_rel(p)` (17) | Convierte una ruta en relativa a la carpeta de datos, con barras /. |
 | `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (21) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
 | `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (43) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
-| `_resumen(r, p)` (552) | Arma el resumen en Markdown. |
-| `_registrar(r, loc0, utc0)` (665) | Añade o reemplaza la fila de la captura en el registro CSV. |
-| `listar()` (677) | Lee todas las capturas para el diario. |
+| `_resumen(r, p)` (595) | Arma el resumen en Markdown. |
+| `_registrar(r, loc0, utc0)` (725) | Añade o reemplaza la fila de la captura en el registro CSV. |
+| `listar()` (737) | Lee todas las capturas para el diario. |
 
 ## `radiopases/arica2.py`
 
@@ -517,6 +517,28 @@ Imágenes LRPT de Meteor-M desde la I/Q ancha. *(596 líneas)*
 | `veredicto(res)` (555) | Frase de resultado para el diario. |
 | `cascada(ruta, png, titulo)` (566) | Dibuja la cascada de toda la I/Q. |
 
+## `radiopases/marina.py`
+
+Baliza en Morse y telemetría AX.25 de MARINA desde la IQ. *(287 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `es_marina(norad, nombre='')` (34) | Reconoce a MARINA. |
+| `portadoras_cw(z)` (40) | Localiza las transmisiones en Morse de la IQ. |
+| `_morse(z, desfase, corte, umbral)` (70) | Lee un tramo de Morse por umbral y duraciones. |
+| `baliza(z)` (96) | Lee la baliza y acepta solo las que dos demodulaciones leen igual. |
+| `_crc(b)` (117) | CRC-16 de AX.25. |
+| `_indicativos(trama)` (126) | Indicativos de la cabecera AX.25. |
+| `_tramas_de_bits(bits)` (135) | Separa las tramas HDLC con CRC correcto. |
+| `_rafagas(z)` (150) | Localiza las ráfagas de datos. |
+| `paquetes(z, max_segundos=90, progreso=lambda p: None)` (169) | Demodula 9600 G3RUH con varios filtros, desfases y fases. |
+| `_dur(s)` (199) | Escribe una duración en días, horas y minutos. |
+| `_n(x, dec)` (205) | Número con coma decimal. |
+| `_temp(v)` (209) | Temperatura en centésimas. |
+| `_ejes(v)` (213) | Junta los tres ejes de un sensor. |
+| `campos(linea)` (217) | Traduce una línea de telemetría. |
+| `analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)` (254) | Análisis completo de MARINA y CSV. |
+
 ## `radiopases/melodia.py`
 
 Melodías de baliza: detección y limpieza. *(163 líneas)*
@@ -657,7 +679,7 @@ Publicación de Instagram de CAS-2T: carrusel, video y texto. *(145 líneas)*
 
 ## `radiopases/publicar_datos.py`
 
-Publicación de Instagram para pases que solo traen datos. *(474 líneas)*
+Publicación de Instagram para pases que solo traen datos. *(504 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -666,19 +688,30 @@ Publicación de Instagram para pases que solo traen datos. *(474 líneas)*
 | `_seg(r, utc)` (37) | Segundo de la grabación que corresponde a una hora UTC. |
 | `tiene_datos(r)` (42) | Dice si la captura tiene datos publicables. |
 | `resumen(r)` (46) | Reúne lo publicable de los datos de una captura. |
-| `_kostka_debil(r, raf)` (109) | Resumen de las balizas KOSTKA sin CRC verificado. |
-| `_trozos(r)` (136) | Carga la IQ y el audio para dibujar y hacer sonar las ráfagas. |
-| `_panel(senal, es_iq, t, ancho, alto)` (147) | Espectrograma de una sola ráfaga. |
-| `_centro(d, y, texto, tam, color, negrita=False, x=W // 2, ancho=W - 110)` (159) | Escribe texto centrado que quepa en su espacio. |
-| `foto_recibida(r)` (166) | Foto armada de las tramas, aclarada si llegó casi negra. |
-| `_tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido=None)` (178) | Dibuja la tarjeta de 1080 por 1350. |
-| `_sonido(sonido, tiempos)` (204) | Une las ráfagas del audio real, filtradas y niveladas. |
-| `_txt(d, x, y, texto, tam, color, ancho, negrita=False, anchor='la')` (221) | Escribe un texto reduciendo la letra hasta que quepa. |
-| `_escena(R, esc, k, n_esc, filas, omit, panel, nombre, perfil)` (228) | Dibuja la escena del video de un subsistema. |
-| `carrusel(r, R, perfil, nombre, foto, hora)` (251) | Genera el informe de telemetría en imágenes para un carrusel. |
-| `_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=())` (317) | Arma el video con las ráfagas, una escena por subsistema y el cierre. |
-| `texto_publicacion(r, R, perfil, nombre, hora, con_video)` (376) | Redacta el texto de Instagram. |
-| `publicar_datos(cid, n=1, correo_op='')` (411) | Crea la tarjeta, el video y el texto de los datos de un pase. |
+| `_marina(r, ma)` (112) | Valores de la publicación de MARINA. |
+| `_kostka_debil(r, raf)` (139) | Resumen de las balizas KOSTKA sin CRC verificado. |
+| `_trozos(r)` (166) | Carga la IQ y el audio para dibujar y hacer sonar las ráfagas. |
+| `_panel(senal, es_iq, t, ancho, alto)` (177) | Espectrograma de una sola ráfaga. |
+| `_centro(d, y, texto, tam, color, negrita=False, x=W // 2, ancho=W - 110)` (189) | Escribe texto centrado que quepa en su espacio. |
+| `foto_recibida(r)` (196) | Foto armada de las tramas, aclarada si llegó casi negra. |
+| `_tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido=None)` (208) | Dibuja la tarjeta de 1080 por 1350. |
+| `_sonido(sonido, tiempos)` (234) | Une las ráfagas del audio real, filtradas y niveladas. |
+| `_txt(d, x, y, texto, tam, color, ancho, negrita=False, anchor='la')` (251) | Escribe un texto reduciendo la letra hasta que quepa. |
+| `_escena(R, esc, k, n_esc, filas, omit, panel, nombre, perfil)` (258) | Dibuja la escena del video de un subsistema. |
+| `carrusel(r, R, perfil, nombre, foto, hora)` (281) | Genera el informe de telemetría en imágenes para un carrusel. |
+| `_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=())` (347) | Arma el video con las ráfagas, una escena por subsistema y el cierre. |
+| `texto_publicacion(r, R, perfil, nombre, hora, con_video)` (406) | Redacta el texto de Instagram. |
+| `publicar_datos(cid, n=1, correo_op='')` (441) | Crea la tarjeta, el video y el texto de los datos de un pase. |
+
+## `radiopases/publicar_fm.py`
+
+Publicación de Instagram de un pase por un repetidor FM. *(134 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `hay_voces(r)` (21) | Dice si hay voces suficientes para publicar. |
+| `paquete(r, log=print)` (27) | Crea el video, las láminas y el texto. |
+| `publicar_fm(cid)` (133) | Crea el paquete de una captura. |
 
 ## `radiopases/publicar_geoscan.py`
 
@@ -801,7 +834,7 @@ Datos de SatNOGS, TLE, órbita y pases. *(231 líneas)*
 
 ## `radiopases/server.py`
 
-Servidor local y API. *(307 líneas)*
+Servidor local y API. *(308 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -826,8 +859,8 @@ Servidor local y API. *(307 líneas)*
 | `H._subir(self, nombre)` (180) | Guarda una carga completa; si se corta, no deja nada a medias. |
 | `H.do_GET(self)` (203) | Rutas de consulta y archivos. |
 | `H.do_POST(self)` (241) | Rutas de acción. |
-| `class Servidor` (289) | Servidor HTTP que no comparte puerto con otra copia en Windows. |
-| `main(puerto=8765, abrir=True)` (294) | Abre el servidor en el primer puerto libre y el navegador. |
+| `class Servidor` (290) | Servidor HTTP que no comparte puerto con otra copia en Windows. |
+| `main(puerto=8765, abrir=True)` (295) | Abre el servidor en el primer puerto libre y el navegador. |
 
 ## `radiopases/so127.py`
 
@@ -909,7 +942,7 @@ SSTV Robot 36. *(188 líneas)*
 
 ## `radiopases/telemetria_completa.py`
 
-Reúne todos los datos recibidos para las láminas, el video y el texto de Instagram. *(185 líneas)*
+Reúne todos los datos recibidos para las láminas, el video y el texto de Instagram. *(196 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -922,12 +955,13 @@ Reúne todos los datos recibidos para las láminas, el video y el texto de Insta
 | `_tmicrosat(d)` (83) | Tramas y comprobación GPS de T.MicroSat. |
 | `_iqfsk(d)` (92) | Traduce las tramas SputniX que saca la ruta genérica. |
 | `_arica2(d)` (99) | Láminas de la telemetría en Morse de ARICA-2. |
-| `bloques(r)` (105) | Reúne los datos publicables de una captura. |
-| `basico(r, R)` (117) | Lámina de paquetes recibidos cuando los campos aún no se interpretan. |
-| `laminas(perfil, nombre, bs, k0, n_total)` (132) | Dibuja las láminas de datos. |
-| `n_laminas(bs)` (151) | Cuántas láminas hacen falta. |
-| `texto(bs, tope)` (155) | Líneas de datos para el pie, con tope de caracteres. |
-| `carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, titular, estado)` (166) | Carrusel para satélites sin diseño propio. |
+| `_marina(d)` (105) | Láminas de la telemetría de MARINA. |
+| `bloques(r)` (116) | Reúne los datos publicables de una captura. |
+| `basico(r, R)` (128) | Lámina de paquetes recibidos cuando los campos aún no se interpretan. |
+| `laminas(perfil, nombre, bs, k0, n_total)` (143) | Dibuja las láminas de datos. |
+| `n_laminas(bs)` (162) | Cuántas láminas hacen falta. |
+| `texto(bs, tope)` (166) | Líneas de datos para el pie, con tope de caracteres. |
+| `carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, titular, estado)` (177) | Carrusel para satélites sin diseño propio. |
 
 ## `radiopases/tmicrosat.py`
 
@@ -987,4 +1021,20 @@ Paquetes BPSK AX.25 de UVSQ-SAT NG desde la IQ. *(196 líneas)*
 | `leer_rafaga(z, t, dur)` (118) | Demodula una ráfaga BPSK. |
 | `_indicativo(c)` (147) | Indicativo de un campo AX.25. |
 | `analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (151) | Flujo completo y archivos de salida. |
+
+## `radiopases/voz_fm.py`
+
+Voces de un repetidor FM, sin ruido, desde la IQ. *(168 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `es_repetidor(s, freq_mhz)` (25) | Dice si la señal elegida es un repetidor de voz FM. |
+| `_discriminador(z)` (31) | Demodulador FM de la IQ. |
+| `transmisiones(z)` (37) | Localiza los tramos con portadora por el silenciamiento del ruido. |
+| `demodular(z, t0, t1, portadora_hz)` (56) | Audio de voz de un tramo, sin chasquidos. |
+| `reducir_ruido(y, suelo_db=-20)` (70) | Resta el ruido de fondo (Ephraim-Malah). |
+| `medir_voz(y)` (89) | Mide si el tramo tiene tono de voz. |
+| `nivelar(y, objetivo=0.16)` (110) | Iguala el volumen de cada intervención. |
+| `_guardar(ruta, y)` (122) | Escribe el WAV. |
+| `analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)` (130) | Junta las voces limpias y la lista de transmisiones. |
 

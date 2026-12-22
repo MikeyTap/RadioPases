@@ -301,6 +301,16 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `UMBRAL_RAYA` | 34 | <code>1.6</code> |
 | `NORADS` | 534 | <code>{59051: &quot;METEOR M2-4&quot;, 57166: &quot;METEOR M2-3&quot;}</code> |
 
+## `radiopases/marina.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `NORAD` | 24 | <code>69920</code> |
+| `FS` | 25 | <code>48000</code> |
+| `INDICATIVO` | 26 | <code>&quot;OM9MAR&quot;</code> |
+| `MORSE` | 27 | <code>{&quot;.-&quot;: &quot;A&quot;, &quot;-...&quot;: &quot;B&quot;, &quot;-.-.&quot;: &quot;C&quot;, &quot;-..&quot;: &quot;D&quot;, &quot;.&quot;: &quot;E&quot;, &quot;..-.&quot;: &quot;F&quot;, &quot;--.&quot;: &quot;G&quot;, &quot;....&quot;: &quot;H&quot;, &quot;..&quot;: &quot;I&quot;…</code> |
+| `BALIZA` | 31 | <code>re.compile(r&quot;DE OM9MAR = U(\d+)R(\d+)T(\d+)P(\d+) AR&quot;)</code> |
+
 ## `radiopases/melodia.py`
 
 | Constante | Línea | Valor en el código |
@@ -425,11 +435,20 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `ANTES` | 24 | <code>0.45</code> |
 | `DESPUES` | 24 | <code>0.75</code> |
 | `MAX_RAFAGAS` | 25 | <code>8</code> |
-| `COLOR_SUB` | 215 | <code>{&quot;U&quot;: (56, 189, 248), &quot;MRG&quot;: (56, 189, 248), &quot;OBC&quot;: (167, 139, 250), &quot;EPS&quot;: (250, 204, 21), &quot;SOL&quot;: (251, 14…</code> |
-| `FILA` | 216 | <code>(22, 20, 30)</code> |
-| `FPS` | 217 | <code>25</code> |
-| `T_FILA0` | 218 | <code>0.3</code> |
-| `T_FILA` | 218 | <code>0.2</code> |
+| `COLOR_SUB` | 245 | <code>{&quot;U&quot;: (56, 189, 248), &quot;MRG&quot;: (56, 189, 248), &quot;OBC&quot;: (167, 139, 250), &quot;EPS&quot;: (250, 204, 21), &quot;SOL&quot;: (251, 14…</code> |
+| `FILA` | 246 | <code>(22, 20, 30)</code> |
+| `FPS` | 247 | <code>25</code> |
+| `T_FILA0` | 248 | <code>0.3</code> |
+| `T_FILA` | 248 | <code>0.2</code> |
+
+## `radiopases/publicar_fm.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `MIN_VOCES` | 16 | <code>3</code> |
+| `MIN_SEGUNDOS` | 16 | <code>8</code> |
+| `MAX_VIDEO` | 17 | <code>90.0</code> |
+| `FS` | 18 | <code>48000</code> |
 
 ## `radiopases/publicar_geoscan.py`
 
@@ -618,4 +637,12 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `CABECERA` | 23 | <code>bytes.fromhex(&quot;8286a4924040e2aaaca6a240406103f0&quot;)</code> |
 | `MAX_RAFAGAS` | 24 | <code>60</code> |
 | `_TABLA` | 63 | <code>[]</code> |
+
+## `radiopases/voz_fm.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 20 | <code>48000</code> |
+| `PASO` | 21 | <code>2400</code> |
+| `CAIDA_MIN` | 22 | <code>6.0</code> |
 

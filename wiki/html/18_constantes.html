@@ -1138,6 +1138,43 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopasesmarinapy"><code>radiopases/marina.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NORAD</code></td>
+<td>24</td>
+<td><code>69920</code></td>
+</tr>
+<tr>
+<td><code>FS</code></td>
+<td>25</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>INDICATIVO</code></td>
+<td>26</td>
+<td><code>&quot;OM9MAR&quot;</code></td>
+</tr>
+<tr>
+<td><code>MORSE</code></td>
+<td>27</td>
+<td><code>{&quot;.-&quot;: &quot;A&quot;, &quot;-...&quot;: &quot;B&quot;, &quot;-.-.&quot;: &quot;C&quot;, &quot;-..&quot;: &quot;D&quot;, &quot;.&quot;: &quot;E&quot;, &quot;..-.&quot;: &quot;F&quot;, &quot;--.&quot;: &quot;G&quot;, &quot;....&quot;: &quot;H&quot;, &quot;..&quot;: &quot;I&quot;…</code></td>
+</tr>
+<tr>
+<td><code>BALIZA</code></td>
+<td>31</td>
+<td><code>re.compile(r&quot;DE OM9MAR = U(\d+)R(\d+)T(\d+)P(\d+) AR&quot;)</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopasesmelodiapy"><code>radiopases/melodia.py</code></h2>
 <table>
 <thead>
@@ -1633,28 +1670,60 @@
 </tr>
 <tr>
 <td><code>COLOR_SUB</code></td>
-<td>215</td>
+<td>245</td>
 <td><code>{&quot;U&quot;: (56, 189, 248), &quot;MRG&quot;: (56, 189, 248), &quot;OBC&quot;: (167, 139, 250), &quot;EPS&quot;: (250, 204, 21), &quot;SOL&quot;: (251, 14…</code></td>
 </tr>
 <tr>
 <td><code>FILA</code></td>
-<td>216</td>
+<td>246</td>
 <td><code>(22, 20, 30)</code></td>
 </tr>
 <tr>
 <td><code>FPS</code></td>
-<td>217</td>
+<td>247</td>
 <td><code>25</code></td>
 </tr>
 <tr>
 <td><code>T_FILA0</code></td>
-<td>218</td>
+<td>248</td>
 <td><code>0.3</code></td>
 </tr>
 <tr>
 <td><code>T_FILA</code></td>
-<td>218</td>
+<td>248</td>
 <td><code>0.2</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasespublicar_fmpy"><code>radiopases/publicar_fm.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MIN_VOCES</code></td>
+<td>16</td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>MIN_SEGUNDOS</code></td>
+<td>16</td>
+<td><code>8</code></td>
+</tr>
+<tr>
+<td><code>MAX_VIDEO</code></td>
+<td>17</td>
+<td><code>90.0</code></td>
+</tr>
+<tr>
+<td><code>FS</code></td>
+<td>18</td>
+<td><code>48000</code></td>
 </tr>
 </tbody>
 </table>
@@ -2387,6 +2456,33 @@
 <td><code>_TABLA</code></td>
 <td>63</td>
 <td><code>[]</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesvoz_fmpy"><code>radiopases/voz_fm.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>20</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>PASO</code></td>
+<td>21</td>
+<td><code>2400</code></td>
+</tr>
+<tr>
+<td><code>CAIDA_MIN</code></td>
+<td>22</td>
+<td><code>6.0</code></td>
 </tr>
 </tbody>
 </table><div class="pie"><a href="17_referencia_codigo.html">← Referencia del código</a><a href="19_seguridad_privacidad.html">Seguridad y privacidad →</a></div></main><script src="indice.js"></script></body></html>

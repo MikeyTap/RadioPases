@@ -56,6 +56,9 @@ def resumen(r):
             s = con("uptime_uhf")[-1]; v.append(("Radio encendida", f"{s // 3600} h {s % 3600 // 60} min"))
         return {"titular": f"{us['n_tramas']} tramas de telemetría recibidas", "estado": "Con corrección de errores Viterbi y Reed-Solomon", "verificado": True,
                 "modo": "GMSK 9600 USP", "tiempos": [t["segundo"] for t in us["tramas"]], "valores": v, "notas": []}
+    ma = r.get("marina") or {}
+    if ma.get("n_tramas"):
+        return _marina(r, ma)
     ar = r.get("arica2") or {}
     if ar.get("n_tramas"):
         ind = ar.get("indicativo"); bl = ar.get("bloques") or []
@@ -104,6 +107,33 @@ def resumen(r):
     if raf:
         return _kostka_debil(r, raf)
     return None
+
+
+def _marina(r, ma):
+    """Valores de la telemetria con CRC; la baliza en Morse se menciona aparte porque no tiene suma de comprobacion."""
+    p = ma.get("paquetes") or []; bal = ma.get("balizas") or []
+    crudo = {q["texto"].split(",")[0]: q["texto"].split(",")[1:] for q in p if q["campos"]}
+    v = []; notas = []
+    if "PSU" in crudo:
+        x = crudo["PSU"]
+        v += [("Batería", f"{int(x[3]) / 1000:.2f}".replace(".", ",") + " V"), ("Encendido sin reiniciar", f"{int(x[1]) // 86400} días")]
+    if "SOL" in crudo:
+        t = [int(n) / 100 for n in crudo["SOL"][:6] if n != "nan"]
+        if t: v.append(("Caras con paneles", f"{min(t):.0f} a {max(t):.0f} °C"))
+    if bal: notas.append("Su baliza en Morse: " + bal[0]["texto"])
+    for q in p:
+        if q["texto"].startswith("OBC,") and q["campos"]:
+            hora = dt.datetime.fromtimestamp(int(q["texto"].split(",")[3]), dt.timezone.utc)
+            if abs((hora - dt.datetime.fromisoformat(r["inicio_utc"]).replace(tzinfo=dt.timezone.utc)).total_seconds() - q["segundo"]) <= 5:
+                notas.append("La hora del reloj del satélite coincide con la hora en que lo recibí")
+            break
+    if v: notas.append("Las unidades no están publicadas: V y °C son una interpretación")
+    if p:
+        return {"titular": f"{len(p)} paquetes de datos recibidos", "estado": "Todos pasan la comprobación CRC", "verificado": True,
+                "modo": "GFSK 9600 AX.25", "tiempos": sorted({q["segundo"] for q in p}), "valores": v[:4], "notas": notas}
+    b = bal[0]
+    return {"titular": "Su baliza en Morse", "estado": "Morse sin suma de comprobación", "verificado": False, "modo": "CW (Morse)",
+            "tiempos": [round(b["segundo"] + 0.5 + ANTES + k * (ANTES + DESPUES), 2) for k in range(MAX_RAFAGAS)], "valores": [("Baliza", b["texto"])], "notas": []}
 
 
 def _kostka_debil(r, raf):

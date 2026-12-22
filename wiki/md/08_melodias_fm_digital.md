@@ -155,6 +155,27 @@ Formato según HADESx-Decoder de N6RFM (MIT) y los documentos de AMSAT EA (CC BY
 
 UVSQ-SAT NG (NORAD 63251, LATMOS) transmite en 401,850 MHz paquetes AX.25 con G3RUH por BPSK. **Necesita la IQ de 48 kS/s** y se reconoce solo. En la primera grabación la velocidad real era de unos 9570 baudios, no 9600: el decodificador de `gr_satellites` sacaba 1 trama y el lector propio, que prueba varias velocidades, 3. Solo se aceptan tramas con CRC correcto y no se corrigen bits. La hora Unix que trae cada trama coincidió con la de la grabación con menos de 2 s de diferencia. **Los campos de telemetría no están documentados**, así que se muestran en hexadecimal. **Probado con una sola grabación real** (13 ráfagas detectadas, 3 tramas).
 
+## MARINA: baliza en Morse y telemetría (`marina.py`)
+
+MARINA (OM9MAR, NORAD 69920, Universidad Técnica de Košice) transmite en 436,680 MHz. La app lee desde la IQ:
+
+- **Baliza CW** `DE OM9MAR = U…R…T…P… AR`: tiempo encendido, reinicios y dos temperaturas. Se acepta si dos demodulaciones coinciden.
+- **Telemetría GFSK 9600 AX.25**: líneas `OBC`, `PSU`, `SOL` y `LOD`, solo con CRC correcto.
+- **Fragmentos `IMG`**: se cuentan, pero su formato no está publicado y no se reconstruyen.
+
+El orden de los campos sigue `marina.ksy` de satnogs-decoders. Las unidades no están publicadas: voltios y grados van marcados como supuestos.
+
+## Repetidor FM: solo las voces (`voz_fm.py`, `publicar_fm.py`)
+
+Cuando la señal elegida es un repetidor de voz FM (ISS, SO-50, AO-91...) y hay grabación IQ, la app:
+
+1. Localiza las transmisiones: con portadora, el ruido del discriminador entre 5 y 8 kHz cae más de 6 dB.
+2. Demodula cada una desde la IQ, centrada en su portadora, quita chasquidos y deja la banda de 300 a 3000 Hz.
+3. Resta el ruido de fondo y conserva solo las que tienen tono de voz.
+4. Con al menos 3 intervenciones y 8 s de voz crea el paquete de Instagram (video de hasta 90 s, portada, carrusel y texto). No publica nada.
+
+No añade sonidos ni reconstruye palabras. Las voces y los indicativos son de otras personas: hay que escucharlas antes de publicar.
+
 ## ARICA-2: baliza en Morse (`arica2.py`)
 
 ARICA-2 (NORAD 68796, JS1YSD) alterna en 436,830 MHz su indicativo y tres bloques de telemetría en hexadecimal (CW1 de 8 bytes, CW2 de 6 y CW3 de 7), en Morse. **Necesita la IQ de 48 kS/s**. El lector localiza las transmisiones y las demodula con un decodificador de duración variable. El Morse no tiene suma de comprobación: un bloque se acepta solo si tiene la longitud exacta y dos demodulaciones distintas coinciden, y el primer carácter, que suele taparse con el arranque de la portadora, se marca con «?». Las posiciones de los campos y sus fórmulas son las de `arica2.ksy` (satnogs-decoders). **Probado con dos grabaciones reales:** 21-12-2026 (indicativo y un bloque CW1) y 10-12-2026 (indicativo y un bloque CW3); los demás llegaron cortados y no se interpretan. CW2 no se ha probado con una lectura completa.

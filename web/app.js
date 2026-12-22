@@ -204,6 +204,21 @@ function panelArica2(o){let h=`<div class="panel"><h2>${esc(o.nombre)} · baliza
   if(o.n_tramas)h+=`<div class="fila-aud"><a href="${U(o.archivos.csv)}" download>CSV</a></div>`;
   return h+'<div class="aviso">El Morse no tiene suma de comprobación: un bloque se acepta si tiene la longitud exacta y dos demodulaciones coinciden.</div></div>'}
 
+function panelMarina(o){const tabla=c=>'<table class="tabla"><tbody>'+c.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')+'</tbody></table>';
+  let h=`<div class="panel"><h2>${esc(o.nombre)} · ${esc(o.modo)}</h2>`;
+  h+=o.balizas.map(b=>`<h3>Baliza en Morse · segundo ${b.segundo}</h3><div style="font:14px monospace">${esc(b.texto)}</div>`+tabla(b.campos)).join('');
+  h+=o.paquetes.map(q=>`<h3>${esc(q.nombre)} · segundo ${q.segundo}</h3><div style="font:12px monospace;overflow-wrap:anywhere">${esc(q.texto)}</div>`+(q.campos.length?tabla(q.campos):'')).join('');
+  if(o.parciales.length)h+=`<div>Transmisiones en Morse incompletas (no se interpretan): ${o.parciales.map(p=>'segundo '+p.segundo).join(', ')}</div>`;
+  if(o.n_tramas)h+=`<div class="fila-aud"><a href="${U(o.archivos.csv)}" download>CSV</a></div>`;
+  return h+'<div class="aviso">Los paquetes pasan la comprobación CRC; el Morse no tiene suma de comprobación. El orden de los campos es el de satnogs-decoders y las unidades no están publicadas.</div></div>'}
+
+function panelVozFm(r){const o=r.voz_fm;let h=`<div class="panel"><h2>Voces del repetidor FM</h2>`;
+  if(!o.n_voces)return h+'<div>No se reconoció ninguna voz.</div></div>';
+  h+=`<div>${o.n_voces} intervenciones de voz, ${o.segundos_voz} s, sin el ruido entre una y otra</div><div class="fila-aud">Solo las voces<audio controls src="${U(o.archivos.voz)}"></audio><a href="${U(o.archivos.voz)}" download>WAV</a></div>`;
+  h+=`<details><summary>En qué segundo del pase habló cada una</summary><table class="tabla"><tbody>`+o.transmisiones.filter(t=>t.es_voz).map(t=>`<tr><td>${t.t0}–${t.t1} s</td><td>${esc(t.calidad)}</td></tr>`).join('')+'</tbody></table></details>';
+  h+=`<div class="aviso">Instagram: video con las voces, portada, carrusel y texto. ${r.paquete_fm?`Se creó solo al analizar: está en <code>datos/${esc(r.paquete_fm)}</code>. `:''}Son voces e indicativos de otras personas: escúchalas antes de publicar. No publica nada.</div><div class="acciones"><button class="boton" data-pub="fm" data-n="1">${r.paquete_fm?'Volver a generar':'Generar'} paquete Instagram del repetidor</button></div>`;
+  return h+'</div>'}
+
 function pubVoz(v){const p=actual&&actual.paquete_voz;
   return `<div class="aviso">${v.mensaje==='quijote'?'<b>Mensaje reconocido: el comienzo de Don Quijote de la Mancha.</b> ':''}Instagram: video con la voz, portada, carrusel y texto. ${p?`Se creó solo al analizar: está en <code>datos/${esc(p)}</code>. `:''}Escucha la voz antes de publicar. No publica nada.</div><div class="acciones"><button class="boton" data-pub="voz" data-n="1">${p?'Volver a generar':'Generar'} paquete Instagram de la voz</button></div>`}
 
@@ -270,6 +285,8 @@ function mostrar(r){actual=r;$('#tabRes').hidden=false;ver('resultado');const ok
   if(r.ootb)h+=panelOotb(r.ootb);
   if(r.uvsq)h+=panelUvsq(r.uvsq);
   if(r.arica2)h+=panelArica2(r.arica2);
+  if(r.marina)h+=panelMarina(r.marina);
+  if(r.voz_fm)h+=panelVozFm(r);
   if(r.hades)h+=panelHades(r.hades);
   if(r.usp)h+=panelUsp(r.usp);
   if(r.so127)h+=panelSo127(r.so127);
@@ -287,7 +304,7 @@ function mostrar(r){actual=r;$('#tabRes').hidden=false;ver('resultado');const ok
   <div class="galeria"><figure><img src="${U(m.archivos.espectrograma)}"><figcaption>Espectrograma: filtrada vs. limpia</figcaption></figure></div>
   <div class="fila-aud">Melodía limpia<audio controls src="${U(m.archivos.limpia_mp3)}"></audio></div><div class="fila-aud">Solo filtrada<audio controls src="${U(m.archivos.filtrada_wav)}"></audio></div>
   <div class="acciones"><button class="boton" data-pub="melodia" data-n="${m.n}">Generar paquete Instagram (video + texto)</button></div></div>`});
-  if((r.usp&&r.usp.n_tramas)||(r.funcube&&r.funcube.n_tramas)||(r.tmicrosat&&r.tmicrosat.n_tramas)||(r.geoscan&&r.geoscan.n_tramas)||(r.nightjar&&r.nightjar.n_tramas)||(r.cubebel&&r.cubebel.n_tramas)||(r.iqfsk&&r.iqfsk.n_tramas)||(r.ootb&&r.ootb.n_tramas)||(r.uvsq&&r.uvsq.n_tramas)||(r.arica2&&r.arica2.n_tramas)||(r.hades&&r.hades.n_tm)||(r.kostka&&((r.kostka.tramas||[]).length||(((r.kostka.debil||{}).rafagas)||[]).length)))
+  if((r.usp&&r.usp.n_tramas)||(r.funcube&&r.funcube.n_tramas)||(r.tmicrosat&&r.tmicrosat.n_tramas)||(r.geoscan&&r.geoscan.n_tramas)||(r.nightjar&&r.nightjar.n_tramas)||(r.cubebel&&r.cubebel.n_tramas)||(r.iqfsk&&r.iqfsk.n_tramas)||(r.ootb&&r.ootb.n_tramas)||(r.uvsq&&r.uvsq.n_tramas)||(r.arica2&&r.arica2.n_tramas)||(r.marina&&r.marina.n_tramas)||(r.hades&&r.hades.n_tm)||(r.kostka&&((r.kostka.tramas||[]).length||(((r.kostka.debil||{}).rafagas)||[]).length)))
     h+=`<div class="panel"><h2>Publicación de los datos</h2><div class="aviso">Crea la tarjeta, el video y el texto para Instagram con los datos de este pase. No muestra la elevación ni datos en hex. Si las lecturas no tienen CRC verificado, la publicación lo dice. No publica nada: solo deja los archivos en tu computador.</div><div class="acciones"><button class="boton" data-pub="datos" data-n="1">Generar paquete Instagram de los datos</button></div></div>`;
   {const nd=(r.sstv||[]).length+(r.melodias||[]).length+(r.cw_deriva||[]).length+((r.cw&&r.cw.analisis)?1:0);
    if(r.archivos&&r.archivos.ficha){h+=`<div class="panel"><h2>Ficha del satélite</h2><img src="${U(r.archivos.ficha)}" style="max-width:360px;width:100%;border-radius:8px"></div>`;}
