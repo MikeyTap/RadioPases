@@ -1,9 +1,43 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Base de satélites · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html" class=act>Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><a href="28b_antena_yagi5_perfil.html">Yagi UHF de 5 elementos para perfil metálico (437,6 MHz)</a><a href="28c_antena_alcotan7.html">ALCOTÁN 7 · Yagi UHF de mano (400–440 MHz)</a><a href="28d_antena_prototipo2.html">Prototipo 2 · dipolos cruzados con reflector</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Base de satélites -->
 <h1 id="base-de-satelites">Base de satélites</h1>
-<p>35 satélites, un renglón por cada uno, ordenados por frecuencia. <a href="anexos/base-satelites.csv">Descargar la tabla (CSV)</a> · <a href="24_guia_escucha.html">Guía de escucha</a>.</p>
+<p>53 satélites en 55 renglones (la ISS tiene uno por señal), ordenados por frecuencia. De ellos, <strong>29 ya se recibieron</strong> con esta estación (en algunos, solo una lectura tentativa o sin suma de comprobación: lo dice cada renglón). <a href="anexos/base-satelites.csv">Descargar la tabla (CSV)</a> · <a href="24_guia_escucha.html">Guía de escucha</a>.</p>
 <blockquote>
-<p>Estado tomado de la guía de <strong>noviembre de 2026</strong>; cambia con el tiempo. «RadioPases lee» indica lo que el programa sabe decodificar, no que esté garantizado en cada pase.</p>
+<p>El «Estado» viene de la guía de <strong>noviembre de 2026</strong> y cambia con el tiempo; «—» quiere decir que ese satélite se añadió después y no se revisó en esa guía. «RadioPases lee» es lo que el programa sabe decodificar, no una garantía en cada pase. «Recibido aquí» es lo que salió de grabaciones reales de esta estación hasta diciembre de 2026.</p>
 </blockquote>
+<h2 id="137-mhz-meteorologicos">137 MHz (meteorológicos)</h2>
+<table>
+<thead>
+<tr>
+<th>Satélite</th>
+<th>MHz</th>
+<th>Señales</th>
+<th>Estado (nov. 2026)</th>
+<th>NORAD</th>
+<th>RadioPases lee</th>
+<th>Recibido aquí</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>METEOR M2-4</td>
+<td>137,900</td>
+<td>LRPT</td>
+<td>—</td>
+<td>59051</td>
+<td>Imagen LRPT</td>
+<td>Imagen LRPT</td>
+</tr>
+<tr>
+<td>METEOR M2-3</td>
+<td>137,900</td>
+<td>LRPT</td>
+<td>—</td>
+<td>57166</td>
+<td>Imagen LRPT</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
 <h2 id="2-metros-144146-mhz">2 metros (144–146 MHz)</h2>
 <table>
 <thead>
@@ -14,6 +48,7 @@
 <th>Estado (nov. 2026)</th>
 <th>NORAD</th>
 <th>RadioPases lee</th>
+<th>Recibido aquí</th>
 </tr>
 </thead>
 <tbody>
@@ -22,7 +57,8 @@
 <td>145,800</td>
 <td>SSTV</td>
 <td>Activo</td>
-<td>—</td>
+<td>25544</td>
+<td>SSTV</td>
 <td>—</td>
 </tr>
 <tr>
@@ -30,6 +66,7 @@
 <td>145,826</td>
 <td>Telemetría</td>
 <td>Activo</td>
+<td>14781</td>
 <td>—</td>
 <td>—</td>
 </tr>
@@ -38,15 +75,17 @@
 <td>145,875</td>
 <td>CW</td>
 <td>Activo</td>
-<td>—</td>
-<td>—</td>
+<td>69912</td>
+<td>CW y melodía</td>
+<td>Melodía y CW (lectura tentativa)</td>
 </tr>
 <tr>
 <td>SONATE-2</td>
 <td>145,880</td>
 <td>SSTV</td>
 <td>Listado</td>
-<td>—</td>
+<td>59112</td>
+<td>SSTV</td>
 <td>—</td>
 </tr>
 <tr>
@@ -54,7 +93,8 @@
 <td>145,910</td>
 <td>CW</td>
 <td>Listado</td>
-<td>—</td>
+<td>44881</td>
+<td>CW</td>
 <td>—</td>
 </tr>
 <tr>
@@ -62,8 +102,9 @@
 <td>145,935</td>
 <td>Telemetría</td>
 <td>Activo</td>
-<td>—</td>
+<td>39444</td>
 <td>Telemetría</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
@@ -77,16 +118,18 @@
 <th>Estado (nov. 2026)</th>
 <th>NORAD</th>
 <th>RadioPases lee</th>
+<th>Recibido aquí</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>OptiSat</td>
 <td>400,3575</td>
-<td>Música</td>
+<td>Música, Telemetría</td>
 <td>Activo</td>
-<td>—</td>
+<td>68418</td>
 <td>Tramas y melodía</td>
+<td>Tramas con CRC y melodía</td>
 </tr>
 <tr>
 <td>OTP-2</td>
@@ -94,6 +137,7 @@
 <td>Música</td>
 <td>Activo</td>
 <td>63235</td>
+<td>Melodía</td>
 <td>—</td>
 </tr>
 <tr>
@@ -102,30 +146,34 @@
 <td>Música</td>
 <td>Activo</td>
 <td>69927</td>
-<td>—</td>
+<td>Melodía</td>
+<td>Melodía</td>
 </tr>
 <tr>
 <td>T.MicroSat-1</td>
 <td>401,025</td>
-<td>Música</td>
+<td>Música, Telemetría</td>
 <td>Activo</td>
 <td>66766</td>
 <td>Tramas</td>
+<td>Tramas con CRC</td>
 </tr>
 <tr>
 <td>T.MicroSat-2</td>
 <td>401,025</td>
-<td>Música</td>
+<td>Música, Telemetría</td>
 <td>Listado</td>
-<td>—</td>
+<td>68433</td>
 <td>Tramas y melodía</td>
+<td>Tramas con CRC y melodía</td>
 </tr>
 <tr>
 <td>Flamingo-1</td>
 <td>401,050</td>
 <td>Música</td>
 <td>Listado</td>
-<td>—</td>
+<td>67391</td>
+<td>Melodía</td>
 <td>—</td>
 </tr>
 <tr>
@@ -133,24 +181,36 @@
 <td>401,334</td>
 <td>Música</td>
 <td>Listado</td>
-<td>—</td>
+<td>98362</td>
+<td>Melodía</td>
 <td>—</td>
 </tr>
 <tr>
 <td>BALKAN-1</td>
 <td>401,360</td>
-<td>Música</td>
+<td>Música, Telemetría</td>
 <td>Listado</td>
+<td>62611</td>
+<td>Tramas y melodía</td>
+<td>Tramas con CRC</td>
+</tr>
+<tr>
+<td>UVSQ-SAT NG</td>
+<td>401,850</td>
+<td>Telemetría</td>
 <td>—</td>
-<td>—</td>
+<td>63251</td>
+<td>Tramas</td>
+<td>Tramas con CRC</td>
 </tr>
 <tr>
 <td>Out of the Box</td>
 <td>402,360</td>
-<td>Música</td>
+<td>Música, Telemetría</td>
 <td>Activo</td>
-<td>—</td>
-<td>—</td>
+<td>68428</td>
+<td>Tramas y melodía</td>
+<td>Tramas con CRC y melodía</td>
 </tr>
 </tbody>
 </table>
@@ -164,23 +224,62 @@
 <th>Estado (nov. 2026)</th>
 <th>NORAD</th>
 <th>RadioPases lee</th>
+<th>Recibido aquí</th>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>FRAMSAT-1</td>
+<td>435,141</td>
+<td>Telemetría</td>
+<td>—</td>
+<td>100610</td>
+<td>Tramas</td>
+<td>—</td>
+</tr>
 <tr>
 <td>JAMX01</td>
 <td>435,175</td>
 <td>SSTV</td>
 <td>Activo</td>
-<td>—</td>
+<td>100470</td>
+<td>SSTV</td>
 <td>—</td>
 </tr>
 <tr>
-<td>RS58S</td>
+<td>RS58S (Monitor-3)</td>
 <td>435,290</td>
-<td>SSTV</td>
+<td>SSTV, Telemetría</td>
 <td>Activo</td>
+<td>57180</td>
+<td>Telemetría y SSTV</td>
+<td>Telemetría y SSTV parcial</td>
+</tr>
+<tr>
+<td>Geoscan-4</td>
+<td>435,335</td>
+<td>Telemetría</td>
 <td>—</td>
+<td>64892</td>
+<td>Telemetría</td>
+<td>Telemetría con CRC</td>
+</tr>
+<tr>
+<td>NIGHTJAR</td>
+<td>435,350</td>
+<td>Paquetes</td>
+<td>—</td>
+<td>60535</td>
+<td>Paquetes</td>
+<td>Paquetes con CRC y mensaje</td>
+</tr>
+<tr>
+<td>KOSEN-1</td>
+<td>435,525</td>
+<td>Telemetría</td>
+<td>—</td>
+<td>49402</td>
+<td>Tramas</td>
 <td>—</td>
 </tr>
 <tr>
@@ -188,7 +287,8 @@
 <td>435,605</td>
 <td>CW</td>
 <td>Activo</td>
-<td>—</td>
+<td>44909</td>
+<td>CW</td>
 <td>—</td>
 </tr>
 <tr>
@@ -198,13 +298,24 @@
 <td>Activo</td>
 <td>41847</td>
 <td>CW</td>
+<td>Telemetría CW (sin suma de comprobación)</td>
+</tr>
+<tr>
+<td>Geoscan-3</td>
+<td>435,740</td>
+<td>Telemetría</td>
+<td>—</td>
+<td>64893</td>
+<td>Telemetría</td>
+<td>—</td>
 </tr>
 <tr>
 <td>FO-29</td>
 <td>435,795</td>
 <td>CW</td>
 <td>Activo</td>
-<td>—</td>
+<td>24278</td>
+<td>CW</td>
 <td>—</td>
 </tr>
 <tr>
@@ -212,24 +323,81 @@
 <td>435,880</td>
 <td>SSTV</td>
 <td>Listado</td>
-<td>—</td>
+<td>40931</td>
+<td>SSTV</td>
 <td>—</td>
 </tr>
 <tr>
-<td>RS57S</td>
+<td>Geoscan-1</td>
+<td>435,970</td>
+<td>Telemetría</td>
+<td>—</td>
+<td>64880</td>
+<td>Telemetría</td>
+<td>—</td>
+</tr>
+<tr>
+<td>RS57S (Monitor-4)</td>
 <td>436,080</td>
-<td>SSTV</td>
+<td>SSTV, Telemetría</td>
 <td>Activo</td>
-<td>—</td>
-<td>—</td>
+<td>57182</td>
+<td>Telemetría y SSTV</td>
+<td>Telemetría</td>
 </tr>
 <tr>
 <td>RS27S</td>
 <td>436,125</td>
 <td>SSTV</td>
 <td>Listado</td>
+<td>57203</td>
+<td>Telemetría y SSTV</td>
 <td>—</td>
+</tr>
+<tr>
+<td>Geoscan-2</td>
+<td>436,160</td>
+<td>Telemetría</td>
 <td>—</td>
+<td>64890</td>
+<td>Telemetría</td>
+<td>Telemetría con CRC</td>
+</tr>
+<tr>
+<td>SPIRONE</td>
+<td>436,650</td>
+<td>Telemetría</td>
+<td>—</td>
+<td>66657</td>
+<td>Tramas</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Geoscan-5</td>
+<td>436,660</td>
+<td>Telemetría</td>
+<td>—</td>
+<td>64891</td>
+<td>Telemetría</td>
+<td>Telemetría con CRC</td>
+</tr>
+<tr>
+<td>MARINA (OM9MAR)</td>
+<td>436,680</td>
+<td>CW, Telemetría</td>
+<td>—</td>
+<td>69920</td>
+<td>Baliza CW y telemetría</td>
+<td>Baliza CW y telemetría con CRC</td>
+</tr>
+<tr>
+<td>ARICA-2</td>
+<td>436,830</td>
+<td>CW, Telemetría</td>
+<td>—</td>
+<td>68796</td>
+<td>CW y tramas</td>
+<td>Baliza CW (sin suma de comprobación)</td>
 </tr>
 <tr>
 <td>KOSTKA (OK0KST)</td>
@@ -238,6 +406,7 @@
 <td>Activo</td>
 <td>69935</td>
 <td>CW y 9k6</td>
+<td>CW tentativa y 9k6 sin CRC</td>
 </tr>
 <tr>
 <td>SO-127 (HADES-SA)</td>
@@ -246,14 +415,16 @@
 <td>Activo*</td>
 <td>68446</td>
 <td>Imagen, telemetría y voz</td>
+<td>Imagen SSDV, telemetría y voz</td>
 </tr>
 <tr>
 <td>UNNE-1B (HADES-E2)</td>
 <td>436,888</td>
 <td>CW, Telemetría</td>
 <td>Activo*</td>
-<td>—</td>
-<td>—</td>
+<td>101101</td>
+<td>Telemetría y voz</td>
+<td>Telemetría con CRC y voz</td>
 </tr>
 <tr>
 <td>LASARsat (OK0LSR)</td>
@@ -261,22 +432,43 @@
 <td>CW</td>
 <td>Activo</td>
 <td>62391</td>
+<td>CW</td>
+<td>CW (lectura tentativa)</td>
+</tr>
+<tr>
+<td>Geoscan-6</td>
+<td>436,940</td>
+<td>Telemetría</td>
 <td>—</td>
+<td>64879</td>
+<td>Telemetría</td>
+<td>Telemetría con CRC</td>
 </tr>
 <tr>
 <td>RS95S</td>
 <td>436,950</td>
 <td>SSTV</td>
 <td>Activo</td>
+<td>67291</td>
+<td>Telemetría y SSTV</td>
 <td>—</td>
+</tr>
+<tr>
+<td>CubeBel-2</td>
+<td>436,990</td>
+<td>Telemetría</td>
 <td>—</td>
+<td>57175</td>
+<td>Balizas y telemetría</td>
+<td>Balizas con CRC (tras corregir bits)</td>
 </tr>
 <tr>
 <td>HC1PX</td>
 <td>437,050</td>
 <td>SSTV</td>
 <td>Activo</td>
-<td>—</td>
+<td>67279</td>
+<td>SSTV</td>
 <td>—</td>
 </tr>
 <tr>
@@ -284,24 +476,36 @@
 <td>437,125</td>
 <td>CW</td>
 <td>Incierto</td>
-<td>—</td>
+<td>20442</td>
+<td>CW</td>
 <td>—</td>
 </tr>
 <tr>
 <td>Luča-1 (RS90S)</td>
 <td>437,180</td>
-<td>SSTV</td>
+<td>SSTV, Telemetría</td>
 <td>Activo</td>
 <td>67287</td>
+<td>Telemetría y SSTV</td>
 <td>Telemetría</td>
+</tr>
+<tr>
+<td>CANVAS</td>
+<td>437,250</td>
+<td>Telemetría</td>
+<td>—</td>
+<td>68635</td>
+<td>Tramas</td>
+<td>—</td>
 </tr>
 <tr>
 <td>RS18S</td>
 <td>437,350</td>
-<td>SSTV</td>
+<td>SSTV, Telemetría</td>
 <td>Activo</td>
-<td>—</td>
-<td>—</td>
+<td>67290</td>
+<td>Telemetría y SSTV</td>
+<td>Tramas con CRC</td>
 </tr>
 <tr>
 <td>FO-126 (OrigamiSat-2)</td>
@@ -310,21 +514,51 @@
 <td>Activo</td>
 <td>68795</td>
 <td>CW</td>
+<td>Telemetría CW (sin suma de comprobación)</td>
+</tr>
+<tr>
+<td>ISS SSTV (UHF)</td>
+<td>437,550</td>
+<td>SSTV</td>
+<td>—</td>
+<td>25544</td>
+<td>SSTV</td>
+<td>Imágenes SSTV</td>
 </tr>
 <tr>
 <td>UmKA-1 (RS40S)</td>
 <td>437,625</td>
 <td>CW, Música, SSTV</td>
 <td>CW: esporádico · Música: esporádico · SSTV: activo</td>
+<td>57172</td>
+<td>Telemetría, SSTV y CW</td>
+<td>Telemetría y SSTV</td>
+</tr>
+<tr>
+<td>INHA-RoSAT</td>
+<td>437,665</td>
+<td>Telemetría</td>
 <td>—</td>
+<td>66653</td>
+<td>Tramas</td>
 <td>—</td>
+</tr>
+<tr>
+<td>ISS repetidor FM</td>
+<td>437,800</td>
+<td>Voz FM</td>
+<td>—</td>
+<td>25544</td>
+<td>Voces sin ruido</td>
+<td>Voces del repetidor</td>
 </tr>
 <tr>
 <td>RS38S</td>
 <td>437,825</td>
 <td>SSTV</td>
 <td>Activo</td>
-<td>—</td>
+<td>57189</td>
+<td>Telemetría y SSTV</td>
 <td>—</td>
 </tr>
 </tbody>

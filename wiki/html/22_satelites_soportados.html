@@ -110,7 +110,7 @@
 <td>GFSK 9600, trama Geoscan</td>
 <td>Sí</td>
 <td>Paquetes con CRC y telemetría con los campos de geoscan.ksy</td>
-<td>Solo señal sintética</td>
+<td>Grabaciones reales de Geoscan-2, 4, 5 y 6</td>
 <td><a href="08_melodias_fm_digital.html">Melodías, FM y digital</a></td>
 </tr>
 <tr>
@@ -119,7 +119,7 @@
 <td>GMSK 9600, trama USP</td>
 <td>Sí</td>
 <td>Telemetría con Viterbi y Reed-Solomon</td>
-<td>Un pase</td>
+<td>Grabaciones reales de RS90S, UmKA-1, RS57S y RS58S</td>
 <td><a href="08_melodias_fm_digital.html">Melodías, FM y digital</a></td>
 </tr>
 <tr>
@@ -138,6 +138,42 @@
 <td>Sí</td>
 <td>Telemetría con CRC-16 (campos de UNNE-1B traducidos; HADES-L en hex); voz sin comprobación</td>
 <td>UNNE-1B: un pase; HADES-L: solo señal sintética</td>
+<td><a href="08_melodias_fm_digital.html">Melodías, FM y digital</a></td>
+</tr>
+<tr>
+<td>Repetidor FM (ISS y otros)</td>
+<td><code>voz_fm.py</code></td>
+<td>Voz FM</td>
+<td>Sí</td>
+<td>Solo las voces, sin ruido, y lista de intervenciones</td>
+<td>Un pase de la ISS</td>
+<td><a href="08_melodias_fm_digital.html">Melodías, FM y digital</a></td>
+</tr>
+<tr>
+<td>MARINA</td>
+<td><code>marina.py</code></td>
+<td>Baliza en Morse y AX.25 9600</td>
+<td>Sí</td>
+<td>Baliza leída dos veces igual y telemetría con CRC (campos de marina.ksy)</td>
+<td>Un pase</td>
+<td><a href="08_melodias_fm_digital.html">Melodías, FM y digital</a></td>
+</tr>
+<tr>
+<td>UVSQ-SAT NG</td>
+<td><code>uvsq.py</code></td>
+<td>BPSK 9600, AX.25</td>
+<td>Sí</td>
+<td>Tramas con CRC</td>
+<td>Un pase</td>
+<td><a href="08_melodias_fm_digital.html">Melodías, FM y digital</a></td>
+</tr>
+<tr>
+<td>ARICA-2</td>
+<td><code>arica2.py</code></td>
+<td>CW desde la IQ</td>
+<td>Sí</td>
+<td>Indicativo y telemetría (sin suma de comprobación)</td>
+<td>Un pase</td>
 <td><a href="08_melodias_fm_digital.html">Melodías, FM y digital</a></td>
 </tr>
 <tr>
@@ -188,7 +224,7 @@
 <ul>
 <li>Un paquete o trama solo se da por bueno si <strong>su comprobación de errores cierra</strong> (CRC, o Reed-Solomon en USP). Lo que no la pasa se informa aparte como «sin verificar».</li>
 <li>Los decodificadores de datos necesitan la <strong>grabación IQ de 48 kHz</strong> del SDR. El audio solo no basta; la app lo avisa.</li>
-<li>Cada decodificador se probó con <strong>una sola grabación real</strong> (salvo Geoscan, que solo tuvo señal sintética). Otra grabación puede rendir distinto: ver <a href="20_pruebas_limites.html">Pruebas y límites</a>.</li>
+<li>Muchos decodificadores se probaron con <strong>muy pocas grabaciones reales</strong> (la columna «Comprobado con» dice cuántas). Otra grabación puede rendir distinto: ver <a href="20_pruebas_limites.html">Pruebas y límites</a>.</li>
 <li>Para comprobar que no inventa nada, cada uno se corrió también sobre grabaciones de otros satélites y sobre ruido: debe dar cero.</li>
 <li>Los CSV, KISS y paquetes crudos son <strong>privados</strong>: se comparten solo con el operador del satélite. La publicación de datos no muestra elevación, distancia ni datos en hex (<a href="14_publicaciones_ficha.html">Publicaciones</a>).</li>
 </ul>
