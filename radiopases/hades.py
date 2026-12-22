@@ -7,10 +7,10 @@
 Comparten con SO-127 la sincronia BF35, el scrambler y el CRC-16, asi que se usa el mismo demodulador (so127.rastrear).
 UNNE-1B: 200 Bd, tonos separados unos 1640 Hz, sin byte de largo en la telemetria, direccion 0xC, voz tipo 15.
 HADES-L: 800 Bd, 1600 Hz, con byte de largo, direccion 5, voz tipo 11.
-Un paquete de telemetria solo se acepta si su CRC-16 cierra. Se muestran el tipo y los bytes descifrados: las tablas de
-campos de estos dos satelites no estan incluidas. Formato segun HADESx-Decoder de N6RFM (MIT) y AMSAT EA (CC BY 4.0)."""
+Un paquete de telemetria solo se acepta si su CRC-16 cierra. Los campos de UNNE-1B se traducen en hades_tm.py; de HADES-L
+se muestran el tipo y los bytes descifrados. Formato segun HADESx-Decoder de N6RFM (MIT) y AMSAT EA (CC BY 4.0)."""
 import csv
-from . import kostka_pase as KP, so127 as SO, so127_tm as TM, so127_voz as VOZ, publicar_voz
+from . import kostka_pase as KP, so127 as SO, so127_tm as TM, so127_voz as VOZ, publicar_voz, hades_tm
 
 NOMBRES_UNNE = {1: "Energía", 2: "Temperaturas", 3: "Estado", 4: "Estadísticas de energía", 5: "Estadísticas de temperatura",
                 6: "Sensores solares", 8: "Despliegue de antena", 9: "Energía detallada", 10: "Juego Nebrija (Space Cowboy II)",
@@ -48,16 +48,18 @@ def analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None):
     out["ventanas_con_senal"] = r["activas"]
     for cuerpo, seg in sorted(r["tm"].items(), key=lambda a: a[1]):
         claro = TM.abrir(cuerpo); tipo = claro[0] >> 4
-        out["telemetria"].append({"segundo": seg, "tipo": tipo, "nombre": info["nombres"].get(tipo, f"Tipo {tipo}"), "nombre_en": NOMBRES_EN.get(tipo, f"Type {tipo}"), "bytes": len(claro), "hex": claro.hex()})
+        out["telemetria"].append({"segundo": seg, "tipo": tipo, "nombre": info["nombres"].get(tipo, f"Tipo {tipo}"), "nombre_en": NOMBRES_EN.get(tipo, f"Type {tipo}"), "bytes": len(claro), "hex": claro.hex(), "campos": hades_tm.campos(tipo, claro) if num == 101101 else []})
     out["n_tm"] = len(out["telemetria"])
     if r["tm"] or r["voz_grupos"]:
         carpeta.mkdir(parents=True, exist_ok=True)
     if out["n_tm"]:
         tabla = carpeta / f"{info['base']}_telemetria.csv"
         with open(tabla, "w", newline="", encoding="utf-8-sig") as fh:
-            wr = csv.DictWriter(fh, list(out["telemetria"][0])); wr.writeheader(); wr.writerows(out["telemetria"])
+            wr = csv.DictWriter(fh, list(out["telemetria"][0])); wr.writeheader()
+            wr.writerows([{**t, "campos": "; ".join(f"{k}: {v}" for k, v in t["campos"])} for t in out["telemetria"]])
         out["archivos"]["csv"] = tabla
-        out["avisos"].append(f"{nom}: {out['n_tm']} paquete(s) de telemetría con CRC correcto. Se muestran en hexadecimal: sus campos aún no se interpretan.")
+        out["avisos"].append(f"{nom}: {out['n_tm']} paquete(s) de telemetría con CRC correcto. "
+                             + ("Sus campos se muestran traducidos." if any(t["campos"] for t in out["telemetria"]) else "Se muestran en hexadecimal: sus campos aún no se interpretan."))
     if r["voz_grupos"]:
         n = sum(c is not None for g in r["voz_grupos"] for c in g)
         wav = carpeta / f"{info['base']}_voz_codec2.wav"

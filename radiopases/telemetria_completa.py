@@ -62,6 +62,14 @@ def _funcube(d):
 
 
 def _hades(d):
+    ultimos = {}
+    for t in d.get("telemetria") or []:
+        if t.get("campos"):
+            ultimos[t["tipo"]] = t                    # el paquete más reciente de cada tipo
+    if ultimos:
+        orden = [t for _, t in sorted(ultimos.items())]     # el reloj del satélite se dice una sola vez, en el primero
+        return [(t["nombre"].upper(), [tuple(c) for c in t["campos"] if i == 0 or c[0] != "Reloj del satélite"],
+                 "Paquete con CRC correcto. Campos según el programa de AMSAT EA.") for i, t in enumerate(orden)]
     cuenta = {}
     for t in d.get("telemetria") or []:
         cuenta[t["nombre"]] = cuenta.get(t["nombre"], 0) + 1

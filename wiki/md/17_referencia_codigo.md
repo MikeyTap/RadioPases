@@ -1,6 +1,6 @@
 # Referencia del código
 
-Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se **leen del código** al generar este wiki (2026-12-21); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.
+Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se **leen del código** al generar este wiki (2026-12-22); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.
 
 ## `run.py`
 
@@ -11,7 +11,7 @@ Punto de arranque: prepara la consola y abre el servidor. *(12 líneas)*
 
 ## `radiopases/analyze.py`
 
-Orquesta el análisis de una grabación y guarda los resultados. *(682 líneas)*
+Orquesta el análisis de una grabación y guarda los resultados. *(686 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -19,8 +19,8 @@ Orquesta el análisis de una grabación y guarda los resultados. *(682 líneas)*
 | `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (21) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
 | `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (43) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
 | `_resumen(r, p)` (552) | Arma el resumen en Markdown. |
-| `_registrar(r, loc0, utc0)` (661) | Añade o reemplaza la fila de la captura en el registro CSV. |
-| `listar()` (673) | Lee todas las capturas para el diario. |
+| `_registrar(r, loc0, utc0)` (665) | Añade o reemplaza la fila de la captura en el registro CSV. |
+| `listar()` (677) | Lee todas las capturas para el diario. |
 
 ## `radiopases/arica2.py`
 
@@ -320,12 +320,35 @@ Segundo lector, coherente, de FSK/GMSK AX.25 G3RUH a 4800 y 9600 baudios desde l
 
 ## `radiopases/hades.py`
 
-Telemetría y voz de UNNE-1B y HADES-L (familia HADES de AMSAT EA) desde la IQ. *(78 líneas)*
+Telemetría y voz de UNNE-1B y HADES-L (familia HADES de AMSAT EA) desde la IQ. *(80 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `es_hades(norad, nombre='')` (32) | Reconoce UNNE-1B o HADES-L por NORAD o nombre. |
 | `analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)` (39) | Flujo completo de UNNE-1B y HADES-L: telemetría con CRC, voz y archivos. |
+
+## `radiopases/hades_tm.py`
+
+Traduce los campos de la telemetría de UNNE-1B. *(169 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `_n(x, dec=0)` (24) | Número con coma decimal. |
+| `_v(mv)` (28) | Milivoltios como texto en voltios. |
+| `_u16(b, i)` (32) | Entero de 16 bits en orden pequeño primero. |
+| `_s12(v)` (36) | Entero de 12 bits con signo. |
+| `_temp(raw)` (41) | Grados a partir del byte crudo (255 = sin lectura). |
+| `_t(raw)` (45) | Temperatura como texto. |
+| `duracion(s)` (50) | Segundos como días y horas. |
+| `_energia(b)` (56) | Campos del paquete de energía (tipo 1). |
+| `_temperaturas(b)` (75) | Campos del paquete de temperaturas (tipo 2). |
+| `_estado(b)` (79) | Campos del paquete de estado (tipo 3). |
+| `_energia_estadisticas(b)` (93) | Mínimos y máximos de energía (tipo 4). |
+| `_temperatura_estadisticas(b)` (105) | Mínimos y máximos de temperatura (tipo 5). |
+| `_juego(b)` (114) | Campos del juego Nebrija (tipo 10). |
+| `_serie(b)` (119) | Historial de 90 minutos (tipo 14). |
+| `campos(tipo, claro)` (143) | Pares nombre y valor de un paquete descifrado. |
+| `destacados(telemetria)` (151) | Datos principales para la tarjeta de publicación. |
 
 ## `radiopases/informe.py`
 
@@ -886,7 +909,7 @@ SSTV Robot 36. *(188 líneas)*
 
 ## `radiopases/telemetria_completa.py`
 
-Reúne todos los datos recibidos para las láminas, el video y el texto de Instagram. *(177 líneas)*
+Reúne todos los datos recibidos para las láminas, el video y el texto de Instagram. *(185 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -896,15 +919,15 @@ Reúne todos los datos recibidos para las láminas, el video y el texto de Insta
 | `_usp(d)` (50) | Todos los campos de la telemetría USP. |
 | `_funcube(d)` (59) | Todos los campos de AO-73. |
 | `_hades(d)` (64) | Paquetes de UNNE-1B y HADES-L por tipo. |
-| `_tmicrosat(d)` (75) | Tramas y comprobación GPS de T.MicroSat. |
-| `_iqfsk(d)` (84) | Traduce las tramas SputniX que saca la ruta genérica. |
-| `_arica2(d)` (91) | Láminas de la telemetría en Morse de ARICA-2. |
-| `bloques(r)` (97) | Reúne los datos publicables de una captura. |
-| `basico(r, R)` (109) | Lámina de paquetes recibidos cuando los campos aún no se interpretan. |
-| `laminas(perfil, nombre, bs, k0, n_total)` (124) | Dibuja las láminas de datos. |
-| `n_laminas(bs)` (143) | Cuántas láminas hacen falta. |
-| `texto(bs, tope)` (147) | Líneas de datos para el pie, con tope de caracteres. |
-| `carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, titular, estado)` (158) | Carrusel para satélites sin diseño propio. |
+| `_tmicrosat(d)` (83) | Tramas y comprobación GPS de T.MicroSat. |
+| `_iqfsk(d)` (92) | Traduce las tramas SputniX que saca la ruta genérica. |
+| `_arica2(d)` (99) | Láminas de la telemetría en Morse de ARICA-2. |
+| `bloques(r)` (105) | Reúne los datos publicables de una captura. |
+| `basico(r, R)` (117) | Lámina de paquetes recibidos cuando los campos aún no se interpretan. |
+| `laminas(perfil, nombre, bs, k0, n_total)` (132) | Dibuja las láminas de datos. |
+| `n_laminas(bs)` (151) | Cuántas láminas hacen falta. |
+| `texto(bs, tope)` (155) | Líneas de datos para el pie, con tope de caracteres. |
+| `carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, titular, estado)` (166) | Carrusel para satélites sin diseño propio. |
 
 ## `radiopases/tmicrosat.py`
 

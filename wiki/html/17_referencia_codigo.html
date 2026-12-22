@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Referencia del código · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html" class=act>Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><a href="28b_antena_yagi5_perfil.html">Yagi UHF de 5 elementos para perfil metálico (437,6 MHz)</a><a href="28c_antena_alcotan7.html">ALCOTÁN 7 · Yagi UHF de mano (400–440 MHz)</a><a href="28d_antena_prototipo2.html">Prototipo 2 · dipolos cruzados con reflector</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Referencia -->
 <h1 id="referencia-del-codigo">Referencia del código</h1>
-<p>Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se <strong>leen del código</strong> al generar este wiki (2026-12-21); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.</p>
+<p>Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se <strong>leen del código</strong> al generar este wiki (2026-12-22); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.</p>
 <h2 id="runpy"><code>run.py</code></h2>
 <p>Punto de arranque: prepara la consola y abre el servidor. <em>(12 líneas)</em></p>
 <table>
@@ -18,7 +18,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(682 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(686 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -44,11 +44,11 @@
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (661)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (665)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (673)</td>
+<td><code>listar()</code> (677)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -950,7 +950,7 @@
 </tbody>
 </table>
 <h2 id="radiopaseshadespy"><code>radiopases/hades.py</code></h2>
-<p>Telemetría y voz de UNNE-1B y HADES-L (familia HADES de AMSAT EA) desde la IQ. <em>(78 líneas)</em></p>
+<p>Telemetría y voz de UNNE-1B y HADES-L (familia HADES de AMSAT EA) desde la IQ. <em>(80 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -966,6 +966,82 @@
 <tr>
 <td><code>analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (39)</td>
 <td>Flujo completo de UNNE-1B y HADES-L: telemetría con CRC, voz y archivos.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopaseshades_tmpy"><code>radiopases/hades_tm.py</code></h2>
+<p>Traduce los campos de la telemetría de UNNE-1B. <em>(169 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_n(x, dec=0)</code> (24)</td>
+<td>Número con coma decimal.</td>
+</tr>
+<tr>
+<td><code>_v(mv)</code> (28)</td>
+<td>Milivoltios como texto en voltios.</td>
+</tr>
+<tr>
+<td><code>_u16(b, i)</code> (32)</td>
+<td>Entero de 16 bits en orden pequeño primero.</td>
+</tr>
+<tr>
+<td><code>_s12(v)</code> (36)</td>
+<td>Entero de 12 bits con signo.</td>
+</tr>
+<tr>
+<td><code>_temp(raw)</code> (41)</td>
+<td>Grados a partir del byte crudo (255 = sin lectura).</td>
+</tr>
+<tr>
+<td><code>_t(raw)</code> (45)</td>
+<td>Temperatura como texto.</td>
+</tr>
+<tr>
+<td><code>duracion(s)</code> (50)</td>
+<td>Segundos como días y horas.</td>
+</tr>
+<tr>
+<td><code>_energia(b)</code> (56)</td>
+<td>Campos del paquete de energía (tipo 1).</td>
+</tr>
+<tr>
+<td><code>_temperaturas(b)</code> (75)</td>
+<td>Campos del paquete de temperaturas (tipo 2).</td>
+</tr>
+<tr>
+<td><code>_estado(b)</code> (79)</td>
+<td>Campos del paquete de estado (tipo 3).</td>
+</tr>
+<tr>
+<td><code>_energia_estadisticas(b)</code> (93)</td>
+<td>Mínimos y máximos de energía (tipo 4).</td>
+</tr>
+<tr>
+<td><code>_temperatura_estadisticas(b)</code> (105)</td>
+<td>Mínimos y máximos de temperatura (tipo 5).</td>
+</tr>
+<tr>
+<td><code>_juego(b)</code> (114)</td>
+<td>Campos del juego Nebrija (tipo 10).</td>
+</tr>
+<tr>
+<td><code>_serie(b)</code> (119)</td>
+<td>Historial de 90 minutos (tipo 14).</td>
+</tr>
+<tr>
+<td><code>campos(tipo, claro)</code> (143)</td>
+<td>Pares nombre y valor de un paquete descifrado.</td>
+</tr>
+<tr>
+<td><code>destacados(telemetria)</code> (151)</td>
+<td>Datos principales para la tarjeta de publicación.</td>
 </tr>
 </tbody>
 </table>
@@ -2734,7 +2810,7 @@
 </tbody>
 </table>
 <h2 id="radiopasestelemetria_completapy"><code>radiopases/telemetria_completa.py</code></h2>
-<p>Reúne todos los datos recibidos para las láminas, el video y el texto de Instagram. <em>(177 líneas)</em></p>
+<p>Reúne todos los datos recibidos para las láminas, el video y el texto de Instagram. <em>(185 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2768,39 +2844,39 @@
 <td>Paquetes de UNNE-1B y HADES-L por tipo.</td>
 </tr>
 <tr>
-<td><code>_tmicrosat(d)</code> (75)</td>
+<td><code>_tmicrosat(d)</code> (83)</td>
 <td>Tramas y comprobación GPS de T.MicroSat.</td>
 </tr>
 <tr>
-<td><code>_iqfsk(d)</code> (84)</td>
+<td><code>_iqfsk(d)</code> (92)</td>
 <td>Traduce las tramas SputniX que saca la ruta genérica.</td>
 </tr>
 <tr>
-<td><code>_arica2(d)</code> (91)</td>
+<td><code>_arica2(d)</code> (99)</td>
 <td>Láminas de la telemetría en Morse de ARICA-2.</td>
 </tr>
 <tr>
-<td><code>bloques(r)</code> (97)</td>
+<td><code>bloques(r)</code> (105)</td>
 <td>Reúne los datos publicables de una captura.</td>
 </tr>
 <tr>
-<td><code>basico(r, R)</code> (109)</td>
+<td><code>basico(r, R)</code> (117)</td>
 <td>Lámina de paquetes recibidos cuando los campos aún no se interpretan.</td>
 </tr>
 <tr>
-<td><code>laminas(perfil, nombre, bs, k0, n_total)</code> (124)</td>
+<td><code>laminas(perfil, nombre, bs, k0, n_total)</code> (132)</td>
 <td>Dibuja las láminas de datos.</td>
 </tr>
 <tr>
-<td><code>n_laminas(bs)</code> (143)</td>
+<td><code>n_laminas(bs)</code> (151)</td>
 <td>Cuántas láminas hacen falta.</td>
 </tr>
 <tr>
-<td><code>texto(bs, tope)</code> (147)</td>
+<td><code>texto(bs, tope)</code> (155)</td>
 <td>Líneas de datos para el pie, con tope de caracteres.</td>
 </tr>
 <tr>
-<td><code>carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, titular, estado)</code> (158)</td>
+<td><code>carrusel(r, perfil, nombre, foto, hora, tarjeta, bs, titular, estado)</code> (166)</td>
 <td>Carrusel para satélites sin diseño propio.</td>
 </tr>
 </tbody>

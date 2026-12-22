@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from matplotlib import cm
 from scipy.signal import butter, sosfiltfilt, spectrogram
-from . import audio, config as C, ficha, geoscan, kostka_pase as KP, kostka_tm, plantilla as T, publicar_geoscan, sat, telemetria_completa as TC
+from . import audio, config as C, ficha, geoscan, kostka_pase as KP, kostka_tm, plantilla as T, publicar_geoscan, sat, telemetria_completa as TC, hades_tm
 from .publish import _cargar, _sha
 
 FS = 48000
@@ -95,7 +95,7 @@ def resumen(r):
     hd = r.get("hades") or {}
     if hd.get("n_tm"):
         return {"titular": f"{hd['n_tm']} paquetes de telemetría recibidos", "estado": "Todos pasan la comprobación CRC-16", "verificado": True,
-                "modo": hd["modo"].split(":")[0], "tiempos": [t["segundo"] for t in hd["telemetria"]], "valores": [], "notas": []}
+                "modo": hd["modo"].split(":")[0], "tiempos": [t["segundo"] for t in hd["telemetria"]], "valores": hades_tm.destacados(hd["telemetria"]), "notas": []}
     k = r.get("kostka") or {}
     if k.get("tramas"):
         return {"titular": f"{len(k['tramas'])} paquetes AX.25 recibidos", "estado": "Todos pasan la comprobación CRC", "verificado": True,

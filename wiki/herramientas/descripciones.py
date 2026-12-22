@@ -50,6 +50,7 @@ MODULOS = {
     "gmsk_coherente": "Segundo lector, coherente, de FSK/GMSK AX.25 G3RUH a 4800 y 9600 baudios desde la IQ.",
     "perfiles": "Perfiles de gr_satellites que la versión instalada no trae (Geoscan 1 a 6, CANVAS, ARICA-2, etc.).",
     "hades": "Telemetría y voz de UNNE-1B y HADES-L (familia HADES de AMSAT EA) desde la IQ.",
+    "hades_tm": "Traduce los campos de la telemetría de UNNE-1B.",
     "geoscan_debil": "Lector de señal débil para la trama Geoscan, ráfaga por ráfaga desde la IQ.",
     "uvsq": "Paquetes BPSK AX.25 de UVSQ-SAT NG desde la IQ.",
     "arica2": "Baliza en Morse de ARICA-2 desde la IQ.",
@@ -627,6 +628,7 @@ _NUEVAS = {
         "demodular": "Demodulación coherente con varias portadoras, fases de reloj y memorias de fase.",
         "buscar": "Recorre las ráfagas de la IQ y devuelve tramas y cabeceras.",
     },
+    "hades_tm": {"_n": "Número con coma decimal.", "_v": "Milivoltios como texto en voltios.", "_u16": "Entero de 16 bits en orden pequeño primero.", "_s12": "Entero de 12 bits con signo.", "_temp": "Grados a partir del byte crudo (255 = sin lectura).", "_t": "Temperatura como texto.", "duracion": "Segundos como días y horas.", "_energia": "Campos del paquete de energía (tipo 1).", "_temperaturas": "Campos del paquete de temperaturas (tipo 2).", "_estado": "Campos del paquete de estado (tipo 3).", "_energia_estadisticas": "Mínimos y máximos de energía (tipo 4).", "_temperatura_estadisticas": "Mínimos y máximos de temperatura (tipo 5).", "_juego": "Campos del juego Nebrija (tipo 10).", "_serie": "Historial de 90 minutos (tipo 14).", "campos": "Pares nombre y valor de un paquete descifrado.", "destacados": "Datos principales para la tarjeta de publicación."},
     "hades": {
         "es_hades": "Reconoce UNNE-1B o HADES-L por NORAD o nombre.",
         "analizar": "Flujo completo de UNNE-1B y HADES-L: telemetría con CRC, voz y archivos.",

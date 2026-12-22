@@ -1,6 +1,6 @@
 # Constantes y umbrales
 
-Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-21). Los valores largos se recortan.
+Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-22). Los valores largos se recortan.
 
 > Muchos umbrales **no son constantes con nombre**: están escritos dentro de las funciones. Se explican en las páginas de cada algoritmo. Antes de cambiar uno, vuelve a ejecutar las [pruebas y controles](20_pruebas_limites.md): varios se ajustaron contra ruido y contra grabaciones reales.
 
@@ -206,6 +206,18 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `LARGOS_UNNE` | 21 | <code>{1: 31, 2: 17, 3: 29, 4: 35, 5: 27, 6: 135, 8: 31, 9: 123, 10: 17, 12: 64, 14: 38}</code> |
 | `LARGOS_L` | 22 | <code>{1: 31, 2: 17, 3: 41, 4: 35, 5: 27, 7: 23, 8: 31, 9: 123, 11: 37, 12: 64, 14: 38, 15: 101}</code> |
 | `SATELITES` | 24 | <code>{ 101101: {&quot;nombre&quot;: &quot;UNNE-1B (SO-131)&quot;, &quot;base&quot;: &quot;UNNE-1B&quot;, &quot;alias&quot;: (&quot;UNNE1B&quot;, &quot;HADESE2&quot;, &quot;SO131&quot;), &quot;f_hz&quot;…</code> |
+
+## `radiopases/hades_tm.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `LARGOS` | 12 | <code>{1: 29, 2: 15, 3: 27, 4: 33, 5: 25, 10: 15, 14: 36}</code> |
+| `CAUSAS` | 13 | <code>[&quot;desconocida&quot;, &quot;bajo consumo&quot;, &quot;vigilante de ventana&quot;, &quot;vigilante independiente&quot;, &quot;por programa&quot;, &quot;encendi…</code> |
+| `BATERIA` | 15 | <code>[&quot;llena (4,2 V)&quot;, &quot;cargada (3,55 a 4,2 V)&quot;, &quot;a medias (3,3 a 3,55 V)&quot;, &quot;baja (3,2 a 3,3 V)&quot;, &quot;muy baja (2,5…</code> |
+| `TRANSPONDEDOR` | 17 | <code>[&quot;apagado&quot;, &quot;repetidor FM&quot;, &quot;FSK regenerativo&quot;]</code> |
+| `SERIES` | 18 | <code>[(&quot;Pico de señal recibida&quot;, &quot;dB&quot;), (&quot;Ruido más frecuente&quot;, &quot;dB&quot;), (&quot;Voltaje de batería&quot;, &quot;V&quot;), (&quot;Temperatur…</code> |
+| `SENSORES` | 20 | <code>[&quot;Panel A&quot;, &quot;Panel B&quot;, &quot;Panel C&quot;, &quot;Panel D&quot;, None, &quot;Fuente de energía&quot;, &quot;Transmisor&quot;, &quot;Transmisor (2.º sens…</code> |
+| `FUNCIONES` | 140 | <code>{1: _energia, 2: _temperaturas, 3: _estado, 4: _energia_estadisticas, 5: _temperatura_estadisticas, 10: _ju…</code> |
 
 ## `radiopases/informe.py`
 

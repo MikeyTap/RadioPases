@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Constantes y umbrales · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html">Referencia del código</a><a href="18_constantes.html" class=act>Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><a href="28b_antena_yagi5_perfil.html">Yagi UHF de 5 elementos para perfil metálico (437,6 MHz)</a><a href="28c_antena_alcotan7.html">ALCOTÁN 7 · Yagi UHF de mano (400–440 MHz)</a><a href="28d_antena_prototipo2.html">Prototipo 2 · dipolos cruzados con reflector</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Referencia -->
 <h1 id="constantes-y-umbrales">Constantes y umbrales</h1>
-<p>Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-21). Los valores largos se recortan.</p>
+<p>Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-22). Los valores largos se recortan.</p>
 <blockquote>
 <p>Muchos umbrales <strong>no son constantes con nombre</strong>: están escritos dentro de las funciones. Se explican en las páginas de cada algoritmo. Antes de cambiar uno, vuelve a ejecutar las <a href="20_pruebas_limites.html">pruebas y controles</a>: varios se ajustaron contra ruido y contra grabaciones reales.</p>
 </blockquote>
@@ -769,6 +769,53 @@
 <td><code>SATELITES</code></td>
 <td>24</td>
 <td><code>{ 101101: {&quot;nombre&quot;: &quot;UNNE-1B (SO-131)&quot;, &quot;base&quot;: &quot;UNNE-1B&quot;, &quot;alias&quot;: (&quot;UNNE1B&quot;, &quot;HADESE2&quot;, &quot;SO131&quot;), &quot;f_hz&quot;…</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopaseshades_tmpy"><code>radiopases/hades_tm.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LARGOS</code></td>
+<td>12</td>
+<td><code>{1: 29, 2: 15, 3: 27, 4: 33, 5: 25, 10: 15, 14: 36}</code></td>
+</tr>
+<tr>
+<td><code>CAUSAS</code></td>
+<td>13</td>
+<td><code>[&quot;desconocida&quot;, &quot;bajo consumo&quot;, &quot;vigilante de ventana&quot;, &quot;vigilante independiente&quot;, &quot;por programa&quot;, &quot;encendi…</code></td>
+</tr>
+<tr>
+<td><code>BATERIA</code></td>
+<td>15</td>
+<td><code>[&quot;llena (4,2 V)&quot;, &quot;cargada (3,55 a 4,2 V)&quot;, &quot;a medias (3,3 a 3,55 V)&quot;, &quot;baja (3,2 a 3,3 V)&quot;, &quot;muy baja (2,5…</code></td>
+</tr>
+<tr>
+<td><code>TRANSPONDEDOR</code></td>
+<td>17</td>
+<td><code>[&quot;apagado&quot;, &quot;repetidor FM&quot;, &quot;FSK regenerativo&quot;]</code></td>
+</tr>
+<tr>
+<td><code>SERIES</code></td>
+<td>18</td>
+<td><code>[(&quot;Pico de señal recibida&quot;, &quot;dB&quot;), (&quot;Ruido más frecuente&quot;, &quot;dB&quot;), (&quot;Voltaje de batería&quot;, &quot;V&quot;), (&quot;Temperatur…</code></td>
+</tr>
+<tr>
+<td><code>SENSORES</code></td>
+<td>20</td>
+<td><code>[&quot;Panel A&quot;, &quot;Panel B&quot;, &quot;Panel C&quot;, &quot;Panel D&quot;, None, &quot;Fuente de energía&quot;, &quot;Transmisor&quot;, &quot;Transmisor (2.º sens…</code></td>
+</tr>
+<tr>
+<td><code>FUNCIONES</code></td>
+<td>140</td>
+<td><code>{1: _energia, 2: _temperaturas, 3: _estado, 4: _energia_estadisticas, 5: _temperatura_estadisticas, 10: _ju…</code></td>
 </tr>
 </tbody>
 </table>

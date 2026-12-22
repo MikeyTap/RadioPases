@@ -618,6 +618,10 @@ def _resumen(r, p):
         if h.get("telemetria"):
             L += ["", "| segundo | tipo | paquete | datos (hex) |", "|---|---|---|---|"]
             L += [f"| {t['segundo']} | {t['tipo']} | {t['nombre']} | {t['hex']} |" for t in h["telemetria"]]
+        for t in h.get("telemetria") or []:
+            if t.get("campos"):
+                L += ["", f"### {t['nombre']} (segundo {t['segundo']})", "| campo | valor |", "|---|---|"]
+                L += [f"| {k} | {v} |" for k, v in t["campos"]]
     gt = (r.get("geoscan") or {}).get("telemetria") or []
     if gt:
         L += ["", "## Telemetría Geoscan", "| trama | campo | valor |", "|---|---|---|"]

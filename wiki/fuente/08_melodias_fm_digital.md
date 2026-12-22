@@ -140,7 +140,7 @@ UNNE-1B (HADES-E2, SO-131, NORAD 101101, 436,888 MHz, Universidad Nebrija y AMSA
 - Los tipos de UNNE-1B son 1 energía, 2 temperaturas, 3 estado, 4 y 5 estadísticas, 6 sensores solares, 8 antena, 9 energía detallada, 10 juego de la Universidad Nebrija, 12 efemérides y 14 series; los largos están en `hades.LARGOS_UNNE`.
 - Sin byte de largo, varios tipos pueden quedar a un bit de error del byte leído: se prueban todos y decide el CRC.
 - La ventana de análisis se alarga a 200 baudios (9 s, salto de 3 s) y el umbral de «hay dos tonos» baja a 3,5, porque los paquetes son cortos frente a la ventana. El CRC protege de los falsos positivos.
-- **Los campos no se interpretan.** Se muestran el tipo, el nombre del tipo y los bytes descifrados, y se guarda un CSV. No se reutilizan las conversiones de SO-127: la tabla de campos de estos satélites es otra y no está incluida. Es lo que dice el aviso de la pantalla.
+- **Campos de UNNE-1B (`hades_tm.py`).** Se traducen los tipos 1 (energía), 2 (temperaturas), 3 (estado), 4 y 5 (estadísticas), 10 (juego) y 14 (series), con las fórmulas del programa que AMSAT EA publica en [AMSAT-EA/UNNE-1B](https://github.com/AMSAT-EA/UNNE-1B). Los demás tipos, y todo HADES-L, se muestran en hexadecimal. No se reutilizan las conversiones de SO-127. Los tipos 1, 2, 10 y 14 se han comprobado con paquetes reales; los tipos 3, 4 y 5 todavía no.
 - La voz no tiene suma de comprobación; sale como en SO-127.
 
 **SO-127 a 200 baudios.** SO-127 alterna 800 y 200 baudios cada 30 días. Si a 800 no sale nada, `so127.analizar` prueba 200 baudios con separaciones de 1600 y 1125 Hz y muestra solo telemetría con CRC. No se ha visto con señal real de SO-127.
