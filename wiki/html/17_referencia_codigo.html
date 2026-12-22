@@ -18,7 +18,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(746 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(755 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -40,15 +40,15 @@
 <td>Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos.</td>
 </tr>
 <tr>
-<td><code>_resumen(r, p)</code> (595)</td>
+<td><code>_resumen(r, p)</code> (604)</td>
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (725)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (734)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (737)</td>
+<td><code>listar()</code> (746)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -1490,7 +1490,7 @@
 </tbody>
 </table>
 <h2 id="radiopaseslrptpy"><code>radiopases/lrpt.py</code></h2>
-<p>Imágenes LRPT de Meteor-M desde la I/Q ancha. <em>(596 líneas)</em></p>
+<p>Imágenes LRPT de Meteor-M desde la I/Q ancha. <em>(629 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -1548,55 +1548,63 @@
 <td>Busca la palabra de sincronismo de trama.</td>
 </tr>
 <tr>
-<td><code>_resolver_fase(I, Q, log)</code> (273)</td>
-<td>Elige la variante que produce más sincronismos.</td>
+<td><code>_alineados(I, Q, v)</code> (278)</td>
+<td>Cuenta sincronismos alineados de una variante.</td>
 </tr>
 <tr>
-<td><code>_pn(n)</code> (289)</td>
+<td><code>_tramos_de_fase(I, Q, log, progreso)</code> (284)</td>
+<td>Resuelve la fase de la señal por tramos.</td>
+</tr>
+<tr>
+<td><code>_tramas_por_tramos(I, Q, tramos, log, progreso)</code> (306)</td>
+<td>Junta las tramas válidas de todos los tramos sin repetirlas.</td>
+</tr>
+<tr>
+<td><code>_pn(n)</code> (324)</td>
 <td>Secuencia del aleatorizador CCSDS.</td>
 </tr>
 <tr>
-<td><code>_tramas(bits, log, progreso)</code> (297)</td>
+<td><code>_tramas(bits, log, progreso)</code> (332)</td>
 <td>Se queda con las tramas que pasan Reed-Solomon.</td>
 </tr>
 <tr>
-<td><code>_paquetes(tramas)</code> (331)</td>
+<td><code>_paquetes(tramas)</code> (366)</td>
 <td>Reconstruye los paquetes CCSDS de cada canal virtual.</td>
 </tr>
 <tr>
-<td><code>_tablas_jpeg()</code> (361)</td>
+<td><code>_tablas_jpeg()</code> (396)</td>
 <td>Tablas JPEG estándar.</td>
 </tr>
 <tr>
-<td><code>_decodificar_mcus(datos, q, tablas)</code> (400)</td>
+<td><code>_decodificar_mcus(datos, q, tablas)</code> (435)</td>
 <td>Convierte un paquete del instrumento en bloques de imagen.</td>
 </tr>
 <tr>
-<td><code>_imagenes(paquetes, carpeta, rotar, log)</code> (452)</td>
+<td><code>_imagenes(paquetes, carpeta, rotar, log)</code> (487)</td>
 <td>Arma y guarda las imágenes por canal y la compuesta.</td>
 </tr>
 <tr>
-<td><code>decodificar(ruta, carpeta, rotar=False, log=print, progreso=lambda p: None)</code> (505)</td>
+<td><code>decodificar(ruta, carpeta, rotar=False, log=print, progreso=lambda p: None)</code> (540)</td>
 <td>Flujo completo: de la grabación a las imágenes.</td>
 </tr>
 <tr>
-<td><code>es_meteor(norad, nombre='')</code> (537)</td>
+<td><code>es_meteor(norad, nombre='')</code> (570)</td>
 <td>Dice si el satélite es un Meteor.</td>
 </tr>
 <tr>
-<td><code>frecuencia_en_nombre(nombre)</code> (541)</td>
+<td><code>frecuencia_en_nombre(nombre)</code> (574)</td>
 <td>Lee la sintonía del nombre del archivo.</td>
 </tr>
 <tr>
-<td><code>satelite_en_nombre(nombre)</code> (547)</td>
+<td><code>satelite_en_nombre(nombre)</code> (580)</td>
 <td>Reconoce el Meteor por el nombre del archivo.</td>
 </tr>
 <tr>
-<td><code>veredicto(res)</code> (555)</td>
+<td><code>veredicto(res)</code> (588)</td>
 <td>Frase de resultado para el diario.</td>
 </tr>
 <tr>
-<td><code>cascada(ruta, png, titulo)</code> (566)</td>
+<td><code>cascada(ruta, png, titulo)</code> (599)</td>
 <td>Dibuja la cascada de toda la I/Q.</td>
 </tr>
 </tbody>
@@ -2209,6 +2217,42 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopasespublicar_meteorpy"><code>radiopases/publicar_meteor.py</code></h2>
+<p>Publicación de Instagram de una imagen LRPT de Meteor. <em>(162 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_bloque(im)</code> (20)</td>
+<td>Recorta el tramo continuo de imagen más alto.</td>
+</tr>
+<tr>
+<td><code>_imagen(r)</code> (31)</td>
+<td>Abre la imagen decodificada.</td>
+</tr>
+<tr>
+<td><code>hay_imagen(r)</code> (39)</td>
+<td>Dice si hay imagen suficiente para publicar.</td>
+</tr>
+<tr>
+<td><code>_sonido(r, destino)</code> (44)</td>
+<td>Saca de la IQ un trozo audible de la señal.</td>
+</tr>
+<tr>
+<td><code>paquete(r, log=print)</code> (66)</td>
+<td>Crea el video, las láminas y el texto.</td>
+</tr>
+<tr>
+<td><code>publicar_meteor(cid)</code> (161)</td>
+<td>Crea el paquete de una captura.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopasespublicar_origamipy"><code>radiopases/publicar_origami.py</code></h2>
 <p>Publicaciones de Instagram de FO-126: CW, telemetría y conjunta. <em>(264 líneas)</em></p>
 <table>
@@ -2558,7 +2602,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesserverpy"><code>radiopases/server.py</code></h2>
-<p>Servidor local y API. <em>(308 líneas)</em></p>
+<p>Servidor local y API. <em>(309 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2652,11 +2696,11 @@
 <td>Rutas de acción.</td>
 </tr>
 <tr>
-<td><code>class Servidor</code> (290)</td>
+<td><code>class Servidor</code> (291)</td>
 <td>Servidor HTTP que no comparte puerto con otra copia en Windows.</td>
 </tr>
 <tr>
-<td><code>main(puerto=8765, abrir=True)</code> (295)</td>
+<td><code>main(puerto=8765, abrir=True)</code> (296)</td>
 <td>Abre el servidor en el primer puerto libre y el navegador.</td>
 </tr>
 </tbody>

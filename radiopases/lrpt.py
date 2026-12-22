@@ -270,20 +270,55 @@ def _sincronismos(bits, minimo=28):
     return hits
 
 
-def _resolver_fase(I, Q, log):
-    """Elige la variante que produce mas palabras de sincronismo en el tramo central mas fuerte."""
-    n = min(len(I), 72000 * 12)
-    mejor = (0, None)
-    for centro in (0.55, 0.7, 0.4):
-        a = max(0, min(len(I) - n, int(len(I) * centro) - n // 2))
-        for v in [(d, c, g, r) for d in (0, 1) for c in (0, 1) for g in (0, 1) for r in (0, 1, -1)]:
-            h = len(_sincronismos(_bits_diferenciales(_viterbi(_variante(I[a:a + n], Q[a:a + n], v)))))
-            if h > mejor[0]:
-                mejor = (h, v)
-            if h > 20:
-                log("fase resuelta: %s (%d sincronismos de prueba)" % (v, h))
-                return v, h
-    return mejor[1] if mejor[0] >= 3 else None, mejor[0]
+VARIANTES = [(d, c, g, r) for d in (0, 1) for c in (0, 1) for g in (0, 1) for r in (0, 1, -1)]
+TRAMO = 72000 * 4                         # simbolos por tramo al resolver la fase
+MARGEN = 16384                            # solape (dos tramas) para no cortar las del borde
+
+
+def _alineados(I, Q, v):
+    """Cuantas palabras de sincronismo caen en la misma rejilla de 8192 bits. El ruido da 1 o 2."""
+    h = _sincronismos(_bits_diferenciales(_viterbi(_variante(I, Q, v))), 26)
+    return Counter(x % 8192 for x in h).most_common(1)[0][1] if h else 0
+
+
+def _tramos_de_fase(I, Q, log, progreso):
+    """[(ini, fin, variante)]: la fase puede saltar a mitad del pase, asi que se resuelve por tramos."""
+    tramos, previa = [], VARIANTES[0]
+    for a in range(0, len(I), TRAMO):
+        b = min(len(I), a + TRAMO)
+        x, y = I[a:b], Q[a:b]
+        if len(x) < MARGEN:
+            break
+        v, n = previa, _alineados(x, y, previa)
+        if n < 5:
+            n, v = max(((_alineados(x, y, w), w) for w in VARIANTES), key=lambda t: t[0])
+        if n >= 4:
+            previa = v
+            if tramos and tramos[-1][1] == a and tramos[-1][2] == v:
+                tramos[-1] = (tramos[-1][0], b, v)
+            else:
+                tramos.append((a, b, v))
+        progreso(a / len(I))
+    log("fase: %d tramo(s) con sincronismo, %.0f s en total" % (len(tramos), sum(b - a for a, b, _ in tramos) / 72000))
+    return tramos
+
+
+def _tramas_por_tramos(I, Q, tramos, log, progreso):
+    """Tramas validas de todos los tramos, sin repetir las del solape."""
+    buenas, vistas, probadas = [], set(), 0
+    for k, (a, b, v) in enumerate(tramos):
+        a, b = max(0, a - MARGEN), min(len(I), b + MARGEN)
+        bits = _bits_diferenciales(_viterbi(_variante(I[a:b], Q[a:b], v)))
+        t, p = _tramas(bits, lambda *_: None, lambda p: None)
+        probadas += p
+        for x in t:
+            clave = (x[1] & 0x3F, x[2:5])
+            if clave not in vistas:
+                vistas.add(clave)
+                buenas.append(x)
+        progreso((k + 1) / len(tramos))
+    log("tramas validas: %d de %d probadas" % (len(buenas), probadas))
+    return buenas, probadas
 
 
 def _pn(n):
@@ -323,7 +358,7 @@ def _tramas(bits, log, progreso):
             corregidos += c
             fin = p + 8000
         if k % 500 == 0:
-            progreso(0.7 + 0.2 * k / len(cand))
+            progreso(k / len(cand))
     log("tramas validas: %d de %d probadas (%d bytes corregidos)" % (len(buenas), probadas, corregidos))
     return buenas, probadas
 
@@ -513,13 +548,11 @@ def decodificar(ruta, carpeta, rotar=False, log=print, progreso=lambda p: None):
         res["motivo"] = info["motivo"]
         return res
     res.update(info, modulacion="OQPSK %d" % rs)
-    v, h = _resolver_fase(I, Q, log)
-    if v is None:
+    tramos = _tramos_de_fase(I, Q, log, lambda p: progreso(0.6 + 0.2 * p))
+    if not tramos:
         res["motivo"] = "hay modulacion, pero la señal es demasiado debil: ningun sincronismo de trama"
         return res
-    progreso(0.62)
-    bits = _bits_diferenciales(_viterbi(_variante(I, Q, v)))
-    tramas, probadas = _tramas(bits, log, progreso)
+    tramas, probadas = _tramas_por_tramos(I, Q, tramos, log, lambda p: progreso(0.8 + 0.15 * p))
     res["tramas"], res["tramas_probadas"] = len(tramas), probadas
     if not tramas:
         res["motivo"] = "hay sincronismo, pero ninguna trama pasa Reed-Solomon (señal demasiado debil)"

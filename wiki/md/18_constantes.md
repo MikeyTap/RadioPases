@@ -299,7 +299,10 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `BLOQUE` | 32 | <code>1024 * SPS</code> |
 | `SUAVIZADO` | 33 | <code>17</code> |
 | `UMBRAL_RAYA` | 34 | <code>1.6</code> |
-| `NORADS` | 534 | <code>{59051: &quot;METEOR M2-4&quot;, 57166: &quot;METEOR M2-3&quot;}</code> |
+| `VARIANTES` | 273 | <code>[(d, c, g, r) for d in (0, 1) for c in (0, 1) for g in (0, 1) for r in (0, 1, -1)]</code> |
+| `TRAMO` | 274 | <code>72000 * 4</code> |
+| `MARGEN` | 275 | <code>16384</code> |
+| `NORADS` | 567 | <code>{59051: &quot;METEOR M2-4&quot;, 57166: &quot;METEOR M2-3&quot;}</code> |
 
 ## `radiopases/marina.py`
 
@@ -455,6 +458,14 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | Constante | Línea | Valor en el código |
 |---|---|---|
 | `TEXTOS` | 11 | <code>{ &quot;geoscan&quot;: {&quot;quien&quot;: &quot;Un CubeSat de la empresa rusa Geoscan&quot;, &quot;como&quot;: &quot;Transmite telemetría digital a 960…</code> |
+
+## `radiopases/publicar_meteor.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `MIN_FILAS` | 15 | <code>80</code> |
+| `FS` | 16 | <code>48000</code> |
+| `DUR` | 17 | <code>20.0</code> |
 
 ## `radiopases/publicar_origami.py`
 

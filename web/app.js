@@ -259,9 +259,10 @@ function panelCamsat(s){let h=`<div class="panel"><h2>${esc(s.nombre)} · ${esc(
     h+=`<details><summary>Texto leído en cada transmisión</summary>`+s.transmisiones.map(t=>`<div style="overflow-wrap:anywhere;font:12px monospace;margin:6px 0">${t.segundo} s · ${esc(t.texto)}</div>`).join('')+`</details><div class="fila-aud"><a href="${U(s.archivos.csv)}" download>CSV</a></div><div class="aviso">Sin suma de comprobación. No se conoce qué mide cada grupo.</div><div class="aviso">Instagram: carrusel, video y texto en este orden: presentación del satélite, datos, tarjeta del satélite y conclusión. No publica nada.</div><div class="acciones"><button class="boton" data-pub="camsat" data-n="1">Generar paquete Instagram de CAS-2T</button></div>`}
   return h+'</div>'}
 
-function panelMeteor(m){const nom=p=>/color/.test(p)?'Color compuesto':'Canal APID '+(p.match(/apid(\d+)/)||[])[1];
+function panelMeteor(m,p){const nom=p=>/color/.test(p)?'Color compuesto':'Canal APID '+(p.match(/apid(\d+)/)||[])[1];
   let h=`<div class="panel"><h2>Meteor · imagen LRPT</h2><div>${esc(m.modulacion||'modulación no detectada')} · ${m.tramas} trama(s) con Reed-Solomon correcto${Object.entries(m.cobertura||{}).map(([a,c])=>` · APID ${a}: ${c} %`).join('')}</div>`;
   if((m.imagenes||[]).length)h+='<div class="galeria">'+m.imagenes.map(p=>`<figure><a href="${U(p)}" target="_blank"><img src="${U(p)}"></a><figcaption>${nom(p)}</figcaption></figure>`).join('')+'</div><div class="aviso">Las zonas negras no llegaron: no se rellena ni se inventa nada. Los colores son una composición de canales, no una foto en color real.</div>';
+  if((m.imagenes||[]).length)h+=`<div class="aviso">Instagram: video que recorre la imagen, portada, carrusel y texto. ${p?`Se creó solo al analizar: está en <code>datos/${esc(p)}</code>. `:''}No publica nada.</div><div class="acciones"><button class="boton" data-pub="meteor" data-n="1">Generar paquete Instagram de la imagen</button></div>`;
   return h+'</div>'}
 
 /* ---------- resultado ---------- */
@@ -275,7 +276,7 @@ function mostrar(r){actual=r;$('#tabRes').hidden=false;ver('resultado');const ok
   <div class="fila-aud">Audio original<audio controls src="${U(r.audio)}"></audio></div>
   ${r.archivos.mejorado_completo?`<div class="fila-aud">Audio mejorado (filtrado y normalizado)<audio controls src="${U(r.archivos.mejorado_completo)}"></audio></div>`:''}</div>`;
   h+=panelAvisos(r);
-  if(r.meteor)h+=panelMeteor(r.meteor);
+  if(r.meteor)h+=panelMeteor(r.meteor,r.paquete_meteor);
   if(r.funcube)h+=panelFuncube(r.funcube);
   if(r.tmicrosat)h+=panelTms(r.tmicrosat);
   if(r.geoscan)h+=panelGeoscan(r.geoscan);

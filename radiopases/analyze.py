@@ -570,6 +570,15 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
         (carpeta / "notas.md").write_text(f"# {nombre} · {loc0:%Y-%m-%d %H:%M}\n\nRadio: {res['estacion']['radio']}\nAntena: {res['estacion']['antena']}\n\n## Notas\n\n", encoding="utf-8")
     (carpeta / "resultado.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
     _registrar(res, loc0, utc0)
+    # ---------------- imagen de Meteor: el paquete de Instagram se deja listo solo (no publica nada)
+    try:
+        from . import publicar_meteor
+        if publicar_meteor.hay_imagen(res):
+            progreso(0.99, "Imagen recibida: creando el paquete de Instagram")
+            res["paquete_meteor"] = publicar_meteor.paquete(res, log=log)
+            (carpeta / "resultado.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    except Exception as e:
+        log(f"Paquete de Meteor: error {e}")
     # ---------------- voces de un repetidor FM: el paquete de Instagram se deja listo solo (no publica nada)
     try:
         from . import publicar_fm

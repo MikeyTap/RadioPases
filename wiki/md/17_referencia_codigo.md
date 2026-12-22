@@ -11,16 +11,16 @@ Punto de arranque: prepara la consola y abre el servidor. *(12 líneas)*
 
 ## `radiopases/analyze.py`
 
-Orquesta el análisis de una grabación y guarda los resultados. *(746 líneas)*
+Orquesta el análisis de una grabación y guarda los resultados. *(755 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `_rel(p)` (17) | Convierte una ruta en relativa a la carpeta de datos, con barras /. |
 | `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (21) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
 | `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (43) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
-| `_resumen(r, p)` (595) | Arma el resumen en Markdown. |
-| `_registrar(r, loc0, utc0)` (725) | Añade o reemplaza la fila de la captura en el registro CSV. |
-| `listar()` (737) | Lee todas las capturas para el diario. |
+| `_resumen(r, p)` (604) | Arma el resumen en Markdown. |
+| `_registrar(r, loc0, utc0)` (734) | Añade o reemplaza la fila de la captura en el registro CSV. |
+| `listar()` (746) | Lee todas las capturas para el diario. |
 
 ## `radiopases/arica2.py`
 
@@ -487,7 +487,7 @@ Telemetría de KOSTKA traducida campo por campo (Instagram e informe). *(373 lí
 
 ## `radiopases/lrpt.py`
 
-Imágenes LRPT de Meteor-M desde la I/Q ancha. *(596 líneas)*
+Imágenes LRPT de Meteor-M desde la I/Q ancha. *(629 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -503,19 +503,21 @@ Imágenes LRPT de Meteor-M desde la I/Q ancha. *(596 líneas)*
 | `_variante(I, Q, v)` (240) | Recompone los bits según la ambigüedad de fase. |
 | `_bits_diferenciales(octetos)` (255) | Deshace la codificación diferencial. |
 | `_sincronismos(bits, minimo=28)` (260) | Busca la palabra de sincronismo de trama. |
-| `_resolver_fase(I, Q, log)` (273) | Elige la variante que produce más sincronismos. |
-| `_pn(n)` (289) | Secuencia del aleatorizador CCSDS. |
-| `_tramas(bits, log, progreso)` (297) | Se queda con las tramas que pasan Reed-Solomon. |
-| `_paquetes(tramas)` (331) | Reconstruye los paquetes CCSDS de cada canal virtual. |
-| `_tablas_jpeg()` (361) | Tablas JPEG estándar. |
-| `_decodificar_mcus(datos, q, tablas)` (400) | Convierte un paquete del instrumento en bloques de imagen. |
-| `_imagenes(paquetes, carpeta, rotar, log)` (452) | Arma y guarda las imágenes por canal y la compuesta. |
-| `decodificar(ruta, carpeta, rotar=False, log=print, progreso=lambda p: None)` (505) | Flujo completo: de la grabación a las imágenes. |
-| `es_meteor(norad, nombre='')` (537) | Dice si el satélite es un Meteor. |
-| `frecuencia_en_nombre(nombre)` (541) | Lee la sintonía del nombre del archivo. |
-| `satelite_en_nombre(nombre)` (547) | Reconoce el Meteor por el nombre del archivo. |
-| `veredicto(res)` (555) | Frase de resultado para el diario. |
-| `cascada(ruta, png, titulo)` (566) | Dibuja la cascada de toda la I/Q. |
+| `_alineados(I, Q, v)` (278) | Cuenta sincronismos alineados de una variante. |
+| `_tramos_de_fase(I, Q, log, progreso)` (284) | Resuelve la fase de la señal por tramos. |
+| `_tramas_por_tramos(I, Q, tramos, log, progreso)` (306) | Junta las tramas válidas de todos los tramos sin repetirlas. |
+| `_pn(n)` (324) | Secuencia del aleatorizador CCSDS. |
+| `_tramas(bits, log, progreso)` (332) | Se queda con las tramas que pasan Reed-Solomon. |
+| `_paquetes(tramas)` (366) | Reconstruye los paquetes CCSDS de cada canal virtual. |
+| `_tablas_jpeg()` (396) | Tablas JPEG estándar. |
+| `_decodificar_mcus(datos, q, tablas)` (435) | Convierte un paquete del instrumento en bloques de imagen. |
+| `_imagenes(paquetes, carpeta, rotar, log)` (487) | Arma y guarda las imágenes por canal y la compuesta. |
+| `decodificar(ruta, carpeta, rotar=False, log=print, progreso=lambda p: None)` (540) | Flujo completo: de la grabación a las imágenes. |
+| `es_meteor(norad, nombre='')` (570) | Dice si el satélite es un Meteor. |
+| `frecuencia_en_nombre(nombre)` (574) | Lee la sintonía del nombre del archivo. |
+| `satelite_en_nombre(nombre)` (580) | Reconoce el Meteor por el nombre del archivo. |
+| `veredicto(res)` (588) | Frase de resultado para el diario. |
+| `cascada(ruta, png, titulo)` (599) | Dibuja la cascada de toda la I/Q. |
 
 ## `radiopases/marina.py`
 
@@ -721,6 +723,19 @@ Carrusel de Instagram de un pase Geoscan. *(89 líneas)*
 |---|---|
 | `carrusel(r, perfil, nombre, foto, hora, censo, tarjeta, dur)` (21) | Dibuja las láminas: presentación, telemetría, foto, transmisiones, tarjeta y resumen. |
 
+## `radiopases/publicar_meteor.py`
+
+Publicación de Instagram de una imagen LRPT de Meteor. *(162 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `_bloque(im)` (20) | Recorta el tramo continuo de imagen más alto. |
+| `_imagen(r)` (31) | Abre la imagen decodificada. |
+| `hay_imagen(r)` (39) | Dice si hay imagen suficiente para publicar. |
+| `_sonido(r, destino)` (44) | Saca de la IQ un trozo audible de la señal. |
+| `paquete(r, log=print)` (66) | Crea el video, las láminas y el texto. |
+| `publicar_meteor(cid)` (161) | Crea el paquete de una captura. |
+
 ## `radiopases/publicar_origami.py`
 
 Publicaciones de Instagram de FO-126: CW, telemetría y conjunta. *(264 líneas)*
@@ -834,7 +849,7 @@ Datos de SatNOGS, TLE, órbita y pases. *(231 líneas)*
 
 ## `radiopases/server.py`
 
-Servidor local y API. *(308 líneas)*
+Servidor local y API. *(309 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -859,8 +874,8 @@ Servidor local y API. *(308 líneas)*
 | `H._subir(self, nombre)` (180) | Guarda una carga completa; si se corta, no deja nada a medias. |
 | `H.do_GET(self)` (203) | Rutas de consulta y archivos. |
 | `H.do_POST(self)` (241) | Rutas de acción. |
-| `class Servidor` (290) | Servidor HTTP que no comparte puerto con otra copia en Windows. |
-| `main(puerto=8765, abrir=True)` (295) | Abre el servidor en el primer puerto libre y el navegador. |
+| `class Servidor` (291) | Servidor HTTP que no comparte puerto con otra copia en Windows. |
+| `main(puerto=8765, abrir=True)` (296) | Abre el servidor en el primer puerto libre y el navegador. |
 
 ## `radiopases/so127.py`
 
