@@ -204,8 +204,12 @@ function panelArica2(o){let h=`<div class="panel"><h2>${esc(o.nombre)} · baliza
   if(o.n_tramas)h+=`<div class="fila-aud"><a href="${U(o.archivos.csv)}" download>CSV</a></div>`;
   return h+'<div class="aviso">El Morse no tiene suma de comprobación: un bloque se acepta si tiene la longitud exacta y dos demodulaciones coinciden.</div></div>'}
 
-function panelMarina(o){const tabla=c=>'<table class="tabla"><tbody>'+c.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')+'</tbody></table>';
+function panelMarina(o,p){const tabla=c=>'<table class="tabla"><tbody>'+c.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')+'</tbody></table>';
   let h=`<div class="panel"><h2>${esc(o.nombre)} · ${esc(o.modo)}</h2>`;
+  (o.imagenes||[]).forEach(d=>{h+=`<h3>Imagen ${esc(d.id)} · ${d.tengo.length} de ${d.total} fragmentos</h3>`;
+    if(d.archivo)h+=`<div class="galeria"><figure><a href="${U(d.archivo)}" target="_blank"><img src="${U(d.archivo)}" style="image-rendering:pixelated;width:100%;max-width:360px"></a><figcaption>${d.completa?'Imagen completa':d.filas?`Se leen ${d.filas} de ${d.alto} filas`:'Imagen parcial'}</figcaption></figure></div>`;
+    if(!d.completa)h+=`<div class="aviso">Faltan los fragmentos ${d.faltan.join(', ')}. Se suman solos en los próximos pases; lo que no llegó no se rellena.</div>`;});
+  if((o.imagenes||[]).some(d=>d.archivo))h+=`<div class="aviso">Instagram: video, portada, carrusel y texto. ${p?`Se creó solo al analizar: está en <code>datos/${esc(p)}</code>. `:''}No publica nada.</div><div class="acciones"><button class="boton" data-pub="marina" data-n="1">Generar paquete Instagram de la imagen</button></div>`;
   h+=o.balizas.map(b=>`<h3>Baliza en Morse · segundo ${b.segundo}</h3><div style="font:14px monospace">${esc(b.texto)}</div>`+tabla(b.campos)).join('');
   h+=o.paquetes.map(q=>`<h3>${esc(q.nombre)} · segundo ${q.segundo}</h3><div style="font:12px monospace;overflow-wrap:anywhere">${esc(q.texto)}</div>`+(q.campos.length?tabla(q.campos):'')).join('');
   if(o.parciales.length)h+=`<div>Transmisiones en Morse incompletas (no se interpretan): ${o.parciales.map(p=>'segundo '+p.segundo).join(', ')}</div>`;
@@ -286,7 +290,7 @@ function mostrar(r){actual=r;$('#tabRes').hidden=false;ver('resultado');const ok
   if(r.ootb)h+=panelOotb(r.ootb);
   if(r.uvsq)h+=panelUvsq(r.uvsq);
   if(r.arica2)h+=panelArica2(r.arica2);
-  if(r.marina)h+=panelMarina(r.marina);
+  if(r.marina)h+=panelMarina(r.marina,r.paquete_marina);
   if(r.voz_fm)h+=panelVozFm(r);
   if(r.hades)h+=panelHades(r.hades);
   if(r.usp)h+=panelUsp(r.usp);

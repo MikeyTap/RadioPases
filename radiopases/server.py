@@ -7,7 +7,7 @@ import datetime as dt
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
-from . import analyze, audio, config as C, contactos, correo, entrada, informe, publish, sat, publicar_datos, publicar_origami, publicar_so127, publicar_camsat, publicar_voz, publicar_fm, publicar_meteor
+from . import analyze, audio, config as C, contactos, correo, entrada, informe, publish, sat, publicar_datos, publicar_origami, publicar_so127, publicar_camsat, publicar_voz, publicar_fm, publicar_meteor, publicar_marina
 
 WEB = C.RAIZ / "web"; WIKI = C.RAIZ / "wiki" / "html"; TRABAJOS = {}; CANDADO = threading.Lock()
 CLAVE = secrets.token_urlsafe(32)                 # cambia cada vez que se abre la app
@@ -263,6 +263,7 @@ class H(BaseHTTPRequestHandler):
                 if b["tipo"] == "so127": return _json(self, {"carpeta": publicar_so127.publicar_so127(b["id"])})
                 if b["tipo"] == "voz": return _json(self, {"carpeta": publicar_voz.publicar_voz(b["id"])})
                 if b["tipo"] == "fm": return _json(self, {"carpeta": publicar_fm.publicar_fm(b["id"])})
+                if b["tipo"] == "marina": return _json(self, {"carpeta": publicar_marina.publicar_marina(b["id"])})
                 if b["tipo"] == "meteor": return _json(self, {"carpeta": publicar_meteor.publicar_meteor(b["id"])})
                 if b["tipo"] == "camsat": return _json(self, {"carpeta": publicar_camsat.publicar_camsat(b["id"])})
                 if b["tipo"] == "pase": return _json(self, {"carpeta": publish.publicar_pase(b["id"], 1, b.get("correo_op", ""))})

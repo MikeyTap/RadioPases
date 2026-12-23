@@ -11,16 +11,16 @@ Punto de arranque: prepara la consola y abre el servidor. *(12 líneas)*
 
 ## `radiopases/analyze.py`
 
-Orquesta el análisis de una grabación y guarda los resultados. *(755 líneas)*
+Orquesta el análisis de una grabación y guarda los resultados. *(772 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `_rel(p)` (17) | Convierte una ruta en relativa a la carpeta de datos, con barras /. |
 | `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (21) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
 | `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (43) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
-| `_resumen(r, p)` (604) | Arma el resumen en Markdown. |
-| `_registrar(r, loc0, utc0)` (734) | Añade o reemplaza la fila de la captura en el registro CSV. |
-| `listar()` (746) | Lee todas las capturas para el diario. |
+| `_resumen(r, p)` (621) | Arma el resumen en Markdown. |
+| `_registrar(r, loc0, utc0)` (751) | Añade o reemplaza la fila de la captura en el registro CSV. |
+| `listar()` (763) | Lee todas las capturas para el diario. |
 
 ## `radiopases/arica2.py`
 
@@ -521,7 +521,7 @@ Imágenes LRPT de Meteor-M desde la I/Q ancha. *(629 líneas)*
 
 ## `radiopases/marina.py`
 
-Baliza en Morse y telemetría AX.25 de MARINA desde la IQ. *(287 líneas)*
+Baliza en Morse y telemetría AX.25 de MARINA desde la IQ. *(291 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -540,6 +540,20 @@ Baliza en Morse y telemetría AX.25 de MARINA desde la IQ. *(287 líneas)*
 | `_ejes(v)` (213) | Junta los tres ejes de un sensor. |
 | `campos(linea)` (217) | Traduce una línea de telemetría. |
 | `analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)` (254) | Análisis completo de MARINA y CSV. |
+
+## `radiopases/marina_imagen.py`
+
+Arma la imagen de MARINA con los fragmentos de uno o varios pases. *(174 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `_almacen()` (26) | Ruta del archivo de fragmentos guardados. |
+| `leer_fragmento(texto)` (30) | Valida una línea IMG. |
+| `guardar(textos)` (46) | Suma los fragmentos a los ya guardados. |
+| `_seguidos(partes)` (67) | Une los fragmentos desde el primero hasta el primer hueco. |
+| `_filas_png(datos)` (75) | Dibuja las filas legibles de un PNG cortado. |
+| `dibujar(partes, total)` (132) | Imagen completa o parcial. |
+| `armar(textos, carpeta)` (157) | Flujo completo para un pase. |
 
 ## `radiopases/melodia.py`
 
@@ -723,6 +737,18 @@ Carrusel de Instagram de un pase Geoscan. *(89 líneas)*
 |---|---|
 | `carrusel(r, perfil, nombre, foto, hora, censo, tarjeta, dur)` (21) | Dibuja las láminas: presentación, telemetría, foto, transmisiones, tarjeta y resumen. |
 
+## `radiopases/publicar_marina.py`
+
+Publicación de Instagram de la imagen de MARINA. *(153 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `_imagen(r)` (20) | Elige la imagen con más filas. |
+| `hay_imagen(r)` (27) | Dice si hay imagen suficiente para publicar. |
+| `_sonido(r, destino)` (31) | Sonido de los paquetes de imagen recibidos. |
+| `paquete(r, log=print)` (60) | Crea el video, las láminas y el texto. |
+| `publicar_marina(cid)` (152) | Crea el paquete de una captura. |
+
 ## `radiopases/publicar_meteor.py`
 
 Publicación de Instagram de una imagen LRPT de Meteor. *(162 líneas)*
@@ -849,7 +875,7 @@ Datos de SatNOGS, TLE, órbita y pases. *(231 líneas)*
 
 ## `radiopases/server.py`
 
-Servidor local y API. *(309 líneas)*
+Servidor local y API. *(310 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -874,8 +900,8 @@ Servidor local y API. *(309 líneas)*
 | `H._subir(self, nombre)` (180) | Guarda una carga completa; si se corta, no deja nada a medias. |
 | `H.do_GET(self)` (203) | Rutas de consulta y archivos. |
 | `H.do_POST(self)` (241) | Rutas de acción. |
-| `class Servidor` (291) | Servidor HTTP que no comparte puerto con otra copia en Windows. |
-| `main(puerto=8765, abrir=True)` (296) | Abre el servidor en el primer puerto libre y el navegador. |
+| `class Servidor` (292) | Servidor HTTP que no comparte puerto con otra copia en Windows. |
+| `main(puerto=8765, abrir=True)` (297) | Abre el servidor en el primer puerto libre y el navegador. |
 
 ## `radiopases/so127.py`
 

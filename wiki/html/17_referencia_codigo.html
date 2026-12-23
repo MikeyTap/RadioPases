@@ -18,7 +18,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(755 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(772 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -40,15 +40,15 @@
 <td>Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos.</td>
 </tr>
 <tr>
-<td><code>_resumen(r, p)</code> (604)</td>
+<td><code>_resumen(r, p)</code> (621)</td>
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (734)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (751)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (746)</td>
+<td><code>listar()</code> (763)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -1610,7 +1610,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesmarinapy"><code>radiopases/marina.py</code></h2>
-<p>Baliza en Morse y telemetría AX.25 de MARINA desde la IQ. <em>(287 líneas)</em></p>
+<p>Baliza en Morse y telemetría AX.25 de MARINA desde la IQ. <em>(291 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -1678,6 +1678,46 @@
 <tr>
 <td><code>analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (254)</td>
 <td>Análisis completo de MARINA y CSV.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesmarina_imagenpy"><code>radiopases/marina_imagen.py</code></h2>
+<p>Arma la imagen de MARINA con los fragmentos de uno o varios pases. <em>(174 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_almacen()</code> (26)</td>
+<td>Ruta del archivo de fragmentos guardados.</td>
+</tr>
+<tr>
+<td><code>leer_fragmento(texto)</code> (30)</td>
+<td>Valida una línea IMG.</td>
+</tr>
+<tr>
+<td><code>guardar(textos)</code> (46)</td>
+<td>Suma los fragmentos a los ya guardados.</td>
+</tr>
+<tr>
+<td><code>_seguidos(partes)</code> (67)</td>
+<td>Une los fragmentos desde el primero hasta el primer hueco.</td>
+</tr>
+<tr>
+<td><code>_filas_png(datos)</code> (75)</td>
+<td>Dibuja las filas legibles de un PNG cortado.</td>
+</tr>
+<tr>
+<td><code>dibujar(partes, total)</code> (132)</td>
+<td>Imagen completa o parcial.</td>
+</tr>
+<tr>
+<td><code>armar(textos, carpeta)</code> (157)</td>
+<td>Flujo completo para un pase.</td>
 </tr>
 </tbody>
 </table>
@@ -2217,6 +2257,38 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopasespublicar_marinapy"><code>radiopases/publicar_marina.py</code></h2>
+<p>Publicación de Instagram de la imagen de MARINA. <em>(153 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_imagen(r)</code> (20)</td>
+<td>Elige la imagen con más filas.</td>
+</tr>
+<tr>
+<td><code>hay_imagen(r)</code> (27)</td>
+<td>Dice si hay imagen suficiente para publicar.</td>
+</tr>
+<tr>
+<td><code>_sonido(r, destino)</code> (31)</td>
+<td>Sonido de los paquetes de imagen recibidos.</td>
+</tr>
+<tr>
+<td><code>paquete(r, log=print)</code> (60)</td>
+<td>Crea el video, las láminas y el texto.</td>
+</tr>
+<tr>
+<td><code>publicar_marina(cid)</code> (152)</td>
+<td>Crea el paquete de una captura.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopasespublicar_meteorpy"><code>radiopases/publicar_meteor.py</code></h2>
 <p>Publicación de Instagram de una imagen LRPT de Meteor. <em>(162 líneas)</em></p>
 <table>
@@ -2602,7 +2674,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesserverpy"><code>radiopases/server.py</code></h2>
-<p>Servidor local y API. <em>(309 líneas)</em></p>
+<p>Servidor local y API. <em>(310 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2696,11 +2768,11 @@
 <td>Rutas de acción.</td>
 </tr>
 <tr>
-<td><code>class Servidor</code> (291)</td>
+<td><code>class Servidor</code> (292)</td>
 <td>Servidor HTTP que no comparte puerto con otra copia en Windows.</td>
 </tr>
 <tr>
-<td><code>main(puerto=8765, abrir=True)</code> (296)</td>
+<td><code>main(puerto=8765, abrir=True)</code> (297)</td>
 <td>Abre el servidor en el primer puerto libre y el navegador.</td>
 </tr>
 </tbody>

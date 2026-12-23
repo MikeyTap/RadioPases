@@ -39,6 +39,7 @@ Implementaciones propias en Python de formatos publicados por:
 ## Datos y fotografías
 
 - **[SatNOGS DB](https://db.satnogs.org)**, Libre Space Foundation y su comunidad: elementos orbitales, transmisores, datos y fotografías de satélites. Licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). La app los descarga al usarse; **si publicas una ficha o una publicación con esa foto o esos datos, conserva el crédito** y comparte bajo la misma licencia lo que adaptes de ellos.
+- El formato de los fragmentos de imagen de MARINA se tomó de [sm-ham-image-reconstruct](https://gitlab.com/spacemanic-public/satellites/marina/sm-ham-image-reconstruct), de Spacemanic; el código es propio.
 - La **base de satélites** del wiki se compiló en noviembre de 2026 a partir de [AMSAT](https://status.amsat.org), SatNOGS DB (CC BY-SA 4.0), [Libre Space Community](https://community.libre.space), AMSAT EA, PU4ELT, el UVic Propagation Lab y las páginas de los equipos. Las fuentes exactas están al final del PDF de satélites especiales.
 
 ## Gracias

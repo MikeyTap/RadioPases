@@ -333,3 +333,13 @@ El perfil generado incluye transmisores FSK, GMSK, MSK o AFSK de hasta 9600 baud
 > - La app **no usa los controles automáticamente** para descartar tramas: solo los muestra en el resumen.
 > - No revisa el código de salida de gr_satellites, así que un fallo del programa se ve igual que «0 tramas».
 > - La interfaz pinta en **verde** el veredicto «POSIBLE TRAMA DIGITAL: revisar», porque su regla busca la palabra *TRAMA*. Trátalo como no confirmado.
+
+## Imagen de MARINA (`marina_imagen.py`)
+
+MARINA envía imágenes en trozos de 128 bytes dentro de sus paquetes: `IMG,fecha,identificador,número,total,base64`. El formato es el de [sm-ham-image-reconstruct](https://gitlab.com/spacemanic-public/satellites/marina/sm-ham-image-reconstruct), de Spacemanic; el código de RadioPases es propio.
+
+- Los fragmentos se guardan en `datos/marina_fragmentos.json` y **se suman entre pases**.
+- La imagen va comprimida: se muestra desde el principio **hasta el primer fragmento que falte**; lo demás queda cuadriculado. No se rellena nada.
+- Con PNG se dibujan las filas legibles; con JPEG se muestra lo que el lector de imágenes admita.
+- Se supone que el mismo identificador es la misma imagen. Si un fragmento cambia entre pases, la app avisa y usa el nuevo.
+- Si se leen al menos 24 filas, se crea el paquete de Instagram (`publicar_marina.py`). No publica nada.

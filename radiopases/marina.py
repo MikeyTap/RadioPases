@@ -19,7 +19,7 @@ import numpy as np
 from scipy.ndimage import maximum_filter1d
 from scipy.signal import fftconvolve, firwin, resample_poly
 
-from . import config as C, kostka_pase as KP
+from . import config as C, kostka_pase as KP, marina_imagen
 
 NORAD = 69920
 FS = 48000
@@ -244,7 +244,7 @@ def campos(linea):
             except (ValueError, binascii.Error):
                 n = 0
             return "Fragmento de imagen", [("Fecha", v[0]), ("Identificador", v[1]), ("Fragmento", f"{v[2]} de {v[3]} (supuesto)"),
-                                           ("Tamaño", f"{n} bytes"), ("Contenido", "formato no publicado: no se puede ver")]
+                                           ("Tamaño", f"{n} bytes"), ("Contenido", "trozo de una imagen: se arma en el apartado «Imagen»")]
     except (ValueError, OverflowError, OSError):
         pass
     return "", []
@@ -269,6 +269,10 @@ def analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None):
         nombre, cs = campos(texto)
         out["paquetes"].append({"segundo": seg, "bytes": len(tr), "indicativos": ">".join(reversed(ind[:2])), "texto": texto,
                                 "nombre": nombre or "Mensaje", "campos": cs, "hex": tr.hex()})
+    out["imagenes"], avisos_img = marina_imagen.armar([p["texto"] for p in out["paquetes"]], carpeta)
+    out["avisos"] += avisos_img
+    for d in out["imagenes"]:
+        log(f"MARINA: imagen {d['id']}: {len(d['tengo'])} de {d['total']} fragmentos")
     out["n_tramas"] = len(out["balizas"]) + len(out["paquetes"])
     log(f"MARINA: {len(out['paquetes'])} paquete(s) AX.25 con CRC")
     if not out["n_tramas"]:

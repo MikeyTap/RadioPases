@@ -341,7 +341,11 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
         try:
             d = marina.analizar(ruta_iq, res_dir / "MARINA", log=log, progreso=lambda p: progreso(0.58 + 0.01 * p, f"MARINA: {p * 100:.0f} %"))
             d["archivos"] = {k: _rel(v) for k, v in (d.get("archivos") or {}).items()}
+            for im in d.get("imagenes") or []:
+                im["archivo"] = _rel(im["archivo"]) if im.get("archivo") else None
             res["marina"] = d; res["avisos_datos"] += d.get("avisos") or []
+            if ruta_iq:
+                res["iq"] = _rel(ruta_iq)
         except Exception as e:
             res["avisos_datos"].append(f"MARINA: la decodificación falló ({e})"); log(f"MARINA: error {e}")
 
@@ -496,6 +500,9 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     elif (res.get("marina") or {}).get("n_tramas"):
         ma = res["marina"]; partes = (["BALIZA CW"] if ma["balizas"] else []) + ([f"TRAMAS CON CRC ({len(ma['paquetes'])})"] if ma["paquetes"] else [])
         res["veredicto"] = f"MARINA: {' Y '.join(partes)}"
+        for im in ma.get("imagenes") or []:
+            if im.get("archivo"):
+                res["veredicto"] += " · IMAGEN COMPLETA" if im["completa"] else f" · PARTE DE UNA IMAGEN ({len(im['tengo'])}/{im['total']} fragmentos)"
     elif (res.get("arica2") or {}).get("n_tramas") and not (res.get("iqfsk") or {}).get("n_tramas"):
         ar = res["arica2"]; partes = (["INDICATIVO"] if ar["indicativo"] else []) + ([f"{len(ar['bloques'])} BLOQUE(S) DE TELEMETRÍA"] if ar["bloques"] else [])
         res["veredicto"] = f"ARICA-2: BALIZA CW · {' Y '.join(partes)} (sin suma de comprobación)"
@@ -570,6 +577,16 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
         (carpeta / "notas.md").write_text(f"# {nombre} · {loc0:%Y-%m-%d %H:%M}\n\nRadio: {res['estacion']['radio']}\nAntena: {res['estacion']['antena']}\n\n## Notas\n\n", encoding="utf-8")
     (carpeta / "resultado.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
     _registrar(res, loc0, utc0)
+    # ---------------- imagen de MARINA: el paquete de Instagram se deja listo solo (no publica nada)
+    try:
+        from . import publicar_marina
+        if publicar_marina.hay_imagen(res):
+            progreso(0.99, "Imagen de MARINA: creando el paquete de Instagram")
+            res["paquete_marina"] = publicar_marina.paquete(res, log=log)
+            (carpeta / "resultado.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    except Exception as e:
+        log(f"Paquete de MARINA: error {e}")
+
     # ---------------- imagen de Meteor: el paquete de Instagram se deja listo solo (no publica nada)
     try:
         from . import publicar_meteor

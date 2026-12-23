@@ -314,6 +314,14 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `MORSE` | 27 | <code>{&quot;.-&quot;: &quot;A&quot;, &quot;-...&quot;: &quot;B&quot;, &quot;-.-.&quot;: &quot;C&quot;, &quot;-..&quot;: &quot;D&quot;, &quot;.&quot;: &quot;E&quot;, &quot;..-.&quot;: &quot;F&quot;, &quot;--.&quot;: &quot;G&quot;, &quot;....&quot;: &quot;H&quot;, &quot;..&quot;: &quot;I&quot;…</code> |
 | `BALIZA` | 31 | <code>re.compile(r&quot;DE OM9MAR = U(\d+)R(\d+)T(\d+)P(\d+) AR&quot;)</code> |
 
+## `radiopases/marina_imagen.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `PNG` | 21 | <code>b&quot;\x89PNG\r\n\x1a\n&quot;</code> |
+| `TROZO` | 22 | <code>128</code> |
+| `GRIS` | 23 | <code>((60, 60, 60), (80, 80, 80))</code> |
+
 ## `radiopases/melodia.py`
 
 | Constante | Línea | Valor en el código |
@@ -458,6 +466,14 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | Constante | Línea | Valor en el código |
 |---|---|---|
 | `TEXTOS` | 11 | <code>{ &quot;geoscan&quot;: {&quot;quien&quot;: &quot;Un CubeSat de la empresa rusa Geoscan&quot;, &quot;como&quot;: &quot;Transmite telemetría digital a 960…</code> |
+
+## `radiopases/publicar_marina.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `MIN_FILAS` | 15 | <code>24</code> |
+| `FS` | 16 | <code>48000</code> |
+| `DUR` | 17 | <code>12.0</code> |
 
 ## `radiopases/publicar_meteor.py`
 

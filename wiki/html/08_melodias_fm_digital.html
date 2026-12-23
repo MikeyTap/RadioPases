@@ -348,4 +348,13 @@
 - La app <strong>no usa los controles automáticamente</strong> para descartar tramas: solo los muestra en el resumen.
 - No revisa el código de salida de gr_satellites, así que un fallo del programa se ve igual que «0 tramas».
 - La interfaz pinta en <strong>verde</strong> el veredicto «POSIBLE TRAMA DIGITAL: revisar», porque su regla busca la palabra <em>TRAMA</em>. Trátalo como no confirmado.</p>
-</blockquote><div class="pie"><a href="07_cw.html">← CW (morse)</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600 →</a></div></main><script src="indice.js"></script></body></html>
+</blockquote>
+<h2 id="imagen-de-marina-marina_imagenpy">Imagen de MARINA (<code>marina_imagen.py</code>)</h2>
+<p>MARINA envía imágenes en trozos de 128 bytes dentro de sus paquetes: <code>IMG,fecha,identificador,número,total,base64</code>. El formato es el de <a href="https://gitlab.com/spacemanic-public/satellites/marina/sm-ham-image-reconstruct">sm-ham-image-reconstruct</a>, de Spacemanic; el código de RadioPases es propio.</p>
+<ul>
+<li>Los fragmentos se guardan en <code>datos/marina_fragmentos.json</code> y <strong>se suman entre pases</strong>.</li>
+<li>La imagen va comprimida: se muestra desde el principio <strong>hasta el primer fragmento que falte</strong>; lo demás queda cuadriculado. No se rellena nada.</li>
+<li>Con PNG se dibujan las filas legibles; con JPEG se muestra lo que el lector de imágenes admita.</li>
+<li>Se supone que el mismo identificador es la misma imagen. Si un fragmento cambia entre pases, la app avisa y usa el nuevo.</li>
+<li>Si se leen al menos 24 filas, se crea el paquete de Instagram (<code>publicar_marina.py</code>). No publica nada.</li>
+</ul><div class="pie"><a href="07_cw.html">← CW (morse)</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600 →</a></div></main><script src="indice.js"></script></body></html>
