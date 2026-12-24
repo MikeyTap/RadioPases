@@ -351,3 +351,21 @@ MARINA envía imágenes en trozos de 128 bytes dentro de sus paquetes: `IMG,fech
 - Con PNG se dibujan las filas legibles; con JPEG se muestra lo que el lector de imágenes admita.
 - Se supone que el mismo identificador es la misma imagen. Si un fragmento cambia entre pases, la app avisa y usa el nuevo.
 - Si se leen al menos 24 filas, se crea el paquete de Instagram (`publicar_marina.py`). No publica nada.
+
+## Mensajes de texto de MARINA y sus publicaciones (`publicar_marina.py`, `marina_cw.py`)
+
+Además de telemetría, MARINA puede enviar textos para personas. Por ejemplo, en las fiestas: «If you can hear me, you are not alone. Happy holidays!».
+
+- Un paquete se trata como **mensaje** si no es una línea de telemetría ni una dirección web y está formado sobre todo por palabras.
+- Al analizar se crea solo un paquete de Instagram: video, portada, carrusel y texto. También hay un botón en el panel de MARINA para repetirlo.
+- La traducción solo aparece para los mensajes cuya traducción ya está revisada en el programa; la app no traduce sola.
+- Si hay fragmentos de imagen guardados con al menos 24 filas legibles, se incluyen como «sumando pases».
+
+### Pitidos y cascada
+
+Si la grabación IQ trae la baliza en Morse, el video del mensaje y el de la imagen:
+
+- **suenan con sus pitidos**: la manipulación real de la baliza más fuerte, pasada a 700 Hz y sin el ruido de fondo;
+- llevan abajo la **cascada** de esa misma señal sin limpiar, que corre al ritmo del sonido.
+
+No se sintetiza ningún texto en Morse: los pitidos son la baliza del satélite, no el mensaje escrito. Sin baliza, suenan los paquetes recibidos.

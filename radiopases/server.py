@@ -264,6 +264,7 @@ class H(BaseHTTPRequestHandler):
                 if b["tipo"] == "voz": return _json(self, {"carpeta": publicar_voz.publicar_voz(b["id"])})
                 if b["tipo"] == "fm": return _json(self, {"carpeta": publicar_fm.publicar_fm(b["id"])})
                 if b["tipo"] == "marina": return _json(self, {"carpeta": publicar_marina.publicar_marina(b["id"])})
+                if b["tipo"] == "marina_msg": return _json(self, {"carpeta": publicar_marina.publicar_marina_mensaje(b["id"])})
                 if b["tipo"] == "meteor": return _json(self, {"carpeta": publicar_meteor.publicar_meteor(b["id"])})
                 if b["tipo"] == "camsat": return _json(self, {"carpeta": publicar_camsat.publicar_camsat(b["id"])})
                 if b["tipo"] == "pase": return _json(self, {"carpeta": publish.publicar_pase(b["id"], 1, b.get("correo_op", ""))})

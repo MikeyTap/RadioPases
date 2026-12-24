@@ -172,3 +172,22 @@ def armar(textos, carpeta):
             im.save(d["archivo"])
         out.append(d)
     return out, avisos
+
+
+def guardada(carpeta):
+    """La imagen más leída de las ya guardadas (aunque este pase no haya traído fragmentos), o None."""
+    try:
+        alm = json.loads(_almacen().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    mejor = None
+    for clave, frags in alm.items():
+        total = int(clave.split("_")[1])
+        r = dibujar({int(n): base64.b64decode(v[1]) for n, v in frags.items()}, total)
+        if r and (mejor is None or (r[1] or 0) > mejor["filas"]):
+            im, filas, alto, completa = r
+            carpeta.mkdir(parents=True, exist_ok=True)
+            ruta = carpeta / f"MARINA_imagen_{clave.split('_')[0]}.png"
+            im.save(ruta)
+            mejor = {"archivo": ruta, "tengo": len(frags), "total": total, "filas": filas or 0, "alto": alto, "completa": completa}
+    return mejor

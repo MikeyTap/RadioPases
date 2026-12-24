@@ -357,4 +357,19 @@
 <li>Con PNG se dibujan las filas legibles; con JPEG se muestra lo que el lector de imágenes admita.</li>
 <li>Se supone que el mismo identificador es la misma imagen. Si un fragmento cambia entre pases, la app avisa y usa el nuevo.</li>
 <li>Si se leen al menos 24 filas, se crea el paquete de Instagram (<code>publicar_marina.py</code>). No publica nada.</li>
-</ul><div class="pie"><a href="07_cw.html">← CW (morse)</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600 →</a></div></main><script src="indice.js"></script></body></html>
+</ul>
+<h2 id="mensajes-de-texto-de-marina-y-sus-publicaciones-publicar_marinapy-marina_cwpy">Mensajes de texto de MARINA y sus publicaciones (<code>publicar_marina.py</code>, <code>marina_cw.py</code>)</h2>
+<p>Además de telemetría, MARINA puede enviar textos para personas. Por ejemplo, en las fiestas: «If you can hear me, you are not alone. Happy holidays!».</p>
+<ul>
+<li>Un paquete se trata como <strong>mensaje</strong> si no es una línea de telemetría ni una dirección web y está formado sobre todo por palabras.</li>
+<li>Al analizar se crea solo un paquete de Instagram: video, portada, carrusel y texto. También hay un botón en el panel de MARINA para repetirlo.</li>
+<li>La traducción solo aparece para los mensajes cuya traducción ya está revisada en el programa; la app no traduce sola.</li>
+<li>Si hay fragmentos de imagen guardados con al menos 24 filas legibles, se incluyen como «sumando pases».</li>
+</ul>
+<h3 id="pitidos-y-cascada">Pitidos y cascada</h3>
+<p>Si la grabación IQ trae la baliza en Morse, el video del mensaje y el de la imagen:</p>
+<ul>
+<li><strong>suenan con sus pitidos</strong>: la manipulación real de la baliza más fuerte, pasada a 700 Hz y sin el ruido de fondo;</li>
+<li>llevan abajo la <strong>cascada</strong> de esa misma señal sin limpiar, que corre al ritmo del sonido.</li>
+</ul>
+<p>No se sintetiza ningún texto en Morse: los pitidos son la baliza del satélite, no el mensaje escrito. Sin baliza, suenan los paquetes recibidos.</p><div class="pie"><a href="07_cw.html">← CW (morse)</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600 →</a></div></main><script src="indice.js"></script></body></html>

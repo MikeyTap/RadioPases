@@ -1,20 +1,25 @@
 # RadioPases · Copyright (C) 2026 HJ8MEC (proyecto original)
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Software libre sin garantía. Conserva la atribución de origen: ver NOTICE y LICENSE.
-"""Paquete de Instagram de la imagen de MARINA: video, portada, carrusel y texto. No publica nada."""
+"""Paquetes de Instagram de MARINA: el de su imagen y el de sus mensajes de texto. No publican nada.
+
+Si la grabación trae la baliza en Morse, el video suena con sus pitidos (limpios) y lleva abajo la cascada de la señal."""
 import datetime as dt
 import wave
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy.signal import firwin, fftconvolve
 
-from . import config as C, kostka_pase as KP, plantilla as T
+from . import config as C, ficha, kostka_pase as KP, marina, marina_cw as CW, marina_imagen, plantilla as T, sat
 from .publish import _cargar, _sha
 
 MIN_FILAS = 24                  # con menos no se ve nada que publicar
 FS = 48000
 DUR = 12.0
+DUR_MENSAJE = 22.0
+# traducciones revisadas de los mensajes que ya se han recibido; uno nuevo sale solo en su idioma
+TRADUCCIONES = {"If you can hear me, you are not alone. Happy holidays!": "Si puedes oírme, no estás solo. ¡Felices fiestas!"}
 
 
 def _imagen(r):
@@ -28,12 +33,20 @@ def hay_imagen(r):
     return _imagen(r) is not None
 
 
-def _sonido(r, destino):
-    """El sonido real de los paquetes de imagen recibidos en este pase."""
-    y = np.zeros(int(FS * DUR))
+def _wav(destino, y):
+    with wave.open(str(destino), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(FS)
+        w.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes())
+
+
+def _sonido(r, destino, dur=DUR, solo_imagen=True):
+    """El sonido real de los paquetes recibidos en este pase."""
+    y = np.zeros(int(FS * dur))
     ruta = C.DATOS / r.get("audio", "")
     iq = None
-    segundos = [p["segundo"] for p in r["marina"]["paquetes"] if p["texto"].startswith("IMG,")]
+    segundos = [p["segundo"] for p in r["marina"]["paquetes"] if not solo_imagen or p["texto"].startswith("IMG,")]
     if r.get("iq"):
         ruta = C.DATOS / r["iq"]
     if ruta.is_file():
@@ -50,11 +63,7 @@ def _sonido(r, destino):
             x = np.concatenate(trozos)
             x = 0.25 * x / (np.percentile(np.abs(x), 99) + 1e-9)
             y = np.resize(x, len(y))
-    with wave.open(str(destino), "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(FS)
-        w.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes())
+    _wav(destino, y)
 
 
 def paquete(r, log=print):
@@ -97,8 +106,24 @@ def paquete(r, log=print):
         T.pon(b, parcial, T.CAJA_VISUAL, "encajar")
         return b
 
-    sonido = au / "MARINA_paquetes.wav"
-    _sonido(r, sonido)
+    baliza = CW.baliza(C.DATOS / r["iq"], DUR) if r.get("iq") else None
+    if baliza:
+        sonido = au / "MARINA_baliza.wav"
+        _wav(sonido, baliza[0])
+
+        def cuadro(t):
+            b, dr = T.lamina(perfil, nombre, que.upper(), tecnica)
+            h = max(1, int(ver * min(1.0, t / (DUR - 4))))
+            parcial = Image.new("RGB", grande.size, (0, 0, 0))
+            parcial.paste(grande.crop((0, 0, grande.width, h if t < DUR - 4 else grande.height)), (0, 0))
+            corte = grande.height if d["completa"] else min(grande.height, int(ver + grande.height * .12))
+            T.pon(b, parcial.crop((0, 0, grande.width, corte)), (60, 240, 1020, 800), "encajar")
+            T.texto_ajustado(dr, (540, 830), nota, 26, T.TXT, 960, False, "mm")
+            CW.poner(b, baliza[1], 880, 360, t)
+            return b
+    else:
+        sonido = au / "MARINA_paquetes.wav"
+        _sonido(r, sonido)
     T.video(ig / "MARINA_imagen_video.mp4", cuadro, DUR, sonido)
     tarjeta.save(ig / "MARINA_imagen_portada.png")
 
@@ -149,5 +174,166 @@ def paquete(r, log=print):
     return str(P.relative_to(C.DATOS)).replace("\\", "/")
 
 
+def _mensajes(r):
+    return [p["texto"].strip() for p in (r.get("marina") or {}).get("paquetes") or [] if marina.es_mensaje(p["texto"])]
+
+
+def hay_mensaje(r):
+    return bool(_mensajes(r))
+
+
+def _renglones(dr, texto, tam, ancho=940):
+    """El texto partido en renglones que caben; baja el cuerpo de letra si salen más de cuatro."""
+    while True:
+        renglones, actual = [], ""
+        for palabra in texto.split():
+            prueba = f"{actual} {palabra}".strip()
+            if actual and dr.textlength(prueba, font=T.fnt(tam, True)) > ancho:
+                renglones.append(actual)
+                actual = palabra
+            else:
+                actual = prueba
+        renglones.append(actual)
+        if len(renglones) <= 4 or tam <= 30:
+            return renglones[:6], tam
+        tam -= 6
+
+
+def _escribir(dr, texto, y, tam, color, n=None, negrita=True, cx=540):
+    """Escribe el texto centrado desde la altura y (solo las primeras n letras); devuelve dónde termina."""
+    renglones, tam = _renglones(dr, texto, tam)
+    for s in renglones:
+        if n is None or n > 0:
+            T.texto_ajustado(dr, (cx, y), s if n is None else s[:n], tam, color, 940, negrita, "mm")
+        n = None if n is None else n - len(s) - 1
+        y += int(tam * 1.4)
+    return y
+
+
+def paquete_mensaje(r, log=print):
+    """Paquete de Instagram de un mensaje de texto enviado por MARINA; devuelve su carpeta relativa a datos/."""
+    mensajes = _mensajes(r)
+    if not mensajes:
+        raise ValueError("Esta captura no tiene ningún mensaje de texto de MARINA.")
+    msg = max(mensajes, key=len)
+    trad = TRADUCCIONES.get(msg)
+    perfil = C.cargar_perfil()
+    nombre, mhz, fecha = "MARINA", r["freq_mhz"], T.fecha(r)
+    local = dt.datetime.fromisoformat(r["inicio_local"])
+    P = C.PUBLICACIONES / f"{local:%Y-%m-%d}_MARINA_mensaje_{local:%H%M}"
+    ig, au = P / "03_instagram", P / "01_audio"
+    car = ig / "carrusel"
+    for x in (car, au):
+        x.mkdir(parents=True, exist_ok=True)
+    for viejo in car.glob("*.png"):
+        viejo.unlink()
+
+    baliza = CW.baliza(C.DATOS / r["iq"], DUR_MENSAJE) if r.get("iq") else None
+    sonido = au / "MARINA_mensaje.wav"
+    if baliza:
+        _wav(sonido, baliza[0])
+    else:
+        _sonido(r, sonido, DUR_MENSAJE, solo_imagen=False)
+    sello = marina_imagen.guardada(au)
+    grande = None
+    if sello and (sello["completa"] or sello["filas"] >= MIN_FILAS):
+        im = Image.open(sello["archivo"]).convert("RGB")
+        k = max(1, min(960 // im.width, 860 // im.height))
+        grande = im.resize((im.width * k, im.height * k), Image.NEAREST)
+    try:
+        foto = ficha.foto(sat.buscar_satelite(marina.NORAD)[0])
+    except Exception:
+        foto = None
+
+    laminas = []            # funciones que dibujan cada lámina, en orden: presentación, datos, tarjeta, conclusión
+
+    def linea(dr, y, s, tam=34, color=T.TXT, negrita=False):
+        T.texto_ajustado(dr, (540, y), s, tam, color, 960, negrita, "mm")
+
+    def presentacion(b, dr):
+        if foto:
+            T.pon(b, Image.open(foto).convert("RGB"), (60, 250, 1020, 890), "encajar")
+            linea(dr, 915, "Foto: SatNOGS DB · CC BY-SA 4.0", 20, T.GRIS)
+        linea(dr, 990, "MARINA · Universidad Técnica de Košice", 38, T.TXT, True)
+        linea(dr, 1060, "Un satélite me mandó un mensaje", 32)
+        linea(dr, 1150, "Desliza  →", 32, T.CURSOR, True)
+
+    def mensaje(b, dr):
+        y = _escribir(dr, msg, 320, 66, T.CURSOR)
+        if trad:
+            _escribir(dr, f"«{trad}»", y + 30, 40, T.TXT, negrita=False)
+        if baliza:
+            CW.poner(b, baliza[1], 830, 360)
+
+    laminas.append(("UN MENSAJE DESDE EL ESPACIO", "Lo recibí el " + fecha, presentacion))
+    laminas.append(("EL MENSAJE", "Paquete recibido con CRC correcto", mensaje))
+    if grande:
+        def estampilla(b, dr):
+            T.pon(b, grande, (60, 250, 1020, 1120), "encajar")
+            linea(dr, 1180, "Imagen completa" if sello["completa"] else "El cuadriculado es lo que falta: no se inventa nada", 28)
+        laminas.append(("LA IMAGEN QUE VIENE LLEGANDO", f"Sumando pases · {sello['tengo']} de {sello['total']} fragmentos", estampilla))
+
+    lienzo = Image.new("RGB", (960, 660), T.CAJA)
+    _escribir(ImageDraw.Draw(lienzo), msg, 90 if baliza else 220, 62, T.CURSOR, cx=480)
+    if baliza:
+        lienzo.paste(CW.cascada(baliza[1], None, 960, 300), (0, 360))
+    tarjeta = T.pantalla(perfil, r, nombre, "Un mensaje desde órbita", f"{T.mhz(mhz)} · {fecha}", "Paquete AX.25 con CRC correcto",
+                         f"«{trad}»" if trad else "Recibido y decodificado en casa", lienzo, "encajar")
+
+    def resumen(b, dr):
+        for i, (a, v) in enumerate([("Satélite", "MARINA (OM9MAR)"), ("Frecuencia", T.mhz(mhz)), ("Equipo", T.equipo(r)), ("Programa", "RadioPases")]):
+            y = 260 + i * 140
+            dr.rounded_rectangle((60, y, 1020, y + 118), 16, fill=T.CAJA)
+            T.texto_ajustado(dr, (90, y + 16), a, 30, T.GRIS, 900)
+            T.texto_ajustado(dr, (90, y + 62), v or "—", 40, T.ORO, 900, True)
+        linea(dr, 1000, "¿Tú también lo recibiste?", 38, T.CURSOR, True)
+        linea(dr, 1065, "Cuéntame en los comentarios", 32)
+
+    n_laminas = len(laminas) + 2
+    for i, (titulo, sub, dibuja) in enumerate(laminas, 1):
+        b, dr = T.lamina(perfil, nombre, titulo, sub, T.ORO, i, n_laminas)
+        dibuja(b, dr)
+        b.save(car / f"{i}_lamina.png")
+    tarjeta.save(car / f"{n_laminas - 1}_tarjeta.png")
+    tarjeta.save(ig / "MARINA_mensaje_portada.png")
+    b, dr = T.lamina(perfil, nombre, "EN RESUMEN", "Del espacio a mi computador", T.ORO, n_laminas, n_laminas)
+    resumen(b, dr)
+    b.save(car / f"{n_laminas}_conclusion.png")
+
+    def cuadro(t):
+        b, dr = T.lamina(perfil, nombre, "UN MENSAJE DESDE EL ESPACIO", f"{T.mhz(mhz)} · {fecha}")
+        if grande and t >= DUR_MENSAJE - 6:
+            linea(dr, 260, f"Y esta imagen: {sello['tengo']} de {sello['total']} fragmentos", 30)
+            T.pon(b, grande.crop((0, 0, grande.width, grande.height if sello["completa"] else
+                                  min(grande.height, int((sello["filas"] + 25) * grande.height / sello["alto"])))), (60, 300, 1020, 760), "encajar")
+        else:
+            y = _escribir(dr, msg, 320, 66, T.CURSOR, int(len(msg) * min(1.0, max(0.0, t - 1) / 9)))
+            if trad and t > 11:
+                _escribir(dr, f"«{trad}»", max(y + 30, 620), 40, T.TXT, negrita=False)
+        if baliza:
+            CW.poner(b, baliza[1], 840, 380, t)
+        return b
+
+    T.video(ig / "MARINA_mensaje_video.mp4", cuadro, DUR_MENSAJE, sonido)
+    limpio = msg.replace("#", "").replace("@", "")
+    cuerpo = [f"El {local:%d/%m/%Y} recibí este mensaje de MARINA, un satélite de la Universidad Técnica de Košice 📡",
+              f"💬 «{limpio}»"]
+    if trad:
+        cuerpo.append(f"🎄 «{trad}»")
+    if grande:
+        cuerpo.append(f"🖼️ También viene llegando una imagen en trozos: tengo {sello['tengo']} de {sello['total']} fragmentos.")
+    cuerpo.append(f"Equipo: {T.equipo(r)} y RadioPases." if T.equipo(r) else "Analizado con RadioPases.")
+    cuerpo.append("Los pitidos del video son su baliza en Morse, grabada en este pase y limpiada de ruido (no es el texto de arriba). 👇"
+                  if baliza else "En el video suenan los paquetes reales, filtrados. ¿Tú también lo oíste? 👇")
+    (ig / "texto_publicacion_instagram.txt").write_text(T.texto(perfil, "🛰️ Un mensaje desde el espacio", cuerpo, mhz, nombre), encoding="utf-8")
+    _sha(P)
+    log(f"Paquete de Instagram del mensaje de MARINA: {P.name}")
+    return str(P.relative_to(C.DATOS)).replace("\\", "/")
+
+
 def publicar_marina(cid):
     return paquete(_cargar(cid))
+
+
+def publicar_marina_mensaje(cid):
+    return paquete_mensaje(_cargar(cid))

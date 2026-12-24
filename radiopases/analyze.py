@@ -587,6 +587,16 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     except Exception as e:
         log(f"Paquete de MARINA: error {e}")
 
+    # ---------------- mensaje de texto de MARINA: su paquete de Instagram también se deja listo solo
+    try:
+        from . import publicar_marina
+        if publicar_marina.hay_mensaje(res):
+            progreso(0.99, "Mensaje de MARINA: creando el paquete de Instagram")
+            res["paquete_marina_msg"] = publicar_marina.paquete_mensaje(res, log=log)
+            (carpeta / "resultado.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    except Exception as e:
+        log(f"Paquete del mensaje de MARINA: error {e}")
+
     # ---------------- imagen de Meteor: el paquete de Instagram se deja listo solo (no publica nada)
     try:
         from . import publicar_meteor

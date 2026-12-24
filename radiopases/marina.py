@@ -250,6 +250,14 @@ def campos(linea):
     return "", []
 
 
+def es_mensaje(texto):
+    """Dice si un paquete es un texto para personas (un saludo, un aviso) y no una línea de telemetría."""
+    t = str(texto).strip()
+    if len(t) < 12 or t.count(" ") < 2 or "://" in t or re.match(r"[A-Z]{1,4},", t):
+        return False
+    return sum(c.isalpha() or c == " " for c in t) / len(t) >= .7
+
+
 # ---------------------------------------------------------------- análisis
 def analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None):
     out = {"nombre": "MARINA", "modo": "CW (Morse) y GFSK 9600 AX.25", "n_tramas": 0, "balizas": [], "parciales": [], "paquetes": [],
@@ -268,7 +276,7 @@ def analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None):
         texto = info.split(b"\x00")[0].decode("latin1")
         nombre, cs = campos(texto)
         out["paquetes"].append({"segundo": seg, "bytes": len(tr), "indicativos": ">".join(reversed(ind[:2])), "texto": texto,
-                                "nombre": nombre or "Mensaje", "campos": cs, "hex": tr.hex()})
+                                "nombre": nombre or ("Mensaje de texto" if es_mensaje(texto) else "Mensaje"), "campos": cs, "hex": tr.hex()})
     out["imagenes"], avisos_img = marina_imagen.armar([p["texto"] for p in out["paquetes"]], carpeta)
     out["avisos"] += avisos_img
     for d in out["imagenes"]:

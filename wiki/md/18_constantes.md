@@ -1,6 +1,6 @@
 # Constantes y umbrales
 
-Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-22). Los valores largos se recortan.
+Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-23). Los valores largos se recortan.
 
 > Muchos umbrales **no son constantes con nombre**: están escritos dentro de las funciones. Se explican en las páginas de cada algoritmo. Antes de cambiar uno, vuelve a ejecutar las [pruebas y controles](20_pruebas_limites.md): varios se ajustaron contra ruido y contra grabaciones reales.
 
@@ -314,6 +314,14 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `MORSE` | 27 | <code>{&quot;.-&quot;: &quot;A&quot;, &quot;-...&quot;: &quot;B&quot;, &quot;-.-.&quot;: &quot;C&quot;, &quot;-..&quot;: &quot;D&quot;, &quot;.&quot;: &quot;E&quot;, &quot;..-.&quot;: &quot;F&quot;, &quot;--.&quot;: &quot;G&quot;, &quot;....&quot;: &quot;H&quot;, &quot;..&quot;: &quot;I&quot;…</code> |
 | `BALIZA` | 31 | <code>re.compile(r&quot;DE OM9MAR = U(\d+)R(\d+)T(\d+)P(\d+) AR&quot;)</code> |
 
+## `radiopases/marina_cw.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 15 | <code>marina.FS</code> |
+| `TONO` | 16 | <code>700</code> |
+| `PX` | 17 | <code>150</code> |
+
 ## `radiopases/marina_imagen.py`
 
 | Constante | Línea | Valor en el código |
@@ -471,9 +479,11 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `MIN_FILAS` | 15 | <code>24</code> |
-| `FS` | 16 | <code>48000</code> |
-| `DUR` | 17 | <code>12.0</code> |
+| `MIN_FILAS` | 17 | <code>24</code> |
+| `FS` | 18 | <code>48000</code> |
+| `DUR` | 19 | <code>12.0</code> |
+| `DUR_MENSAJE` | 20 | <code>22.0</code> |
+| `TRADUCCIONES` | 22 | <code>{&quot;If you can hear me, you are not alone. Happy holidays!&quot;: &quot;Si puedes oírme, no estás solo. ¡Felices fiesta…</code> |
 
 ## `radiopases/publicar_meteor.py`
 

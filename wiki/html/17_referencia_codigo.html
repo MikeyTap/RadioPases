@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Referencia del código · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html" class=act>Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><a href="28b_antena_yagi5_perfil.html">Yagi UHF de 5 elementos para perfil metálico (437,6 MHz)</a><a href="28c_antena_alcotan7.html">ALCOTÁN 7 · Yagi UHF de mano (400–440 MHz)</a><a href="28d_antena_prototipo2.html">Prototipo 2 · dipolos cruzados con reflector</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Referencia -->
 <h1 id="referencia-del-codigo">Referencia del código</h1>
-<p>Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se <strong>leen del código</strong> al generar este wiki (2026-12-22); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.</p>
+<p>Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se <strong>leen del código</strong> al generar este wiki (2026-12-23); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.</p>
 <h2 id="runpy"><code>run.py</code></h2>
 <p>Punto de arranque: prepara la consola y abre el servidor. <em>(12 líneas)</em></p>
 <table>
@@ -18,7 +18,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(772 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(782 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -40,15 +40,15 @@
 <td>Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos.</td>
 </tr>
 <tr>
-<td><code>_resumen(r, p)</code> (621)</td>
+<td><code>_resumen(r, p)</code> (631)</td>
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (751)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (761)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (763)</td>
+<td><code>listar()</code> (773)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -1610,7 +1610,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesmarinapy"><code>radiopases/marina.py</code></h2>
-<p>Baliza en Morse y telemetría AX.25 de MARINA desde la IQ. <em>(291 líneas)</em></p>
+<p>Baliza en Morse y telemetría AX.25 de MARINA desde la IQ. <em>(299 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -1676,13 +1676,45 @@
 <td>Traduce una línea de telemetría.</td>
 </tr>
 <tr>
-<td><code>analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (254)</td>
+<td><code>es_mensaje(texto)</code> (253)</td>
+<td>Distingue un texto para personas de la telemetría.</td>
+</tr>
+<tr>
+<td><code>analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (262)</td>
 <td>Análisis completo de MARINA y CSV.</td>
 </tr>
 </tbody>
 </table>
+<h2 id="radiopasesmarina_cwpy"><code>radiopases/marina_cw.py</code></h2>
+<p>Pitidos limpios y cascada de la baliza Morse de MARINA para las publicaciones. <em>(66 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_sin_portadora(x, desfase, destino=0)</code> (20)</td>
+<td>Desplaza la portadora.</td>
+</tr>
+<tr>
+<td><code>baliza(ruta_iq, dur)</code> (24)</td>
+<td>Pitidos y cascada de la baliza más fuerte.</td>
+</tr>
+<tr>
+<td><code>cascada(esp, t=None, ancho=960, alto=300)</code> (51)</td>
+<td>Recorte fijo o móvil de la cascada.</td>
+</tr>
+<tr>
+<td><code>poner(b, esp, y, alto, t=None)</code> (61)</td>
+<td>Coloca la cascada con su rótulo.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopasesmarina_imagenpy"><code>radiopases/marina_imagen.py</code></h2>
-<p>Arma la imagen de MARINA con los fragmentos de uno o varios pases. <em>(174 líneas)</em></p>
+<p>Arma la imagen de MARINA con los fragmentos de uno o varios pases. <em>(193 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -1718,6 +1750,10 @@
 <tr>
 <td><code>armar(textos, carpeta)</code> (157)</td>
 <td>Flujo completo para un pase.</td>
+</tr>
+<tr>
+<td><code>guardada(carpeta)</code> (177)</td>
+<td>La imagen más leída de los fragmentos ya guardados.</td>
 </tr>
 </tbody>
 </table>
@@ -2258,7 +2294,7 @@
 </tbody>
 </table>
 <h2 id="radiopasespublicar_marinapy"><code>radiopases/publicar_marina.py</code></h2>
-<p>Publicación de Instagram de la imagen de MARINA. <em>(153 líneas)</em></p>
+<p>Publicaciones de Instagram de la imagen y de los mensajes de MARINA. <em>(339 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2268,24 +2304,52 @@
 </thead>
 <tbody>
 <tr>
-<td><code>_imagen(r)</code> (20)</td>
+<td><code>_imagen(r)</code> (25)</td>
 <td>Elige la imagen con más filas.</td>
 </tr>
 <tr>
-<td><code>hay_imagen(r)</code> (27)</td>
+<td><code>hay_imagen(r)</code> (32)</td>
 <td>Dice si hay imagen suficiente para publicar.</td>
 </tr>
 <tr>
-<td><code>_sonido(r, destino)</code> (31)</td>
-<td>Sonido de los paquetes de imagen recibidos.</td>
+<td><code>_wav(destino, y)</code> (36)</td>
+<td>Escribe el audio del video.</td>
 </tr>
 <tr>
-<td><code>paquete(r, log=print)</code> (60)</td>
+<td><code>_sonido(r, destino, dur=DUR, solo_imagen=True)</code> (44)</td>
+<td>Sonido de los paquetes recibidos.</td>
+</tr>
+<tr>
+<td><code>paquete(r, log=print)</code> (69)</td>
 <td>Crea el video, las láminas y el texto.</td>
 </tr>
 <tr>
-<td><code>publicar_marina(cid)</code> (152)</td>
+<td><code>_mensajes(r)</code> (177)</td>
+<td>Textos para personas entre los paquetes.</td>
+</tr>
+<tr>
+<td><code>hay_mensaje(r)</code> (181)</td>
+<td>Dice si hay mensaje que publicar.</td>
+</tr>
+<tr>
+<td><code>_renglones(dr, texto, tam, ancho=940)</code> (185)</td>
+<td>Parte el mensaje en renglones.</td>
+</tr>
+<tr>
+<td><code>_escribir(dr, texto, y, tam, color, n=None, negrita=True, cx=540)</code> (202)</td>
+<td>Escribe el mensaje centrado.</td>
+</tr>
+<tr>
+<td><code>paquete_mensaje(r, log=print)</code> (213)</td>
+<td>Video, láminas y texto de un mensaje.</td>
+</tr>
+<tr>
+<td><code>publicar_marina(cid)</code> (334)</td>
 <td>Crea el paquete de una captura.</td>
+</tr>
+<tr>
+<td><code>publicar_marina_mensaje(cid)</code> (338)</td>
+<td>Crea el paquete del mensaje de una captura.</td>
 </tr>
 </tbody>
 </table>
@@ -2674,7 +2738,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesserverpy"><code>radiopases/server.py</code></h2>
-<p>Servidor local y API. <em>(310 líneas)</em></p>
+<p>Servidor local y API. <em>(311 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2768,11 +2832,11 @@
 <td>Rutas de acción.</td>
 </tr>
 <tr>
-<td><code>class Servidor</code> (292)</td>
+<td><code>class Servidor</code> (293)</td>
 <td>Servidor HTTP que no comparte puerto con otra copia en Windows.</td>
 </tr>
 <tr>
-<td><code>main(puerto=8765, abrir=True)</code> (297)</td>
+<td><code>main(puerto=8765, abrir=True)</code> (298)</td>
 <td>Abre el servidor en el primer puerto libre y el navegador.</td>
 </tr>
 </tbody>
