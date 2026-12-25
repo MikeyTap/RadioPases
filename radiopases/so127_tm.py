@@ -8,6 +8,7 @@ Formato del aire (despues de la sincronia BF35): byte de largo, byte tipo/direcc
 CRC-16/CCITT-FALSE (calculado sobre lo recibido, sin descifrar). El formato y las conversiones siguen el decodificador
 de AMSAT EA (HADES-SA_SpinnyONE, CC BY 4.0, AMSAT EA) y HADESx-Decoder de N6RFM (codigo MIT).
 Un paquete solo se acepta si su CRC cierra tal como llego: no se cambia ningun bit."""
+import re
 import struct
 
 LARGOS = {1: 31, 2: 17, 3: 41, 4: 35, 5: 27, 6: 135, 7: 45, 8: 31, 9: 123, 10: 251, 11: 37, 12: 64, 13: 249, 14: 38, 15: 73}
@@ -55,12 +56,22 @@ def _n(v, dec=1):
     return f"{v:.{dec}f}".replace(".", ",")
 
 
+def texto_buzon(datos):
+    """Lo legible de un paquete de mensajes: las rayas se resumen y las repeticiones se cuentan."""
+    t = "".join(chr(b) if 32 <= b < 127 else " " for b in datos)
+    t = re.sub(r"-{4,}", " ", t).strip()
+    t = re.sub(r"(.{3,40}?)\1+", lambda m: f"{m.group(1)} (×{len(m.group(0)) // len(m.group(1))})", t)
+    return t or "(sin texto)"
+
+
 def leer(p):
     """{'tipo', 'nombre', 'reloj_s', 'campos': [(etiqueta, texto)], 'serie'?} de un paquete en claro."""
     tipo = p[0] >> 4
     out = {"tipo": tipo, "nombre": NOMBRES.get(tipo, f"Tipo {tipo}"), "campos": []}
     F = out["campos"]
-    if tipo != 12 and len(p) >= 5:
+    if tipo == 15:
+        F.append(("Texto del buzón", texto_buzon(p[1:])))
+    elif tipo != 12 and len(p) >= 5:
         out["reloj_s"] = struct.unpack("<I", p[1:5])[0]
         F.append(("Reloj del satélite", f"{_n(out['reloj_s'] / 86400, 2)} días"))
     if tipo == 1 and len(p) >= 29:

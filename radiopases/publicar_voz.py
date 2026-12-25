@@ -149,7 +149,7 @@ def paquete(r, log=print):
         x.mkdir(parents=True, exist_ok=True)
     voz = _leer_voz(C.DATOS / d["archivos"]["voz"]); seg_voz = len(voz) / FS
     bauds = 200 if "200 Bd" in d.get("modo", "") else 800
-    tonos = _tonos(C.DATOS / "capturas" / r["id"] / "audio", (v.get("inicios") or [0])[0] + 0.7 * seg_voz * (4 if bauds == 200 else 1), 1640.0 if bauds == 200 else 1600.0)
+    tonos = _tonos(C.DATOS / "capturas" / r["id"] / "audio", (v.get("inicios") or [0])[0] + 0.7 * seg_voz * (4 if bauds == 200 else 1), float(d.get("sep_hz") or (1640.0 if bauds == 200 else 1600.0)))
 
     def guardar(ruta, y):
         with wave.open(str(ruta), "wb") as w:

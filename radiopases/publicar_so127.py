@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from matplotlib import cm
 from scipy.signal import butter, sosfiltfilt, spectrogram
-from . import audio, config as C, entrada, ficha, kostka_pase as KP, plantilla as T, sat, so127 as S
+from . import audio, config as C, entrada, ficha, kostka_pase as KP, plantilla as T, publicar_voz, sat, so127 as S
 from .publicar_datos import AZ, BG, FG, MU, OR, W, H, _centro, _txt
 from .publish import _cargar, _sha
 
@@ -76,14 +76,35 @@ def _datos_tm(o):
             series[t["serie"]["variable"]] = t["serie"]
             continue
         for a, c in t["campos"]:
-            if not any(x in a for x in ("Reloj", "código", "Errores")):
+            if not any(x in a for x in ("Reloj", "código", "Errores", "buzón")):    # el buzon ya sale en la lista
                 filas[a] = c
     return list(filas.items()), list(series.values())
 
 
 def _segundos(o):
-    """Momentos de la grabacion con un paquete comprobado."""
-    return sorted(float(p["segundo"]) for p in (o.get("paquetes") or []) + (o.get("telemetria") or []))
+    """Momentos de la grabacion con un paquete comprobado (o el comienzo de la voz si no hay ninguno)."""
+    return sorted(float(p["segundo"]) for p in (o.get("paquetes") or []) + (o.get("telemetria") or [])) or \
+        [float(s) for s in (o.get("voz") or {}).get("inicios") or [0.0]]
+
+
+def _voz_48k(o):
+    """La voz recuperada a 48 kHz, filtrada y nivelada. None si no hay."""
+    a = (o.get("archivos") or {}).get("voz")
+    return publicar_voz._leer_voz(C.DATOS / a) if a and (C.DATOS / a).is_file() else None
+
+
+def _recibido(o):
+    """(segundo, que es, comprobacion) de todo lo que se leyo, en orden de llegada."""
+    out = []
+    for t in o.get("telemetria") or []:
+        nota = "; ".join(c for _, c in t["campos"][:1]) if t.get("tipo") == 15 else ("sin datos cargados" if not t["campos"] else "")
+        out.append((float(t["segundo"]), t["nombre"] + (f": {nota}" if nota else ""), "CRC correcto"))
+    out += [(float(p["segundo"]), f"Paquete {p['n']} de una imagen", "CRC32 correcto") for p in o.get("paquetes") or []]
+    v = o.get("voz")
+    if v:
+        que = "Voz: comienzo del Quijote" if v.get("mensaje") == "quijote" else "Mensaje de voz"
+        out.append((float((v.get("inicios") or [0])[0]), f"{que} ({v['n_paquetes']} paquetes)", "la voz no lleva CRC"))
+    return sorted(out)
 
 
 def diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha):
@@ -91,7 +112,8 @@ def diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha):
     hechos = bloques(paquetes); n_pk = len(paquetes); total = o["mcus_total"]; rs = o.get("n_con_rs", 0)
     id0 = bool(paquetes) and all(p[6] == 0 for p in paquetes)
     filas_tm, series = _datos_tm(o); n_tm = o.get("n_tm", 0)
-    claves = ["quien", "transmite"] + (["senal"] if iq is not None else []) + (["telemetria"] if filas_tm else []) + (["historia"] if series else []) \
+    bd = o.get("bd", 800); sep = o.get("sep_hz") or 1600; voz = _voz_48k(o)
+    claves = ["quien", "transmite", "recibido"] + (["voz"] if voz is not None else []) + (["senal"] if iq is not None else []) + (["telemetria"] if filas_tm else []) + (["historia"] if series else []) \
         + (["imagen"] if paquetes else []) + ["como", "ficha", "fin"]
     N = len(claves); out = []
     k = lambda c: claves.index(c) + 1
@@ -110,17 +132,35 @@ def diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha):
                        ("Imágenes SSDV", "Fotos enviadas en paquetes pequeños"), ("Voz digital CODEC2", "Voz comprimida en tramas cortas")], OR)
     out.append(("transmite", b))
 
+    b, d = _base(k("recibido"), N, "TODO LO QUE RECIBÍ", "En orden de llegada, en un solo pase", VE)
+    y = _tarjetas(d, 232, [(que, chk) for _, que, chk in _recibido(o)[:8]], VE, 118)
+    _centro(d, y + 40, "Cada cosa lleva dicho si está comprobada", 26, MU)
+    out.append(("recibido", b))
+
+    if voz is not None:
+        v = o["voz"]; quijote = v.get("mensaje") == "quijote"
+        b, d = _base(k("voz"), N, "EL QUIJOTE DESDE EL ESPACIO" if quijote else "LA VOZ DEL SATÉLITE",
+                     f"{v['n_paquetes']} paquetes de voz CODEC2, {round(len(voz) / FS)} segundos", AM)
+        b.paste(T.espectrograma(voz, FS, 0, 3500, 1024).resize((960, 520)), (60, 232))
+        if quijote:
+            b.paste(publicar_voz.escena_quijote(960, 330), (60, 780))
+            _centro(d, 1150, "«Primera parte del ingenioso hidalgo don Quijote…»", 34, OR, True)
+        else:
+            _centro(d, 830, "Cada mancha es una sílaba; los huecos, las pausas", 26, MU)
+        _centro(d, 1215, "La voz no tiene suma de comprobación: puede sonar deformada", 23, MU)
+        out.append(("voz", b))
+
     if iq is not None:
         seg = _segundos(o); s0 = max(0.0, seg[len(seg) // 2])
         x = np.asarray(iq[int(s0 * FS):int((s0 + 1.2) * FS)])
-        tonos = S._tonos(np.asarray(iq[int(s0 * FS):int((s0 + 6) * FS)]))
+        tonos = S._tonos(np.asarray(iq[int(s0 * FS):int((s0 + 6) * FS)]), sep, 30.0 if bd == 200 else 0.0)
         b, d = _base(k("senal"), N, "ASÍ LLEGA LA SEÑAL", "Un trozo de 1,2 segundos de mi grabación", AM)
         if len(x) > 4096:
             f, _, P = spectrogram(x, FS, nperseg=1024, noverlap=896, return_onesided=False)
             f = np.fft.fftshift(f); P = np.fft.fftshift(P, axes=0); centro = (tonos[0] + tonos[1]) / 2
             D = 10 * np.log10(P[np.abs(f - centro) < 3000] + 1e-12); D = np.clip((D - np.median(D)) / 28, 0, 1)[::-1]
             b.paste(Image.fromarray((cm.magma(D)[:, :, :3] * 255).astype(np.uint8)).resize((960, 460), Image.BILINEAR), (60, 232))
-        _tarjetas(d, 730, [("Dos tonos", "Uno vale «1» y el otro «0», 800 veces por segundo"), ("Preámbulo 1010…", "Avisa que viene un paquete"),
+        _tarjetas(d, 730, [("Dos tonos", f"Uno vale «1» y el otro «0», {bd} veces por segundo"), ("Preámbulo 1010…", "Avisa que viene un paquete"),
                            ("Sincronía BF35", "La marca que dice «aquí empieza»")], AM)
         out.append(("senal", b))
 
@@ -140,8 +180,15 @@ def diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha):
         out.append(("historia", b))
 
     if paquetes:
-        b, d = _base(k("imagen"), N, "LA IMAGEN PARCIAL", f"{n_pk} paquetes de imagen con CRC32 correcto", VE)
-        b.paste(imagen.resize((800, 600), Image.NEAREST), (140, 230)); d.rectangle((140, 230, 939, 829), outline=VE, width=2)
+        b, d = _base(k("imagen"), N, "LA IMAGEN PARCIAL", f"{n_pk} paquete{'s' if n_pk != 1 else ''} de imagen con CRC32 correcto", VE)
+        if len(hechos) < 40:                                # muy pocos bloques: se amplian
+            xs = [i % 20 for i in hechos]; ys = [i // 20 for i in hechos]; ex = imagen.width / 20; ey = imagen.height / 15
+            trozo = imagen.crop((int(min(xs) * ex), int(min(ys) * ey), int((max(xs) + 1) * ex), int((max(ys) + 1) * ey)))
+            esc = min(900 / trozo.width, 560 / trozo.height); trozo = trozo.resize((int(trozo.width * esc), int(trozo.height * esc)), Image.NEAREST)
+            b.paste(trozo, ((W - trozo.width) // 2, 500 - trozo.height // 2))
+            _centro(d, 250, "Lo recibido, ampliado: es una franja pequeña de la foto", 27, FG)
+        else:
+            b.paste(imagen.resize((800, 600), Image.NEAREST), (140, 230)); d.rectangle((140, 230, 939, 829), outline=VE, width=2)
         _centro(d, 850, "Mapa de bloques recibidos (verde)", 25, MU)
         for i in range(total):
             r, c = divmod(i, 20)
@@ -150,7 +197,7 @@ def diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha):
         out.append(("imagen", b))
 
     b, d = _base(k("como"), N, "CÓMO LO LEÍ", "Software propio, desde la grabación IQ", LI)
-    y = _tarjetas(d, 232, [("1 · Buscar los dos tonos", "Dos picos separados 1600 Hz"), ("2 · Convertir a bits", "Cada tono se sigue como una portadora"),
+    y = _tarjetas(d, 232, [("1 · Buscar los dos tonos", f"Dos picos separados unos {sep} Hz"), ("2 · Convertir a bits", "Cada tono se sigue como una portadora"),
                            ("3 · Encontrar la sincronía", "BF35 marca el comienzo del paquete"), ("4 · Comprobar la suma", "Un paquete solo se acepta si su CRC cierra"),
                            ("5 · Leer el contenido", "Cada tipo de paquete tiene su propio formato")], LI, 136)
     if rs:
@@ -176,11 +223,12 @@ def diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha):
 
     b, d = _base(k("fin"), N, "CONCLUSIÓN", "Lo que logré y lo que falta", OR)
     ok = ([("Verificado", f"{n_tm} paquetes de telemetría con CRC correcto")] if n_tm else []) \
-        + ([("Verificado", f"{n_pk} paquetes de imagen con CRC32 · {len(hechos)} de {total} bloques")] if n_pk else [])
+        + ([("Verificado", f"{n_pk} paquete{'s' if n_pk != 1 else ''} de imagen con CRC32 · {len(hechos)} de {total} bloques")] if n_pk else [])
     falta = ([("No logrado", "Telemetría de energía y temperaturas")] if not n_tm else []) + ([("No logrado", "La imagen completa")] if len(hechos) < total else [])
     y = _tarjetas(d, 232, ok, VE)
     if o.get("voz"):
-        y = _tarjetas(d, y, [("Sin comprobar", "Voz digital CODEC2: no trae suma de comprobación")], AM)
+        que = "comienzo del Quijote, " if o["voz"].get("mensaje") == "quijote" else ""
+        y = _tarjetas(d, y, [("Sin suma de comprobación", f"Voz CODEC2: {que}{o['voz']['n_paquetes']} paquetes")], AM)
     y = _tarjetas(d, y, falta, RO)
     _centro(d, y + 50, "¿Tú también escuchas satélites?", 38, FG, True)
     _centro(d, y + 130, "Gracias, AMSAT-EA, por este satélite.", 30, OR, True)
@@ -189,14 +237,20 @@ def diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha):
 
 
 def texto(o, n_bloques, fecha, freq, ind, lugar, nombre, id0):
-    L = ["🛰️ SO-127 (HADES-SA): datos desde el espacio", "", f"El {fecha} grabé a este satélite de AMSAT-EA (España).", ""]
+    v = o.get("voz") or {}; quijote = v.get("mensaje") == "quijote"
+    L = ["📖🛰️ SO-127 me leyó el Quijote desde el espacio" if quijote else "🛰️ SO-127 (HADES-SA): datos desde el espacio", "",
+         f"El {fecha} grabé a este satélite de AMSAT-EA (España).", ""]
+    if v:
+        L.append(f"🔊 {'El comienzo de Don Quijote de la Mancha' if quijote else 'Un mensaje de voz'}: {v['n_paquetes']} paquetes de voz digital (sin suma de comprobación)")
+    if any(t.get("tipo") == 15 for t in o.get("telemetria") or []):
+        L.append("📭 Su buzón de mensajes: " + next(t["campos"][0][1] for t in o["telemetria"] if t.get("tipo") == 15))
     if o.get("n_tm"):
         L.append(f"✅ {o['n_tm']} paquetes de telemetría con CRC correcto")
     if o.get("n_paquetes"):
-        L += [f"✅ {o['n_paquetes']} paquetes de imagen con CRC32 correcto",
+        L += [f"✅ {o['n_paquetes']} paquete{'s' if o['n_paquetes'] != 1 else ''} de imagen con CRC32 correcto",
               f"🧩 {n_bloques} de {o['mcus_total']} bloques: la imagen está incompleta" + (" (AMSAT-EA indica que el identificador 0 puede ser su imagen interna de respaldo)" if id0 else "")]
     L += ["", "Desliza: quién es, qué datos recibí, su ficha y mi conclusión 👉", "",
-          f"📻 {T.mhz(freq)} · FSK 800 bps", "", "73 de " + " · ".join(x for x in (ind, lugar) if x), "", C.hashtags(nombre)]
+          f"📻 {T.mhz(freq)} · FSK {o.get('bd', 800)} bps", "", "73 de " + " · ".join(x for x in (ind, lugar) if x), "", C.hashtags(nombre)]
     return "\n".join(L) + "\n"
 
 
@@ -215,11 +269,17 @@ def _video(salida, wav, laminas, paquetes, o, x, total_bloques, gancho=None):
     for clave, im in laminas:
         if clave == "imagen":
             escenas.append((armado, 8.5, float(seg[0])))
-        escenas.append((im, 6.0 if clave in ("quien", "transmite", "telemetria", "historia", "como", "ficha", "fin") else 5.0, float(seg[len(seg) // 2]) if clave == "senal" else None))
+        if clave == "voz":
+            hablada = _voz_48k(o)
+            escenas.append((im, len(hablada) / FS + 1.0, hablada))        # suena la voz recuperada
+            continue
+        escenas.append((im, 6.0 if clave in ("quien", "transmite", "recibido", "telemetria", "historia", "como", "ficha", "fin") else 5.0, float(seg[len(seg) // 2]) if clave == "senal" else None))
     sos = butter(4, [200, 5000], "band", fs=FS, output="sos"); pista = []
     for _, dur, t in escenas:
         n = int(round(dur * FPS)) * FS // FPS; y = np.zeros(n)
-        if t is not None:
+        if isinstance(t, np.ndarray):
+            y[:min(n, len(t))] = t[:n] * 0.85
+        elif t is not None:
             trozo = np.asarray(x[int(t * FS):int(t * FS) + n], np.float64)
             if len(trozo) > FS:
                 trozo = sosfiltfilt(sos, trozo); y[:len(trozo)] = trozo
@@ -246,7 +306,7 @@ def _video(salida, wav, laminas, paquetes, o, x, total_bloques, gancho=None):
 
 def publicar_so127(cid):
     r = _cargar(cid); o = r.get("so127") or {}
-    if not (o.get("n_paquetes") or o.get("n_tm")):
+    if not (o.get("n_paquetes") or o.get("n_tm") or o.get("voz")):
         raise ValueError("Esta captura no tiene datos comprobados de SO-127. Vuelve a analizarla cargando la grabación IQ.")
     paquetes = []; imagen = None
     if o.get("n_paquetes"):
@@ -271,7 +331,8 @@ def publicar_so127(cid):
     seg = _segundos(o); x = audio.leer(ruta_audio); s0 = int(max(0.0, seg[len(seg) // 2] - 0.3) * FS)
     vista = imagen if imagen is not None else T.espectrograma(x[s0:s0 + 2 * FS], FS, 0, 6000, 1024)
     gancho = T.pantalla(perfil, r, "SO-127", "Una imagen parcial recibida desde el espacio" if imagen is not None else "Datos recibidos desde el espacio",
-                        f"{T.mhz(r['freq_mhz'])} · {T.fecha(r)} · FSK 800 bps", f"{o.get('n_tm', 0) + len(paquetes)} paquetes con CRC correcto",
+                        f"{T.mhz(r['freq_mhz'])} · {T.fecha(r)} · FSK {o.get('bd', 800)} bps",
+                        f"{o.get('n_tm', 0) + len(paquetes)} paquetes con CRC correcto" + (f" y {o['voz']['n_paquetes']} de voz" if o.get("voz") else ""),
                         "Lo que suena es la señal real de mi grabación.", vista, "encajar" if imagen is not None else "estirar")
 
     P = C.PUBLICACIONES / f"{local:%Y-%m-%d}_SO-127_datos_{local:%H%M}"

@@ -50,6 +50,7 @@ class Modo:
     con_largo: bool = True          # byte de largo entre la sincronia y el tipo
     voz_tipo: int = 11
     umbral: float = UMBRAL          # pareja de tonos / mediana para mirar una ventana
+    margen: float = 0.0             # Hz que puede variar la separacion real respecto de sep
 
     @property
     def sps(self):
@@ -62,7 +63,9 @@ class Modo:
 
 SA = Modo(BAUD, SEP, TM.DIRECCION, TM.LARGOS)
 # a 200 Bd los paquetes son cortos frente a la ventana: se mira con un umbral menor (el CRC decide)
-SA200 = (Modo(200, 1600.0, TM.DIRECCION, TM.LARGOS, umbral=3.5), Modo(200, 1125.0, TM.DIRECCION, TM.LARGOS, umbral=3.5))
+# a 200 Bd la separacion oficial es 1125 Hz, pero en grabaciones reales se midieron 1160 a 1200
+SA200 = (Modo(200, 1600.0, TM.DIRECCION, TM.LARGOS, umbral=3.5), Modo(200, 1160.0, TM.DIRECCION, TM.LARGOS, umbral=3.5, margen=60.0))
+IMG200_S = 10.1                                     # duracion de un paquete de imagen a 200 Bd
 
 
 def es_so127(norad, nombre=""):
@@ -72,15 +75,21 @@ def es_so127(norad, nombre=""):
     return next((k for k, v in SATELITES.items() if n and any(a in n for a in v["alias"])), None)
 
 
-def _tonos(x, sep=SEP):
-    """(grave, agudo, puntaje) de la pareja de tonos separados sep con mas energia, o None."""
+def _tonos(x, sep=SEP, margen=0.0):
+    """(grave, agudo, puntaje) de la pareja de tonos separados sep (+-margen) con mas energia, o None."""
     f, P = welch(x, FS, nperseg=1 << 14, return_onesided=False)
     f = np.fft.fftshift(f); P = np.fft.fftshift(P); k = np.abs(f) < BUSCA_HZ; f, P = f[k], P[k]
-    d = int(round(sep / (f[1] - f[0])))
-    if d >= len(P):
+    paso = f[1] - f[0]; mejor = None
+    for d in range(int(round((sep - margen) / paso)), int(round((sep + margen) / paso)) + 1):
+        if d >= len(P):
+            break
+        suma = P[:-d] + P[d:]; i = int(np.argmax(suma))
+        if mejor is None or suma[i] > mejor[0]:
+            mejor = (suma[i], i, d, np.median(suma))
+    if mejor is None:
         return None
-    suma = P[:-d] + P[d:]; i = int(np.argmax(suma))
-    return float(f[i]), float(f[i + d]), float(suma[i] / (np.median(suma) + 1e-30))
+    v, i, d, med = mejor
+    return float(f[i]), float(f[i + d]), float(v / (med + 1e-30))
 
 
 def _crc_ok(p):
@@ -181,7 +190,7 @@ def rastrear(z, log=print, progreso=lambda p: None, modo=SA, nombre="SO-127"):
         x = _ventana(z, ini, largo)
         if len(x) < FS:
             continue
-        t = _tonos(x, modo.sep)
+        t = _tonos(x, modo.sep, modo.margen)
         if not t or t[2] < modo.umbral:
             continue
         activas += 1
@@ -271,7 +280,7 @@ def _voz(z, posiciones, progreso=lambda p: None, modo=SA):
             a = int((t - 1.5 * dur) * FS)
             if a < 0 or a + int(4 * dur * FS) > len(z):
                 continue
-            x = _ventana(z, a, int(4 * dur * FS)); tn = _tonos(_ventana(z, int(a - 1.25 * dur * FS), int(6 * dur * FS)), modo.sep)
+            x = _ventana(z, a, int(4 * dur * FS)); tn = _tonos(_ventana(z, int(a - 1.25 * dur * FS), int(6 * dur * FS)), modo.sep, modo.margen)
             if not tn:
                 continue
             mejor = None
@@ -316,6 +325,85 @@ def reloj_de_simbolos(z, fuertes, baud=BAUD, maximo=20):
         return 0.0
     cerca = np.abs(fr[zona] - baud) < 2.5
     return float(np.max(suma[cerca]) / (np.median(suma) + 1e-30))
+
+
+def _imagen200(z, r, modo, log=print):
+    """Paquetes de imagen a 200 Bd: duran 10 s, mas que la ventana del rastreo, y se buscan aparte.
+
+    Se miran ventanas de 13 s alrededor de donde hubo dos tonos. Solo se acepta un paquete si su CRC32 cierra."""
+    sps = modo.sps; largo = int(13 * FS); hallados = []
+    momentos = sorted(ini / FS for _, ini, _, _ in r["fuertes"])
+    inicios = []
+    for t in momentos:
+        t0 = max(0.0, t - 2.0)
+        if not inicios or t0 - inicios[-1] >= 2.5:
+            inicios.append(t0)
+    for t0 in inicios:
+        if any(t0 > s - 3.0 and t0 < s + IMG200_S - 3.0 for s in hallados):
+            continue
+        x = _ventana(z, int(t0 * FS), largo)
+        tn = _tonos(x, modo.sep, modo.margen)
+        if len(x) < int((IMG200_S + 0.2) * FS) or not tn or tn[2] < modo.umbral:
+            continue
+        cands = []
+        for s in _blandos(x, tn[0], tn[1], desvios=(0.0, -3.0, 3.0), largos=(180, 480, 960), mezcla=(240,), sps=sps):
+            for fase in range(0, sps, 8):
+                v = s[fase::sps]
+                c = np.correlate(np.sign(v), SYN, "valid")
+                for j in np.flatnonzero(c >= 12):
+                    q = int(j) + 16
+                    if q + 2016 > len(v) or _bits1(int(np.packbits(v[q:q + 8] > 0)[0]) ^ 251) > 1:
+                        continue
+                    w = float(np.dot(v[j:q], SYN)) / (np.mean(np.abs(v[j:q])) + 1e-12)
+                    cands.append((w, len(cands), t0 + (fase + int(j) * sps) / FS, v[q:]))
+        cands.sort(key=lambda c: -c[0])
+        for _, _, seg, v in cands[:600]:
+            p = _ssdv(v, r["vistos"])
+            if p:
+                r["ssdv"].setdefault(p[0], (round(seg, 2), p[1])); hallados.append(seg)
+                log(f"SO-127: paquete de imagen a 200 Bd en {seg:.0f} s")
+                break
+
+
+def _telemetria200(z, r, modo):
+    """Segunda pasada a 200 Bd con filtros mas cortos: paquetes que el rastreo no alcanza. Solo con CRC, sin tocar bits."""
+    sps = modo.sps; momentos = sorted(ini / FS for _, ini, _, _ in r["fuertes"]); inicios = []
+    for t in momentos:
+        t0 = max(0.0, t - 1.0)
+        if not inicios or t0 - inicios[-1] >= 2.5:
+            inicios.append(t0)
+    for t0 in inicios:
+        if any(t0 <= s <= t0 + 3.0 for s in r["tm"].values()):
+            continue
+        x = _ventana(z, int(t0 * FS), int(6 * FS))
+        tn = _tonos(x, modo.sep, modo.margen)
+        if len(x) < FS or not tn or tn[2] < modo.umbral:
+            continue
+        for s in _blandos(x, tn[0], tn[1], desvios=(0.0, -4.0, 4.0), largos=(180, 300, 480), mezcla=(240,), sps=sps):
+            for fase in range(0, sps, 10):
+                v = s[fase::sps]
+                for a, tipo, L, _ in _cabeceras(v, modo):
+                    if tipo in (10, 11, 13):
+                        continue
+                    cuerpo = np.packbits(v[a + 8:a + 8 + 8 * L] > 0).tobytes()
+                    cuerpo = bytes([(tipo << 4) | modo.direccion]) + cuerpo[1:]
+                    if TM.abrir(cuerpo):
+                        r["tm"].setdefault(cuerpo, round(t0 + (fase + (a - 16) * sps) / FS, 2))
+
+
+def buscar_200(z, log=print, progreso=lambda p: None, nombre="SO-127"):
+    """SO-127 alterna 800 y 200 Bd. Devuelve (resultado como buscar_paquetes, Modo usado) o (None, None)."""
+    pruebas = [(rastrear(z, log=log, modo=m, nombre=nombre), m) for m in SA200]
+    q, m = max(pruebas, key=lambda a: (len(a[0]["tm"]), len(a[0]["voz"]), a[0]["activas"]))
+    for otro, _ in pruebas:
+        for cuerpo, seg in otro["tm"].items():
+            q["tm"].setdefault(cuerpo, seg)
+    q["voz_grupos"], q["voz_inicios"] = _voz(z, q["voz"], progreso=progreso, modo=m)
+    _telemetria200(z, q, m)
+    _imagen200(z, q, m, log=log)
+    if not (q["ssdv"] or q["tm"] or q["voz_grupos"]):
+        return None, None
+    return q, m
 
 
 def buscar_paquetes(z, log=print, progreso=lambda p: None, modo=SA, nombre="SO-127"):
@@ -452,12 +540,20 @@ def analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None):
         out["avisos"].append(f"{nom}: para leer sus datos hace falta la grabación IQ (banda base, 48 kHz) del SDR: carga ese WAV (48 kHz, con el nombre terminado en _IQ) o un ZIP que lo incluya. El audio solo no sirve.")
         return out
     r = buscar_paquetes(iq[1], log=log, progreso=progreso)
-    if not (r["ssdv"] or r["tm"] or r["voz_grupos"]):       # SO-127 alterna 800 y 200 Bd
-        for m in SA200:
-            q = rastrear(iq[1], log=log, modo=m, nombre=nom)
-            if q["tm"]:
-                r["tm"] = q["tm"]; r["activas"] += q["activas"]; out["modo"] = f"FSK {m.baud} Bd: telemetría"
-                break
+    hay800 = bool(r["ssdv"] or r["tm"] or r["voz_grupos"])
+    q, m200 = buscar_200(iq[1], log=log, nombre=nom)          # tambien a 200 Bd: telemetria, voz e imagen
+    if q:
+        for cuerpo, seg in q["tm"].items():
+            r["tm"].setdefault(cuerpo, seg)
+        for p, dato in q["ssdv"].items():
+            r["ssdv"].setdefault(p, dato)
+        if sum(c is not None for g in q["voz_grupos"] for c in g) > sum(c is not None for g in r["voz_grupos"] for c in g):
+            r["voz_grupos"], r["voz_inicios"] = q["voz_grupos"], q["voz_inicios"]
+        r["activas"] += q["activas"]
+        partes = [n for n, hay in (("imagen", q["ssdv"]), ("telemetría", q["tm"]), ("voz", q["voz_grupos"])) if hay]
+        out["modo"] = ("FSK 800 y 200 Bd" if hay800 else "FSK 200 Bd") + ": " + ", ".join(partes)
+        tn = _tonos(_ventana(iq[1], int(max(q["fuertes"])[1]), int(VENTANA_S * FS)), m200.sep, m200.margen)
+        out["bd"] = 800 if hay800 else 200; out["sep_hz"] = round(tn[1] - tn[0]) if tn and not hay800 else 1600
     out["ventanas_con_senal"] = r["activas"]
     if not (r["ssdv"] or r["tm"] or r["voz_grupos"]):
         out["reloj_800"] = round(reloj_de_simbolos(iq[1], r.get("fuertes") or []), 1)

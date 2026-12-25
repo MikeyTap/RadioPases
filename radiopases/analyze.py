@@ -724,7 +724,7 @@ def _resumen(r, p):
         L += [f"| {t['n']} | {a} | {b} |" for t in gt for a, b in t["campos"]]
     s7 = r.get("so127") or {}
     if any(s7.get(k) for k in ("n_paquetes", "n_tm", "voz")):
-        L += ["", "## SO-127 (FSK 800 Bd, desde la IQ)"]
+        L += ["", f"## SO-127 ({s7.get('modo', 'FSK')}; desde la IQ)"]
         if s7.get("n_paquetes"):
             L += [f"- Imagen SSDV: {s7['n_paquetes']} paquete(s) con CRC32 correcto; {s7['n_mcus']} de {s7['mcus_total']} bloques.",
                   "- Con corrección Reed-Solomon (y CRC32); la cuantización se supuso de calidad máxima (brillo y color pueden variar)."]

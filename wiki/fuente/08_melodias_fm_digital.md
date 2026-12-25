@@ -121,9 +121,19 @@ La cuantización de la imagen se supone de calidad máxima: el brillo y el color
 
 **Pruebas:** pase del 6-12-2026: 6 paquetes de imagen (55 de 300 bloques), 3 de telemetría y 22 de voz. Pase del 1-12-2026: 23 de imagen (la versión anterior sacaba 17), 1 de telemetría y 37 de voz. Con la IQ de otro satélite (CAS-2T): nada. Tarda unos 2 minutos.
 
-**Límites:** dos grabaciones; la voz no se puede comprobar; el modo de 200 baudios no está probado; no todos los tipos de telemetría se traducen a campos.
+**Límites:** dos grabaciones; la voz no se puede comprobar; el modo de 200 baudios está comprobado con un solo pase; no todos los tipos de telemetría se traducen a campos.
 
-La publicación de Instagram incluye la telemetría y sus gráficas, declara la imagen como parcial y no muestra elevación, horas, datos en hex ni la voz. El informe y el borrador de correo incluyen los datos para el operador.
+La publicación de Instagram incluye la telemetría y sus gráficas, declara la imagen como parcial y no muestra elevación, horas ni datos en hex; si hay voz, la incluye y hay que escucharla antes de publicar. El informe y el borrador de correo incluyen los datos para el operador.
+
+### Modo de 200 baudios (voz, buzón e imagen)
+
+SO-127 alterna 800 y 200 baudios, así que la app busca **los dos** en cada pase. A 200 baudios los tonos están separados unos 1.125 Hz en teoría; en una grabación real se midieron unos 1.180, y por eso se acepta un margen. Del modo de 200 baudios se lee:
+
+- **Voz CODEC2:** cada paquete tarda 1,6 s en llegar y trae 0,4 s de voz. Sin suma de comprobación.
+- **Telemetría y buzón de mensajes:** solo con CRC-16. Hay una segunda pasada con filtros más cortos.
+- **Imagen SSDV:** cada paquete dura unos 10 s, más que la ventana normal, y se busca aparte. Solo con CRC32.
+
+Comprobado con un pase real: voz, buzón, efemérides y un paquete de imagen.
 
 ## UNNE-1B y HADES-L (`hades.py`)
 

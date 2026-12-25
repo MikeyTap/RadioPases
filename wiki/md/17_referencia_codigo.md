@@ -1,6 +1,6 @@
 # Referencia del código
 
-Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se **leen del código** al generar este wiki (2026-12-23); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.
+Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se **leen del código** al generar este wiki (2026-12-25); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.
 
 ## `run.py`
 
@@ -808,7 +808,7 @@ Publicaciones de Instagram de FO-126: CW, telemetría y conjunta. *(264 líneas)
 
 ## `radiopases/publicar_so127.py`
 
-Publicación de Instagram de SO-127: carrusel, video y texto. *(288 líneas)*
+Publicación de Instagram de SO-127: carrusel, video y texto. *(349 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -819,10 +819,12 @@ Publicación de Instagram de SO-127: carrusel, video y texto. *(288 líneas)*
 | `_historia(d, y, serie, color)` (57) | Dibuja la curva de una serie de 30 muestras. |
 | `_datos_tm(o)` (71) | Filas de estado y series de la telemetría. |
 | `_segundos(o)` (84) | Momentos con un paquete comprobado. |
-| `diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha)` (89) | Arma las diapositivas en orden. |
-| `texto(o, n_bloques, fecha, freq, ind, lugar, nombre, id0)` (191) | Texto de Instagram. |
-| `_video(salida, wav, laminas, paquetes, o, x, total_bloques, gancho=None)` (203) | Video con las diapositivas y el sonido real. |
-| `publicar_so127(cid)` (247) | Crea el paquete de publicación de SO-127. |
+| `_voz_48k(o)` (90) | La voz recuperada, lista para el video. |
+| `_recibido(o)` (96) | Lista en orden de todo lo leído, con su comprobación. |
+| `diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha)` (110) | Arma las diapositivas en orden. |
+| `texto(o, n_bloques, fecha, freq, ind, lugar, nombre, id0)` (239) | Texto de Instagram. |
+| `_video(salida, wav, laminas, paquetes, o, x, total_bloques, gancho=None)` (257) | Video con las diapositivas y el sonido real. |
+| `publicar_so127(cid)` (307) | Crea el paquete de publicación de SO-127. |
 
 ## `radiopases/publicar_voz.py`
 
@@ -925,50 +927,54 @@ Servidor local y API. *(311 líneas)*
 
 ## `radiopases/so127.py`
 
-Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK 800 baudios desde la IQ. *(527 líneas)*
+Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK de 800 y 200 baudios desde la IQ. *(623 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `class Modo` (44) | Cómo transmite un satélite de la familia HADES: baudios, tonos, dirección y largos. |
-| `Modo.sps(self)` (55) | Muestras por símbolo. |
-| `Modo.ventana_s(self)` (59) | Duración de la ventana de análisis. |
-| `es_so127(norad, nombre='')` (68) | Reconoce SO-127 (HADES-SA) por NORAD o nombre. |
-| `_tonos(x, sep=SEP)` (75) | Busca la pareja de tonos separados 1600 Hz de una ventana. |
-| `_crc_ok(p)` (86) | Dice si el CRC32 de un paquete SSDV cierra. |
-| `_blandos(x, lo, hi, desvios=(0.0,), largos=(720, 1200), mezcla=(), sps=SPS)` (93) | Demodula la FSK de forma no coherente y coherente. |
-| `_bits1(v)` (115) | Cuenta los bits en uno de un valor. |
-| `_cabeceras(v, modo=SA)` (119) | Busca sincronías seguidas de un largo y tipo conocidos. |
-| `_ssdv(v, vistos, borrados=(0, 10, 18, 26))` (144) | Acepta un paquete de imagen si cierra el CRC32, directo o tras Reed-Solomon con borrados. |
-| `_ventana(z, a, n)` (165) | Trozo de la IQ normalizado. |
-| `rastrear(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')` (170) | Recorre la IQ por ventanas y junta imagen, telemetría y posiciones de voz. |
-| `_rejilla(z, r, progreso=lambda p: None)` (217) | Reintenta las posiciones de imagen cada 2,71 s. |
-| `_voz(z, posiciones, progreso=lambda p: None, modo=SA)` (252) | Arma los mensajes de voz paquete a paquete. |
-| `reloj_de_simbolos(z, fuertes, baud=BAUD, maximo=20)` (298) | Mide el reloj de símbolos en las ventanas con dos tonos, para decir si hubo señal. |
-| `buscar_paquetes(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')` (321) | Junta el rastreo, la rejilla de imagen y la voz. |
-| `_tablas_jpeg()` (335) | Tablas Huffman y de cuantización estándar de JPEG. |
-| `_construir(cnt, vals)` (353) | Arma la tabla de códigos Huffman. |
-| `class _Fin` (362) | Aviso interno: se acabaron los bits del paquete. |
-| `class _Bits` (366) | Lector de bits de la carga de un paquete SSDV. |
-| `_Bits.__init__(self, data, pos)` (367) | Prepara el lector en una posición de bit. |
-| `_Bits.leer(self, k)` (370) | Lee n bits; avisa al llegar al final. |
-| `_Bits.huff(self, tab)` (378) | Lee un código Huffman con la tabla dada. |
-| `_ext(v, n)` (387) | Extiende el signo de un valor JPEG de n bits. |
-| `_mcus_de(p, HT)` (391) | Decodifica los macrobloques de un paquete SSDV. |
-| `imagen(paquetes)` (421) | Arma la imagen parcial 320x240 con los paquetes válidos. |
-| `analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)` (446) | Flujo completo de SO-127 y archivos de salida. |
+| `Modo.sps(self)` (56) | Muestras por símbolo. |
+| `Modo.ventana_s(self)` (60) | Duración de la ventana de análisis. |
+| `es_so127(norad, nombre='')` (71) | Reconoce SO-127 (HADES-SA) por NORAD o nombre. |
+| `_tonos(x, sep=SEP, margen=0.0)` (78) | Busca la pareja de tonos separados 1600 Hz de una ventana. |
+| `_crc_ok(p)` (95) | Dice si el CRC32 de un paquete SSDV cierra. |
+| `_blandos(x, lo, hi, desvios=(0.0,), largos=(720, 1200), mezcla=(), sps=SPS)` (102) | Demodula la FSK de forma no coherente y coherente. |
+| `_bits1(v)` (124) | Cuenta los bits en uno de un valor. |
+| `_cabeceras(v, modo=SA)` (128) | Busca sincronías seguidas de un largo y tipo conocidos. |
+| `_ssdv(v, vistos, borrados=(0, 10, 18, 26))` (153) | Acepta un paquete de imagen si cierra el CRC32, directo o tras Reed-Solomon con borrados. |
+| `_ventana(z, a, n)` (174) | Trozo de la IQ normalizado. |
+| `rastrear(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')` (179) | Recorre la IQ por ventanas y junta imagen, telemetría y posiciones de voz. |
+| `_rejilla(z, r, progreso=lambda p: None)` (226) | Reintenta las posiciones de imagen cada 2,71 s. |
+| `_voz(z, posiciones, progreso=lambda p: None, modo=SA)` (261) | Arma los mensajes de voz paquete a paquete. |
+| `reloj_de_simbolos(z, fuertes, baud=BAUD, maximo=20)` (307) | Mide el reloj de símbolos en las ventanas con dos tonos, para decir si hubo señal. |
+| `_imagen200(z, r, modo, log=print)` (330) | Busca paquetes de imagen a 200 Bd, que duran 10 s; solo con CRC32. |
+| `_telemetria200(z, r, modo)` (368) | Segunda pasada a 200 Bd con filtros cortos; solo con CRC. |
+| `buscar_200(z, log=print, progreso=lambda p: None, nombre='SO-127')` (394) | Telemetría, voz e imagen en el modo de 200 Bd. |
+| `buscar_paquetes(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')` (409) | Junta el rastreo, la rejilla de imagen y la voz. |
+| `_tablas_jpeg()` (423) | Tablas Huffman y de cuantización estándar de JPEG. |
+| `_construir(cnt, vals)` (441) | Arma la tabla de códigos Huffman. |
+| `class _Fin` (450) | Aviso interno: se acabaron los bits del paquete. |
+| `class _Bits` (454) | Lector de bits de la carga de un paquete SSDV. |
+| `_Bits.__init__(self, data, pos)` (455) | Prepara el lector en una posición de bit. |
+| `_Bits.leer(self, k)` (458) | Lee n bits; avisa al llegar al final. |
+| `_Bits.huff(self, tab)` (466) | Lee un código Huffman con la tabla dada. |
+| `_ext(v, n)` (475) | Extiende el signo de un valor JPEG de n bits. |
+| `_mcus_de(p, HT)` (479) | Decodifica los macrobloques de un paquete SSDV. |
+| `imagen(paquetes)` (509) | Arma la imagen parcial 320x240 con los paquetes válidos. |
+| `analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)` (534) | Flujo completo de SO-127 y archivos de salida. |
 
 ## `radiopases/so127_tm.py`
 
-Telemetría de SO-127: descifrado, comprobación y campos. *(97 líneas)*
+Telemetría de SO-127: descifrado, comprobación y campos. *(108 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `crc16(d, c=65535)` (22) | CRC-16/CCITT-FALSE. |
-| `descifrar(d)` (30) | Deshace el revuelto de AMSAT EA. |
-| `abrir(cuerpo)` (43) | Paquete en claro solo si el CRC cierra. |
-| `_temp(v)` (50) | Convierte un byte en grados. |
-| `_n(v, dec=1)` (54) | Número con coma decimal. |
-| `leer(p)` (58) | Campos de un paquete de telemetría. |
+| `crc16(d, c=65535)` (23) | CRC-16/CCITT-FALSE. |
+| `descifrar(d)` (31) | Deshace el revuelto de AMSAT EA. |
+| `abrir(cuerpo)` (44) | Paquete en claro solo si el CRC cierra. |
+| `_temp(v)` (51) | Convierte un byte en grados. |
+| `_n(v, dec=1)` (55) | Número con coma decimal. |
+| `texto_buzon(datos)` (59) | Texto legible de un paquete de mensajes, con las repeticiones contadas. |
+| `leer(p)` (67) | Campos de un paquete de telemetría. |
 
 ## `radiopases/so127_voz.py`
 

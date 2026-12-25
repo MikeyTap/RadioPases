@@ -116,8 +116,16 @@
 </ol>
 <p>La cuantización de la imagen se supone de calidad máxima: el brillo y el color pueden variar. El formato y las conversiones siguen el decodificador <a href="https://github.com/AMSAT-EA/HADES-SA_SpinnyONE">HADES-SA_SpinnyONE</a> de AMSAT EA (CC BY 4.0) y <a href="https://github.com/N6RFM/HADESx-Decoder">HADESx-Decoder</a> de N6RFM.</p>
 <p><strong>Pruebas:</strong> pase del 6-12-2026: 6 paquetes de imagen (55 de 300 bloques), 3 de telemetría y 22 de voz. Pase del 1-12-2026: 23 de imagen (la versión anterior sacaba 17), 1 de telemetría y 37 de voz. Con la IQ de otro satélite (CAS-2T): nada. Tarda unos 2 minutos.</p>
-<p><strong>Límites:</strong> dos grabaciones; la voz no se puede comprobar; el modo de 200 baudios no está probado; no todos los tipos de telemetría se traducen a campos.</p>
-<p>La publicación de Instagram incluye la telemetría y sus gráficas, declara la imagen como parcial y no muestra elevación, horas, datos en hex ni la voz. El informe y el borrador de correo incluyen los datos para el operador.</p>
+<p><strong>Límites:</strong> dos grabaciones; la voz no se puede comprobar; el modo de 200 baudios está comprobado con un solo pase; no todos los tipos de telemetría se traducen a campos.</p>
+<p>La publicación de Instagram incluye la telemetría y sus gráficas, declara la imagen como parcial y no muestra elevación, horas ni datos en hex; si hay voz, la incluye y hay que escucharla antes de publicar. El informe y el borrador de correo incluyen los datos para el operador.</p>
+<h3 id="modo-de-200-baudios-voz-buzon-e-imagen">Modo de 200 baudios (voz, buzón e imagen)</h3>
+<p>SO-127 alterna 800 y 200 baudios, así que la app busca <strong>los dos</strong> en cada pase. A 200 baudios los tonos están separados unos 1.125 Hz en teoría; en una grabación real se midieron unos 1.180, y por eso se acepta un margen. Del modo de 200 baudios se lee:</p>
+<ul>
+<li><strong>Voz CODEC2:</strong> cada paquete tarda 1,6 s en llegar y trae 0,4 s de voz. Sin suma de comprobación.</li>
+<li><strong>Telemetría y buzón de mensajes:</strong> solo con CRC-16. Hay una segunda pasada con filtros más cortos.</li>
+<li><strong>Imagen SSDV:</strong> cada paquete dura unos 10 s, más que la ventana normal, y se busca aparte. Solo con CRC32.</li>
+</ul>
+<p>Comprobado con un pase real: voz, buzón, efemérides y un paquete de imagen.</p>
 <h2 id="unne-1b-y-hades-l-hadespy">UNNE-1B y HADES-L (<code>hades.py</code>)</h2>
 <p>UNNE-1B (HADES-E2, SO-131, NORAD 101101, 436,888 MHz, Universidad Nebrija y AMSAT EA) y HADES-L (436,665 MHz) son de la misma familia que SO-127: sincronía <code>BF35</code>, scrambler <code>1 + x^12 + x^17</code> y CRC-16/CCITT-FALSE sobre los bytes tal como llegan. <strong>Necesitan la IQ de 48 kS/s.</strong> Se reconocen solos. Reutilizan el demodulador de <code>so127.py</code>, que ahora recibe un <code>Modo</code> por satélite:</p>
 <table>

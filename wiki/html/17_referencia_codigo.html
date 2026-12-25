@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Referencia del código · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html" class=act>Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><a href="28b_antena_yagi5_perfil.html">Yagi UHF de 5 elementos para perfil metálico (437,6 MHz)</a><a href="28c_antena_alcotan7.html">ALCOTÁN 7 · Yagi UHF de mano (400–440 MHz)</a><a href="28d_antena_prototipo2.html">Prototipo 2 · dipolos cruzados con reflector</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Referencia -->
 <h1 id="referencia-del-codigo">Referencia del código</h1>
-<p>Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se <strong>leen del código</strong> al generar este wiki (2026-12-23); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.</p>
+<p>Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se <strong>leen del código</strong> al generar este wiki (2026-12-25); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.</p>
 <h2 id="runpy"><code>run.py</code></h2>
 <p>Punto de arranque: prepara la consola y abre el servidor. <em>(12 líneas)</em></p>
 <table>
@@ -2470,7 +2470,7 @@
 </tbody>
 </table>
 <h2 id="radiopasespublicar_so127py"><code>radiopases/publicar_so127.py</code></h2>
-<p>Publicación de Instagram de SO-127: carrusel, video y texto. <em>(288 líneas)</em></p>
+<p>Publicación de Instagram de SO-127: carrusel, video y texto. <em>(349 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2508,19 +2508,27 @@
 <td>Momentos con un paquete comprobado.</td>
 </tr>
 <tr>
-<td><code>diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha)</code> (89)</td>
+<td><code>_voz_48k(o)</code> (90)</td>
+<td>La voz recuperada, lista para el video.</td>
+</tr>
+<tr>
+<td><code>_recibido(o)</code> (96)</td>
+<td>Lista en orden de todo lo leído, con su comprobación.</td>
+</tr>
+<tr>
+<td><code>diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha)</code> (110)</td>
 <td>Arma las diapositivas en orden.</td>
 </tr>
 <tr>
-<td><code>texto(o, n_bloques, fecha, freq, ind, lugar, nombre, id0)</code> (191)</td>
+<td><code>texto(o, n_bloques, fecha, freq, ind, lugar, nombre, id0)</code> (239)</td>
 <td>Texto de Instagram.</td>
 </tr>
 <tr>
-<td><code>_video(salida, wav, laminas, paquetes, o, x, total_bloques, gancho=None)</code> (203)</td>
+<td><code>_video(salida, wav, laminas, paquetes, o, x, total_bloques, gancho=None)</code> (257)</td>
 <td>Video con las diapositivas y el sonido real.</td>
 </tr>
 <tr>
-<td><code>publicar_so127(cid)</code> (247)</td>
+<td><code>publicar_so127(cid)</code> (307)</td>
 <td>Crea el paquete de publicación de SO-127.</td>
 </tr>
 </tbody>
@@ -2842,7 +2850,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesso127py"><code>radiopases/so127.py</code></h2>
-<p>Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK 800 baudios desde la IQ. <em>(527 líneas)</em></p>
+<p>Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK de 800 y 200 baudios desde la IQ. <em>(623 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2856,113 +2864,125 @@
 <td>Cómo transmite un satélite de la familia HADES: baudios, tonos, dirección y largos.</td>
 </tr>
 <tr>
-<td><code>Modo.sps(self)</code> (55)</td>
+<td><code>Modo.sps(self)</code> (56)</td>
 <td>Muestras por símbolo.</td>
 </tr>
 <tr>
-<td><code>Modo.ventana_s(self)</code> (59)</td>
+<td><code>Modo.ventana_s(self)</code> (60)</td>
 <td>Duración de la ventana de análisis.</td>
 </tr>
 <tr>
-<td><code>es_so127(norad, nombre='')</code> (68)</td>
+<td><code>es_so127(norad, nombre='')</code> (71)</td>
 <td>Reconoce SO-127 (HADES-SA) por NORAD o nombre.</td>
 </tr>
 <tr>
-<td><code>_tonos(x, sep=SEP)</code> (75)</td>
+<td><code>_tonos(x, sep=SEP, margen=0.0)</code> (78)</td>
 <td>Busca la pareja de tonos separados 1600 Hz de una ventana.</td>
 </tr>
 <tr>
-<td><code>_crc_ok(p)</code> (86)</td>
+<td><code>_crc_ok(p)</code> (95)</td>
 <td>Dice si el CRC32 de un paquete SSDV cierra.</td>
 </tr>
 <tr>
-<td><code>_blandos(x, lo, hi, desvios=(0.0,), largos=(720, 1200), mezcla=(), sps=SPS)</code> (93)</td>
+<td><code>_blandos(x, lo, hi, desvios=(0.0,), largos=(720, 1200), mezcla=(), sps=SPS)</code> (102)</td>
 <td>Demodula la FSK de forma no coherente y coherente.</td>
 </tr>
 <tr>
-<td><code>_bits1(v)</code> (115)</td>
+<td><code>_bits1(v)</code> (124)</td>
 <td>Cuenta los bits en uno de un valor.</td>
 </tr>
 <tr>
-<td><code>_cabeceras(v, modo=SA)</code> (119)</td>
+<td><code>_cabeceras(v, modo=SA)</code> (128)</td>
 <td>Busca sincronías seguidas de un largo y tipo conocidos.</td>
 </tr>
 <tr>
-<td><code>_ssdv(v, vistos, borrados=(0, 10, 18, 26))</code> (144)</td>
+<td><code>_ssdv(v, vistos, borrados=(0, 10, 18, 26))</code> (153)</td>
 <td>Acepta un paquete de imagen si cierra el CRC32, directo o tras Reed-Solomon con borrados.</td>
 </tr>
 <tr>
-<td><code>_ventana(z, a, n)</code> (165)</td>
+<td><code>_ventana(z, a, n)</code> (174)</td>
 <td>Trozo de la IQ normalizado.</td>
 </tr>
 <tr>
-<td><code>rastrear(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')</code> (170)</td>
+<td><code>rastrear(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')</code> (179)</td>
 <td>Recorre la IQ por ventanas y junta imagen, telemetría y posiciones de voz.</td>
 </tr>
 <tr>
-<td><code>_rejilla(z, r, progreso=lambda p: None)</code> (217)</td>
+<td><code>_rejilla(z, r, progreso=lambda p: None)</code> (226)</td>
 <td>Reintenta las posiciones de imagen cada 2,71 s.</td>
 </tr>
 <tr>
-<td><code>_voz(z, posiciones, progreso=lambda p: None, modo=SA)</code> (252)</td>
+<td><code>_voz(z, posiciones, progreso=lambda p: None, modo=SA)</code> (261)</td>
 <td>Arma los mensajes de voz paquete a paquete.</td>
 </tr>
 <tr>
-<td><code>reloj_de_simbolos(z, fuertes, baud=BAUD, maximo=20)</code> (298)</td>
+<td><code>reloj_de_simbolos(z, fuertes, baud=BAUD, maximo=20)</code> (307)</td>
 <td>Mide el reloj de símbolos en las ventanas con dos tonos, para decir si hubo señal.</td>
 </tr>
 <tr>
-<td><code>buscar_paquetes(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')</code> (321)</td>
+<td><code>_imagen200(z, r, modo, log=print)</code> (330)</td>
+<td>Busca paquetes de imagen a 200 Bd, que duran 10 s; solo con CRC32.</td>
+</tr>
+<tr>
+<td><code>_telemetria200(z, r, modo)</code> (368)</td>
+<td>Segunda pasada a 200 Bd con filtros cortos; solo con CRC.</td>
+</tr>
+<tr>
+<td><code>buscar_200(z, log=print, progreso=lambda p: None, nombre='SO-127')</code> (394)</td>
+<td>Telemetría, voz e imagen en el modo de 200 Bd.</td>
+</tr>
+<tr>
+<td><code>buscar_paquetes(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')</code> (409)</td>
 <td>Junta el rastreo, la rejilla de imagen y la voz.</td>
 </tr>
 <tr>
-<td><code>_tablas_jpeg()</code> (335)</td>
+<td><code>_tablas_jpeg()</code> (423)</td>
 <td>Tablas Huffman y de cuantización estándar de JPEG.</td>
 </tr>
 <tr>
-<td><code>_construir(cnt, vals)</code> (353)</td>
+<td><code>_construir(cnt, vals)</code> (441)</td>
 <td>Arma la tabla de códigos Huffman.</td>
 </tr>
 <tr>
-<td><code>class _Fin</code> (362)</td>
+<td><code>class _Fin</code> (450)</td>
 <td>Aviso interno: se acabaron los bits del paquete.</td>
 </tr>
 <tr>
-<td><code>class _Bits</code> (366)</td>
+<td><code>class _Bits</code> (454)</td>
 <td>Lector de bits de la carga de un paquete SSDV.</td>
 </tr>
 <tr>
-<td><code>_Bits.__init__(self, data, pos)</code> (367)</td>
+<td><code>_Bits.__init__(self, data, pos)</code> (455)</td>
 <td>Prepara el lector en una posición de bit.</td>
 </tr>
 <tr>
-<td><code>_Bits.leer(self, k)</code> (370)</td>
+<td><code>_Bits.leer(self, k)</code> (458)</td>
 <td>Lee n bits; avisa al llegar al final.</td>
 </tr>
 <tr>
-<td><code>_Bits.huff(self, tab)</code> (378)</td>
+<td><code>_Bits.huff(self, tab)</code> (466)</td>
 <td>Lee un código Huffman con la tabla dada.</td>
 </tr>
 <tr>
-<td><code>_ext(v, n)</code> (387)</td>
+<td><code>_ext(v, n)</code> (475)</td>
 <td>Extiende el signo de un valor JPEG de n bits.</td>
 </tr>
 <tr>
-<td><code>_mcus_de(p, HT)</code> (391)</td>
+<td><code>_mcus_de(p, HT)</code> (479)</td>
 <td>Decodifica los macrobloques de un paquete SSDV.</td>
 </tr>
 <tr>
-<td><code>imagen(paquetes)</code> (421)</td>
+<td><code>imagen(paquetes)</code> (509)</td>
 <td>Arma la imagen parcial 320x240 con los paquetes válidos.</td>
 </tr>
 <tr>
-<td><code>analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (446)</td>
+<td><code>analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (534)</td>
 <td>Flujo completo de SO-127 y archivos de salida.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasesso127_tmpy"><code>radiopases/so127_tm.py</code></h2>
-<p>Telemetría de SO-127: descifrado, comprobación y campos. <em>(97 líneas)</em></p>
+<p>Telemetría de SO-127: descifrado, comprobación y campos. <em>(108 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2972,27 +2992,31 @@
 </thead>
 <tbody>
 <tr>
-<td><code>crc16(d, c=65535)</code> (22)</td>
+<td><code>crc16(d, c=65535)</code> (23)</td>
 <td>CRC-16/CCITT-FALSE.</td>
 </tr>
 <tr>
-<td><code>descifrar(d)</code> (30)</td>
+<td><code>descifrar(d)</code> (31)</td>
 <td>Deshace el revuelto de AMSAT EA.</td>
 </tr>
 <tr>
-<td><code>abrir(cuerpo)</code> (43)</td>
+<td><code>abrir(cuerpo)</code> (44)</td>
 <td>Paquete en claro solo si el CRC cierra.</td>
 </tr>
 <tr>
-<td><code>_temp(v)</code> (50)</td>
+<td><code>_temp(v)</code> (51)</td>
 <td>Convierte un byte en grados.</td>
 </tr>
 <tr>
-<td><code>_n(v, dec=1)</code> (54)</td>
+<td><code>_n(v, dec=1)</code> (55)</td>
 <td>Número con coma decimal.</td>
 </tr>
 <tr>
-<td><code>leer(p)</code> (58)</td>
+<td><code>texto_buzon(datos)</code> (59)</td>
+<td>Texto legible de un paquete de mensajes, con las repeticiones contadas.</td>
+</tr>
+<tr>
+<td><code>leer(p)</code> (67)</td>
 <td>Campos de un paquete de telemetría.</td>
 </tr>
 </tbody>

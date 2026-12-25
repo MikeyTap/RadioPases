@@ -28,7 +28,7 @@ MODULOS = {
     "geoscan": "Paquetes con trama Geoscan (RTU MIREA1).",
     "usp": "Telemetría USP 9600 de Luča-1 (RS90S) desde la IQ.",
     "optisat_tm": "Separa los registros de telemetría dentro de las tramas de OptiSat.",
-    "so127": "Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK 800 baudios desde la IQ.",
+    "so127": "Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK de 800 y 200 baudios desde la IQ.",
     "so127_tm": "Telemetría de SO-127: descifrado, comprobación y campos.",
     "so127_voz": "Voz CODEC2 700C de SO-127.",
     "publicar_datos": "Publicación de Instagram para pases que solo traen datos.",
@@ -408,6 +408,9 @@ _D = {
         "guardar_csv": "Guarda los registros reensamblados en un CSV.",
     },
     "so127": {
+        "_telemetria200": "Segunda pasada a 200 Bd con filtros cortos; solo con CRC.",
+        "_imagen200": "Busca paquetes de imagen a 200 Bd, que duran 10 s; solo con CRC32.",
+        "buscar_200": "Telemetría, voz e imagen en el modo de 200 Bd.",
         "es_so127": "Reconoce SO-127 (HADES-SA) por NORAD o nombre.",
         "_Bits": "Lector de bits de la carga de un paquete SSDV.",
         "_Bits.__init__": "Prepara el lector en una posición de bit.",
@@ -513,6 +516,7 @@ _D = {
         "abrir": "Paquete en claro solo si el CRC cierra.",
         "_temp": "Convierte un byte en grados.",
         "_n": "Número con coma decimal.",
+        "texto_buzon": "Texto legible de un paquete de mensajes, con las repeticiones contadas.",
         "leer": "Campos de un paquete de telemetría.",
     },
     "so127_voz": {
@@ -590,6 +594,8 @@ _D = {
         "publicar_origami": "Crea las tres publicaciones de FO-126.",
     },
     "publicar_so127": {
+        "_voz_48k": "La voz recuperada, lista para el video.",
+        "_recibido": "Lista en orden de todo lo leído, con su comprobación.",
         "_base": "Fondo y encabezado de una diapositiva.",
         "_tarjetas": "Cajas de título y texto.",
         "_foto": "Pone la foto del satélite.",

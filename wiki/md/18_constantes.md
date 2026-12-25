@@ -1,6 +1,6 @@
 # Constantes y umbrales
 
-Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-23). Los valores largos se recortan.
+Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-25). Los valores largos se recortan.
 
 > Muchos umbrales **no son constantes con nombre**: están escritos dentro de las funciones. Se explican en las páginas de cada algoritmo. Antes de cambiar uno, vuelve a ejecutar las [pruebas y controles](20_pruebas_limites.md): varios se ajustaron contra ruido y contra grabaciones reales.
 
@@ -586,20 +586,21 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `SYNC` | 39 | <code>&quot;1011111100110101&quot;</code> |
 | `ANCHO` | 40 | <code>320</code> |
 | `ALTO` | 40 | <code>240</code> |
-| `SA` | 63 | <code>Modo(BAUD, SEP, TM.DIRECCION, TM.LARGOS)</code> |
-| `SA200` | 65 | <code>(Modo(200, 1600.0, TM.DIRECCION, TM.LARGOS, umbral=3.5), Modo(200, 1125.0, TM.DIRECCION, TM.LARGOS, umbral=…</code> |
-| `SYN` | 90 | <code>np.array([1.0 if c == &quot;1&quot; else -1.0 for c in SYNC])</code> |
-| `ZZ` | 331 | <code>[0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5, 12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, …</code> |
+| `SA` | 64 | <code>Modo(BAUD, SEP, TM.DIRECCION, TM.LARGOS)</code> |
+| `SA200` | 67 | <code>(Modo(200, 1600.0, TM.DIRECCION, TM.LARGOS, umbral=3.5), Modo(200, 1160.0, TM.DIRECCION, TM.LARGOS, umbral=…</code> |
+| `IMG200_S` | 68 | <code>10.1</code> |
+| `SYN` | 99 | <code>np.array([1.0 if c == &quot;1&quot; else -1.0 for c in SYNC])</code> |
+| `ZZ` | 419 | <code>[0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5, 12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, …</code> |
 
 ## `radiopases/so127_tm.py`
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `LARGOS` | 13 | <code>{1: 31, 2: 17, 3: 41, 4: 35, 5: 27, 6: 135, 7: 45, 8: 31, 9: 123, 10: 251, 11: 37, 12: 64, 13: 249, 14: 38,…</code> |
-| `DIRECCION` | 14 | <code>3</code> |
-| `NOMBRES` | 15 | <code>{1: &quot;Energía&quot;, 2: &quot;Temperaturas&quot;, 3: &quot;Estado&quot;, 4: &quot;Máximos y mínimos de energía&quot;, 5: &quot;Máximos y mínimos de …</code> |
-| `SENSORES` | 17 | <code>(&quot;panel A&quot;, &quot;panel B&quot;, &quot;panel C&quot;, &quot;panel D&quot;, &quot;panel E&quot;, &quot;fuente&quot;, &quot;transmisor&quot;, &quot;transmisor 2&quot;, &quot;receptor&quot;,…</code> |
-| `SERIES` | 18 | <code>{0: (&quot;Señal máxima oída&quot;, &quot;dB&quot;), 1: (&quot;Ruido oído&quot;, &quot;dB&quot;), 2: (&quot;Batería&quot;, &quot;V&quot;), 3: (&quot;Temperatura del procesa…</code> |
+| `LARGOS` | 14 | <code>{1: 31, 2: 17, 3: 41, 4: 35, 5: 27, 6: 135, 7: 45, 8: 31, 9: 123, 10: 251, 11: 37, 12: 64, 13: 249, 14: 38,…</code> |
+| `DIRECCION` | 15 | <code>3</code> |
+| `NOMBRES` | 16 | <code>{1: &quot;Energía&quot;, 2: &quot;Temperaturas&quot;, 3: &quot;Estado&quot;, 4: &quot;Máximos y mínimos de energía&quot;, 5: &quot;Máximos y mínimos de …</code> |
+| `SENSORES` | 18 | <code>(&quot;panel A&quot;, &quot;panel B&quot;, &quot;panel C&quot;, &quot;panel D&quot;, &quot;panel E&quot;, &quot;fuente&quot;, &quot;transmisor&quot;, &quot;transmisor 2&quot;, &quot;receptor&quot;,…</code> |
+| `SERIES` | 19 | <code>{0: (&quot;Señal máxima oída&quot;, &quot;dB&quot;), 1: (&quot;Ruido oído&quot;, &quot;dB&quot;), 2: (&quot;Batería&quot;, &quot;V&quot;), 3: (&quot;Temperatura del procesa…</code> |
 
 ## `radiopases/so127_voz.py`
 
