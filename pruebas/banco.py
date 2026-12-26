@@ -152,8 +152,20 @@ def tle():
     caso("TLE con NORAD > 99999 (99999 y alpha-5)", sum(sat.tle_valido(_tle(n), ns) == esperado for n, ns, esperado in casos), len(casos), len(casos))
 
 
+def recorrido():
+    """El ajuste del TLE con la portadora recupera un adelanto conocido y no inventa uno con ruido."""
+    import numpy as np
+    from radiopases import video_pase as V
+    previsto = lambda t: -9000 * np.tanh((t - 300) / 120)
+    ts = np.arange(0.5, 600); azar = np.random.default_rng(1)
+    fr = previsto(ts + 30) - previsto(ts) - 900 + azar.normal(0, 30, len(ts))
+    ok = V.ajustar_hora_tle(ts, fr, previsto, previsto) == 30
+    nada = V.ajustar_hora_tle(ts, azar.uniform(-7000, 7000, len(ts)), previsto, previsto) is None
+    caso("Recorrido: adelanto del TLE medido con la portadora", int(ok) + int(nada), 2, 2)
+
+
 if __name__ == "__main__":
-    quienes = sys.argv[1:] or ["indicativos", "geoscan_framing", "tle", "geoscan_telemetria", "propios", "afsk", "iq_generico", "solo_ruido", "hades"]
+    quienes = sys.argv[1:] or ["indicativos", "geoscan_framing", "tle", "geoscan_telemetria", "propios", "afsk", "iq_generico", "solo_ruido", "hades", "recorrido"]
     for q in quienes:
         globals()[q]()
     print("TODO BIEN" if not FALLOS else f"FALLARON: {FALLOS}")

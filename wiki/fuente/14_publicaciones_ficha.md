@@ -66,6 +66,16 @@ h -> i
 
 Orden de las escenas: la mejor imagen SSTV, hasta 2 melodías, el CW analizado, hasta 2 balizas CW de KOSTKA y hasta 3 tramos de CW con deriva (el primero, además, con el audio original). Se deja de añadir cuando la duración superaría unos 88 s. **No hay escenas de telemetría** de AO-73 ni de T.MicroSat-1: si la captura solo tiene esos datos, no hay video.
 
+## Video del recorrido (`video_pase.py`)
+
+El botón **Generar video del recorrido** de cualquier captura crea un solo video (1080×1350) con la hora UTC, la altitud, la longitud y la latitud del satélite, su recorrido en un mapa de cuadrícula, la cascada y el audio. Queda en `datos/publicaciones/..._recorrido_.../video_recorrido.mp4`.
+
+**Si el SDR se desconecta a mitad del pase**, el grabador deja varios archivos. Analiza cada uno en la app y genera el video desde cualquiera de ellos: se unen las capturas del mismo satélite separadas menos de 15 minutos y el hueco queda marcado en rojo. Dice «SDR desconectado» solo si el `pass.json` registra la pérdida del USB; si no, «Sin grabación».
+
+**Corrección del TLE.** El receptor descuenta el Doppler que predice el TLE. Si el satélite va adelantado o atrasado, la portadora que queda en la I/Q dibuja una curva. La app busca cuántos segundos de diferencia explican esa curva y mueve las posiciones ese tiempo. Solo lo aplica con al menos 60 segundos de portadora, 70 % de puntos que encajan y menos de 150 Hz de error; si no, usa el TLE tal cual y el video no dice que esté ajustado.
+
+**Privacidad.** Muestra únicamente datos del satélite y tu indicativo: ni elevación, ni azimut, ni distancia, ni ciudad o locator. La hora y la intensidad de la señal siguen dando una idea aproximada de la zona, como en cualquier grabación de un pase.
+
 ## Ficha del satélite (`ficha.py`)
 
 Imagen de 1080×1350 que se crea al analizar. Contiene la fotografía de SatNOGS (o un aviso si no hay), identidad, órbita, transmisores, geometría del pase (salida, culminación con elevación, puesta, Doppler) y lo recibido.

@@ -31,6 +31,7 @@ MODULOS = {
     "so127": "Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK de 800 y 200 baudios desde la IQ.",
     "canvas": "Balizas de CANVAS en GMSK 9600 desde la IQ, con demodulador coherente.",
     "publicar_canvas": "Publicación de Instagram de CANVAS: carrusel, video y texto.",
+    "video_pase": "Video del recorrido del satélite (hora, altitud, longitud, latitud) que une las grabaciones de un mismo pase.",
     "so127_tm": "Telemetría de SO-127: descifrado, comprobación y campos.",
     "so127_voz": "Voz CODEC2 700C de SO-127.",
     "publicar_datos": "Publicación de Instagram para pases que solo traen datos.",
@@ -613,6 +614,22 @@ _D = {
 }
 
 _NUEVAS = {
+    "video_pase": {
+        "_iq_de_captura": "Busca la I/Q a 48 kHz de una captura.",
+        "_tramo": "Audio, I/Q, pass.json y hora de la primera muestra de una captura.",
+        "tramos_del_pase": "Junta las capturas del mismo satélite que continúan el pase.",
+        "posiciones": "Latitud, longitud y altitud del satélite en cada instante.",
+        "_doppler": "Doppler previsto en función del tiempo.",
+        "portadora": "Frecuencia de la portadora cada segundo en la I/Q.",
+        "ajustar_hora_tle": "Cuántos segundos va adelantado el satélite respecto al TLE.",
+        "_voces": "Décimas de segundo con señal en un audio FM.",
+        "_pista": "Audio unido, con silencio en los huecos.",
+        "_cascada": "Cascada de todo el pase en una sola imagen.",
+        "_paso": "Separación de la cuadrícula del mapa.",
+        "_texto": "Escribe texto en la imagen.",
+        "_utc": "Hora UTC de un instante.",
+        "publicar_video_pase": "Crea el video del recorrido.",
+    },
     "canvas": {
         "es_canvas": "Reconoce a CANVAS por su NORAD o su nombre.",
         "fletcher32": "Suma Fletcher-32 que lleva cada paquete del satélite.",

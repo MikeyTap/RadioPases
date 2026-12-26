@@ -308,6 +308,7 @@ function mostrar(r){actual=r;$('#tabRes').hidden=false;ver('resultado');const ok
   if(r.origami)h+=panelOrigami(r.origami);
   if(r.camsat)h+=panelCamsat(r.camsat);
   if(r.kostka)h+=panelKostka(r.kostka);
+  h+=`<div class="panel"><h2>Video del recorrido del satélite</h2><div class="aviso">Un solo video con la hora, la altitud, la longitud y la latitud del satélite, la cascada y el audio. Si el SDR se desconectó, analiza cada grabación y la app las une y marca el hueco. No muestra elevación ni tu ubicación. Tarda uno o dos minutos.</div><div class="acciones"><button class="boton" data-pub="recorrido" data-n="1">Generar video del recorrido</button></div></div>`;
   h+=panelContacto();
   r.sstv.forEach(s=>{h+=`<div class="panel"><h2>Imagen SSTV #${s.n} · ${esc(s.clase)} · ${s.lineas_ok}/240 líneas</h2>
   <div>${s.utc_ini.slice(11,19)}–${s.utc_fin.slice(11,19)} UTC · elevación ${s.elev_ini}°→${s.elev_fin}° · ${s.dist_fin_km}–${s.dist_ini_km} km</div>

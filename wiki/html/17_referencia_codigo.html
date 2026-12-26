@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Referencia del código · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html" class=act>Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><a href="28b_antena_yagi5_perfil.html">Yagi UHF de 5 elementos para perfil metálico (437,6 MHz)</a><a href="28c_antena_alcotan7.html">ALCOTÁN 7 · Yagi UHF de mano (400–440 MHz)</a><a href="28d_antena_prototipo2.html">Prototipo 2 · dipolos cruzados con reflector</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Referencia -->
 <h1 id="referencia-del-codigo">Referencia del código</h1>
-<p>Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se <strong>leen del código</strong> al generar este wiki (2026-12-25); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.</p>
+<p>Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se <strong>leen del código</strong> al generar este wiki (2026-12-26); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.</p>
 <h2 id="runpy"><code>run.py</code></h2>
 <p>Punto de arranque: prepara la consola y abre el servidor. <em>(12 líneas)</em></p>
 <table>
@@ -2838,7 +2838,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesserverpy"><code>radiopases/server.py</code></h2>
-<p>Servidor local y API. <em>(312 líneas)</em></p>
+<p>Servidor local y API. <em>(313 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2932,11 +2932,11 @@
 <td>Rutas de acción.</td>
 </tr>
 <tr>
-<td><code>class Servidor</code> (294)</td>
+<td><code>class Servidor</code> (295)</td>
 <td>Servidor HTTP que no comparte puerto con otra copia en Windows.</td>
 </tr>
 <tr>
-<td><code>main(puerto=8765, abrir=True)</code> (299)</td>
+<td><code>main(puerto=8765, abrir=True)</code> (300)</td>
 <td>Abre el servidor en el primer puerto libre y el navegador.</td>
 </tr>
 </tbody>
@@ -3450,6 +3450,74 @@
 <tr>
 <td><code>analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (151)</td>
 <td>Flujo completo y archivos de salida.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesvideo_pasepy"><code>radiopases/video_pase.py</code></h2>
+<p>Video del recorrido del satélite (hora, altitud, longitud, latitud) que une las grabaciones de un mismo pase. <em>(296 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_iq_de_captura(au)</code> (26)</td>
+<td>Busca la I/Q a 48 kHz de una captura.</td>
+</tr>
+<tr>
+<td><code>_tramo(r)</code> (40)</td>
+<td>Audio, I/Q, pass.json y hora de la primera muestra de una captura.</td>
+</tr>
+<tr>
+<td><code>tramos_del_pase(cid)</code> (48)</td>
+<td>Junta las capturas del mismo satélite que continúan el pase.</td>
+</tr>
+<tr>
+<td><code>posiciones(tle, instantes)</code> (69)</td>
+<td>Latitud, longitud y altitud del satélite en cada instante.</td>
+</tr>
+<tr>
+<td><code>_doppler(tle, perfil, f_hz, desde, hasta)</code> (78)</td>
+<td>Doppler previsto en función del tiempo.</td>
+</tr>
+<tr>
+<td><code>portadora(iq, t0)</code> (87)</td>
+<td>Frecuencia de la portadora cada segundo en la I/Q.</td>
+</tr>
+<tr>
+<td><code>ajustar_hora_tle(ts, fr, previsto, aplicado)</code> (101)</td>
+<td>Cuántos segundos va adelantado el satélite respecto al TLE.</td>
+</tr>
+<tr>
+<td><code>_voces(x)</code> (119)</td>
+<td>Décimas de segundo con señal en un audio FM.</td>
+</tr>
+<tr>
+<td><code>_pista(tramos, inicio, total, es_fm)</code> (127)</td>
+<td>Audio unido, con silencio en los huecos.</td>
+</tr>
+<tr>
+<td><code>_cascada(tramos, inicio, total, ancho, alto)</code> (147)</td>
+<td>Cascada de todo el pase en una sola imagen.</td>
+</tr>
+<tr>
+<td><code>_paso(rango)</code> (175)</td>
+<td>Separación de la cuadrícula del mapa.</td>
+</tr>
+<tr>
+<td><code>_texto(d, x, y, s, tam, color, negrita=False, ancla='mm')</code> (180)</td>
+<td>Escribe texto en la imagen.</td>
+</tr>
+<tr>
+<td><code>_utc(t)</code> (185)</td>
+<td>Hora UTC de un instante.</td>
+</tr>
+<tr>
+<td><code>publicar_video_pase(cid)</code> (190)</td>
+<td>Crea el video del recorrido.</td>
 </tr>
 </tbody>
 </table>

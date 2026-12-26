@@ -7,7 +7,7 @@ import datetime as dt
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
-from . import analyze, audio, config as C, contactos, correo, entrada, informe, publish, sat, publicar_datos, publicar_canvas, publicar_origami, publicar_so127, publicar_camsat, publicar_voz, publicar_fm, publicar_meteor, publicar_marina
+from . import analyze, audio, config as C, contactos, correo, entrada, informe, publish, sat, publicar_datos, publicar_canvas, publicar_origami, publicar_so127, publicar_camsat, publicar_voz, publicar_fm, publicar_meteor, publicar_marina, video_pase
 
 WEB = C.RAIZ / "web"; WIKI = C.RAIZ / "wiki" / "html"; TRABAJOS = {}; CANDADO = threading.Lock()
 CLAVE = secrets.token_urlsafe(32)                 # cambia cada vez que se abre la app
@@ -256,6 +256,7 @@ class H(BaseHTTPRequestHandler):
                 return _json(self, {"trabajo": _trabajo(analyze.analizar, ruta_audio=au, norad=r["norad"], freq_mhz=r["freq_mhz"], nombre=r["nombre"],
                                                           inicio_local=_inicio_de_reanalisis(r, au), cw_freq=float(b["cw_freq"]), digital_on=False)})
             if p == "/api/publicar":
+                if b["tipo"] == "recorrido": return _json(self, {"carpeta": video_pase.publicar_video_pase(b["id"])})
                 if b["tipo"] == "sstv": return _json(self, {"carpeta": publish.publicar_sstv(b["id"], int(b.get("n", 1)), b.get("correo_op", ""))})
                 if b["tipo"] == "melodia": return _json(self, {"carpeta": publish.publicar_melodia(b["id"], int(b.get("n", 1)), b.get("correo_op", ""))})
                 if b["tipo"] == "datos": return _json(self, {"carpeta": publicar_datos.publicar_datos(b["id"])})

@@ -1,6 +1,6 @@
 # Constantes y umbrales
 
-Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-25). Los valores largos se recortan.
+Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-26). Los valores largos se recortan.
 
 > Muchos umbrales **no son constantes con nombre**: están escritos dentro de las funciones. Se explican en las páginas de cada algoritmo. Antes de cambiar uno, vuelve a ejecutar las [pruebas y controles](20_pruebas_limites.md): varios se ajustaron contra ruido y contra grabaciones reales.
 
@@ -699,6 +699,23 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `CABECERA` | 23 | <code>bytes.fromhex(&quot;8286a4924040e2aaaca6a240406103f0&quot;)</code> |
 | `MAX_RAFAGAS` | 24 | <code>60</code> |
 | `_TABLA` | 63 | <code>[]</code> |
+
+## `radiopases/video_pase.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 18 | <code>48000</code> |
+| `FPS` | 19 | <code>5</code> |
+| `MAX_HUECO` | 20 | <code>15 * 60</code> |
+| `MESES` | 21 | <code>&quot;enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre&quot;.split()</code> |
+| `FONDO` | 22 | <code>(9, 14, 28)</code> |
+| `PANEL` | 22 | <code>(19, 28, 50)</code> |
+| `GRIS` | 22 | <code>(140, 156, 188)</code> |
+| `BLANCO` | 22 | <code>(238, 243, 255)</code> |
+| `AZUL` | 23 | <code>(70, 190, 255)</code> |
+| `AMBAR` | 23 | <code>(255, 196, 60)</code> |
+| `ROJO` | 23 | <code>(255, 88, 88)</code> |
+| `VERDE` | 23 | <code>(80, 220, 140)</code> |
 
 ## `radiopases/voz_fm.py`
 

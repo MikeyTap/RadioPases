@@ -1,6 +1,6 @@
 # Referencia del código
 
-Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se **leen del código** al generar este wiki (2026-12-25); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.
+Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se **leen del código** al generar este wiki (2026-12-26); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.
 
 ## `run.py`
 
@@ -928,7 +928,7 @@ Datos de SatNOGS, TLE, órbita y pases. *(231 líneas)*
 
 ## `radiopases/server.py`
 
-Servidor local y API. *(312 líneas)*
+Servidor local y API. *(313 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -953,8 +953,8 @@ Servidor local y API. *(312 líneas)*
 | `H._subir(self, nombre)` (180) | Guarda una carga completa; si se corta, no deja nada a medias. |
 | `H.do_GET(self)` (203) | Rutas de consulta y archivos. |
 | `H.do_POST(self)` (241) | Rutas de acción. |
-| `class Servidor` (294) | Servidor HTTP que no comparte puerto con otra copia en Windows. |
-| `main(puerto=8765, abrir=True)` (299) | Abre el servidor en el primer puerto libre y el navegador. |
+| `class Servidor` (295) | Servidor HTTP que no comparte puerto con otra copia en Windows. |
+| `main(puerto=8765, abrir=True)` (300) | Abre el servidor en el primer puerto libre y el navegador. |
 
 ## `radiopases/so127.py`
 
@@ -1119,6 +1119,27 @@ Paquetes BPSK AX.25 de UVSQ-SAT NG desde la IQ. *(196 líneas)*
 | `leer_rafaga(z, t, dur)` (118) | Demodula una ráfaga BPSK. |
 | `_indicativo(c)` (147) | Indicativo de un campo AX.25. |
 | `analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (151) | Flujo completo y archivos de salida. |
+
+## `radiopases/video_pase.py`
+
+Video del recorrido del satélite (hora, altitud, longitud, latitud) que une las grabaciones de un mismo pase. *(296 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `_iq_de_captura(au)` (26) | Busca la I/Q a 48 kHz de una captura. |
+| `_tramo(r)` (40) | Audio, I/Q, pass.json y hora de la primera muestra de una captura. |
+| `tramos_del_pase(cid)` (48) | Junta las capturas del mismo satélite que continúan el pase. |
+| `posiciones(tle, instantes)` (69) | Latitud, longitud y altitud del satélite en cada instante. |
+| `_doppler(tle, perfil, f_hz, desde, hasta)` (78) | Doppler previsto en función del tiempo. |
+| `portadora(iq, t0)` (87) | Frecuencia de la portadora cada segundo en la I/Q. |
+| `ajustar_hora_tle(ts, fr, previsto, aplicado)` (101) | Cuántos segundos va adelantado el satélite respecto al TLE. |
+| `_voces(x)` (119) | Décimas de segundo con señal en un audio FM. |
+| `_pista(tramos, inicio, total, es_fm)` (127) | Audio unido, con silencio en los huecos. |
+| `_cascada(tramos, inicio, total, ancho, alto)` (147) | Cascada de todo el pase en una sola imagen. |
+| `_paso(rango)` (175) | Separación de la cuadrícula del mapa. |
+| `_texto(d, x, y, s, tam, color, negrita=False, ancla='mm')` (180) | Escribe texto en la imagen. |
+| `_utc(t)` (185) | Hora UTC de un instante. |
+| `publicar_video_pase(cid)` (190) | Crea el video del recorrido. |
 
 ## `radiopases/voz_fm.py`
 
