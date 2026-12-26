@@ -18,7 +18,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(802 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(806 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -40,15 +40,15 @@
 <td>Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos.</td>
 </tr>
 <tr>
-<td><code>_resumen(r, p)</code> (644)</td>
+<td><code>_resumen(r, p)</code> (648)</td>
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (781)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (785)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (793)</td>
+<td><code>listar()</code> (797)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -834,7 +834,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesgeoscanpy"><code>radiopases/geoscan.py</code></h2>
-<p>Paquetes con trama Geoscan (RTU MIREA1). <em>(325 líneas)</em></p>
+<p>Paquetes con trama Geoscan (RTU MIREA1). <em>(349 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -934,6 +934,54 @@
 <tr>
 <td><code>buscar(z, utc0, tam=74, log=print)</code> (191)</td>
 <td>Recorre las ráfagas y devuelve las tramas comprobadas.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesgeoscan_fotopy"><code>radiopases/geoscan_foto.py</code></h2>
+<p>Trozos de foto Geoscan con señal débil, por demodulación coherente. <em>(192 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tramos(z, minimo=0.4, maximo=2.5)</code> (28)</td>
+<td>Ratos de señal continua donde puede venir una tanda de foto.</td>
+</tr>
+<tr>
+<td><code>demodular(s, ventana)</code> (53)</td>
+<td>Demodulación coherente usando la fase de las dos rayas del FSK.</td>
+</tr>
+<tr>
+<td><code>sincronias(d)</code> (69)</td>
+<td>Localiza cada trama y da sus valores suaves.</td>
+</tr>
+<tr>
+<td><code>_bytes(suave)</code> (91)</td>
+<td>Pasa los valores suaves a bytes y quita la mezcla PN9.</td>
+</tr>
+<tr>
+<td><code>_vale(f)</code> (95)</td>
+<td>Comprueba el CRC-16 de la trama.</td>
+</tr>
+<tr>
+<td><code>_con_campos(f, cabecera, ident, pos)</code> (99)</td>
+<td>Pone en la trama los campos que ya se conocen de un trozo de foto.</td>
+</tr>
+<tr>
+<td><code>comprobar(suave, cabecera, ident, pos, dudosos=10)</code> (105)</td>
+<td>Entrega la trama solo si pasa el CRC, directo o con campos conocidos y un bit.</td>
+</tr>
+<tr>
+<td><code>_mayoria(filas)</code> (126)</td>
+<td>Byte más repetido en cada posición.</td>
+</tr>
+<tr>
+<td><code>buscar(z, log=print)</code> (130)</td>
+<td>Recorre las tandas y devuelve las tramas comprobadas y el resumen de la foto.</td>
 </tr>
 </tbody>
 </table>

@@ -9,7 +9,7 @@ import csv
 import datetime as dt
 import numpy as np
 from scipy.signal import firwin, fftconvolve
-from . import config as C, digital, geoscan_debil, geoscan_tm as TM, iq_generico as IQG, kostka_pase as KP, perfiles as P, sat
+from . import config as C, digital, geoscan_debil, geoscan_foto, geoscan_tm as TM, iq_generico as IQG, kostka_pase as KP, perfiles as P, sat
 
 FS = 48000
 SATELITES = {61785: {"nombre": "RTU MIREA1", "alias": ("RTUMIREA1", "RS51S"), "f_hz": 436_200_000}}
@@ -282,9 +282,31 @@ def analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=Non
                     n_c = sum(1 for x in extra if x[2])
                     out["avisos"].append(f"{nom}: {len(extra)} trama(s) las recuperó el lector de señal débil"
                                          + (f" ({n_c} corrigiendo bits dudosos)" if n_c else "") + "; pasan el CRC y su hora coincide con la de la grabación.")
+            foto = geoscan_foto.buscar(z0, log=log)          # tandas de foto con señal debil
+            if foto:
+                corregidas = 0
+                for t, d, corregida in foto.pop("tramas"):
+                    if d not in unicas:
+                        unicas[d] = {"foto"}; segundos[d] = t; corregidas += corregida
+                trozos = foto.pop("trozos")
+                out["foto_en_curso"] = foto
+                if corregidas:
+                    out["corregidas"] = corregidas
     finally:
         tmp.unlink(missing_ok=True)
     out["n_tramas"] = len(unicas)
+    foto = out.get("foto_en_curso")
+    if foto:
+        base = nom.replace(" ", "-")
+        ruta = carpeta / f"{base}_trozos_de_foto.csv"
+        with open(ruta, "w", newline="", encoding="utf-8-sig") as fh:
+            wr = csv.writer(fh); wr.writerow(["posicion_bytes", "crc", "datos_hex"])
+            wr.writerows([p, "correcto" if ok else "no pasa: lectura con errores", d.hex()] for p, (d, ok) in sorted(trozos.items()))
+        out.setdefault("archivos", {})["trozos_foto"] = ruta
+        foto["texto"] = (f"El satélite transmitió tandas de foto entre los segundos {foto['desde_s']} y {foto['hasta_s']}: se oyeron {foto['oidos']} trozos "
+                         f"(hasta el byte {foto['hasta_byte']}), {foto['con_crc']} con CRC correcto"
+                         + ("" if foto["con_inicio"] else "; el primer trozo no se pudo leer") + ".")
+        out["avisos"].append(f"{nom}: {foto['texto']} Solo se arma una imagen con trozos que pasan el CRC; con unos decibelios más de señal pasarían muchos más.")
     out["tramas"] = [{"n": k, "bytes": len(d), "indicativos": digital._indicativo_ax25(d) or "", "variantes": len(v), "segundo": "", "hex": d.hex()}
                      for k, (d, v) in enumerate(unicas.items(), 1)]
     if unicas and out["fuente"] == "IQ":
@@ -302,14 +324,16 @@ def analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=Non
             wr = csv.DictWriter(fh, list(out["tramas"][0])); wr.writeheader(); wr.writerows({k: C.celda_csv(v) for k, v in f.items()} for f in out["tramas"])
         kss = carpeta / f"{base}_tramas.kss"
         kss.write_bytes(b"".join(b"\xc0\x00" + d.replace(b"\xdb", b"\xdb\xdd").replace(b"\xc0", b"\xdb\xdc") + b"\xc0" for d in unicas))
-        out["archivos"] = {"csv": ruta, "kiss": kss}
+        out.setdefault("archivos", {}).update(csv=ruta, kiss=kss)
         seg = [f["segundo"] if f["segundo"] != "" else None for f in out["tramas"]]
         for k, foto in enumerate(armar_fotos(list(zip(unicas, seg))), 1):
             jpg = carpeta / f"{base}_foto{k}.jpg"; jpg.write_bytes(foto["jpg"])
             out["archivos"][f"foto{k}"] = jpg
             out.setdefault("fotos", []).append({"archivo": f"foto{k}", "trozos": foto["total"] - len(foto["faltan"]), "total": foto["total"],
                                                 "completa": not foto["faltan"] and foto["con_final"], "bytes": len(foto["jpg"])})
-        if out.get("fotos"):
+        if out.get("fotos") and out.pop("foto_en_curso", None):    # ya hay imagen: no se avisa de una en camino
+            out["avisos"] = [x for x in out["avisos"] if "tandas de foto" not in x]
+        if out.get("fotos") or out.get("foto_en_curso"):
             for s in (out.get("censo") or {}).get("series", []):
                 if s["clave"] == "otro":
                     s["nombre"] = "Trozos de foto"

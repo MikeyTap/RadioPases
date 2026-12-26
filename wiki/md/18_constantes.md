@@ -193,6 +193,22 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `UNOS` | 101 | <code>[i for i in range(8) if i &amp; 2]</code> |
 | `CEROS` | 101 | <code>[i for i in range(8) if not i &amp; 2]</code> |
 
+## `radiopases/geoscan_foto.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FI` | 15 | <code>48000</code> |
+| `UP` | 16 | <code>4</code> |
+| `FS` | 17 | <code>FI * UP</code> |
+| `RB` | 18 | <code>9600.0</code> |
+| `SPB` | 19 | <code>FS / RB</code> |
+| `TAM` | 20 | <code>74</code> |
+| `TROZO` | 21 | <code>54</code> |
+| `PERIODO` | 22 | <code>0.07573</code> |
+| `VENTANAS` | 23 | <code>(0.02, 0.012, 0.06)</code> |
+| `_SINC` | 24 | <code>np.unpackbits(np.frombuffer(bytes.fromhex(&quot;AAAA930B51DE&quot;), np.uint8)).astype(float) * 2 - 1</code> |
+| `_MEZCLA` | 25 | <code>pn9(TAM)</code> |
+
 ## `radiopases/geoscan_tm.py`
 
 | Constante | Línea | Valor en el código |

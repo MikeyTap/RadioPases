@@ -164,8 +164,25 @@ def recorrido():
     caso("Recorrido: adelanto del TLE medido con la portadora", int(ok) + int(nada), 2, 2)
 
 
+def geoscan_foto():
+    """Una tanda de trozos de foto seguidos se reconoce y se lee; con puro ruido no se anuncia ninguna."""
+    import numpy as np
+    from radiopases import geoscan_foto as F
+    azar = np.random.default_rng(3)
+    cab = bytes.fromhex("0f98431cee316f6b6f")
+    enviadas = [cab + (54 * k).to_bytes(4, "little") + b"\x02\x00" + azar.bytes(54) + bytes(3) for k in range(40)]
+    iq = np.concatenate([S.modular_gfsk(S.bits_geoscan(d), 9600, 4800, bt=1.0) for d in enviadas])
+    z = np.concatenate([np.zeros(96000), iq, np.zeros(96000)])
+    ruido = lambda n: (azar.normal(0, 1, n) + 1j * azar.normal(0, 1, n)) * 0.45
+    r = F.buscar(z + ruido(len(z)), log=lambda *a: None)
+    buenas = {d for _, d, _ in r["tramas"]} if r else set()
+    caso("Geoscan: trozos de foto seguidos con ruido", len(buenas & set(enviadas)), 40, 30)
+    caso("Geoscan: ninguna trama de foto inventada", int(not buenas - set(enviadas)), 1, 1)
+    caso("Geoscan: puro ruido no es una foto", int(F.buscar(ruido(len(z)), log=lambda *a: None) is None), 1, 1)
+
+
 if __name__ == "__main__":
-    quienes = sys.argv[1:] or ["indicativos", "geoscan_framing", "tle", "geoscan_telemetria", "propios", "afsk", "iq_generico", "solo_ruido", "hades", "recorrido"]
+    quienes = sys.argv[1:] or ["indicativos", "geoscan_framing", "tle", "geoscan_telemetria", "propios", "afsk", "iq_generico", "solo_ruido", "hades", "recorrido", "geoscan_foto"]
     for q in quienes:
         globals()[q]()
     print("TODO BIEN" if not FALLOS else f"FALLARON: {FALLOS}")

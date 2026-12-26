@@ -64,6 +64,7 @@ MODULOS = {
     "marina_cw": "Pitidos limpios y cascada de la baliza Morse de MARINA para las publicaciones.",
     "publicar_meteor": "Publicación de Instagram de una imagen LRPT de Meteor.",
     "publicar_fm": "Publicación de Instagram de un pase por un repetidor FM.",
+    "geoscan_foto": "Trozos de foto Geoscan con señal débil, por demodulación coherente.",
     "geoscan_tm": "Campos de la baliza de telemetría Geoscan (según geoscan.ksy).",
     "publish": "Paquetes para publicar o reportar.",
     "plantilla": "Diseño único de las publicaciones de Instagram.",
@@ -614,6 +615,17 @@ _D = {
 }
 
 _NUEVAS = {
+    "geoscan_foto": {
+        "tramos": "Ratos de señal continua donde puede venir una tanda de foto.",
+        "demodular": "Demodulación coherente usando la fase de las dos rayas del FSK.",
+        "sincronias": "Localiza cada trama y da sus valores suaves.",
+        "_bytes": "Pasa los valores suaves a bytes y quita la mezcla PN9.",
+        "_vale": "Comprueba el CRC-16 de la trama.",
+        "_con_campos": "Pone en la trama los campos que ya se conocen de un trozo de foto.",
+        "comprobar": "Entrega la trama solo si pasa el CRC, directo o con campos conocidos y un bit.",
+        "_mayoria": "Byte más repetido en cada posición.",
+        "buscar": "Recorre las tandas y devuelve las tramas comprobadas y el resumen de la foto.",
+    },
     "video_pase": {
         "_iq_de_captura": "Busca la I/Q a 48 kHz de una captura.",
         "_tramo": "Audio, I/Q, pass.json y hora de la primera muestra de una captura.",

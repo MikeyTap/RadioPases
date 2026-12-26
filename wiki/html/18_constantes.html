@@ -728,6 +728,73 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopasesgeoscan_fotopy"><code>radiopases/geoscan_foto.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FI</code></td>
+<td>15</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>UP</code></td>
+<td>16</td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>FS</code></td>
+<td>17</td>
+<td><code>FI * UP</code></td>
+</tr>
+<tr>
+<td><code>RB</code></td>
+<td>18</td>
+<td><code>9600.0</code></td>
+</tr>
+<tr>
+<td><code>SPB</code></td>
+<td>19</td>
+<td><code>FS / RB</code></td>
+</tr>
+<tr>
+<td><code>TAM</code></td>
+<td>20</td>
+<td><code>74</code></td>
+</tr>
+<tr>
+<td><code>TROZO</code></td>
+<td>21</td>
+<td><code>54</code></td>
+</tr>
+<tr>
+<td><code>PERIODO</code></td>
+<td>22</td>
+<td><code>0.07573</code></td>
+</tr>
+<tr>
+<td><code>VENTANAS</code></td>
+<td>23</td>
+<td><code>(0.02, 0.012, 0.06)</code></td>
+</tr>
+<tr>
+<td><code>_SINC</code></td>
+<td>24</td>
+<td><code>np.unpackbits(np.frombuffer(bytes.fromhex(&quot;AAAA930B51DE&quot;), np.uint8)).astype(float) * 2 - 1</code></td>
+</tr>
+<tr>
+<td><code>_MEZCLA</code></td>
+<td>25</td>
+<td><code>pn9(TAM)</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopasesgeoscan_tmpy"><code>radiopases/geoscan_tm.py</code></h2>
 <table>
 <thead>

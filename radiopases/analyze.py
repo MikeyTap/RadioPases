@@ -525,6 +525,10 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
             res["veredicto"] += f" + MELODÍA ({res['melodias'][0]['n_notas']} notas)"
     elif (res.get("geoscan") or {}).get("n_tramas"):
         res["veredicto"] = f"{res['geoscan']['nombre']}: TRAMAS GEOSCAN CON CRC ({res['geoscan']['n_tramas']})"
+        if res["geoscan"].get("foto_en_curso") and not res["geoscan"].get("fotos"):
+            res["veredicto"] += " · FOTO EN CAMINO (sin armar)"
+    elif (res.get("geoscan") or {}).get("foto_en_curso"):
+        res["veredicto"] = f"{res['geoscan']['nombre']}: PARECE UNA FOTO EN CAMINO, NINGÚN TROZO PASÓ EL CRC"
     elif any((res.get("so127") or {}).get(k) for k in ("n_paquetes", "n_tm", "voz")):
         s7 = res["so127"]; partes = []
         if s7["n_paquetes"]: partes.append(f"IMAGEN SSDV ({s7['n_paquetes']} paquetes con CRC32, {s7['n_mcus']}/{s7['mcus_total']} bloques)")

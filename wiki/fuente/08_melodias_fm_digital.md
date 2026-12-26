@@ -82,6 +82,10 @@ Sin IQ prueba el audio, que solo sirve si es audio FM sin filtrar.
 
 **Pruebas (solo señal sintética, ninguna grabación real):** con 6 tramas fabricadas según ese formato, ruido y 900 Hz de error de frecuencia, recuperó 6 con señal clara (Eb/N0 de 18 dB), 6 con desviación de 4800 Hz, 4 a 12 dB y 0 a 10 dB. Solo audio a 18 dB: 5. Con puro ruido: 0 tramas. Esto comprueba la cadena frente al formato que define `gr_satellites`, no frente al satélite.
 
+**Foto en camino** (`geoscan_foto.py`). Una foto llega como tandas de tramas seguidas. La app busca los ratos de señal continua y los demodula de forma coherente: el FSK de desviación 4,8 kHz deja dos rayas fijas que dan la fase de referencia. Como las tramas van en orden, la cabecera, la posición y los tres ceros finales se saben de antemano; con ellos y, como mucho, un bit dudoso cambiado, una trama se comprueba con el CRC (las corregidas se cuentan aparte). Si no alcanza para armar la imagen, el veredicto añade «FOTO EN CAMINO (sin armar)», con cuántos trozos se oyeron y cuántos pasan el CRC, y un CSV con todos. Los trozos sin CRC nunca se usan para la imagen.
+
+En el pase de Geoscan-5 del 26-12-2026 hubo tandas de foto más débiles desde el segundo 130 y otra desde el byte cero entre los segundos 398 y 495: las rayas sobresalen mucho en la cascada, pero los datos quedan a unos pocos decibelios del ruido, con cerca de 1 bit errado de cada 100. El satélite la envió una sola vez y la trama no tiene corrección de errores, así que casi todos los trozos quedaron sin comprobar.
+
 **Órbita muy baja.** Si el movimiento medio del TLE llega a 16 vueltas por día, «Próximos pases» avisa de que los horarios pueden fallar y pide actualizar los datos.
 
 > Hasta esta versión, en Windows la app buscaba los perfiles de `gr_satellites` en una carpeta que no existe, así que solo usaba el perfil que ella misma generaba. Ya busca en la carpeta correcta.

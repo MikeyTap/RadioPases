@@ -11,16 +11,16 @@ Punto de arranque: prepara la consola y abre el servidor. *(12 líneas)*
 
 ## `radiopases/analyze.py`
 
-Orquesta el análisis de una grabación y guarda los resultados. *(802 líneas)*
+Orquesta el análisis de una grabación y guarda los resultados. *(806 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `_rel(p)` (17) | Convierte una ruta en relativa a la carpeta de datos, con barras /. |
 | `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (21) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
 | `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (43) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
-| `_resumen(r, p)` (644) | Arma el resumen en Markdown. |
-| `_registrar(r, loc0, utc0)` (781) | Añade o reemplaza la fila de la captura en el registro CSV. |
-| `listar()` (793) | Lee todas las capturas para el diario. |
+| `_resumen(r, p)` (648) | Arma el resumen en Markdown. |
+| `_registrar(r, loc0, utc0)` (785) | Añade o reemplaza la fila de la captura en el registro CSV. |
+| `listar()` (797) | Lee todas las capturas para el diario. |
 
 ## `radiopases/arica2.py`
 
@@ -279,7 +279,7 @@ Telemetría de AO-73 / FUNcube-1. *(351 líneas)*
 
 ## `radiopases/geoscan.py`
 
-Paquetes con trama Geoscan (RTU MIREA1). *(325 líneas)*
+Paquetes con trama Geoscan (RTU MIREA1). *(349 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -310,6 +310,22 @@ Lector de señal débil para la trama Geoscan, ráfaga por ráfaga desde la IQ. 
 | `_suaves(cor, modo, ancho)` (104) | Valor suave de cada bit, coherente o no coherente. |
 | `_leer_rafaga(z, t, dur, utc, tam, plantillas)` (119) | Demodula una ráfaga y, si la cabecera coincide, corrige los bits dudosos. |
 | `buscar(z, utc0, tam=74, log=print)` (191) | Recorre las ráfagas y devuelve las tramas comprobadas. |
+
+## `radiopases/geoscan_foto.py`
+
+Trozos de foto Geoscan con señal débil, por demodulación coherente. *(192 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `tramos(z, minimo=0.4, maximo=2.5)` (28) | Ratos de señal continua donde puede venir una tanda de foto. |
+| `demodular(s, ventana)` (53) | Demodulación coherente usando la fase de las dos rayas del FSK. |
+| `sincronias(d)` (69) | Localiza cada trama y da sus valores suaves. |
+| `_bytes(suave)` (91) | Pasa los valores suaves a bytes y quita la mezcla PN9. |
+| `_vale(f)` (95) | Comprueba el CRC-16 de la trama. |
+| `_con_campos(f, cabecera, ident, pos)` (99) | Pone en la trama los campos que ya se conocen de un trozo de foto. |
+| `comprobar(suave, cabecera, ident, pos, dudosos=10)` (105) | Entrega la trama solo si pasa el CRC, directo o con campos conocidos y un bit. |
+| `_mayoria(filas)` (126) | Byte más repetido en cada posición. |
+| `buscar(z, log=print)` (130) | Recorre las tandas y devuelve las tramas comprobadas y el resumen de la foto. |
 
 ## `radiopases/geoscan_tm.py`
 
