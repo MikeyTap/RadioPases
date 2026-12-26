@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.signal import spectrogram
-from . import voz_fm, marina, audio, config as C, cw, cwglide, cubebel, digital, entrada, funcube, geoscan, hades, iq_generico, kostka, kostka_pase, informe, melodia, sat, sstv, tmicrosat, optisat, fm_ventanas, usp, so127, origami, camsat, nightjar, lrpt, ootb, uvsq, arica2
+from . import voz_fm, marina, audio, config as C, cw, cwglide, cubebel, digital, entrada, funcube, geoscan, hades, iq_generico, kostka, kostka_pase, informe, melodia, sat, canvas, sstv, tmicrosat, optisat, fm_ventanas, usp, so127, origami, camsat, nightjar, lrpt, ootb, uvsq, arica2
 
 FS = audio.FS
 
@@ -103,7 +103,8 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     num_cs = camsat.es_camsat(norad, nombre)         # CAS-2T: baliza CW que deriva; se lee desde la IQ
     num_hd = hades.es_hades(norad, nombre)           # UNNE-1B y HADES-L: FSK de AMSAT EA, desde la IQ
     # cualquier otro satelite FSK/GMSK con perfil: ruta generica desde la IQ
-    dedicado = es_kos or es_datos or es_tm2 or num_gs or num_so or num_hd or num_or or num_cs or es_mt or es_ob
+    es_cv = canvas.es_canvas(norad, nombre)            # CANVAS: balizas GMSK 9600 desde la IQ
+    dedicado = es_cv or es_kos or es_datos or es_tm2 or num_gs or num_so or num_hd or num_or or num_cs or es_mt or es_ob
     pares_iq = []
     if not dedicado:
         ns = sat.norads_de(s); perfiles_iq = digital.perfiles_existentes(ns)
@@ -121,7 +122,7 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     for extra in [ruta_iq, ruta_original.with_name(re.sub(r"_(audio_raw|audio_clean|audio_desde_IQ)$", "", ruta_original.stem, flags=re.I) + "_pass.json")]:     # viajan con la captura, para poder re-analizar
         if extra and extra.is_file() and extra.resolve() != (carpeta / "audio" / extra.name).resolve():
             shutil.copy2(extra, carpeta / "audio" / extra.name)
-    if es_kos or es_datos or es_tm2 or num_gs or num_usp or num_so or num_hd or es_ob or es_ar or es_fm or pares_iq:
+    if es_cv or es_kos or es_datos or es_tm2 or num_gs or num_usp or num_so or num_hd or es_ob or es_ar or es_fm or pares_iq:
         if ruta_iq:
             ruta_iq = carpeta / "audio" / ruta_iq.name
         if ruta_iq and ruta_iq.resolve() == destino.resolve():      # cargaron solo el IQ: se deriva el audio (parte real = USB)
@@ -370,6 +371,15 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
         except Exception as e:
             res["avisos_datos"].append(f"UVSQ-SAT NG: la decodificación falló ({e})"); log(f"UVSQ-SAT NG: error {e}")
 
+    if es_cv:
+        progreso(0.59, "Balizas de CANVAS")
+        try:
+            d = canvas.analizar(ruta_iq, utc0, res_dir / "CANVAS", log=log, progreso=lambda p: progreso(0.59 + 0.01 * p, f"CANVAS: {p * 100:.0f} % (varios minutos)"))
+            d["archivos"] = {k: _rel(v) for k, v in (d.get("archivos") or {}).items()}
+            res["canvas"] = d; res["avisos_datos"] += d.get("avisos") or []
+        except Exception as e:
+            res["avisos_datos"].append(f"CANVAS: la decodificación falló ({e})"); log(f"CANVAS: error {e}")
+
     # ---------------- cualquier otro satelite FSK/GMSK: desde la IQ
     if pares_iq and ruta_iq and not (res.get("usp") or {}).get("n_tramas"):
         progreso(0.59, "Paquetes desde la IQ")
@@ -527,6 +537,9 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
         res["veredicto"] = f"{res['camsat']['nombre']}: TELEMETRÍA CW ({res['camsat']['n_tramas']} transmisiones, sin suma de comprobación)"
     elif (res.get("usp") or {}).get("n_tramas"):
         res["veredicto"] = f"{res['usp']['nombre']}: TELEMETRÍA DECODIFICADA ({res['usp']['n_tramas']} tramas USP)" + (" + SSTV" if res["sstv"] else "")
+    elif (res.get("canvas") or {}).get("n_tramas"):
+        cv = res["canvas"]
+        res["veredicto"] = f"CANVAS: TELEMETRÍA DECODIFICADA ({cv['n_balizas']} balizas, {cv['n_tramas']} paquetes con CRC)" + (" + SSTV" if res["sstv"] else "")
     elif (res.get("hades") or {}).get("n_tm"):
         res["veredicto"] = f"{res['hades']['nombre']}: TELEMETRÍA DECODIFICADA ({res['hades']['n_tm']} paquetes con CRC)" + (" + VOZ CODEC2" if res["hades"]["voz"] else "")
     elif (res.get("iqfsk") or {}).get("cabeceras") and not res["iqfsk"]["n_tramas"] and not res["sstv"]:
@@ -706,6 +719,13 @@ def _resumen(r, p):
     if g.get("tramas"):
         L += ["", f"## Paquetes desde la IQ ({g['modo']})", f"Tramas de ruido de control: {g['controles']}.", "", "| n | bytes | indicativos | datos (hex) |", "|---|---|---|---|"]
         L += [f"| {t['n']} | {t['bytes']} | {t['indicativos']} | {t['hex']} |" for t in g["tramas"]]
+    cv = r.get("canvas") or {}
+    if cv.get("tramas"):
+        L += ["", "## CANVAS (GMSK 9600, desde la IQ)", f"{cv['n_tramas']} paquetes con CRC ({cv['n_balizas']} balizas; {cv['n_corregidas']} con 1 o 2 bits corregidos y doble comprobación)."]
+        if cv.get("estado"):
+            L += ["", "| dato | valor |", "|---|---|"] + [f"| {a} | {c} |" for a, c in cv["estado"]]
+        L += ["", "| segundo | tipo | bytes | bits corregidos | datos (hex) |", "|---|---|---|---|---|"]
+        L += [f"| {t['segundo']} | {t['tipo']} | {t['bytes']} | {t['bits_corregidos']} | {t['hex']} |" for t in cv["tramas"]]
     h = r.get("hades") or {}
     if h.get("n_tm") or h.get("voz"):
         L += ["", f"## {h['nombre']} (FSK, desde la IQ)"]

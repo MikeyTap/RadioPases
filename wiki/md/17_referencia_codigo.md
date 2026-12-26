@@ -11,16 +11,16 @@ Punto de arranque: prepara la consola y abre el servidor. *(12 líneas)*
 
 ## `radiopases/analyze.py`
 
-Orquesta el análisis de una grabación y guarda los resultados. *(782 líneas)*
+Orquesta el análisis de una grabación y guarda los resultados. *(802 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `_rel(p)` (17) | Convierte una ruta en relativa a la carpeta de datos, con barras /. |
 | `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (21) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
 | `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (43) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
-| `_resumen(r, p)` (631) | Arma el resumen en Markdown. |
-| `_registrar(r, loc0, utc0)` (761) | Añade o reemplaza la fila de la captura en el registro CSV. |
-| `listar()` (773) | Lee todas las capturas para el diario. |
+| `_resumen(r, p)` (644) | Arma el resumen en Markdown. |
+| `_registrar(r, loc0, utc0)` (781) | Añade o reemplaza la fila de la captura en el registro CSV. |
+| `listar()` (793) | Lee todas las capturas para el diario. |
 
 ## `radiopases/arica2.py`
 
@@ -74,6 +74,23 @@ Baliza CW de telemetría de CAS-2T desde la IQ. *(183 líneas)*
 | `leer(b)` (106) | Vota cada grupo entre ajustes y repeticiones. |
 | `numero(grupo)` (136) | Lectura con abreviaturas morse (hipótesis). |
 | `analizar(num, ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None)` (141) | Flujo completo de CAS-2T y archivos de salida. |
+
+## `radiopases/canvas.py`
+
+Balizas de CANVAS en GMSK 9600 desde la IQ, con demodulador coherente. *(236 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `es_canvas(norad, nombre='')` (36) | Reconoce a CANVAS por su NORAD o su nombre. |
+| `fletcher32(d)` (40) | Suma Fletcher-32 que lleva cada paquete del satélite. |
+| `suma_ok(trama)` (48) | Comprueba el Fletcher-32 de una trama. |
+| `rafagas(z, fs=FS)` (52) | Momentos de la grabación con señal en el canal. |
+| `_tramas(a, corregida)` (65) | Tramas AX.25 de CANVAS con CRC en una secuencia de símbolos. |
+| `_leer(s, buscar=False, fin=None)` (74) | Demodula una ráfaga siguiendo la fase de la portadora. |
+| `_corregir(y, v, sg)` (121) | Prueba a cambiar 1 o 2 símbolos dudosos, con doble comprobación. |
+| `interpretar(trama)` (139) | Campos de la baliza de estado. |
+| `resumen_estado(balizas)` (149) | Datos legibles del satélite, solo los de escala clara. |
+| `analizar(ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None, extra_s=420.0)` (171) | Lee las balizas de la grabación IQ y guarda CSV y hex. |
 
 ## `radiopases/config.py`
 
@@ -706,6 +723,20 @@ Publicación de Instagram de CAS-2T: carrusel, video y texto. *(145 líneas)*
 | `texto(nombre, fecha, n, repetidos, consenso, ind, lugar)` (80) | Texto de Instagram. |
 | `publicar_camsat(cid)` (88) | Crea el paquete de publicación de CAS-2T. |
 
+## `radiopases/publicar_canvas.py`
+
+Publicación de Instagram de CANVAS: carrusel, video y texto. *(183 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `_filas(d, y, filas, color, alto=104)` (22) | Cajas de título y texto. |
+| `_foto(b, y, ruta, alto)` (31) | Pone la foto del satélite. |
+| `_curva(d, y, x, series, titulo, unidad, dec)` (41) | Dibuja una curva de los datos del pase. |
+| `diapositivas(perfil, cv, foto, orbita, sonido, fecha)` (58) | Arma las diapositivas en orden. |
+| `texto(perfil, cv, fecha, freq)` (114) | Texto de Instagram. |
+| `_sonido(x, segundos, fs=48000)` (123) | Junta las ráfagas reales para el video. |
+| `publicar_canvas(cid)` (137) | Crea el paquete de publicación de CANVAS. |
+
 ## `radiopases/publicar_datos.py`
 
 Publicación de Instagram para pases que solo traen datos. *(504 líneas)*
@@ -897,7 +928,7 @@ Datos de SatNOGS, TLE, órbita y pases. *(231 líneas)*
 
 ## `radiopases/server.py`
 
-Servidor local y API. *(311 líneas)*
+Servidor local y API. *(312 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -922,8 +953,8 @@ Servidor local y API. *(311 líneas)*
 | `H._subir(self, nombre)` (180) | Guarda una carga completa; si se corta, no deja nada a medias. |
 | `H.do_GET(self)` (203) | Rutas de consulta y archivos. |
 | `H.do_POST(self)` (241) | Rutas de acción. |
-| `class Servidor` (293) | Servidor HTTP que no comparte puerto con otra copia en Windows. |
-| `main(puerto=8765, abrir=True)` (298) | Abre el servidor en el primer puerto libre y el navegador. |
+| `class Servidor` (294) | Servidor HTTP que no comparte puerto con otra copia en Windows. |
+| `main(puerto=8765, abrir=True)` (299) | Abre el servidor en el primer puerto libre y el navegador. |
 
 ## `radiopases/so127.py`
 

@@ -244,6 +244,13 @@ function panelUsp(u){let h=`<div class="panel"><h2>${esc(u.nombre)} · telemetr�
     h+=`<div class="fila-aud"><a href="${U(u.archivos.csv)}" download>CSV</a> · <a href="${U(u.archivos.kiss)}" download>KISS</a></div><div class="aviso">El CSV y los datos en hex son privados: compártelos solo con el operador del satélite.</div>`}
   return h+'</div>'}
 
+function panelCanvas(c){let h=`<div class="panel"><h2>CANVAS · ${esc(c.modo)}</h2><div>${c.n_tramas} paquete(s) con CRC · ${c.n_balizas} baliza(s) de estado · ${c.n_corregidas} con bits corregidos (doble comprobación)</div>`;
+  if((c.estado||[]).length)h+=`<div style="overflow-x:auto"><table class="tabla"><tbody>`+c.estado.map(f=>`<tr><th>${esc(f[0])}</th><td>${esc(String(f[1]))}</td></tr>`).join('')+`</tbody></table></div>`;
+  const a=c.archivos||{};
+  if(a.csv)h+=`<div class="fila-aud"><a href="${U(a.csv)}" download>CSV con todos los campos</a> · <a href="${U(a.hex)}" download>Tramas en hex</a></div><div class="aviso">Temperaturas, corrientes y ruedas van en crudo en el CSV: sus unidades no están publicadas. Los datos en hex son privados: compártelos solo con el operador.</div>`;
+  if(c.n_balizas)h+=`<div class="aviso">Instagram: carrusel, video y texto en este orden: presentación del satélite, datos, tarjeta del satélite y conclusión. No muestra elevación, horas ni datos en hex. No publica nada.</div><div class="acciones"><button class="boton" data-pub="canvas" data-n="1">Generar paquete Instagram de CANVAS</button></div>`;
+  return h+'</div>'}
+
 function panelSo127(s){const tm=s.telemetria||[],a=s.archivos||{},hay=s.n_paquetes||tm.length||s.voz;
   let h=`<div class="panel"><h2>${esc(s.nombre)} · ${esc(s.modo)}</h2><div>${tm.length} paquete(s) de telemetría con CRC · ${s.n_paquetes} de imagen con CRC32 (${s.n_mcus} de ${s.mcus_total} bloques)${s.voz?` · ${s.voz.n_paquetes} de voz`:''}</div>`;
   if(tm.length){h+=`<div style="overflow-x:auto"><table><tr><th>seg.</th><th>paquete</th><th>datos</th></tr>`+tm.map(t=>`<tr><td>${t.segundo}</td><td>${esc(t.nombre)}</td><td>${t.campos.map(c=>esc(c[0])+': '+esc(c[1])).join('<br>')}</td></tr>`).join('')+`</table></div>`;
@@ -296,6 +303,7 @@ function mostrar(r){actual=r;$('#tabRes').hidden=false;ver('resultado');const ok
   if(r.voz_fm)h+=panelVozFm(r);
   if(r.hades)h+=panelHades(r.hades);
   if(r.usp)h+=panelUsp(r.usp);
+  if(r.canvas)h+=panelCanvas(r.canvas);
   if(r.so127)h+=panelSo127(r.so127);
   if(r.origami)h+=panelOrigami(r.origami);
   if(r.camsat)h+=panelCamsat(r.camsat);

@@ -172,6 +172,73 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopasescanvaspy"><code>radiopases/canvas.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>21</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>BAUD</code></td>
+<td>22</td>
+<td><code>9600</code></td>
+</tr>
+<tr>
+<td><code>SPS</code></td>
+<td>23</td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>NORAD</code></td>
+<td>24</td>
+<td><code>68635</code></td>
+</tr>
+<tr>
+<td><code>EPOCA</code></td>
+<td>25</td>
+<td><code>dt.datetime(2000, 1, 1)</code></td>
+</tr>
+<tr>
+<td><code>CABECERA</code></td>
+<td>26</td>
+<td><code>bytes.fromhex(&quot;86829cac82a6609882a6a04040e103f0&quot;)</code></td>
+</tr>
+<tr>
+<td><code>SPEC</code></td>
+<td>28</td>
+<td><code>&quot;&quot;&quot;fsw_major B&#124;fsw_minor B&#124;fsw_patch B&#124;fsw_image B&#124;seq_auto B&#124;seq_op B&#124;seq_buf_auto H&#124;seq_buf_op H&#124;fp_resp …</code></td>
+</tr>
+<tr>
+<td><code>CAMPOS</code></td>
+<td>29</td>
+<td><code>[s.split() for s in SPEC.split(&quot;&#124;&quot;)]</code></td>
+</tr>
+<tr>
+<td><code>FMT</code></td>
+<td>30</td>
+<td><code>&quot;&gt;&quot; + &quot;&quot;.join(c for _, c in CAMPOS)</code></td>
+</tr>
+<tr>
+<td><code>MODOS</code></td>
+<td>32</td>
+<td><code>{0: &quot;PHOENIX&quot;, 1: &quot;SEGURO&quot;, 2: &quot;NOMINAL&quot;}</code></td>
+</tr>
+<tr>
+<td><code>SD</code></td>
+<td>33</td>
+<td><code>{0: &quot;apagada&quot;, 1: &quot;encendida&quot;, 11: &quot;lista&quot;, 15: &quot;fallida&quot;}</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopasesconfigpy"><code>radiopases/config.py</code></h2>
 <table>
 <thead>
@@ -1654,6 +1721,33 @@
 <td><code>NOTA</code></td>
 <td>19</td>
 <td><code>&quot;Sin suma de comprobación; no sé qué mide cada grupo.&quot;</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasespublicar_canvaspy"><code>radiopases/publicar_canvas.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VE</code></td>
+<td>17</td>
+<td><code>(74, 222, 128)</code></td>
+</tr>
+<tr>
+<td><code>AM</code></td>
+<td>18</td>
+<td><code>(251, 191, 36)</code></td>
+</tr>
+<tr>
+<td><code>RO</code></td>
+<td>19</td>
+<td><code>(251, 113, 133)</code></td>
 </tr>
 </tbody>
 </table>

@@ -126,6 +126,15 @@
 <li><strong>Imagen SSDV:</strong> cada paquete dura unos 10 s, más que la ventana normal, y se busca aparte. Solo con CRC32.</li>
 </ul>
 <p>Comprobado con un pase real: voz, buzón, efemérides y un paquete de imagen.</p>
+<h2 id="canvas-canvaspy-publicar_canvaspy">CANVAS (<code>canvas.py</code>, <code>publicar_canvas.py</code>)</h2>
+<p>CANVAS (NORAD 68635, LASP, Universidad de Colorado) transmite en 437,250 MHz una baliza <strong>GMSK 9600, AX.25</strong> con paquetes CCSDS, una ráfaga cada 5 segundos. <strong>Necesita la IQ de 48 kS/s.</strong> Se reconoce solo.</p>
+<ul>
+<li><strong>Demodulador coherente por ráfaga.</strong> Busca las ráfagas, mide el desfase de cada una y sigue la fase de la portadora. Rinde más que la ruta genérica: en el pase del 25-12-2026 la genérica sacó 24 tramas y este, 38.</li>
+<li><strong>Comprobación.</strong> Cada trama debe cerrar el CRC-16 de AX.25. A las que no salen limpias se les prueba cambiar 1 o 2 bits dudosos; entonces deben cerrar además el <strong>Fletcher-32</strong> del propio paquete (palabras de 16 bits en orden bajo-alto, desde el byte 16 hasta antes de los 4 últimos). Esta fórmula se dedujo de las tramas recibidas. Esa búsqueda tiene un tope de 7 minutos.</li>
+<li><strong>Campos.</strong> La baliza de estado (APID 0x20, 236 bytes) sigue el orden de <code>canvas.ksy</code> de satnogs-decoders. Se traducen modo, batería, voltajes, comandos, giro, actitud, instrumento, tarjetas SD y versión. Temperaturas, corrientes y ruedas van <strong>en crudo</strong> en el CSV: sus unidades no están publicadas. La escala de los voltajes (mV) se dedujo porque cuadra con los rieles de 3,3 y 12 V.</li>
+<li><strong>Otros paquetes (APID 0x05).</strong> Se guardan en hexadecimal: no hay definición publicada.</li>
+<li><strong>Publicación.</strong> Botón en el panel: presentación, datos, tarjeta y conclusión; carrusel, video y texto.</li>
+</ul>
 <h2 id="unne-1b-y-hades-l-hadespy">UNNE-1B y HADES-L (<code>hades.py</code>)</h2>
 <p>UNNE-1B (HADES-E2, SO-131, NORAD 101101, 436,888 MHz, Universidad Nebrija y AMSAT EA) y HADES-L (436,665 MHz) son de la misma familia que SO-127: sincronía <code>BF35</code>, scrambler <code>1 + x^12 + x^17</code> y CRC-16/CCITT-FALSE sobre los bytes tal como llegan. <strong>Necesitan la IQ de 48 kS/s.</strong> Se reconocen solos. Reutilizan el demodulador de <code>so127.py</code>, que ahora recibe un <code>Modo</code> por satélite:</p>
 <table>

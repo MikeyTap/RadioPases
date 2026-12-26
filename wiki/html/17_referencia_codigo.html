@@ -18,7 +18,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(782 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(802 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -40,15 +40,15 @@
 <td>Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos.</td>
 </tr>
 <tr>
-<td><code>_resumen(r, p)</code> (631)</td>
+<td><code>_resumen(r, p)</code> (644)</td>
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (761)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (781)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (773)</td>
+<td><code>listar()</code> (793)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -214,6 +214,58 @@
 <tr>
 <td><code>analizar(num, ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None)</code> (141)</td>
 <td>Flujo completo de CAS-2T y archivos de salida.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasescanvaspy"><code>radiopases/canvas.py</code></h2>
+<p>Balizas de CANVAS en GMSK 9600 desde la IQ, con demodulador coherente. <em>(236 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>es_canvas(norad, nombre='')</code> (36)</td>
+<td>Reconoce a CANVAS por su NORAD o su nombre.</td>
+</tr>
+<tr>
+<td><code>fletcher32(d)</code> (40)</td>
+<td>Suma Fletcher-32 que lleva cada paquete del satélite.</td>
+</tr>
+<tr>
+<td><code>suma_ok(trama)</code> (48)</td>
+<td>Comprueba el Fletcher-32 de una trama.</td>
+</tr>
+<tr>
+<td><code>rafagas(z, fs=FS)</code> (52)</td>
+<td>Momentos de la grabación con señal en el canal.</td>
+</tr>
+<tr>
+<td><code>_tramas(a, corregida)</code> (65)</td>
+<td>Tramas AX.25 de CANVAS con CRC en una secuencia de símbolos.</td>
+</tr>
+<tr>
+<td><code>_leer(s, buscar=False, fin=None)</code> (74)</td>
+<td>Demodula una ráfaga siguiendo la fase de la portadora.</td>
+</tr>
+<tr>
+<td><code>_corregir(y, v, sg)</code> (121)</td>
+<td>Prueba a cambiar 1 o 2 símbolos dudosos, con doble comprobación.</td>
+</tr>
+<tr>
+<td><code>interpretar(trama)</code> (139)</td>
+<td>Campos de la baliza de estado.</td>
+</tr>
+<tr>
+<td><code>resumen_estado(balizas)</code> (149)</td>
+<td>Datos legibles del satélite, solo los de escala clara.</td>
+</tr>
+<tr>
+<td><code>analizar(ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None, extra_s=420.0)</code> (171)</td>
+<td>Lee las balizas de la grabación IQ y guarda CSV y hex.</td>
 </tr>
 </tbody>
 </table>
@@ -2165,6 +2217,46 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopasespublicar_canvaspy"><code>radiopases/publicar_canvas.py</code></h2>
+<p>Publicación de Instagram de CANVAS: carrusel, video y texto. <em>(183 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_filas(d, y, filas, color, alto=104)</code> (22)</td>
+<td>Cajas de título y texto.</td>
+</tr>
+<tr>
+<td><code>_foto(b, y, ruta, alto)</code> (31)</td>
+<td>Pone la foto del satélite.</td>
+</tr>
+<tr>
+<td><code>_curva(d, y, x, series, titulo, unidad, dec)</code> (41)</td>
+<td>Dibuja una curva de los datos del pase.</td>
+</tr>
+<tr>
+<td><code>diapositivas(perfil, cv, foto, orbita, sonido, fecha)</code> (58)</td>
+<td>Arma las diapositivas en orden.</td>
+</tr>
+<tr>
+<td><code>texto(perfil, cv, fecha, freq)</code> (114)</td>
+<td>Texto de Instagram.</td>
+</tr>
+<tr>
+<td><code>_sonido(x, segundos, fs=48000)</code> (123)</td>
+<td>Junta las ráfagas reales para el video.</td>
+</tr>
+<tr>
+<td><code>publicar_canvas(cid)</code> (137)</td>
+<td>Crea el paquete de publicación de CANVAS.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopasespublicar_datospy"><code>radiopases/publicar_datos.py</code></h2>
 <p>Publicación de Instagram para pases que solo traen datos. <em>(504 líneas)</em></p>
 <table>
@@ -2746,7 +2838,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesserverpy"><code>radiopases/server.py</code></h2>
-<p>Servidor local y API. <em>(311 líneas)</em></p>
+<p>Servidor local y API. <em>(312 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2840,11 +2932,11 @@
 <td>Rutas de acción.</td>
 </tr>
 <tr>
-<td><code>class Servidor</code> (293)</td>
+<td><code>class Servidor</code> (294)</td>
 <td>Servidor HTTP que no comparte puerto con otra copia en Windows.</td>
 </tr>
 <tr>
-<td><code>main(puerto=8765, abrir=True)</code> (298)</td>
+<td><code>main(puerto=8765, abrir=True)</code> (299)</td>
 <td>Abre el servidor en el primer puerto libre y el navegador.</td>
 </tr>
 </tbody>

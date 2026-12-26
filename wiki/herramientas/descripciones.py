@@ -29,6 +29,8 @@ MODULOS = {
     "usp": "Telemetría USP 9600 de Luča-1 (RS90S) desde la IQ.",
     "optisat_tm": "Separa los registros de telemetría dentro de las tramas de OptiSat.",
     "so127": "Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK de 800 y 200 baudios desde la IQ.",
+    "canvas": "Balizas de CANVAS en GMSK 9600 desde la IQ, con demodulador coherente.",
+    "publicar_canvas": "Publicación de Instagram de CANVAS: carrusel, video y texto.",
     "so127_tm": "Telemetría de SO-127: descifrado, comprobación y campos.",
     "so127_voz": "Voz CODEC2 700C de SO-127.",
     "publicar_datos": "Publicación de Instagram para pases que solo traen datos.",
@@ -611,6 +613,27 @@ _D = {
 }
 
 _NUEVAS = {
+    "canvas": {
+        "es_canvas": "Reconoce a CANVAS por su NORAD o su nombre.",
+        "fletcher32": "Suma Fletcher-32 que lleva cada paquete del satélite.",
+        "suma_ok": "Comprueba el Fletcher-32 de una trama.",
+        "rafagas": "Momentos de la grabación con señal en el canal.",
+        "_tramas": "Tramas AX.25 de CANVAS con CRC en una secuencia de símbolos.",
+        "_leer": "Demodula una ráfaga siguiendo la fase de la portadora.",
+        "_corregir": "Prueba a cambiar 1 o 2 símbolos dudosos, con doble comprobación.",
+        "interpretar": "Campos de la baliza de estado.",
+        "resumen_estado": "Datos legibles del satélite, solo los de escala clara.",
+        "analizar": "Lee las balizas de la grabación IQ y guarda CSV y hex.",
+    },
+    "publicar_canvas": {
+        "_filas": "Cajas de título y texto.",
+        "_foto": "Pone la foto del satélite.",
+        "_curva": "Dibuja una curva de los datos del pase.",
+        "diapositivas": "Arma las diapositivas en orden.",
+        "texto": "Texto de Instagram.",
+        "_sonido": "Junta las ráfagas reales para el video.",
+        "publicar_canvas": "Crea el paquete de publicación de CANVAS.",
+    },
     "iq_generico": {
         "desfase_rafagas": "Desfase de portadora de las ráfagas FSK, con la raya doble de la señal al cuadrado.",
         "audio_fm": "Demodula la IQ en FM y entrega audio para gr_satellites.",

@@ -135,6 +135,16 @@ SO-127 alterna 800 y 200 baudios, así que la app busca **los dos** en cada pase
 
 Comprobado con un pase real: voz, buzón, efemérides y un paquete de imagen.
 
+## CANVAS (`canvas.py`, `publicar_canvas.py`)
+
+CANVAS (NORAD 68635, LASP, Universidad de Colorado) transmite en 437,250 MHz una baliza **GMSK 9600, AX.25** con paquetes CCSDS, una ráfaga cada 5 segundos. **Necesita la IQ de 48 kS/s.** Se reconoce solo.
+
+- **Demodulador coherente por ráfaga.** Busca las ráfagas, mide el desfase de cada una y sigue la fase de la portadora. Rinde más que la ruta genérica: en el pase del 25-12-2026 la genérica sacó 24 tramas y este, 38.
+- **Comprobación.** Cada trama debe cerrar el CRC-16 de AX.25. A las que no salen limpias se les prueba cambiar 1 o 2 bits dudosos; entonces deben cerrar además el **Fletcher-32** del propio paquete (palabras de 16 bits en orden bajo-alto, desde el byte 16 hasta antes de los 4 últimos). Esta fórmula se dedujo de las tramas recibidas. Esa búsqueda tiene un tope de 7 minutos.
+- **Campos.** La baliza de estado (APID 0x20, 236 bytes) sigue el orden de `canvas.ksy` de satnogs-decoders. Se traducen modo, batería, voltajes, comandos, giro, actitud, instrumento, tarjetas SD y versión. Temperaturas, corrientes y ruedas van **en crudo** en el CSV: sus unidades no están publicadas. La escala de los voltajes (mV) se dedujo porque cuadra con los rieles de 3,3 y 12 V.
+- **Otros paquetes (APID 0x05).** Se guardan en hexadecimal: no hay definición publicada.
+- **Publicación.** Botón en el panel: presentación, datos, tarjeta y conclusión; carrusel, video y texto.
+
 ## UNNE-1B y HADES-L (`hades.py`)
 
 UNNE-1B (HADES-E2, SO-131, NORAD 101101, 436,888 MHz, Universidad Nebrija y AMSAT EA) y HADES-L (436,665 MHz) son de la misma familia que SO-127: sincronía `BF35`, scrambler `1 + x^12 + x^17` y CRC-16/CCITT-FALSE sobre los bytes tal como llegan. **Necesitan la IQ de 48 kS/s.** Se reconocen solos. Reutilizan el demodulador de `so127.py`, que ahora recibe un `Modo` por satélite:

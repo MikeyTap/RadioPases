@@ -48,6 +48,22 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `SILENCIO_TRAMA` | 23 | <code>3.0</code> |
 | `ABREVIADOS` | 24 | <code>{&quot;T&quot;: &quot;0&quot;, &quot;A&quot;: &quot;1&quot;, &quot;U&quot;: &quot;2&quot;, &quot;V&quot;: &quot;3&quot;, &quot;4&quot;: &quot;4&quot;, &quot;E&quot;: &quot;5&quot;, &quot;6&quot;: &quot;6&quot;, &quot;B&quot;: &quot;7&quot;, &quot;D&quot;: &quot;8&quot;, &quot;N&quot;: &quot;9&quot;}</code> |
 
+## `radiopases/canvas.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 21 | <code>48000</code> |
+| `BAUD` | 22 | <code>9600</code> |
+| `SPS` | 23 | <code>5</code> |
+| `NORAD` | 24 | <code>68635</code> |
+| `EPOCA` | 25 | <code>dt.datetime(2000, 1, 1)</code> |
+| `CABECERA` | 26 | <code>bytes.fromhex(&quot;86829cac82a6609882a6a04040e103f0&quot;)</code> |
+| `SPEC` | 28 | <code>&quot;&quot;&quot;fsw_major B&#124;fsw_minor B&#124;fsw_patch B&#124;fsw_image B&#124;seq_auto B&#124;seq_op B&#124;seq_buf_auto H&#124;seq_buf_op H&#124;fp_resp …</code> |
+| `CAMPOS` | 29 | <code>[s.split() for s in SPEC.split(&quot;&#124;&quot;)]</code> |
+| `FMT` | 30 | <code>&quot;&gt;&quot; + &quot;&quot;.join(c for _, c in CAMPOS)</code> |
+| `MODOS` | 32 | <code>{0: &quot;PHOENIX&quot;, 1: &quot;SEGURO&quot;, 2: &quot;NOMINAL&quot;}</code> |
+| `SD` | 33 | <code>{0: &quot;apagada&quot;, 1: &quot;encendida&quot;, 11: &quot;lista&quot;, 15: &quot;fallida&quot;}</code> |
+
 ## `radiopases/config.py`
 
 | Constante | Línea | Valor en el código |
@@ -435,6 +451,14 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 |---|---|---|
 | `DUR_CW` | 18 | <code>39.0</code> |
 | `NOTA` | 19 | <code>&quot;Sin suma de comprobación; no sé qué mide cada grupo.&quot;</code> |
+
+## `radiopases/publicar_canvas.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `VE` | 17 | <code>(74, 222, 128)</code> |
+| `AM` | 18 | <code>(251, 191, 36)</code> |
+| `RO` | 19 | <code>(251, 113, 133)</code> |
 
 ## `radiopases/publicar_datos.py`
 
