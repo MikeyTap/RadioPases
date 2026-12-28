@@ -36,6 +36,7 @@ El diagrama resume las llamadas principales. `config`, `audio` y `sat` también 
 | `audio.py` | Lectura con ffmpeg, hora de inicio, `pass.json`, niveles, filtros. |
 | `sat.py` | Caché de SatNOGS, TLE, elevación, Doppler, vecinos y próximos pases. |
 | `sstv.py` | Detección y decodificación de SSTV Robot 36. |
+| `sstv_debil.py` | SSTV Robot 36 muy débil, desde la I/Q. |
 | `cw.py` · `cwglide.py` | Morse de tono fijo y de tono que deriva. |
 | `melodia.py` · `fm_ventanas.py` | Melodías de baliza; ventana de sintonía y portadoras FM. |
 | `digital.py` | Decodificación opcional con gr_satellites y controles de ruido. |

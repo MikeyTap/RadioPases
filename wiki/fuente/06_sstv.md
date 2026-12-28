@@ -106,6 +106,22 @@ Como cada línea solo trae una de las dos cromas, la otra se toma de la línea v
 
 > Las versiones *reparada* y *mejorada* rellenan o suavizan la imagen. Para un reporte usa la original.
 
+## Señal muy débil: lectura desde la I/Q (`sstv_debil.py`)
+
+Con señal débil el demodulador FM se derrumba y el audio queda en ruido, aunque la imagen siga en la grabación I/Q.
+Esta ruta no demodula: para cada instante compara la I/Q con una portadora FM modulada con cada tono entre 1475 y
+2325 Hz (portadora y armónicos, con las amplitudes de Bessel), ajusta portadora y desviación, busca el ritmo de
+150 ms y la cabecera, y promedia puntos y líneas vecinos.
+
+Solo actúa cuando el `pass.json` dice que la señal del pase era SSTV y el lector normal no sacó ninguna imagen con
+al menos la mitad de las líneas. Arma la imagen si hay sincronismo en 100 líneas o más; si no, solo avisa.
+
+> Salen las formas y colores grandes. El detalle fino y el texto pequeño se pierden en el promediado: la app marca la
+> imagen como *débil* y lo dice en la publicación.
+
+En el pase de RS95S del 27-12-2026, con la señal cerca de 7 dB por debajo del ruido, el lector normal no sacó nada y
+esta ruta leyó una imagen reconocible.
+
 ## Límites
 
 - Solo Robot 36.

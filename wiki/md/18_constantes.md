@@ -1,6 +1,6 @@
 # Constantes y umbrales
 
-Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-26). Los valores largos se recortan.
+Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del código al generar el wiki (2026-12-28). Los valores largos se recortan.
 
 > Muchos umbrales **no son constantes con nombre**: están escritos dentro de las funciones. Se explican en las páginas de cada algoritmo. Antes de cambiar uno, vuelve a ejecutar las [pruebas y controles](20_pruebas_limites.md): varios se ajustaron contra ruido y contra grabaciones reales.
 
@@ -664,6 +664,18 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `LINEAS` | 17 | <code>240</code> |
 | `P_NOM` | 17 | <code>0.150</code> |
 | `_SOS` | 18 | <code>butter(6, [1000, 2600], btype=&quot;band&quot;, fs=FS, output=&quot;sos&quot;)</code> |
+
+## `radiopases/sstv_debil.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 16 | <code>48000</code> |
+| `P` | 17 | <code>0.149975</code> |
+| `LINEAS` | 18 | <code>240</code> |
+| `PASO` | 19 | <code>24</code> |
+| `TONOS` | 20 | <code>np.arange(1475, 2326, 25.0)</code> |
+| `K` | 21 | <code>np.arange(-3, 4)</code> |
+| `_SONDA` | 52 | <code>np.array([1200, 1500, 1700, 1900, 2100, 2300.0])</code> |
 
 ## `radiopases/telemetria_completa.py`
 

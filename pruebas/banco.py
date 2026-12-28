@@ -181,8 +181,37 @@ def geoscan_foto():
     caso("Geoscan: puro ruido no es una foto", int(F.buscar(ruido(len(z)), log=lambda *a: None) is None), 1, 1)
 
 
+def sstv_debil():
+    """Una imagen Robot 36 enterrada en ruido se lee desde la I/Q; con puro ruido no sale ninguna."""
+    import numpy as np
+    from radiopases import sstv_debil as F
+    fs, azar = 48000, np.random.default_rng(5)
+    cuadros = np.tile(np.repeat([[0, 1], [1, 0]], 160, axis=1), (2, 1))          # ajedrez de 4 x 2 bloques
+    Y = np.repeat(cuadros, 60, axis=0) * 170 + 40
+    f, dur = [], []
+    def tono(hz, s):
+        f.append(hz); dur.append(s)
+    for hz, s in ((1900, .3), (1200, .01), (1900, .3)) + tuple((v, .03) for v in (1200, 1300, 1300, 1300, 1100, 1300, 1300, 1300, 1100, 1200)):
+        tono(hz, s)
+    for k in range(240):
+        tono(1200, .009); tono(1500, .003)
+        for v in Y[k]:
+            tono(1500 + v / 255 * 800, .088 / 320)
+        tono(1500 if k % 2 == 0 else 2300, .0045); tono(1900, .0015); tono(1900, .044)
+    fin = np.round(np.cumsum(dur) * fs).astype(int)
+    hz = np.repeat(f, np.diff(np.concatenate([[0], fin])))
+    audio = np.sin(2 * np.pi * np.cumsum(hz) / fs)
+    z = np.exp(1j * (2 * np.pi * np.cumsum(3400 * audio) / fs - 2 * np.pi * 200 * np.arange(len(hz)) / fs))
+    z = np.concatenate([np.zeros(8 * fs), z, np.zeros(8 * fs)])
+    ruido = (azar.normal(0, 1, len(z)) + 1j * azar.normal(0, 1, len(z))) * np.sqrt(fs / 10 ** 3.2 / 2)
+    r = [q for q in F.buscar(z + ruido, log=lambda *a: None) if q["rgb"] is not None]
+    parecido = float(np.corrcoef(r[0]["gris"].astype(float).ravel(), Y.ravel())[0, 1]) if r else 0.0
+    caso("SSTV débil: imagen leída desde la I/Q (parecido %)", int(100 * parecido), 100, 75)
+    caso("SSTV débil: puro ruido no es una imagen", int(not F.buscar(ruido, log=lambda *a: None)), 1, 1)
+
+
 if __name__ == "__main__":
-    quienes = sys.argv[1:] or ["indicativos", "geoscan_framing", "tle", "geoscan_telemetria", "propios", "afsk", "iq_generico", "solo_ruido", "hades", "recorrido", "geoscan_foto"]
+    quienes = sys.argv[1:] or ["indicativos", "geoscan_framing", "tle", "geoscan_telemetria", "propios", "afsk", "iq_generico", "solo_ruido", "hades", "recorrido", "geoscan_foto", "sstv_debil"]
     for q in quienes:
         globals()[q]()
     print("TODO BIEN" if not FALLOS else f"FALLARON: {FALLOS}")

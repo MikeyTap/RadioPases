@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Referencia del código · Wiki RadioPases</title><link rel="stylesheet" href="estilo.css"></head><body><nav><div class="marca">WIKI · RADIOPASES</div><input id="buscar" placeholder="Buscar (3 letras o más)" aria-label="Buscar"><div id="hallazgos"></div><h4>Empezar</h4><a href="01_inicio.html">Wiki de RadioPases</a><a href="02_guia_uso.html">Guía de uso</a><h4>Arquitectura</h4><a href="03_arquitectura.html">Arquitectura</a><a href="04_flujo_analisis.html">Flujo de análisis</a><a href="05_entrada_hora_orbita.html">Entrada, hora y órbita</a><h4>Algoritmos</h4><a href="06_sstv.html">SSTV Robot 36</a><a href="07_cw.html">CW (morse)</a><a href="08_melodias_fm_digital.html">Melodías, portadoras FM y decodificación digital</a><a href="09_kostka.html">KOSTKA: CW y AX.25 9600</a><a href="10_kostka_senal_debil.html">KOSTKA: lectura de señal débil</a><a href="11_ao73.html">AO-73 / FUNcube-1</a><a href="12_tmicrosat1.html">T.MicroSat-1 y T.MicroSat-2</a><h4>Salidas</h4><a href="13_informe_correo_contactos.html">Informe, correo y contactos</a><a href="14_publicaciones_ficha.html">Publicaciones y ficha del satélite</a><h4>Referencia</h4><a href="15_servidor_api_web.html">Servidor, API e interfaz web</a><a href="16_datos.html">Datos y archivos</a><a href="17_referencia_codigo.html" class=act>Referencia del código</a><a href="18_constantes.html">Constantes y umbrales</a><h4>Calidad</h4><a href="19_seguridad_privacidad.html">Seguridad y privacidad</a><a href="20_pruebas_limites.html">Pruebas, evidencia y límites</a><a href="21_extender_glosario.html">Cómo ampliar la app y glosario</a><h4>Base de satélites</h4><a href="22_satelites_soportados.html">Satélites y proyectos que la app sabe leer</a><a href="23_base_satelites.html">Base de satélites</a><a href="24_guia_escucha.html">Satélites que cantan, pitan y transmiten datos</a><h4>Antenas</h4><a href="25_antenas.html">Antenas</a><a href="26_antena_colibri5.html">Colibrí 5: Yagi UHF de doble banda</a><a href="27_antena_yagi10.html">Yagi UHF de 10 elementos (435–438 MHz)</a><a href="28_antena_helice.html">Antena hélice circular (250–470 MHz, 5 vueltas)</a><a href="28b_antena_yagi5_perfil.html">Yagi UHF de 5 elementos para perfil metálico (437,6 MHz)</a><a href="28c_antena_alcotan7.html">ALCOTÁN 7 · Yagi UHF de mano (400–440 MHz)</a><a href="28d_antena_prototipo2.html">Prototipo 2 · dipolos cruzados con reflector</a><h4>Libros</h4><a href="29_libros.html">Libros</a><h4>Créditos</h4><a href="30_creditos_licencias.html">Créditos y licencias</a></nav><main><!-- grupo: Referencia -->
 <h1 id="referencia-del-codigo">Referencia del código</h1>
-<p>Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se <strong>leen del código</strong> al generar este wiki (2026-12-26); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.</p>
+<p>Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se <strong>leen del código</strong> al generar este wiki (2026-12-28); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.</p>
 <h2 id="runpy"><code>run.py</code></h2>
 <p>Punto de arranque: prepara la consola y abre el servidor. <em>(12 líneas)</em></p>
 <table>
@@ -18,7 +18,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(806 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(836 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -40,15 +40,15 @@
 <td>Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos.</td>
 </tr>
 <tr>
-<td><code>_resumen(r, p)</code> (648)</td>
+<td><code>_resumen(r, p)</code> (678)</td>
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (785)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (815)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (797)</td>
+<td><code>listar()</code> (827)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -2718,7 +2718,7 @@
 </tbody>
 </table>
 <h2 id="radiopasespublishpy"><code>radiopases/publish.py</code></h2>
-<p>Paquetes para publicar o reportar. <em>(366 líneas)</em></p>
+<p>Paquetes para publicar o reportar. <em>(368 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2744,31 +2744,31 @@
 <td>Paquete de una imagen SSTV.</td>
 </tr>
 <tr>
-<td><code>_ariss(P, r, s, perfil, loc)</code> (75)</td>
+<td><code>_ariss(P, r, s, perfil, loc)</code> (77)</td>
 <td>Texto con los campos del formulario de ARISS.</td>
 </tr>
 <tr>
-<td><code>_comunidad(P, r, s, perfil, loc, correo_op)</code> (100)</td>
+<td><code>_comunidad(P, r, s, perfil, loc, correo_op)</code> (102)</td>
 <td>Reporte de recepción para compartir.</td>
 </tr>
 <tr>
-<td><code>publicar_cw(cid, correo_op='')</code> (119)</td>
+<td><code>publicar_cw(cid, correo_op='')</code> (121)</td>
 <td>Paquete de CW de tono fijo.</td>
 </tr>
 <tr>
-<td><code>publicar_melodia(cid, n=1, correo_op='')</code> (156)</td>
+<td><code>publicar_melodia(cid, n=1, correo_op='')</code> (158)</td>
 <td>Paquete de una melodía.</td>
 </tr>
 <tr>
-<td><code>publicar_cw_deriva(cid, n=1, correo_op='')</code> (192)</td>
+<td><code>publicar_cw_deriva(cid, n=1, correo_op='')</code> (194)</td>
 <td>Paquete de CW con deriva.</td>
 </tr>
 <tr>
-<td><code>_escenas_pase(r)</code> (231)</td>
+<td><code>_escenas_pase(r)</code> (233)</td>
 <td>Elige las escenas del video del pase.</td>
 </tr>
 <tr>
-<td><code>publicar_pase(cid, n=1, correo_op='')</code> (286)</td>
+<td><code>publicar_pase(cid, n=1, correo_op='')</code> (288)</td>
 <td>Un solo video con todos los hallazgos publicables.</td>
 </tr>
 </tbody>
@@ -3250,6 +3250,78 @@
 <tr>
 <td><code>clasificar(pct)</code> (185)</td>
 <td>Clase según la fracción de líneas claras.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasessstv_debilpy"><code>radiopases/sstv_debil.py</code></h2>
+<p>SSTV Robot 36 muy débil, desde la I/Q. <em>(246 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_fases(n)</code> (24)</td>
+<td>Factores de fase que se prueban para el tono.</td>
+</tr>
+<tr>
+<td><code>metrica(z, ta, tb, tonos, fc, dev=3400.0, ventana=0.012, paso=PASO, nphi=24)</code> (28)</td>
+<td>Energía que explica cada tono posible en cada instante de la I/Q.</td>
+</tr>
+<tr>
+<td><code>_plegado(t, q, periodos=(0.14988, 0.14992, 0.149955, 0.149975, 0.15, 0.15004))</code> (55)</td>
+<td>Busca el pulso de sincronismo repetido cada 150 ms.</td>
+</tr>
+<tr>
+<td><code>_q(z, ta, tb, fc)</code> (68)</td>
+<td>Cuánto destaca el tono de sincronismo en un tramo.</td>
+</tr>
+<tr>
+<td><code>detectar(z, progreso=None, umbral=7.0, ventana=18.0, salto=6.0)</code> (73)</td>
+<td>Tramos con el ritmo de Robot 36 y su portadora.</td>
+</tr>
+<tr>
+<td><code>_contraste(z, a, b, fc, dev)</code> (107)</td>
+<td>Cuánto concentra la señal un ajuste de portadora y desviación.</td>
+</tr>
+<tr>
+<td><code>_ajustar(z, a, b, fc)</code> (112)</td>
+<td>Afina la portadora y la desviación FM.</td>
+</tr>
+<tr>
+<td><code>_inicio(z, t0, t1, fc, dev)</code> (119)</td>
+<td>Instante de la primera línea, por los pulsos y la cabecera VIS.</td>
+</tr>
+<tr>
+<td><code>_planos(z, ini, fc, dev)</code> (150)</td>
+<td>Energía de cada tono en cada punto de la imagen.</td>
+</tr>
+<tr>
+<td><code>_valor(E, sv, sh, g)</code> (171)</td>
+<td>Valor más probable de cada punto tras promediar vecinos.</td>
+</tr>
+<tr>
+<td><code>_componer(Y, C, suave)</code> (177)</td>
+<td>Arma la imagen en color y en gris.</td>
+</tr>
+<tr>
+<td><code>leer(z, t0, t1, fc)</code> (189)</td>
+<td>Ajusta, sincroniza y lee una imagen.</td>
+</tr>
+<tr>
+<td><code>buscar(z, log=print, progreso=None, saltar=())</code> (206)</td>
+<td>Todas las imágenes débiles de una grabación.</td>
+</tr>
+<tr>
+<td><code>guardar_imagenes(res, carpeta, prefijo)</code> (223)</td>
+<td>Guarda los mismos archivos que el lector normal.</td>
+</tr>
+<tr>
+<td><code>audio_limpio(z, t0, t1, fc)</code> (237)</td>
+<td>Audio demodulado siguiendo la portadora, sin sintetizar.</td>
 </tr>
 </tbody>
 </table>

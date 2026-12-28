@@ -89,6 +89,19 @@ B = Y + 1,772·(B−Y)
 <blockquote>
 <p>Las versiones <em>reparada</em> y <em>mejorada</em> rellenan o suavizan la imagen. Para un reporte usa la original.</p>
 </blockquote>
+<h2 id="senal-muy-debil-lectura-desde-la-iq-sstv_debilpy">Señal muy débil: lectura desde la I/Q (<code>sstv_debil.py</code>)</h2>
+<p>Con señal débil el demodulador FM se derrumba y el audio queda en ruido, aunque la imagen siga en la grabación I/Q.
+Esta ruta no demodula: para cada instante compara la I/Q con una portadora FM modulada con cada tono entre 1475 y
+2325 Hz (portadora y armónicos, con las amplitudes de Bessel), ajusta portadora y desviación, busca el ritmo de
+150 ms y la cabecera, y promedia puntos y líneas vecinos.</p>
+<p>Solo actúa cuando el <code>pass.json</code> dice que la señal del pase era SSTV y el lector normal no sacó ninguna imagen con
+al menos la mitad de las líneas. Arma la imagen si hay sincronismo en 100 líneas o más; si no, solo avisa.</p>
+<blockquote>
+<p>Salen las formas y colores grandes. El detalle fino y el texto pequeño se pierden en el promediado: la app marca la
+imagen como <em>débil</em> y lo dice en la publicación.</p>
+</blockquote>
+<p>En el pase de RS95S del 27-12-2026, con la señal cerca de 7 dB por debajo del ruido, el lector normal no sacó nada y
+esta ruta leyó una imagen reconocible.</p>
 <h2 id="limites">Límites</h2>
 <ul>
 <li>Solo Robot 36.</li>

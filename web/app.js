@@ -313,6 +313,7 @@ function mostrar(r){actual=r;$('#tabRes').hidden=false;ver('resultado');const ok
   h+=panelContacto();
   r.sstv.forEach(s=>{h+=`<div class="panel"><h2>Imagen SSTV #${s.n} · ${esc(s.clase)} · ${s.lineas_ok}/240 líneas</h2>
   <div>${s.utc_ini.slice(11,19)}–${s.utc_fin.slice(11,19)} UTC · elevación ${s.elev_ini}°→${s.elev_fin}° · ${s.dist_fin_km}–${s.dist_ini_km} km</div>
+  ${s.metodo==='iq'?'<div class="aviso"><b>Señal muy débil.</b> Reconstruida desde la grabación I/Q: fíate de las formas grandes, no de los detalles.</div>':''}
   <div class="galeria"><figure><img src="${U(s.archivos.publicar)}"><figcaption>Mejorada (para publicar)</figcaption></figure><figure><img src="${U(s.archivos.original_640)}"><figcaption>Original sin retoques${r.norad==25544?' (la que se sube a ARISS)':''}</figcaption></figure></div>
   <div class="fila-aud">Tramo SSTV filtrado<audio controls src="${U(s.audio_mejorado)}"></audio></div>
   <div class="acciones"><button class="boton" data-pub="sstv" data-n="${s.n}">Generar paquete Instagram${r.norad==25544?' + ARISS':''}</button></div></div>`});

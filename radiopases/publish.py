@@ -42,7 +42,7 @@ def publicar_sstv(cid, n=1, correo_op=""):
     tarj = P / "02_imagenes" / "tarjeta_1080x1350.png"
     foto = Image.open(C.DATOS / s["archivos"]["publicar"]).convert("RGB")
     base = T.pantalla(perfil, r, r["nombre"], f"Imagen SSTV recibida del espacio con {T.con_que(r)}", f"{T.mhz(r['freq_mhz'])} · {T.fecha(r)} · SSTV Robot 36",
-                      f"{s['clase'].capitalize().replace('Debil', 'Débil')}: {s['lineas_ok']} de 240 líneas claras", pie[1])
+                      f"{s['clase'].capitalize().replace('Debil', 'Débil')}: {s['lineas_ok']} de 240 líneas {'con señal' if s.get('metodo') == 'iq' else 'claras'}", pie[1])
     llena = base.copy(); T.pon(llena, foto, ajuste="encajar"); llena.save(tarj)
     for k, f in s["archivos"].items():
         if k in ("original_640", "color", "gris", "mejorada_640"):
@@ -58,6 +58,8 @@ def publicar_sstv(cid, n=1, correo_op=""):
     frase = {"casi completa": "una imagen casi completa", "parcial": "una imagen parcial", "debil": "una señal SSTV débil, con una imagen muy ruidosa"}[clase]
     lineas_nota = {"casi completa": "Algunas franjas quedaron con ruido (arreglé el color con un filtro, sin cambiar el dibujo).",
                    "parcial": "Se perdieron líneas por el ruido; lo mostrado es lo que llegó.", "debil": "La estación estaba baja: se reconoce el marco y los logos, pero el detalle se perdió en el ruido."}[clase]
+    if s.get("metodo") == "iq":
+        lineas_nota = "La señal llegó demasiado débil para el decodificador normal: reconstruí la imagen desde la grabación. Se ven formas grandes; el detalle fino y el texto pequeño pueden no leerse."
     texto = T.texto(perfil, f"🛰️ Una imagen desde el espacio: {r['nombre']}",
                     [f"El {loc:%d/%m/%Y} capté la transmisión SSTV (modo Robot 36) de {r['nombre']} y recibí {frase}, con {T.equipo(r)}. 📡",
                      "🔊 Sube el volumen: ese chirrido es la imagen viajando desde el espacio. En el video se va armando mientras suena.", lineas_nota],

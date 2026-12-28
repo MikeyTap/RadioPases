@@ -65,6 +65,7 @@ MODULOS = {
     "publicar_meteor": "Publicación de Instagram de una imagen LRPT de Meteor.",
     "publicar_fm": "Publicación de Instagram de un pase por un repetidor FM.",
     "geoscan_foto": "Trozos de foto Geoscan con señal débil, por demodulación coherente.",
+    "sstv_debil": "SSTV Robot 36 muy débil, desde la I/Q.",
     "geoscan_tm": "Campos de la baliza de telemetría Geoscan (según geoscan.ksy).",
     "publish": "Paquetes para publicar o reportar.",
     "plantilla": "Diseño único de las publicaciones de Instagram.",
@@ -615,6 +616,23 @@ _D = {
 }
 
 _NUEVAS = {
+    "sstv_debil": {
+        "_fases": "Factores de fase que se prueban para el tono.",
+        "metrica": "Energía que explica cada tono posible en cada instante de la I/Q.",
+        "_plegado": "Busca el pulso de sincronismo repetido cada 150 ms.",
+        "_q": "Cuánto destaca el tono de sincronismo en un tramo.",
+        "detectar": "Tramos con el ritmo de Robot 36 y su portadora.",
+        "_contraste": "Cuánto concentra la señal un ajuste de portadora y desviación.",
+        "_ajustar": "Afina la portadora y la desviación FM.",
+        "_inicio": "Instante de la primera línea, por los pulsos y la cabecera VIS.",
+        "_planos": "Energía de cada tono en cada punto de la imagen.",
+        "_valor": "Valor más probable de cada punto tras promediar vecinos.",
+        "_componer": "Arma la imagen en color y en gris.",
+        "leer": "Ajusta, sincroniza y lee una imagen.",
+        "buscar": "Todas las imágenes débiles de una grabación.",
+        "guardar_imagenes": "Guarda los mismos archivos que el lector normal.",
+        "audio_limpio": "Audio demodulado siguiendo la portadora, sin sintetizar.",
+    },
     "geoscan_foto": {
         "tramos": "Ratos de señal continua donde puede venir una tanda de foto.",
         "demodular": "Demodulación coherente usando la fase de las dos rayas del FSK.",

@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.signal import spectrogram
-from . import voz_fm, marina, audio, config as C, cw, cwglide, cubebel, digital, entrada, funcube, geoscan, hades, iq_generico, kostka, kostka_pase, informe, melodia, sat, canvas, sstv, tmicrosat, optisat, fm_ventanas, usp, so127, origami, camsat, nightjar, lrpt, ootb, uvsq, arica2
+from . import voz_fm, marina, audio, config as C, cw, cwglide, cubebel, digital, entrada, funcube, geoscan, hades, iq_generico, kostka, kostka_pase, informe, melodia, sat, canvas, sstv, sstv_debil, tmicrosat, optisat, fm_ventanas, usp, so127, origami, camsat, nightjar, lrpt, ootb, uvsq, arica2
 
 FS = audio.FS
 
@@ -112,9 +112,10 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
             g = digital.generar_perfil(nombre, ns[0], txs, str(res_dir / "perfil_generado.yml"), f_sint)
             perfiles_iq = [g] if g else []
         pares_iq = iq_generico.utiles(perfiles_iq, f_sat)
-    ruta_iq = entrada.iq_de(ruta_audio) if dedicado or num_usp or pares_iq or es_ar else None
     pj = audio.datos_pase(ruta_audio)
     senal = pj.get("captured_signal") or pj.get("selected_signal") or {}
+    es_sstv = str(senal.get("kind") or "").upper() == "SSTV"     # pase de SSTV: la IQ sirve si el audio no alcanza
+    ruta_iq = entrada.iq_de(ruta_audio) if dedicado or num_usp or pares_iq or es_ar or es_sstv else None
     es_fm = voz_fm.es_repetidor(senal, freq_mhz)        # repetidor FM de voz: se limpian las voces desde la IQ
     if es_fm and not ruta_iq:
         ruta_iq = entrada.iq_de(ruta_audio)
@@ -122,7 +123,7 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     for extra in [ruta_iq, ruta_original.with_name(re.sub(r"_(audio_raw|audio_clean|audio_desde_IQ)$", "", ruta_original.stem, flags=re.I) + "_pass.json")]:     # viajan con la captura, para poder re-analizar
         if extra and extra.is_file() and extra.resolve() != (carpeta / "audio" / extra.name).resolve():
             shutil.copy2(extra, carpeta / "audio" / extra.name)
-    if es_cv or es_kos or es_datos or es_tm2 or num_gs or num_usp or num_so or num_hd or es_ob or es_ar or es_fm or pares_iq:
+    if es_cv or es_kos or es_datos or es_tm2 or num_gs or num_usp or num_so or num_hd or es_ob or es_ar or es_fm or es_sstv or pares_iq:
         if ruta_iq:
             ruta_iq = carpeta / "audio" / ruta_iq.name
         if ruta_iq and ruta_iq.resolve() == destino.resolve():      # cargaron solo el IQ: se deriva el audio (parte real = USB)
@@ -195,6 +196,35 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
                             "archivos": {kk: _rel(v) for kk, v in files.items()}, "audio_mejorado": _rel(mejorado), "t_audio_ini": max(0, round(r["t_inicio"] - 6, 1))})
         sstv_t.append((r["t_inicio"], r["t_fin"]))
         log(f"SSTV #{k + 1}: {r['lineas_ok']}/240 lineas claras ({sstv.clasificar(pct)}), {u_ini:%H:%M:%S}-{u_fin:%H:%M:%S} UTC, elevacion {e1:.0f}°→{e2:.0f}°")
+
+    # ---------------- SSTV muy débil, desde la I/Q (solo si el pase era de SSTV)
+    if es_sstv and ruta_iq and not sin_voz and not any(q["pct"] >= 0.5 for q in res["sstv"]):
+        try:
+            iqd = kostka_pase.leer_iq(ruta_iq)
+            if iqd and iqd[0] == FS:
+                progreso(0.47, "SSTV débil: buscando en la I/Q (puede tardar unos minutos)")
+                z = iqd[1].astype(np.complex64); del iqd
+                flojas = 0
+                for d in sstv_debil.buscar(z, log=log, saltar=sstv_t, progreso=lambda p: progreso(0.47 + 0.05 * p, "SSTV débil: buscando")):
+                    if d["rgb"] is None:
+                        flojas += 1; continue
+                    k = len(res["sstv"]) + 1
+                    files = sstv_debil.guardar_imagenes(d, res_dir / "sstv", f"sstv_{k}_iq")
+                    u_ini = utc0 + dt.timedelta(seconds=d["t_inicio"]); u_fin = utc0 + dt.timedelta(seconds=d["t_fin"])
+                    e1, d1, _ = sat.en_instante(tle, u_ini, perfil); e2, d2, _ = sat.en_instante(tle, u_fin, perfil)
+                    ini_aud = max(0.0, d["t_inicio"] - 6)
+                    mejorado = res_dir / f"mejorado_SSTV_{k}.wav"
+                    cw.guardar_wav(sstv_debil.audio_limpio(z, ini_aud, d["t_fin"] + 6, d["fc"]), mejorado)
+                    pct = d["lineas_ok"] / sstv.LINEAS
+                    res["sstv"].append({"n": k, "t_inicio": round(d["t_inicio"], 1), "t_fin": round(d["t_fin"], 1), "utc_ini": u_ini.isoformat(), "utc_fin": u_fin.isoformat(),
+                                        "lineas_ok": d["lineas_ok"], "lineas_total": sstv.LINEAS, "pct": round(pct, 2), "clase": "debil", "z": d["puntuacion"], "metodo": "iq",
+                                        "elev_ini": round(e1), "elev_fin": round(e2), "dist_ini_km": round(d1), "dist_fin_km": round(d2), "reparadas": 0,
+                                        "archivos": {kk: _rel(v) for kk, v in files.items()}, "audio_mejorado": _rel(mejorado), "t_audio_ini": round(ini_aud, 1)})
+                    sstv_t.append((d["t_inicio"], d["t_fin"]))
+                if flojas:
+                    res["avisos_datos"].append(f"SSTV: se oyeron {flojas} transmisión(es) más, demasiado débiles para armar la imagen.")
+        except Exception as e:
+            res["avisos_datos"].append(f"SSTV débil: la lectura desde la I/Q falló ({e})"); log(f"SSTV débil: error {e}")
 
     # ---------------- CW
     progreso(0.55, "Buscando CW")
@@ -651,7 +681,7 @@ def _resumen(r, p):
          f"- Audio: `{Path(r['audio']).name}` ({r['niveles']['duracion_s']} s, pico {r['niveles']['pico_dbfs']} dBFS, RMS {r['niveles']['rms_dbfs']} dBFS)",
          f"- Inicio UTC: {r['inicio_utc'][:19]} ({r['fuente_hora']})", *([f"- ⚠ {r['aviso_hora']}"] if r.get("aviso_hora") else []), f"- Sintonía: {r['freq_mhz']:.4f} MHz",
          f"- Elevación máxima durante la grabación: {r['elev_max']}°" + ("" if r["visible"] else " (BAJO EL HORIZONTE)"), "", "## Imágenes SSTV"]
-    L += [f"- #{s['n']}: {s['lineas_ok']}/240 líneas claras ({s['clase']}) · {s['utc_ini'][11:19]}–{s['utc_fin'][11:19]} UTC · elevación {s['elev_ini']}°→{s['elev_fin']}°" for s in r["sstv"]] or ["- ninguna"]
+    L += [f"- #{s['n']}: {s['lineas_ok']}/240 líneas {'con señal, leídas de la I/Q' if s.get('metodo') == 'iq' else 'claras'} ({s['clase']}) · {s['utc_ini'][11:19]}–{s['utc_fin'][11:19]} UTC · elevación {s['elev_ini']}°→{s['elev_fin']}°" for s in r["sstv"]] or ["- ninguna"]
     L += ["", "## Melodías de baliza"] + [f"- #{m['n']}: {m['n_notas']} notas ({m['alturas']} alturas){' · SEÑAL DÉBIL (detección sensible)' if str(m.get('sensibilidad','')).startswith('alta') else ''}{' · demodulada del IQ' if m.get('origen') == 'iq' else ''} · {m['utc_ini'][11:19]} UTC · elevación {m['elev']}° · audio limpio `{Path(m['archivos']['limpia_mp3']).name}`" for m in r.get("melodias", [])] or ["- ninguna"]
     L += ["", "## CW con deriva (tono que se desplaza por el audio)"] + [f"- #{g['n']}: {g['t0']:.0f}–{g['t1']:.0f} s · {g['utc_ini'][11:19]} UTC · elevación {g['elev']}° · tono {g['f_ini']}→{g['f_fin']} Hz · ~{g['wpm']} ppm · lectura TENTATIVA: `{g['texto']}` · audio a tono fijo `{Path(g['archivos']['tono_fijo_mp3']).name}`" for g in r.get("cw_deriva", [])] or ["- ninguna"]
     if r.get("meteor"):
