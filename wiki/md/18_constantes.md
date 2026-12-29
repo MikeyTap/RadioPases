@@ -447,6 +447,19 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `TOL_HORA_S` | 26 | <code>120</code> |
 | `MORSE` | 27 | <code>{&#x27;.-&#x27;: &#x27;A&#x27;, &#x27;-...&#x27;: &#x27;B&#x27;, &#x27;-.-.&#x27;: &#x27;C&#x27;, &#x27;-..&#x27;: &#x27;D&#x27;, &#x27;.&#x27;: &#x27;E&#x27;, &#x27;..-.&#x27;: &#x27;F&#x27;, &#x27;--.&#x27;: &#x27;G&#x27;, &#x27;....&#x27;: &#x27;H&#x27;, &#x27;..&#x27;: &#x27;I&#x27;…</code> |
 
+## `radiopases/patrones.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `MAX_PASES` | 28 | <code>40</code> |
+| `MIN_TRAMAS` | 29 | <code>6</code> |
+| `PISO` | 30 | <code>10.0</code> |
+| `CONTROLES` | 31 | <code>3</code> |
+| `CANDIDATO` | 32 | <code>re.compile(rb&quot;[A-Za-z][A-Za-z ,.&#x27;!?:-]{8,}[A-Za-z.!?]&quot;)</code> |
+| `FIRMAS` | 33 | <code>{&quot;JPEG&quot;: b&quot;\xff\xd8\xff&quot;, &quot;PNG&quot;: b&quot;\x89PNG\r\n\x1a\n&quot;, &quot;GIF&quot;: b&quot;GIF89a&quot;, &quot;WEBP&quot;: b&quot;WEBPVP8&quot;, &quot;GZIP&quot;: b&quot;\x1f…</code> |
+| `_ALFA` | 35 | <code>&quot;abcdefghijklmnopqrstuvwxyz &quot;</code> |
+| `SUMAS` | 109 | <code>{ &quot;suma de 8 bits&quot;: (1, &quot;big&quot;, lambda d: sum(d) &amp; 255), &quot;XOR de 8 bits&quot;: (1, &quot;big&quot;, lambda d: int(np.bitwis…</code> |
+
 ## `radiopases/perfiles.py`
 
 | Constante | Línea | Valor en el código |

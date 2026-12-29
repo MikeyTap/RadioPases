@@ -649,6 +649,25 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
                 log(f"Mensaje de texto recibido: {' '.join(m['texto'].split())}")
     except Exception as e:
         log(f"Mensajes: error {e}")
+    try:                                                 # búsqueda estadística en las tramas (campos, textos, fotos)
+        from . import patrones
+        progreso(0.97, "Buscando patrones y textos escondidos en las tramas")
+        pat = patrones.analizar(res, res_dir / "patrones", log=log)
+        if pat:
+            for x in pat["archivos"]:
+                if x.get("archivo"):
+                    x["archivo"] = _rel(x["archivo"])
+            for g in pat["grupos"]:
+                if g.get("mapa"):
+                    g["mapa"] = _rel(g["mapa"])
+            (res_dir / "patrones").mkdir(exist_ok=True)
+            (res_dir / "patrones" / "informe.md").write_text(patrones.informe(pat, res["nombre"]), encoding="utf-8")
+            pat["informe"] = _rel(res_dir / "patrones" / "informe.md")
+            res["patrones"] = pat
+            if pat["ocultos"]:
+                res["veredicto"] += " + TEXTO ESCONDIDO"
+    except Exception as e:
+        log(f"Patrones: error {e}")
     res["resumen_md"] = _resumen(res, perfil)
     (res_dir / "resumen.md").write_text(res["resumen_md"], encoding="utf-8")
     if not (carpeta / "notas.md").exists():

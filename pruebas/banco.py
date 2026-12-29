@@ -197,6 +197,25 @@ def mensajes_texto():
     caso("Mensajes: datos binarios no dan texto", int(not mensajes.buscar(ruido)), 1, 1)
 
 
+def patrones_telemetria():
+    """El buscador de patrones halla un texto escondido con XOR, el reloj y la comprobación; con ruido no inventa nada."""
+    import struct
+    import numpy as np
+    from radiopases import patrones as P
+    azar = np.random.default_rng(3)
+    cab = bytes.fromhex("a464829c8c4060a4a67260a6406300f0")
+    tramas = []
+    for k in range(30):
+        t = 1.8e9 + 17 * k
+        d = cab + struct.pack("<I", int(t)) + azar.bytes(20) + bytes(b ^ 0x5A for b in b"Greetings from the satellite team")
+        tramas.append((t, d + P._crc16(d, 0x1021, 0xFFFF, False).to_bytes(2, "big")))
+    textos = P.textos_ocultos([d for _, d in tramas])[0]
+    caso("Patrones: texto escondido con XOR", int(any("from the satellite" in x["texto"] and x["oculto"] for x in textos)), 1, 1)
+    clases = {c["clase"] for c in P.campos(tramas)}
+    caso("Patrones: reloj y comprobación reconocidos", len(clases & {"reloj", "comprobación"}), 2, 2)
+    caso("Patrones: con ruido no hay texto", int(not P.textos_ocultos([cab + azar.bytes(90) for _ in range(150)])[0]), 1, 1)
+
+
 def sstv_debil():
     """Una imagen Robot 36 enterrada en ruido se lee desde la I/Q; con puro ruido no sale ninguna."""
     import numpy as np
@@ -233,7 +252,7 @@ def sstv_debil():
 
 
 if __name__ == "__main__":
-    quienes = sys.argv[1:] or ["indicativos", "geoscan_framing", "tle", "geoscan_telemetria", "propios", "afsk", "iq_generico", "solo_ruido", "hades", "recorrido", "geoscan_foto", "sstv_debil", "mensajes_texto"]
+    quienes = sys.argv[1:] or ["indicativos", "geoscan_framing", "tle", "geoscan_telemetria", "propios", "afsk", "iq_generico", "solo_ruido", "hades", "recorrido", "geoscan_foto", "sstv_debil", "mensajes_texto", "patrones_telemetria"]
     for q in quienes:
         globals()[q]()
     print("TODO BIEN" if not FALLOS else f"FALLARON: {FALLOS}")

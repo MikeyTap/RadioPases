@@ -68,6 +68,7 @@ MODULOS = {
     "sstv_debil": "SSTV Robot 36 muy débil, desde la I/Q.",
     "mensajes": "Mensajes de texto dentro de las tramas comprobadas de cualquier satélite.",
     "publicar_texto": "Publicación de Instagram de un mensaje de texto recibido.",
+    "patrones": "Búsqueda estadística de campos, textos escondidos y fotos en las tramas.",
     "geoscan_tm": "Campos de la baliza de telemetría Geoscan (según geoscan.ksy).",
     "publish": "Paquetes para publicar o reportar.",
     "plantilla": "Diseño único de las publicaciones de Instagram.",
@@ -618,6 +619,27 @@ _D = {
 }
 
 _NUEVAS = {
+    "patrones": {
+        "tramas_de": "Tramas comprobadas de un resultado.",
+        "reunir": "Suma las tramas de pases anteriores del satélite.",
+        "grupos": "Separa las tramas por clase.",
+        "_crc16": "CRC de 16 bits.",
+        "sumas_finales": "Comprobaciones que cuadran en todas las tramas.",
+        "campos": "Deduce qué es cada tramo de bytes.",
+        "_modelo": "Modelo de pares de letras.",
+        "evidencia": "Cuánto se parece a lenguaje.",
+        "_cuentas": "Veces que sale cada letra.",
+        "_prbs": "Secuencia de un aleatorizador.",
+        "transformaciones": "Maneras sencillas de esconder texto.",
+        "_envueltos": "Textos en Base64, hexadecimal o compresión.",
+        "_hallazgos": "Textos candidatos de unas tramas.",
+        "_parecidos": "Dice si dos textos son el mismo.",
+        "textos_ocultos": "Textos que superan lo que da el azar.",
+        "archivos_dentro": "Fotos y archivos dentro de los datos.",
+        "mapa": "Imagen de los bytes de todas las tramas.",
+        "analizar": "Toda la búsqueda para un pase.",
+        "informe": "Resultado en Markdown.",
+    },
     "mensajes": {
         "_limpiar": "Quita líneas vacías de los extremos sin tocar el sangrado.",
         "_parece_texto": "Dice si un trozo legible es algo escrito para leer.",

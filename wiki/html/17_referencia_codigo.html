@@ -18,7 +18,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(884 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(903 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -40,15 +40,15 @@
 <td>Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos.</td>
 </tr>
 <tr>
-<td><code>_resumen(r, p)</code> (719)</td>
+<td><code>_resumen(r, p)</code> (738)</td>
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (863)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (882)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (875)</td>
+<td><code>listar()</code> (894)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -2146,6 +2146,94 @@
 <tr>
 <td><code>analizar(num, ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None)</code> (223)</td>
 <td>Flujo completo de FO-126 y archivos de salida.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasespatronespy"><code>radiopases/patrones.py</code></h2>
+<p>Búsqueda estadística de campos, textos escondidos y fotos en las tramas. <em>(476 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tramas_de(res)</code> (39)</td>
+<td>Tramas comprobadas de un resultado.</td>
+</tr>
+<tr>
+<td><code>reunir(res, historial=True)</code> (61)</td>
+<td>Suma las tramas de pases anteriores del satélite.</td>
+</tr>
+<tr>
+<td><code>grupos(tramas)</code> (85)</td>
+<td>Separa las tramas por clase.</td>
+</tr>
+<tr>
+<td><code>_crc16(d, poli, ini, reflejado, final=0)</code> (95)</td>
+<td>CRC de 16 bits.</td>
+</tr>
+<tr>
+<td><code>sumas_finales(datos)</code> (121)</td>
+<td>Comprobaciones que cuadran en todas las tramas.</td>
+</tr>
+<tr>
+<td><code>campos(tramas)</code> (139)</td>
+<td>Deduce qué es cada tramo de bytes.</td>
+</tr>
+<tr>
+<td><code>_modelo()</code> (234)</td>
+<td>Modelo de pares de letras.</td>
+</tr>
+<tr>
+<td><code>evidencia(texto)</code> (250)</td>
+<td>Cuánto se parece a lenguaje.</td>
+</tr>
+<tr>
+<td><code>_cuentas(letras)</code> (263)</td>
+<td>Veces que sale cada letra.</td>
+</tr>
+<tr>
+<td><code>_prbs(n, taps, estado, ancho)</code> (267)</td>
+<td>Secuencia de un aleatorizador.</td>
+</tr>
+<tr>
+<td><code>transformaciones(d)</code> (281)</td>
+<td>Maneras sencillas de esconder texto.</td>
+</tr>
+<tr>
+<td><code>_envueltos(d)</code> (305)</td>
+<td>Textos en Base64, hexadecimal o compresión.</td>
+</tr>
+<tr>
+<td><code>_hallazgos(datos)</code> (321)</td>
+<td>Textos candidatos de unas tramas.</td>
+</tr>
+<tr>
+<td><code>_parecidos(a, b)</code> (340)</td>
+<td>Dice si dos textos son el mismo.</td>
+</tr>
+<tr>
+<td><code>textos_ocultos(datos, controles=CONTROLES)</code> (347)</td>
+<td>Textos que superan lo que da el azar.</td>
+</tr>
+<tr>
+<td><code>archivos_dentro(tramas, carpeta=None)</code> (371)</td>
+<td>Fotos y archivos dentro de los datos.</td>
+</tr>
+<tr>
+<td><code>mapa(tramas, ruta)</code> (421)</td>
+<td>Imagen de los bytes de todas las tramas.</td>
+</tr>
+<tr>
+<td><code>analizar(res, carpeta=None, historial=True, log=print)</code> (437)</td>
+<td>Toda la búsqueda para un pase.</td>
+</tr>
+<tr>
+<td><code>informe(p, nombre)</code> (463)</td>
+<td>Resultado en Markdown.</td>
 </tr>
 </tbody>
 </table>

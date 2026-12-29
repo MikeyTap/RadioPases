@@ -101,4 +101,14 @@ en la pantalla del pase y en el resumen, y deja listo el paquete de Instagram. N
 <li>En las tramas USP de SPUTNIX el texto viaja en un bloque propio y se lee tal cual, con su dibujo.</li>
 <li>En las demás tramas se pide un texto que se deje leer (letras variadas, espacios y palabras), para no tomar datos por texto.</li>
 <li>Lo que llega por un repetidor lo escribió otra estación: se muestra, pero el paquete solo se crea si lo pides.</li>
-</ul><div class="pie"><a href="13_informe_correo_contactos.html">← Informe, correo y contactos</a><a href="15_servidor_api_web.html">Servidor, API e interfaz web →</a></div></main><script src="indice.js"></script></body></html>
+</ul>
+<h2 id="patrones-y-textos-escondidos-patronespy">Patrones y textos escondidos (<code>patrones.py</code>)</h2>
+<p>Con las tramas comprobadas de cualquier satélite, sumando las de sus pases anteriores, la app busca:</p>
+<ul>
+<li><strong>Qué es cada byte:</strong> fijo, contador, reloj, suma de comprobación, texto, pocos estados, medida que varía o aleatorio.</li>
+<li><strong>Texto escondido</strong> tras XOR, inversión, letras rotadas, bits corridos, aleatorizadores, Base64 o compresión. Un texto solo
+  se informa si puntúa más que todo lo que sale de los mismos bytes desordenados al azar.</li>
+<li><strong>Fotos y archivos</strong> dentro de las tramas, también las fotos Geoscan repartidas en trozos.</li>
+<li>Un <strong>mapa de bytes</strong> (una fila por trama) para ver los patrones a ojo.</li>
+</ul>
+<p>No rompe cifrados: un mensaje cifrado con clave se ve como bytes aleatorios. Lo que dice «parece» es una deducción.</p><div class="pie"><a href="13_informe_correo_contactos.html">← Informe, correo y contactos</a><a href="15_servidor_api_web.html">Servidor, API e interfaz web →</a></div></main><script src="indice.js"></script></body></html>

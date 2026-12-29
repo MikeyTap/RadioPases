@@ -100,3 +100,15 @@ en la pantalla del pase y en el resumen, y deja listo el paquete de Instagram. N
 - En las demás tramas se pide un texto que se deje leer (letras variadas, espacios y palabras), para no tomar datos por texto.
 - Lo que llega por un repetidor lo escribió otra estación: se muestra, pero el paquete solo se crea si lo pides.
 
+## Patrones y textos escondidos (`patrones.py`)
+
+Con las tramas comprobadas de cualquier satélite, sumando las de sus pases anteriores, la app busca:
+
+- **Qué es cada byte:** fijo, contador, reloj, suma de comprobación, texto, pocos estados, medida que varía o aleatorio.
+- **Texto escondido** tras XOR, inversión, letras rotadas, bits corridos, aleatorizadores, Base64 o compresión. Un texto solo
+  se informa si puntúa más que todo lo que sale de los mismos bytes desordenados al azar.
+- **Fotos y archivos** dentro de las tramas, también las fotos Geoscan repartidas en trozos.
+- Un **mapa de bytes** (una fila por trama) para ver los patrones a ojo.
+
+No rompe cifrados: un mensaje cifrado con clave se ve como bytes aleatorios. Lo que dice «parece» es una deducción.
+

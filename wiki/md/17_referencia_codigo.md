@@ -11,16 +11,16 @@ Punto de arranque: prepara la consola y abre el servidor. *(12 líneas)*
 
 ## `radiopases/analyze.py`
 
-Orquesta el análisis de una grabación y guarda los resultados. *(884 líneas)*
+Orquesta el análisis de una grabación y guarda los resultados. *(903 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `_rel(p)` (17) | Convierte una ruta en relativa a la carpeta de datos, con barras /. |
 | `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (21) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
 | `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (43) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
-| `_resumen(r, p)` (719) | Arma el resumen en Markdown. |
-| `_registrar(r, loc0, utc0)` (863) | Añade o reemplaza la fila de la captura en el registro CSV. |
-| `listar()` (875) | Lee todas las capturas para el diario. |
+| `_resumen(r, p)` (738) | Arma el resumen en Markdown. |
+| `_registrar(r, loc0, utc0)` (882) | Añade o reemplaza la fila de la captura en el registro CSV. |
+| `listar()` (894) | Lee todas las capturas para el diario. |
 
 ## `radiopases/arica2.py`
 
@@ -701,6 +701,32 @@ Baliza CW con telemetría de FO-126 (OrigamiSat-2) desde la IQ. *(265 líneas)*
 | `traducir(by)` (188) | Campos deducidos de los 28 bytes. |
 | `tramas_de(segmentos, inicio_utc=None)` (201) | Acepta las tramas con encabezado u hora coherente. |
 | `analizar(num, ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None)` (223) | Flujo completo de FO-126 y archivos de salida. |
+
+## `radiopases/patrones.py`
+
+Búsqueda estadística de campos, textos escondidos y fotos en las tramas. *(476 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `tramas_de(res)` (39) | Tramas comprobadas de un resultado. |
+| `reunir(res, historial=True)` (61) | Suma las tramas de pases anteriores del satélite. |
+| `grupos(tramas)` (85) | Separa las tramas por clase. |
+| `_crc16(d, poli, ini, reflejado, final=0)` (95) | CRC de 16 bits. |
+| `sumas_finales(datos)` (121) | Comprobaciones que cuadran en todas las tramas. |
+| `campos(tramas)` (139) | Deduce qué es cada tramo de bytes. |
+| `_modelo()` (234) | Modelo de pares de letras. |
+| `evidencia(texto)` (250) | Cuánto se parece a lenguaje. |
+| `_cuentas(letras)` (263) | Veces que sale cada letra. |
+| `_prbs(n, taps, estado, ancho)` (267) | Secuencia de un aleatorizador. |
+| `transformaciones(d)` (281) | Maneras sencillas de esconder texto. |
+| `_envueltos(d)` (305) | Textos en Base64, hexadecimal o compresión. |
+| `_hallazgos(datos)` (321) | Textos candidatos de unas tramas. |
+| `_parecidos(a, b)` (340) | Dice si dos textos son el mismo. |
+| `textos_ocultos(datos, controles=CONTROLES)` (347) | Textos que superan lo que da el azar. |
+| `archivos_dentro(tramas, carpeta=None)` (371) | Fotos y archivos dentro de los datos. |
+| `mapa(tramas, ruta)` (421) | Imagen de los bytes de todas las tramas. |
+| `analizar(res, carpeta=None, historial=True, log=print)` (437) | Toda la búsqueda para un pase. |
+| `informe(p, nombre)` (463) | Resultado en Markdown. |
 
 ## `radiopases/perfiles.py`
 
