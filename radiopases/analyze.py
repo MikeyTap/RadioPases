@@ -181,11 +181,32 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     progreso(0.12, "Buscando SSTV (Robot 36)")
     segs = [] if sin_voz else sstv.detectar(x, progreso=lambda p: progreso(0.12 + 0.35 * p, "Buscando SSTV"))
     sstv_t = []
+    iq_sstv = None                                              # I/Q del pase SSTV: ayuda con las imágenes ruidosas
+    if es_sstv and ruta_iq and not sin_voz:
+        try:
+            iqd = kostka_pase.leer_iq(ruta_iq)
+            if iqd and iqd[0] == FS:
+                iq_sstv = iqd[1].astype(np.complex64)
+            del iqd
+        except Exception as e:
+            log(f"SSTV: no se pudo leer la I/Q ({e})")
     for k, (a, b, z) in enumerate(segs):
         r = sstv.decodificar_tramo(x, a, b)
         if not r or r["lineas_ok"] < 12:
             continue
         pref = f"sstv_{k + 1}"; files, nrep = sstv.guardar_imagenes(r, res_dir / "sstv", pref)
+        con_iq = False
+        if iq_sstv is not None and r["lineas_ok"] / sstv.LINEAS < 0.85:      # con ruido: brillo y color desde la I/Q
+            try:
+                progreso(0.46, "SSTV: mejorando la imagen con la I/Q")
+                mj = sstv_debil.mejorar(iq_sstv, r)
+                if mj:
+                    propios = sstv_debil.guardar_imagenes(mj, res_dir / "sstv", f"{pref}_iq")
+                    files.update({kk: propios[kk] for kk in ("color", "gris", "mejorada_640", "publicar")})
+                    r["lineas_ok"] = max(r["lineas_ok"], mj["lineas_ok"]); con_iq = True
+                    log(f"SSTV #{k + 1}: color y brillo mejorados con la I/Q")
+            except Exception as e:
+                log(f"SSTV #{k + 1}: no se pudo mejorar con la I/Q ({e})")
         u_ini = utc0 + dt.timedelta(seconds=r["t_inicio"]); u_fin = utc0 + dt.timedelta(seconds=r["t_fin"])
         e1, d1, _ = sat.en_instante(tle, u_ini, perfil); e2, d2, _ = sat.en_instante(tle, u_fin, perfil)
         mejorado = audio.exportar_filtrado(destino, res_dir / f"mejorado_SSTV_{k + 1}.wav", hp=900, lp=2600, ganancia_db=6, ss=r["t_inicio"] - 6, dur=r["t_fin"] - r["t_inicio"] + 12)
@@ -193,17 +214,16 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
         res["sstv"].append({"n": k + 1, "t_inicio": round(r["t_inicio"], 1), "t_fin": round(r["t_fin"], 1), "utc_ini": u_ini.isoformat(), "utc_fin": u_fin.isoformat(),
                             "lineas_ok": r["lineas_ok"], "lineas_total": sstv.LINEAS, "pct": round(pct, 2), "clase": sstv.clasificar(pct), "z": round(r["z"], 1),
                             "elev_ini": round(e1), "elev_fin": round(e2), "dist_ini_km": round(d1), "dist_fin_km": round(d2), "reparadas": nrep,
-                            "archivos": {kk: _rel(v) for kk, v in files.items()}, "audio_mejorado": _rel(mejorado), "t_audio_ini": max(0, round(r["t_inicio"] - 6, 1))})
+                            "archivos": {kk: _rel(v) for kk, v in files.items()}, "audio_mejorado": _rel(mejorado), "t_audio_ini": max(0, round(r["t_inicio"] - 6, 1)),
+                            **({"con_iq": True} if con_iq else {})})
         sstv_t.append((r["t_inicio"], r["t_fin"]))
         log(f"SSTV #{k + 1}: {r['lineas_ok']}/240 lineas claras ({sstv.clasificar(pct)}), {u_ini:%H:%M:%S}-{u_fin:%H:%M:%S} UTC, elevacion {e1:.0f}°→{e2:.0f}°")
 
     # ---------------- SSTV muy débil, desde la I/Q (solo si el pase era de SSTV)
-    if es_sstv and ruta_iq and not sin_voz and not any(q["pct"] >= 0.5 for q in res["sstv"]):
+    if iq_sstv is not None and not any(q["pct"] >= 0.5 for q in res["sstv"]):
         try:
-            iqd = kostka_pase.leer_iq(ruta_iq)
-            if iqd and iqd[0] == FS:
                 progreso(0.47, "SSTV débil: buscando en la I/Q (puede tardar unos minutos)")
-                z = iqd[1].astype(np.complex64); del iqd
+                z = iq_sstv
                 flojas = 0
                 for d in sstv_debil.buscar(z, log=log, saltar=sstv_t, progreso=lambda p: progreso(0.47 + 0.05 * p, "SSTV débil: buscando")):
                     if d["rgb"] is None:
@@ -618,6 +638,17 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     if vf.get("n_voces", 0) >= 2 and not res["sstv"] and not (res.get("iqfsk") or {}).get("n_tramas"):
         res["cw_deriva"] = []                            # el habla se confunde con Morse: no es una baliza
         res["veredicto"] = f"REPETIDOR FM: VOCES RECIBIDAS ({vf['n_voces']} intervenciones, {vf['segundos_voz']:.0f} s)"
+    try:                                                 # mensajes de texto dentro de las tramas comprobadas
+        from . import mensajes
+        res["mensajes"] = mensajes.buscar(res)
+        if res["mensajes"]:
+            res["veredicto"] += " + MENSAJE DE TEXTO"
+            if ruta_iq and ruta_iq.is_file():                  # el paquete dibuja la ráfaga desde la I/Q
+                res["iq"] = _rel(ruta_iq)
+            for m in res["mensajes"]:
+                log(f"Mensaje de texto recibido: {' '.join(m['texto'].split())}")
+    except Exception as e:
+        log(f"Mensajes: error {e}")
     res["resumen_md"] = _resumen(res, perfil)
     (res_dir / "resumen.md").write_text(res["resumen_md"], encoding="utf-8")
     if not (carpeta / "notas.md").exists():
@@ -643,6 +674,16 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
             (carpeta / "resultado.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
     except Exception as e:
         log(f"Paquete del mensaje de MARINA: error {e}")
+
+    # ---------------- mensaje de texto de cualquier satélite: su paquete de Instagram (no publica nada)
+    try:
+        from . import publicar_texto
+        if publicar_texto.hay_mensaje(res):
+            progreso(0.99, "Mensaje recibido: creando el paquete de Instagram")
+            res["paquete_texto"] = publicar_texto.paquete(res, log=log)
+            (carpeta / "resultado.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    except Exception as e:
+        log(f"Paquete del mensaje: error {e}")
 
     # ---------------- imagen de Meteor: el paquete de Instagram se deja listo solo (no publica nada)
     try:
@@ -681,6 +722,13 @@ def _resumen(r, p):
          f"- Audio: `{Path(r['audio']).name}` ({r['niveles']['duracion_s']} s, pico {r['niveles']['pico_dbfs']} dBFS, RMS {r['niveles']['rms_dbfs']} dBFS)",
          f"- Inicio UTC: {r['inicio_utc'][:19]} ({r['fuente_hora']})", *([f"- ⚠ {r['aviso_hora']}"] if r.get("aviso_hora") else []), f"- Sintonía: {r['freq_mhz']:.4f} MHz",
          f"- Elevación máxima durante la grabación: {r['elev_max']}°" + ("" if r["visible"] else " (BAJO EL HORIZONTE)"), "", "## Imágenes SSTV"]
+    if r.get("mensajes"):                                   # van antes: son lo primero que se quiere leer
+        i = L.index("## Imágenes SSTV")
+        M = ["## Mensajes de texto recibidos"]
+        for m in r["mensajes"]:
+            M += ([f"De otra estación (vía repetidor), segundo {m['segundo']}:"] if m["terceros"] else [])
+            M += ["```", m["texto"], "```"] + ([f"Traducción: {m['traduccion']}"] if m["traduccion"] else [])
+        L[i:i] = M + [""]
     L += [f"- #{s['n']}: {s['lineas_ok']}/240 líneas {'con señal, leídas de la I/Q' if s.get('metodo') == 'iq' else 'claras'} ({s['clase']}) · {s['utc_ini'][11:19]}–{s['utc_fin'][11:19]} UTC · elevación {s['elev_ini']}°→{s['elev_fin']}°" for s in r["sstv"]] or ["- ninguna"]
     L += ["", "## Melodías de baliza"] + [f"- #{m['n']}: {m['n_notas']} notas ({m['alturas']} alturas){' · SEÑAL DÉBIL (detección sensible)' if str(m.get('sensibilidad','')).startswith('alta') else ''}{' · demodulada del IQ' if m.get('origen') == 'iq' else ''} · {m['utc_ini'][11:19]} UTC · elevación {m['elev']}° · audio limpio `{Path(m['archivos']['limpia_mp3']).name}`" for m in r.get("melodias", [])] or ["- ninguna"]
     L += ["", "## CW con deriva (tono que se desplaza por el audio)"] + [f"- #{g['n']}: {g['t0']:.0f}–{g['t1']:.0f} s · {g['utc_ini'][11:19]} UTC · elevación {g['elev']}° · tono {g['f_ini']}→{g['f_fin']} Hz · ~{g['wpm']} ppm · lectura TENTATIVA: `{g['texto']}` · audio a tono fijo `{Path(g['archivos']['tono_fijo_mp3']).name}`" for g in r.get("cw_deriva", [])] or ["- ninguna"]

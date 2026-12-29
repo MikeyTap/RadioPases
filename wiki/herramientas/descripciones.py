@@ -66,6 +66,8 @@ MODULOS = {
     "publicar_fm": "Publicación de Instagram de un pase por un repetidor FM.",
     "geoscan_foto": "Trozos de foto Geoscan con señal débil, por demodulación coherente.",
     "sstv_debil": "SSTV Robot 36 muy débil, desde la I/Q.",
+    "mensajes": "Mensajes de texto dentro de las tramas comprobadas de cualquier satélite.",
+    "publicar_texto": "Publicación de Instagram de un mensaje de texto recibido.",
     "geoscan_tm": "Campos de la baliza de telemetría Geoscan (según geoscan.ksy).",
     "publish": "Paquetes para publicar o reportar.",
     "plantilla": "Diseño único de las publicaciones de Instagram.",
@@ -616,6 +618,27 @@ _D = {
 }
 
 _NUEVAS = {
+    "mensajes": {
+        "_limpiar": "Quita líneas vacías de los extremos sin tocar el sangrado.",
+        "_parece_texto": "Dice si un trozo legible es algo escrito para leer.",
+        "extraer": "Texto legible dentro de una trama.",
+        "traduccion": "Traducción revisada de un mensaje conocido.",
+        "_tramas": "Recorre el resultado y entrega cada trama.",
+        "buscar": "Mensajes distintos de todo el pase.",
+    },
+    "publicar_texto": {
+        "hay_mensaje": "Dice si el propio satélite envió texto.",
+        "_mono": "Letra de ancho fijo para los dibujos de texto.",
+        "_renglones": "Parte el mensaje en renglones.",
+        "_escribir": "Dibuja el mensaje, entero o a medio escribir.",
+        "_rafaga": "Sonido real del paquete del mensaje.",
+        "_dibujo_rafaga": "Espectrograma de la ráfaga del mensaje.",
+        "paquete": "Crea el video, las láminas y el texto.",
+        "publicar_texto": "Crea el paquete de una captura.",
+    },
+    "sstv": {
+        "_cabecera": "Inicio de la imagen según la cabecera VIS.",
+    },
     "sstv_debil": {
         "_fases": "Factores de fase que se prueban para el tono.",
         "metrica": "Energía que explica cada tono posible en cada instante de la I/Q.",
@@ -628,6 +651,9 @@ _NUEVAS = {
         "_planos": "Energía de cada tono en cada punto de la imagen.",
         "_valor": "Valor más probable de cada punto tras promediar vecinos.",
         "_componer": "Arma la imagen en color y en gris.",
+        "_croma": "Color de la imagen, leído tono por tono.",
+        "_rgb": "Une brillo y color en RGB.",
+        "mejorar": "Mejora una imagen ruidosa: brillo demodulado de la I/Q y color limpio.",
         "leer": "Ajusta, sincroniza y lee una imagen.",
         "buscar": "Todas las imágenes débiles de una grabación.",
         "guardar_imagenes": "Guarda los mismos archivos que el lector normal.",

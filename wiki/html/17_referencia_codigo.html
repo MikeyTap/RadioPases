@@ -18,7 +18,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(836 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(884 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -40,15 +40,15 @@
 <td>Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos.</td>
 </tr>
 <tr>
-<td><code>_resumen(r, p)</code> (678)</td>
+<td><code>_resumen(r, p)</code> (719)</td>
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (815)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (863)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (827)</td>
+<td><code>listar()</code> (875)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -1901,6 +1901,42 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopasesmensajespy"><code>radiopases/mensajes.py</code></h2>
+<p>Mensajes de texto dentro de las tramas comprobadas de cualquier satélite. <em>(80 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_limpiar(t)</code> (19)</td>
+<td>Quita líneas vacías de los extremos sin tocar el sangrado.</td>
+</tr>
+<tr>
+<td><code>_parece_texto(t)</code> (29)</td>
+<td>Dice si un trozo legible es algo escrito para leer.</td>
+</tr>
+<tr>
+<td><code>extraer(d)</code> (36)</td>
+<td>Texto legible dentro de una trama.</td>
+</tr>
+<tr>
+<td><code>traduccion(texto)</code> (47)</td>
+<td>Traducción revisada de un mensaje conocido.</td>
+</tr>
+<tr>
+<td><code>_tramas(o)</code> (51)</td>
+<td>Recorre el resultado y entrega cada trama.</td>
+</tr>
+<tr>
+<td><code>buscar(res)</code> (62)</td>
+<td>Mensajes distintos de todo el pase.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopasesnightjarpy"><code>radiopases/nightjar.py</code></h2>
 <p>Paquetes de NIGHTJAR (FSK 4800, AX.25 G3RUH) desde la IQ. <em>(188 líneas)</em></p>
 <table>
@@ -2673,6 +2709,50 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopasespublicar_textopy"><code>radiopases/publicar_texto.py</code></h2>
+<p>Publicación de Instagram de un mensaje de texto recibido. <em>(225 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hay_mensaje(r)</code> (22)</td>
+<td>Dice si el propio satélite envió texto.</td>
+</tr>
+<tr>
+<td><code>_mono(tam)</code> (27)</td>
+<td>Letra de ancho fijo para los dibujos de texto.</td>
+</tr>
+<tr>
+<td><code>_renglones(texto)</code> (39)</td>
+<td>Parte el mensaje en renglones.</td>
+</tr>
+<tr>
+<td><code>_escribir(dr, texto, y0, alto, visibles=None)</code> (46)</td>
+<td>Dibuja el mensaje, entero o a medio escribir.</td>
+</tr>
+<tr>
+<td><code>_rafaga(r, segundo)</code> (61)</td>
+<td>Sonido real del paquete del mensaje.</td>
+</tr>
+<tr>
+<td><code>_dibujo_rafaga(r, segundo)</code> (88)</td>
+<td>Espectrograma de la ráfaga del mensaje.</td>
+</tr>
+<tr>
+<td><code>paquete(r, nota='', log=print)</code> (103)</td>
+<td>Crea el video, las láminas y el texto.</td>
+</tr>
+<tr>
+<td><code>publicar_texto(cid)</code> (224)</td>
+<td>Crea el paquete de una captura.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopasespublicar_vozpy"><code>radiopases/publicar_voz.py</code></h2>
 <p>Paquete de Instagram cuando un análisis recupera voz digital CODEC2. <em>(263 líneas)</em></p>
 <table>
@@ -2886,7 +2966,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesserverpy"><code>radiopases/server.py</code></h2>
-<p>Servidor local y API. <em>(313 líneas)</em></p>
+<p>Servidor local y API. <em>(314 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2980,11 +3060,11 @@
 <td>Rutas de acción.</td>
 </tr>
 <tr>
-<td><code>class Servidor</code> (295)</td>
+<td><code>class Servidor</code> (296)</td>
 <td>Servidor HTTP que no comparte puerto con otra copia en Windows.</td>
 </tr>
 <tr>
-<td><code>main(puerto=8765, abrir=True)</code> (300)</td>
+<td><code>main(puerto=8765, abrir=True)</code> (301)</td>
 <td>Abre el servidor en el primer puerto libre y el navegador.</td>
 </tr>
 </tbody>
@@ -3186,7 +3266,7 @@
 </tbody>
 </table>
 <h2 id="radiopasessstvpy"><code>radiopases/sstv.py</code></h2>
-<p>SSTV Robot 36. <em>(188 líneas)</em></p>
+<p>SSTV Robot 36. <em>(213 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -3228,33 +3308,37 @@
 <td>Calidad del sincronismo de cada línea.</td>
 </tr>
 <tr>
-<td><code>decodificar_tramo(x, t0, t1, relleno=1.5)</code> (94)</td>
+<td><code>_cabecera(x, t0, t1, t_linea, P, minimo=0.64)</code> (94)</td>
+<td>Inicio de la imagen según la cabecera VIS.</td>
+</tr>
+<tr>
+<td><code>decodificar_tramo(x, t0, t1, relleno=1.5, inicio=None)</code> (114)</td>
 <td>Reconstruye una imagen.</td>
 </tr>
 <tr>
-<td><code>reparar(rgb, calidad, umbral=0.6, maximo=14)</code> (135)</td>
+<td><code>reparar(rgb, calidad, umbral=0.6, maximo=14)</code> (160)</td>
 <td>Interpola líneas dañadas.</td>
 </tr>
 <tr>
-<td><code>mejorar_color(rgb_rep)</code> (145)</td>
+<td><code>mejorar_color(rgb_rep)</code> (170)</td>
 <td>Filtra la imagen en color.</td>
 </tr>
 <tr>
-<td><code>mejorar_gris(gris)</code> (156)</td>
+<td><code>mejorar_gris(gris)</code> (181)</td>
 <td>Filtra la imagen en blanco y negro.</td>
 </tr>
 <tr>
-<td><code>guardar_imagenes(res, carpeta, prefijo)</code> (163)</td>
+<td><code>guardar_imagenes(res, carpeta, prefijo)</code> (188)</td>
 <td>Guarda las versiones de la imagen.</td>
 </tr>
 <tr>
-<td><code>clasificar(pct)</code> (185)</td>
+<td><code>clasificar(pct)</code> (210)</td>
 <td>Clase según la fracción de líneas claras.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasessstv_debilpy"><code>radiopases/sstv_debil.py</code></h2>
-<p>SSTV Robot 36 muy débil, desde la I/Q. <em>(246 líneas)</em></p>
+<p>SSTV Robot 36 muy débil, desde la I/Q. <em>(287 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -3264,63 +3348,75 @@
 </thead>
 <tbody>
 <tr>
-<td><code>_fases(n)</code> (24)</td>
+<td><code>_fases(n)</code> (26)</td>
 <td>Factores de fase que se prueban para el tono.</td>
 </tr>
 <tr>
-<td><code>metrica(z, ta, tb, tonos, fc, dev=3400.0, ventana=0.012, paso=PASO, nphi=24)</code> (28)</td>
+<td><code>metrica(z, ta, tb, tonos, fc, dev=3400.0, ventana=0.012, paso=PASO, nphi=24)</code> (30)</td>
 <td>Energía que explica cada tono posible en cada instante de la I/Q.</td>
 </tr>
 <tr>
-<td><code>_plegado(t, q, periodos=(0.14988, 0.14992, 0.149955, 0.149975, 0.15, 0.15004))</code> (55)</td>
+<td><code>_plegado(t, q, periodos=(0.14988, 0.14992, 0.149955, 0.149975, 0.15, 0.15004))</code> (57)</td>
 <td>Busca el pulso de sincronismo repetido cada 150 ms.</td>
 </tr>
 <tr>
-<td><code>_q(z, ta, tb, fc)</code> (68)</td>
+<td><code>_q(z, ta, tb, fc)</code> (70)</td>
 <td>Cuánto destaca el tono de sincronismo en un tramo.</td>
 </tr>
 <tr>
-<td><code>detectar(z, progreso=None, umbral=7.0, ventana=18.0, salto=6.0)</code> (73)</td>
+<td><code>detectar(z, progreso=None, umbral=7.0, ventana=18.0, salto=6.0)</code> (75)</td>
 <td>Tramos con el ritmo de Robot 36 y su portadora.</td>
 </tr>
 <tr>
-<td><code>_contraste(z, a, b, fc, dev)</code> (107)</td>
+<td><code>_contraste(z, a, b, fc, dev)</code> (109)</td>
 <td>Cuánto concentra la señal un ajuste de portadora y desviación.</td>
 </tr>
 <tr>
-<td><code>_ajustar(z, a, b, fc)</code> (112)</td>
+<td><code>_ajustar(z, a, b, fc)</code> (114)</td>
 <td>Afina la portadora y la desviación FM.</td>
 </tr>
 <tr>
-<td><code>_inicio(z, t0, t1, fc, dev)</code> (119)</td>
+<td><code>_inicio(z, t0, t1, fc, dev)</code> (121)</td>
 <td>Instante de la primera línea, por los pulsos y la cabecera VIS.</td>
 </tr>
 <tr>
-<td><code>_planos(z, ini, fc, dev)</code> (150)</td>
+<td><code>_planos(z, ini, fc, dev)</code> (152)</td>
 <td>Energía de cada tono en cada punto de la imagen.</td>
 </tr>
 <tr>
-<td><code>_valor(E, sv, sh, g)</code> (171)</td>
+<td><code>_valor(E, sv, sh, g)</code> (173)</td>
 <td>Valor más probable de cada punto tras promediar vecinos.</td>
 </tr>
 <tr>
-<td><code>_componer(Y, C, suave)</code> (177)</td>
+<td><code>_croma(C, sv, sh, g)</code> (179)</td>
+<td>Color de la imagen, leído tono por tono.</td>
+</tr>
+<tr>
+<td><code>_rgb(y, cr, cb)</code> (189)</td>
+<td>Une brillo y color en RGB.</td>
+</tr>
+<tr>
+<td><code>_componer(Y, C, suave)</code> (193)</td>
 <td>Arma la imagen en color y en gris.</td>
 </tr>
 <tr>
-<td><code>leer(z, t0, t1, fc)</code> (189)</td>
+<td><code>leer(z, t0, t1, fc)</code> (200)</td>
 <td>Ajusta, sincroniza y lee una imagen.</td>
 </tr>
 <tr>
-<td><code>buscar(z, log=print, progreso=None, saltar=())</code> (206)</td>
+<td><code>buscar(z, log=print, progreso=None, saltar=())</code> (218)</td>
 <td>Todas las imágenes débiles de una grabación.</td>
 </tr>
 <tr>
-<td><code>guardar_imagenes(res, carpeta, prefijo)</code> (223)</td>
+<td><code>mejorar(z, r)</code> (235)</td>
+<td>Mejora una imagen ruidosa: brillo demodulado de la I/Q y color limpio.</td>
+</tr>
+<tr>
+<td><code>guardar_imagenes(res, carpeta, prefijo)</code> (264)</td>
 <td>Guarda los mismos archivos que el lector normal.</td>
 </tr>
 <tr>
-<td><code>audio_limpio(z, t0, t1, fc)</code> (237)</td>
+<td><code>audio_limpio(z, t0, t1, fc)</code> (278)</td>
 <td>Audio demodulado siguiendo la portadora, sin sintetizar.</td>
 </tr>
 </tbody>

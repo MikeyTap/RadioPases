@@ -11,16 +11,16 @@ Punto de arranque: prepara la consola y abre el servidor. *(12 líneas)*
 
 ## `radiopases/analyze.py`
 
-Orquesta el análisis de una grabación y guarda los resultados. *(836 líneas)*
+Orquesta el análisis de una grabación y guarda los resultados. *(884 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `_rel(p)` (17) | Convierte una ruta en relativa a la carpeta de datos, con barras /. |
 | `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (21) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
 | `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (43) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
-| `_resumen(r, p)` (678) | Arma el resumen en Markdown. |
-| `_registrar(r, loc0, utc0)` (815) | Añade o reemplaza la fila de la captura en el registro CSV. |
-| `listar()` (827) | Lee todas las capturas para el diario. |
+| `_resumen(r, p)` (719) | Arma el resumen en Markdown. |
+| `_registrar(r, loc0, utc0)` (863) | Añade o reemplaza la fila de la captura en el registro CSV. |
+| `listar()` (875) | Lee todas las capturas para el diario. |
 
 ## `radiopases/arica2.py`
 
@@ -616,6 +616,19 @@ Melodías de baliza: detección y limpieza. *(163 líneas)*
 | `_wav(ruta, y)` (142) | Escribe un WAV mono. |
 | `procesar(x, m, res_dir, pref='melodia', margen=6.0)` (147) | Recorta, limpia y dibuja una melodía. |
 
+## `radiopases/mensajes.py`
+
+Mensajes de texto dentro de las tramas comprobadas de cualquier satélite. *(80 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `_limpiar(t)` (19) | Quita líneas vacías de los extremos sin tocar el sangrado. |
+| `_parece_texto(t)` (29) | Dice si un trozo legible es algo escrito para leer. |
+| `extraer(d)` (36) | Texto legible dentro de una trama. |
+| `traduccion(texto)` (47) | Traducción revisada de un mensaje conocido. |
+| `_tramas(o)` (51) | Recorre el resultado y entrega cada trama. |
+| `buscar(res)` (62) | Mensajes distintos de todo el pase. |
+
 ## `radiopases/nightjar.py`
 
 Paquetes de NIGHTJAR (FSK 4800, AX.25 G3RUH) desde la IQ. *(188 líneas)*
@@ -873,6 +886,21 @@ Publicación de Instagram de SO-127: carrusel, video y texto. *(349 líneas)*
 | `_video(salida, wav, laminas, paquetes, o, x, total_bloques, gancho=None)` (257) | Video con las diapositivas y el sonido real. |
 | `publicar_so127(cid)` (307) | Crea el paquete de publicación de SO-127. |
 
+## `radiopases/publicar_texto.py`
+
+Publicación de Instagram de un mensaje de texto recibido. *(225 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `hay_mensaje(r)` (22) | Dice si el propio satélite envió texto. |
+| `_mono(tam)` (27) | Letra de ancho fijo para los dibujos de texto. |
+| `_renglones(texto)` (39) | Parte el mensaje en renglones. |
+| `_escribir(dr, texto, y0, alto, visibles=None)` (46) | Dibuja el mensaje, entero o a medio escribir. |
+| `_rafaga(r, segundo)` (61) | Sonido real del paquete del mensaje. |
+| `_dibujo_rafaga(r, segundo)` (88) | Espectrograma de la ráfaga del mensaje. |
+| `paquete(r, nota='', log=print)` (103) | Crea el video, las láminas y el texto. |
+| `publicar_texto(cid)` (224) | Crea el paquete de una captura. |
+
 ## `radiopases/publicar_voz.py`
 
 Paquete de Instagram cuando un análisis recupera voz digital CODEC2. *(263 líneas)*
@@ -944,7 +972,7 @@ Datos de SatNOGS, TLE, órbita y pases. *(231 líneas)*
 
 ## `radiopases/server.py`
 
-Servidor local y API. *(313 líneas)*
+Servidor local y API. *(314 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -969,8 +997,8 @@ Servidor local y API. *(313 líneas)*
 | `H._subir(self, nombre)` (180) | Guarda una carga completa; si se corta, no deja nada a medias. |
 | `H.do_GET(self)` (203) | Rutas de consulta y archivos. |
 | `H.do_POST(self)` (241) | Rutas de acción. |
-| `class Servidor` (295) | Servidor HTTP que no comparte puerto con otra copia en Windows. |
-| `main(puerto=8765, abrir=True)` (300) | Abre el servidor en el primer puerto libre y el navegador. |
+| `class Servidor` (296) | Servidor HTTP que no comparte puerto con otra copia en Windows. |
+| `main(puerto=8765, abrir=True)` (301) | Abre el servidor en el primer puerto libre y el navegador. |
 
 ## `radiopases/so127.py`
 
@@ -1035,7 +1063,7 @@ Voz CODEC2 700C de SO-127. *(56 líneas)*
 
 ## `radiopases/sstv.py`
 
-SSTV Robot 36. *(188 líneas)*
+SSTV Robot 36. *(213 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -1047,34 +1075,38 @@ SSTV Robot 36. *(188 líneas)*
 | `_muestrear(fi, ta, tb, n)` (72) | Promedia la frecuencia en intervalos iguales. |
 | `_a_nivel(f)` (79) | Convierte frecuencia en brillo. |
 | `_calidad_lineas(fi, t_sync, P)` (83) | Calidad del sincronismo de cada línea. |
-| `decodificar_tramo(x, t0, t1, relleno=1.5)` (94) | Reconstruye una imagen. |
-| `reparar(rgb, calidad, umbral=0.6, maximo=14)` (135) | Interpola líneas dañadas. |
-| `mejorar_color(rgb_rep)` (145) | Filtra la imagen en color. |
-| `mejorar_gris(gris)` (156) | Filtra la imagen en blanco y negro. |
-| `guardar_imagenes(res, carpeta, prefijo)` (163) | Guarda las versiones de la imagen. |
-| `clasificar(pct)` (185) | Clase según la fracción de líneas claras. |
+| `_cabecera(x, t0, t1, t_linea, P, minimo=0.64)` (94) | Inicio de la imagen según la cabecera VIS. |
+| `decodificar_tramo(x, t0, t1, relleno=1.5, inicio=None)` (114) | Reconstruye una imagen. |
+| `reparar(rgb, calidad, umbral=0.6, maximo=14)` (160) | Interpola líneas dañadas. |
+| `mejorar_color(rgb_rep)` (170) | Filtra la imagen en color. |
+| `mejorar_gris(gris)` (181) | Filtra la imagen en blanco y negro. |
+| `guardar_imagenes(res, carpeta, prefijo)` (188) | Guarda las versiones de la imagen. |
+| `clasificar(pct)` (210) | Clase según la fracción de líneas claras. |
 
 ## `radiopases/sstv_debil.py`
 
-SSTV Robot 36 muy débil, desde la I/Q. *(246 líneas)*
+SSTV Robot 36 muy débil, desde la I/Q. *(287 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `_fases(n)` (24) | Factores de fase que se prueban para el tono. |
-| `metrica(z, ta, tb, tonos, fc, dev=3400.0, ventana=0.012, paso=PASO, nphi=24)` (28) | Energía que explica cada tono posible en cada instante de la I/Q. |
-| `_plegado(t, q, periodos=(0.14988, 0.14992, 0.149955, 0.149975, 0.15, 0.15004))` (55) | Busca el pulso de sincronismo repetido cada 150 ms. |
-| `_q(z, ta, tb, fc)` (68) | Cuánto destaca el tono de sincronismo en un tramo. |
-| `detectar(z, progreso=None, umbral=7.0, ventana=18.0, salto=6.0)` (73) | Tramos con el ritmo de Robot 36 y su portadora. |
-| `_contraste(z, a, b, fc, dev)` (107) | Cuánto concentra la señal un ajuste de portadora y desviación. |
-| `_ajustar(z, a, b, fc)` (112) | Afina la portadora y la desviación FM. |
-| `_inicio(z, t0, t1, fc, dev)` (119) | Instante de la primera línea, por los pulsos y la cabecera VIS. |
-| `_planos(z, ini, fc, dev)` (150) | Energía de cada tono en cada punto de la imagen. |
-| `_valor(E, sv, sh, g)` (171) | Valor más probable de cada punto tras promediar vecinos. |
-| `_componer(Y, C, suave)` (177) | Arma la imagen en color y en gris. |
-| `leer(z, t0, t1, fc)` (189) | Ajusta, sincroniza y lee una imagen. |
-| `buscar(z, log=print, progreso=None, saltar=())` (206) | Todas las imágenes débiles de una grabación. |
-| `guardar_imagenes(res, carpeta, prefijo)` (223) | Guarda los mismos archivos que el lector normal. |
-| `audio_limpio(z, t0, t1, fc)` (237) | Audio demodulado siguiendo la portadora, sin sintetizar. |
+| `_fases(n)` (26) | Factores de fase que se prueban para el tono. |
+| `metrica(z, ta, tb, tonos, fc, dev=3400.0, ventana=0.012, paso=PASO, nphi=24)` (30) | Energía que explica cada tono posible en cada instante de la I/Q. |
+| `_plegado(t, q, periodos=(0.14988, 0.14992, 0.149955, 0.149975, 0.15, 0.15004))` (57) | Busca el pulso de sincronismo repetido cada 150 ms. |
+| `_q(z, ta, tb, fc)` (70) | Cuánto destaca el tono de sincronismo en un tramo. |
+| `detectar(z, progreso=None, umbral=7.0, ventana=18.0, salto=6.0)` (75) | Tramos con el ritmo de Robot 36 y su portadora. |
+| `_contraste(z, a, b, fc, dev)` (109) | Cuánto concentra la señal un ajuste de portadora y desviación. |
+| `_ajustar(z, a, b, fc)` (114) | Afina la portadora y la desviación FM. |
+| `_inicio(z, t0, t1, fc, dev)` (121) | Instante de la primera línea, por los pulsos y la cabecera VIS. |
+| `_planos(z, ini, fc, dev)` (152) | Energía de cada tono en cada punto de la imagen. |
+| `_valor(E, sv, sh, g)` (173) | Valor más probable de cada punto tras promediar vecinos. |
+| `_croma(C, sv, sh, g)` (179) | Color de la imagen, leído tono por tono. |
+| `_rgb(y, cr, cb)` (189) | Une brillo y color en RGB. |
+| `_componer(Y, C, suave)` (193) | Arma la imagen en color y en gris. |
+| `leer(z, t0, t1, fc)` (200) | Ajusta, sincroniza y lee una imagen. |
+| `buscar(z, log=print, progreso=None, saltar=())` (218) | Todas las imágenes débiles de una grabación. |
+| `mejorar(z, r)` (235) | Mejora una imagen ruidosa: brillo demodulado de la I/Q y color limpio. |
+| `guardar_imagenes(res, carpeta, prefijo)` (264) | Guarda los mismos archivos que el lector normal. |
+| `audio_limpio(z, t0, t1, fc)` (278) | Audio demodulado siguiendo la portadora, sin sintetizar. |
 
 ## `radiopases/telemetria_completa.py`
 

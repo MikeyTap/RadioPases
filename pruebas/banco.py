@@ -181,6 +181,22 @@ def geoscan_foto():
     caso("Geoscan: puro ruido no es una foto", int(F.buscar(ruido(len(z)), log=lambda *a: None) is None), 1, 1)
 
 
+def mensajes_texto():
+    """El detector de mensajes encuentra un dibujo de texto en una trama y no inventa nada en datos binarios."""
+    import struct
+    import numpy as np
+    from radiopases import mensajes
+    cab = bytes.fromhex("a464829c8c4060a4a67260a6406300f0")
+    dibujo = "  *\r\n  HAPPY BIRTHDAY\r\n  TO ME!!!"
+    usp = cab + struct.pack("<4H", 0xABBA, 2, 1, len(dibujo)) + dibujo.encode()
+    res = {"usp": {"tramas": [{"hex": usp.hex(), "segundo": 4}]},
+           "geoscan": {"tramas": [{"hex": (cab + b"Hello, this is a test.").hex()}]}}
+    caso("Mensajes: se leen el dibujo USP y el texto AX.25", len(mensajes.buscar(res)), 2, 2)
+    azar = np.random.default_rng(7)
+    ruido = {"geoscan": {"tramas": [{"hex": (cab + azar.bytes(200)).hex()} for _ in range(2000)]}}
+    caso("Mensajes: datos binarios no dan texto", int(not mensajes.buscar(ruido)), 1, 1)
+
+
 def sstv_debil():
     """Una imagen Robot 36 enterrada en ruido se lee desde la I/Q; con puro ruido no sale ninguna."""
     import numpy as np
@@ -208,10 +224,16 @@ def sstv_debil():
     parecido = float(np.corrcoef(r[0]["gris"].astype(float).ravel(), Y.ravel())[0, 1]) if r else 0.0
     caso("SSTV débil: imagen leída desde la I/Q (parecido %)", int(100 * parecido), 100, 75)
     caso("SSTV débil: puro ruido no es una imagen", int(not F.buscar(ruido, log=lambda *a: None)), 1, 1)
+    from radiopases import sstv                  # la señal se apaga antes del final: el inicio sale de la cabecera
+    a = np.concatenate([np.zeros(8 * fs), audio[:int(26 * fs)], np.zeros(20 * fs)])
+    a = a + azar.normal(0, 0.15, len(a))
+    d = sstv.decodificar_tramo(a, 10.0, 30.0)
+    ok = d is not None and abs(d["t_inicio"] - (8 + 0.91)) < 0.05
+    caso("SSTV: foto cortada alineada por la cabecera", int(ok), 1, 1)
 
 
 if __name__ == "__main__":
-    quienes = sys.argv[1:] or ["indicativos", "geoscan_framing", "tle", "geoscan_telemetria", "propios", "afsk", "iq_generico", "solo_ruido", "hades", "recorrido", "geoscan_foto", "sstv_debil"]
+    quienes = sys.argv[1:] or ["indicativos", "geoscan_framing", "tle", "geoscan_telemetria", "propios", "afsk", "iq_generico", "solo_ruido", "hades", "recorrido", "geoscan_foto", "sstv_debil", "mensajes_texto"]
     for q in quienes:
         globals()[q]()
     print("TODO BIEN" if not FALLOS else f"FALLARON: {FALLOS}")

@@ -237,6 +237,8 @@ function panelHades(s){const tm=s.telemetria||[],a=s.archivos||{};
   if(a.voz)h+=`<div class="fila-aud">Voz CODEC2<audio controls src="${U(a.voz)}"></audio></div><div class="aviso">La voz no tiene suma de comprobación: puede oírse deformada. Puede llevar indicativos de otras personas.</div>`;if(a.voz&&s.voz&&s.voz.n_paquetes>=8)h+=pubVoz(s.voz);
   return h+'</div>'}
 
+function panelMensajes(r){const p=r.paquete_texto,propios=(r.mensajes||[]).some(m=>!m.terceros);
+  return `<div class="panel"><h2>Mensaje de texto recibido</h2>`+r.mensajes.map(m=>`<div>${m.segundo==null?'':'Segundo '+esc(String(m.segundo))}${m.terceros?' · de otra estación, vía repetidor':''}${m.veces>1?' · llegó '+m.veces+' veces':''}</div><pre style="overflow-x:auto;font:600 16px/1.3 monospace">${esc(m.texto)}</pre>${m.traduccion?`<div>«${esc(m.traduccion)}»</div>`:''}`).join('')+`<div class="aviso">Instagram: video con el mensaje, portada, carrusel y texto. ${p?`Se creó solo al analizar: está en <code>datos/${esc(p)}</code>. `:''}${propios?'':'Son textos de otras personas: revísalos antes de publicar. '}No publica nada.</div><div class="acciones"><button class="boton" data-pub="texto" data-n="1">${p?'Volver a generar':'Generar'} paquete Instagram del mensaje</button></div></div>`}
 function panelUsp(u){let h=`<div class="panel"><h2>${esc(u.nombre)} · telemetría ${esc(u.modo)}</h2><div>${u.n_tramas} trama(s) con corrección de errores Viterbi y Reed-Solomon</div>`;
   if(u.n_tramas){const v=(m,k,f)=>m[k]===undefined?'—':esc(String(f?f(m[k]):m[k])),volt=x=>(x/1000).toFixed(2)+' V';
     h+='<div style="overflow-x:auto"><table class="tabla"><thead><tr><th>Hora local</th><th>Indicativos</th><th>Batería</th><th>Voltaje del transmisor</th><th>Amplificador</th><th>Potencia directa / reflejada</th><th>Radio encendida</th><th>Reloj del satélite atrasado</th></tr></thead><tbody>'+u.tramas.map(t=>{const m=t.telemetria;return `<tr><td>${esc(t.hora_local)}</td><td>${esc(t.indicativos)}</td><td>${v(m,'uab_mv',volt)}</td><td>${v(m,'uuhf_mv',volt)}</td><td>${v(m,'t_amp',x=>x+' °C')}</td><td>${v(m,'pf')} / ${v(m,'pb')} dBm</td><td>${v(m,'uptime_uhf',x=>Math.floor(x/3600)+' h '+Math.floor(x%3600/60)+' min')}</td><td>${t.atraso_reloj_s===''?'—':esc(String(t.atraso_reloj_s))+' s'}</td></tr>`}).join('')+'</tbody></table></div>';
@@ -303,6 +305,7 @@ function mostrar(r){actual=r;$('#tabRes').hidden=false;ver('resultado');const ok
   if(r.marina)h+=panelMarina(r.marina,r.paquete_marina);
   if(r.voz_fm)h+=panelVozFm(r);
   if(r.hades)h+=panelHades(r.hades);
+  if((r.mensajes||[]).length)h+=panelMensajes(r);
   if(r.usp)h+=panelUsp(r.usp);
   if(r.canvas)h+=panelCanvas(r.canvas);
   if(r.so127)h+=panelSo127(r.so127);

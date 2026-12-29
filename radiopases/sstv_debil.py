@@ -9,12 +9,14 @@ amplitudes de Bessel) y se promedian puntos y líneas vecinos. Salen las formas 
 """
 import numpy as np
 from PIL import Image, ImageFilter
-from scipy.ndimage import gaussian_filter, gaussian_filter1d
-from scipy.signal import butter, fftconvolve, sosfiltfilt
+from scipy.ndimage import gaussian_filter, gaussian_filter1d, median_filter
+from scipy.signal import butter, fftconvolve, firwin, sosfiltfilt
 from scipy.special import jv
 
+from . import sstv
+
 FS = 48000
-P = 0.149975                      # duración de una línea (s)
+P = 0.150                      # duración de una línea (s)
 LINEAS = 240
 PASO = 24                         # 0,5 ms entre medidas
 TONOS = np.arange(1475, 2326, 25.0)
@@ -135,7 +137,7 @@ def _inicio(z, t0, t1, fc, dev):
 
     cand = []
     for k, c in enumerate(centros):
-        ini = c - 0.0035                                   # el pulso queda 3,5 ms después del inicio de línea
+        ini = c - 0.0045                                   # el pulso queda 4,5 ms después del inicio de línea
         if ini < 0 or ini + 100 * P > dur:
             continue
         vis = 0.0
@@ -164,7 +166,7 @@ def _planos(z, ini, fc, dev):
             ts, Es = metrica(z, max(0.0, ini - 0.05), min(len(z) / FS, ini + LINEAS * P + 0.05),
                              np.array([1200, 1500, 1900, 2100, 2300.0]), fc, dev, ventana=0.009, paso=48, nphi=16)
             q = Es[0] / (Es.mean(0) + 1e-20)
-            sync = np.interp(ini + np.arange(LINEAS) * P + 0.0035, ts, q, left=0, right=0)
+            sync = np.interp(ini + np.arange(LINEAS) * P + 0.0045, ts, q, left=0, right=0)
     return Y, C, sync
 
 
@@ -174,16 +176,25 @@ def _valor(E, sv, sh, g):
     return np.clip((np.tensordot(TONOS, w, 1) - 1500) / 800 * 255, 0, 255).astype("f4")
 
 
+def _croma(C, sv, sh, g):
+    """R-Y (líneas pares) y B-Y (impares), sin las últimas columnas: ahí ya entra el pulso de la línea siguiente."""
+    crom = []
+    for par in (0, 1):
+        c = _valor(C[:, par::2], sv, sh, g)
+        c[:, 150:] = c[:, 149:150]
+        crom.append(np.array(Image.fromarray(c, "F").resize((320, LINEAS), Image.BILINEAR)) - 128)
+    return crom
+
+
+def _rgb(y, cr, cb):
+    return np.clip(np.dstack([y + 1.402 * cr, y - 0.344 * cb - 0.714 * cr, y + 1.772 * cb]), 0, 255).astype("u1")
+
+
 def _componer(Y, C, suave):
+    """Arma la imagen en color y en gris."""
     sv, sh, g = (0.7, 2.0, 1.2) if suave == 0 else (1.2, 3.0, 2.0)
     y = _valor(Y, sv, sh, g)
-    crom = []
-    for par in (0, 1):                                      # líneas pares R-Y, impares B-Y
-        c = _valor(C[:, par::2], sv * 1.5 + 1, sh * 1.5, g * 1.3)
-        crom.append(np.array(Image.fromarray(c, "F").resize((320, LINEAS), Image.BILINEAR)) - 128)
-    cr, cb = crom
-    rgb = np.dstack([y + 1.402 * cr, y - 0.344 * cb - 0.714 * cr, y + 1.772 * cb])
-    return np.clip(rgb, 0, 255).astype("u1"), y.astype("u1")
+    return _rgb(y, *_croma(C, sv * 1.5 + 1, sh * 1.5, g * 1.3)), y.astype("u1")
 
 
 def leer(z, t0, t1, fc):
@@ -195,7 +206,8 @@ def leer(z, t0, t1, fc):
     Y, C, sync = _planos(z, ini, fc, dev)
     cal = np.clip((gaussian_filter1d(sync.astype("f8"), 4) - 1.0) / 0.5, 0, 1)
     con = int((cal > 0.35).sum())
-    if con < 100:                                           # menos de medio cuadro con señal: no se arma
+    # el ruido da un sincronismo medio de 1,0 a 1,1; una imagen, 1,7 o más
+    if con < 100 or float(sync.mean()) < 1.35:              # menos de medio cuadro con señal: no se arma
         return {"rgb": None, "t_inicio": ini, "t_fin": ini + LINEAS * P, "lineas_ok": con, "fc": fc, "dev": dev}
     nitida, _ = _componer(Y, C, 0)
     suave, gris = _componer(Y, C, 1)
@@ -218,6 +230,35 @@ def buscar(z, log=print, progreso=None, saltar=()):
             + ("" if r["rgb"] is not None else " (muy pocas para armarla)"))
         imagenes.append(r)
     return imagenes
+
+
+def mejorar(z, r):
+    """Mejora una imagen recibida con ruido usando la I/Q: brillo nítido y color limpio. Devuelve un dict o None.
+
+    El brillo sale de volver a demodular con el filtro centrado en la portadora; el color, de la lectura por tonos,
+    que casi no tiene grano. En las líneas donde la señal se apaga, el brillo se apoya también en esa lectura."""
+    z = np.asarray(z, "c8"); ini = r["t_inicio"]
+    buenas = np.convolve(r["calidad"], np.ones(60) / 60, "valid")             # 9 s seguidos con mejor señal
+    a = ini + int(np.argmax(buenas)) * P; b = min(len(z) / FS, a + 9.0)
+    fc = max((-450, -200, 50, 300), key=lambda v: _contraste(z, a, b, v, 3400))
+    fc, dev = _ajustar(z, a, b, fc)
+    i0 = max(0, int((ini - 42) * FS)); i1 = min(len(z), int((ini + LINEAS * P + 3) * FS))
+    q = fftconvolve(z[i0:i1] * np.exp(-2j * np.pi * fc * np.arange(i0, i1) / FS), firwin(257, 5500, fs=FS), "same")
+    y = np.zeros(i1)
+    y[i0 + 1:i1] = np.angle(q[1:] * np.conj(q[:-1])) * FS / (2 * np.pi) / 4000
+    n = sstv.decodificar_tramo(y, ini, ini + LINEAS * P, inicio=ini)
+    if not n:
+        return None
+    Y, C, _ = _planos(z, ini, fc, dev)
+    cal = gaussian_filter1d(n["calidad"].astype("f8"), 3)
+    w = np.clip((cal - 0.35) / 0.45, 0, 1)[:, None]          # 1 = línea limpia
+    fm = n["gris"].astype("f4")
+    nitida = gaussian_filter(median_filter(fm, (3, 3)), (0.35, 0.5))
+    floja = 0.45 * gaussian_filter(median_filter(fm, (3, 5)), (0.7, 0.9)) + 0.55 * _valor(Y, 0.8, 2.0, 1.4)
+    lum = w * nitida + (1 - w) * floja
+    rgb = _rgb(lum, *_croma(C, 1.6, 4.0, 2.2))
+    return {"rgb": rgb, "nitida": n["rgb"], "gris": np.clip(lum, 0, 255).astype("u1"), "calidad": n["calidad"],
+            "lineas_ok": n["lineas_ok"], "lineas_parciales": n["lineas_parciales"], "fc": fc, "dev": dev}
 
 
 def guardar_imagenes(res, carpeta, prefijo):

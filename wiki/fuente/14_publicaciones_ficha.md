@@ -87,3 +87,14 @@ Imagen de 1080×1350 que se crea al analizar. Contiene la fotografía de SatNOGS
 ## El espectrograma
 
 `resultados/espectrograma.png` tiene cuatro paneles: audio, elevación, desfase frente a tu sintonía y planitud espectral. Su título lleva indicativo, locator de 4 caracteres y hora. **La curva de elevación con la hora es información de ubicación**; no lo publiques sin pensarlo.
+
+## Mensajes de texto de cualquier satélite (`mensajes.py`, `publicar_texto.py`)
+
+Algunos satélites mandan texto entre su telemetría: un saludo, el nombre de la baliza o hasta un dibujo hecho con letras.
+La app lo busca en las tramas que ya pasaron el CRC o la corrección de errores, de cualquier decodificador, lo muestra
+en la pantalla del pase y en el resumen, y deja listo el paquete de Instagram. No publica nada.
+
+- En las tramas USP de SPUTNIX el texto viaja en un bloque propio y se lee tal cual, con su dibujo.
+- En las demás tramas se pide un texto que se deje leer (letras variadas, espacios y palabras), para no tomar datos por texto.
+- Lo que llega por un repetidor lo escribió otra estación: se muestra, pero el paquete solo se crea si lo pides.
+

@@ -91,7 +91,27 @@ def _calidad_lineas(fi, t_sync, P):
     return q
 
 
-def decodificar_tramo(x, t0, t1, relleno=1.5):
+def _cabecera(x, t0, t1, t_linea, P, minimo=0.64):
+    """Inicio de la imagen según la cabecera VIS (1900 Hz, 10 ms a 1200 Hz, 1900 Hz y bit de arranque), o None.
+
+    t_linea es el instante de cualquier línea. Se busca en la rejilla de líneas, hasta 40 s antes del tramo."""
+    a0 = max(0.0, t0 - 40); fi = frecuencia_instantanea(x[int(a0 * FS):int(min(len(x) / FS, t1) * FS)])
+    c19 = np.concatenate(([0.0], np.cumsum(np.abs(fi - 1900) < 200))); c12 = np.concatenate(([0.0], np.cumsum(np.abs(fi - 1200) < 200)))
+
+    def parte(c, a, b):
+        i, j = int((a - a0) * FS), int((b - a0) * FS)
+        return (c[j] - c[i]) / max(j - i, 1) if 0 <= i < j < len(c) else 0.0
+
+    mejor = (minimo, None)
+    for n in range(int(np.ceil((a0 + 0.92 - t_linea) / P)), int((t1 - t_linea) / P)):
+        t = t_linea + n * P
+        punt = (parte(c19, t - 0.91, t - 0.61) + parte(c19, t - 0.60, t - 0.30) + parte(c12, t - 0.03, t)) / 3
+        if punt > mejor[0]:
+            mejor = (punt, t)
+    return mejor[1]
+
+
+def decodificar_tramo(x, t0, t1, relleno=1.5, inicio=None):
     """Decodifica UNA imagen cuyo final cae dentro de [t0, t1] (segundos del audio). Devuelve dict o None."""
     a0 = max(0.0, t0 - relleno); a1 = min(len(x) / FS, t1 + relleno)
     xs = x[int(a0 * FS):int(a1 * FS)]; fi = frecuencia_instantanea(xs)
@@ -106,6 +126,11 @@ def decodificar_tramo(x, t0, t1, relleno=1.5):
         return None
     n_ult = int(buenas[-1]); n_pri = max(0, n_ult - LINEAS + 1)
     n_ult = min(n_ult, len(q) - 2)
+    # con cabecera VIS el inicio es exacto; sin ella se ancla en la última línea buena
+    vis = inicio if inicio is not None else _cabecera(x, t0, t1, a0 + t_sync, P)
+    if vis is not None:
+        a0 = max(0.0, vis - 1.0); xs = x[int(a0 * FS):int(min(len(x) / FS, vis + LINEAS * P + 1.0) * FS)]
+        fi = frecuencia_instantanea(xs); t_sync = vis - a0; q = _calidad_lineas(fi, t_sync, P); n_ult = LINEAS - 1
     Y = np.zeros((LINEAS, 320)); Cc = np.zeros((LINEAS, 160)); sep = np.zeros(LINEAS); cal = np.zeros(LINEAS)
     for j in range(LINEAS):
         n = n_ult - (LINEAS - 1) + j

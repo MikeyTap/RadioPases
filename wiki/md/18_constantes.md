@@ -375,6 +375,15 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `IQ_PASO` | 95 | <code>960</code> |
 | `IQ_UMBRAL` | 95 | <code>20.0</code> |
 
+## `radiopases/mensajes.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `SECCIONES` | 11 | <code>(&quot;usp&quot;, &quot;geoscan&quot;, &quot;iqfsk&quot;, &quot;tmicrosat&quot;, &quot;nightjar&quot;, &quot;cubebel&quot;, &quot;ootb&quot;, &quot;canvas&quot;, &quot;uvsq&quot;, &quot;funcube&quot;, &quot;optis…</code> |
+| `DE_TERCEROS` | 13 | <code>(&quot;kostka&quot;,)</code> |
+| `TROZO` | 14 | <code>re.compile(r&quot;[\x20-\x7e\r\n\t¡-ÿЀ-ӿ]{16,}&quot;)</code> |
+| `TRADUCCIONES` | 16 | <code>{&quot;HAPPYBIRTHDAYTOME&quot;: &quot;¡Feliz cumpleaños para mí!&quot;, &quot;HELLOTHISISNIGHTJAR&quot;: &quot;Hola, soy Nightjar.&quot;}</code> |
+
 ## `radiopases/nightjar.py`
 
 | Constante | Línea | Valor en el código |
@@ -556,6 +565,16 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `FPS` | 24 | <code>25</code> |
 | `FS` | 25 | <code>48000</code> |
 
+## `radiopases/publicar_texto.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 18 | <code>48000</code> |
+| `INTRO` | 19 | <code>4.0</code> |
+| `ESCRIBE` | 19 | <code>12.0</code> |
+| `QUIETO` | 19 | <code>6.0</code> |
+| `LAMINA` | 19 | <code>4.0</code> |
+
 ## `radiopases/publicar_voz.py`
 
 | Constante | Línea | Valor en el código |
@@ -669,13 +688,13 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 16 | <code>48000</code> |
-| `P` | 17 | <code>0.149975</code> |
-| `LINEAS` | 18 | <code>240</code> |
-| `PASO` | 19 | <code>24</code> |
-| `TONOS` | 20 | <code>np.arange(1475, 2326, 25.0)</code> |
-| `K` | 21 | <code>np.arange(-3, 4)</code> |
-| `_SONDA` | 52 | <code>np.array([1200, 1500, 1700, 1900, 2100, 2300.0])</code> |
+| `FS` | 18 | <code>48000</code> |
+| `P` | 19 | <code>0.150</code> |
+| `LINEAS` | 20 | <code>240</code> |
+| `PASO` | 21 | <code>24</code> |
+| `TONOS` | 22 | <code>np.arange(1475, 2326, 25.0)</code> |
+| `K` | 23 | <code>np.arange(-3, 4)</code> |
+| `_SONDA` | 54 | <code>np.array([1200, 1500, 1700, 1900, 2100, 2300.0])</code> |
 
 ## `radiopases/telemetria_completa.py`
 

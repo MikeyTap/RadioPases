@@ -113,6 +113,18 @@ Como cada línea solo trae una de las dos cromas, la otra se toma de la línea v
 
 > Las versiones *reparada* y *mejorada* rellenan o suavizan la imagen. Para un reporte usa la original.
 
+## Dónde empieza la imagen
+
+El lector busca la cabecera VIS (1900 Hz, una pausa a 1200 Hz, 1900 Hz y el bit de arranque) y empieza la imagen ahí.
+Sin cabecera, se ancla en la última línea con buen sincronismo. Esto último falla cuando la señal se apaga antes de
+terminar la foto: la imagen sale corrida hacia abajo.
+
+## Color con ruido: la I/Q ayuda
+
+Si el pase era de SSTV, hay grabación I/Q y la imagen quedó con menos del 85 % de líneas claras, la app la rehace:
+el brillo se vuelve a demodular con el filtro centrado en la portadora, y el color se lee tono por tono, con mucho
+menos grano. El original del lector normal se conserva sin retoques.
+
 ## Señal muy débil: lectura desde la I/Q (`sstv_debil.py`)
 
 Con señal débil el demodulador FM se derrumba y el audio queda en ruido, aunque la imagen siga en la grabación I/Q.
@@ -121,7 +133,8 @@ Esta ruta no demodula: para cada instante compara la I/Q con una portadora FM mo
 150 ms y la cabecera, y promedia puntos y líneas vecinos.
 
 Solo actúa cuando el `pass.json` dice que la señal del pase era SSTV y el lector normal no sacó ninguna imagen con
-al menos la mitad de las líneas. Arma la imagen si hay sincronismo en 100 líneas o más; si no, solo avisa.
+al menos la mitad de las líneas. Arma la imagen si hay sincronismo en 100 líneas o más y su nivel medio está claramente sobre el del ruido; si no,
+solo avisa.
 
 > Salen las formas y colores grandes. El detalle fino y el texto pequeño se pierden en el promediado: la app marca la
 > imagen como *débil* y lo dice en la publicación.
