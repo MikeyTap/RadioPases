@@ -9,6 +9,10 @@ Aplicación **local** para analizar grabaciones de pases de satélites de radioa
 | Señal o satélite | Qué obtiene | Necesita IQ | Probado con |
 |---|---|---|---|
 | SSTV (ISS y otros), telegrafía y melodías de baliza | Imágenes, texto y audio limpio | No | Grabaciones reales |
+| SSTV muy débil o cortada | La imagen leída desde la grabación I/Q, en color cuando la señal alcanza | Sí | Pases de RS95S y señal sintética |
+| Fotos Geoscan | La foto armada con sus trozos comprobados; lo que falta no se inventa | Sí | Un pase de Geoscan-4 y señal sintética |
+| Mensajes de texto en las tramas | El texto o dibujo de letras, y su paquete para publicar | Sí | Luča-1, NIGHTJAR y CubeBel-2 |
+| Patrones en las tramas | Relojes, contadores, comprobaciones, texto escondido y mapa de bytes | Sí | Tramas reales de 20 satélites y señal sintética |
 | Meteor-M N2-4 y N2-3 (137 MHz, LRPT) | Imagen de la Tierra por canales | I/Q ancha (140 kHz o más) | Un pase de N2-4, con señal débil |
 | AO-73, T.MicroSat-1 y 2, OptiSat | Tramas verificadas y telemetría | Sí | Un pase de cada uno |
 | CubeBel-2, NIGHTJAR, Geoscan-2, Luča-1, UMKA-1 | Paquetes con CRC y telemetría | Sí | Uno o pocos pases |

@@ -174,6 +174,6 @@ def hoja2(pdf):
     guardar(pdf, fig)
 
 
-with PdfPages(SAL, metadata={"Title": "Plano yagi UHF 5 elementos", "Author": "", "Creator": "", "Producer": ""}) as pdf:
+with PdfPages(SAL, metadata={"Title": "Plano yagi UHF 5 elementos", "Author": "", "Creator": "", "Producer": "", "CreationDate": None}) as pdf:
     hoja1(pdf); hoja2(pdf)
 print("listo:", SAL)
