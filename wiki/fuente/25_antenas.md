@@ -12,6 +12,18 @@ Seis planos para construir antenas. Cada uno tiene una página para leer en pant
 | [ALCOTÁN 7](28c_antena_alcotan7.md) | Yagi de mano de cinta métrica, para 400–440 MHz (12,1 dBi a 437 MHz, construida y medida) | [descargar](anexos/pdf/ALCOTAN-7.pdf) |
 | [Prototipo 2](28d_antena_prototipo2.md) | Dipolos cruzados con reflector, sin verificar | [descargar](anexos/pdf/Prototipo-2-cruzada.pdf) |
 
+## Más antenas en el repositorio Libros
+
+| Antena | Para qué |
+|---|---|
+| [Moxon-Yagi bibanda](https://github.com/MikeyTap/Libros/blob/main/antenas/moxon-yagi-bibanda.md) | 2 m y 70 cm con un cable (diseño de CE4IEY) |
+| [Log periódica bibanda (tipo Elk)](https://github.com/MikeyTap/Libros/blob/main/antenas/log-periodica-bibanda.md) | 2 m y 70 cm con un cable (medidas de PS8BR/PT2VM) |
+| [Dos Yagis cruzadas VHF/UHF](https://github.com/MikeyTap/Libros/blob/main/antenas/yagi-cruzada-satelite.md) | 2 m y 70 cm con dos cables (diseño de Norman Radio Workshop) |
+| [Yagi compacta Meteor, 4 elementos](https://github.com/MikeyTap/Libros/blob/main/antenas/meteor-yagi-4.md) | Imágenes Meteor en 137 MHz |
+| [Yagi cruzada Meteor, 3 elementos](https://github.com/MikeyTap/Libros/blob/main/antenas/meteor-cruzada-3.md) | Meteor con polarización circular derecha |
+
+Las tres bibanda tienen cifras calculadas, no medidas sobre antenas construidas.
+
 ## ¿Qué antena construyo?
 
 | | Colibrí 5 | Yagi 10 | Hélice 5 vueltas | Yagi 5 en perfil |
