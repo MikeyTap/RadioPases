@@ -2518,7 +2518,7 @@
 </tbody>
 </table>
 <h2 id="radiopasespublicar_fmpy"><code>radiopases/publicar_fm.py</code></h2>
-<p>Publicación de Instagram de un pase por un repetidor FM. <em>(134 líneas)</em></p>
+<p>Publicación de Instagram de un pase por un repetidor FM. <em>(135 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2536,7 +2536,7 @@
 <td>Crea el video, las láminas y el texto.</td>
 </tr>
 <tr>
-<td><code>publicar_fm(cid)</code> (133)</td>
+<td><code>publicar_fm(cid)</code> (134)</td>
 <td>Crea el paquete de una captura.</td>
 </tr>
 </tbody>
@@ -3826,7 +3826,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesvoz_fmpy"><code>radiopases/voz_fm.py</code></h2>
-<p>Voces de un repetidor FM, sin ruido, desde la IQ. <em>(168 líneas)</em></p>
+<p>Voces de un repetidor FM, sin ruido, desde la IQ. <em>(179 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -3836,39 +3836,39 @@
 </thead>
 <tbody>
 <tr>
-<td><code>es_repetidor(s, freq_mhz)</code> (25)</td>
+<td><code>es_repetidor(s, freq_mhz)</code> (26)</td>
 <td>Dice si la señal elegida es un repetidor de voz FM.</td>
 </tr>
 <tr>
-<td><code>_discriminador(z)</code> (31)</td>
+<td><code>_discriminador(z)</code> (32)</td>
 <td>Demodulador FM de la IQ.</td>
 </tr>
 <tr>
-<td><code>transmisiones(z)</code> (37)</td>
+<td><code>transmisiones(z)</code> (38)</td>
 <td>Localiza los tramos con portadora por el silenciamiento del ruido.</td>
 </tr>
 <tr>
-<td><code>demodular(z, t0, t1, portadora_hz)</code> (56)</td>
+<td><code>demodular(z, t0, t1, portadora_hz)</code> (59)</td>
 <td>Audio de voz de un tramo, sin chasquidos.</td>
 </tr>
 <tr>
-<td><code>reducir_ruido(y, suelo_db=-20)</code> (70)</td>
+<td><code>reducir_ruido(y, suelo_db=-20)</code> (75)</td>
 <td>Resta el ruido de fondo (Ephraim-Malah).</td>
 </tr>
 <tr>
-<td><code>medir_voz(y)</code> (89)</td>
+<td><code>medir_voz(y)</code> (94)</td>
 <td>Mide si el tramo tiene tono de voz.</td>
 </tr>
 <tr>
-<td><code>nivelar(y, objetivo=0.16)</code> (110)</td>
+<td><code>nivelar(y, objetivo=0.16)</code> (115)</td>
 <td>Iguala el volumen de cada intervención.</td>
 </tr>
 <tr>
-<td><code>_guardar(ruta, y)</code> (122)</td>
+<td><code>_guardar(ruta, y)</code> (127)</td>
 <td>Escribe el WAV.</td>
 </tr>
 <tr>
-<td><code>analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (130)</td>
+<td><code>analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (135)</td>
 <td>Junta las voces limpias y la lista de transmisiones.</td>
 </tr>
 </tbody>

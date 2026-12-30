@@ -820,13 +820,13 @@ Publicación de Instagram para pases que solo traen datos. *(504 líneas)*
 
 ## `radiopases/publicar_fm.py`
 
-Publicación de Instagram de un pase por un repetidor FM. *(134 líneas)*
+Publicación de Instagram de un pase por un repetidor FM. *(135 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `hay_voces(r)` (21) | Dice si hay voces suficientes para publicar. |
 | `paquete(r, log=print)` (27) | Crea el video, las láminas y el texto. |
-| `publicar_fm(cid)` (133) | Crea el paquete de una captura. |
+| `publicar_fm(cid)` (134) | Crea el paquete de una captura. |
 
 ## `radiopases/publicar_geoscan.py`
 
@@ -1239,17 +1239,17 @@ Video del recorrido del satélite (hora, altitud, longitud, latitud) que une las
 
 ## `radiopases/voz_fm.py`
 
-Voces de un repetidor FM, sin ruido, desde la IQ. *(168 líneas)*
+Voces de un repetidor FM, sin ruido, desde la IQ. *(179 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `es_repetidor(s, freq_mhz)` (25) | Dice si la señal elegida es un repetidor de voz FM. |
-| `_discriminador(z)` (31) | Demodulador FM de la IQ. |
-| `transmisiones(z)` (37) | Localiza los tramos con portadora por el silenciamiento del ruido. |
-| `demodular(z, t0, t1, portadora_hz)` (56) | Audio de voz de un tramo, sin chasquidos. |
-| `reducir_ruido(y, suelo_db=-20)` (70) | Resta el ruido de fondo (Ephraim-Malah). |
-| `medir_voz(y)` (89) | Mide si el tramo tiene tono de voz. |
-| `nivelar(y, objetivo=0.16)` (110) | Iguala el volumen de cada intervención. |
-| `_guardar(ruta, y)` (122) | Escribe el WAV. |
-| `analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)` (130) | Junta las voces limpias y la lista de transmisiones. |
+| `es_repetidor(s, freq_mhz)` (26) | Dice si la señal elegida es un repetidor de voz FM. |
+| `_discriminador(z)` (32) | Demodulador FM de la IQ. |
+| `transmisiones(z)` (38) | Localiza los tramos con portadora por el silenciamiento del ruido. |
+| `demodular(z, t0, t1, portadora_hz)` (59) | Audio de voz de un tramo, sin chasquidos. |
+| `reducir_ruido(y, suelo_db=-20)` (75) | Resta el ruido de fondo (Ephraim-Malah). |
+| `medir_voz(y)` (94) | Mide si el tramo tiene tono de voz. |
+| `nivelar(y, objetivo=0.16)` (115) | Iguala el volumen de cada intervención. |
+| `_guardar(ruta, y)` (127) | Escribe el WAV. |
+| `analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)` (135) | Junta las voces limpias y la lista de transmisiones. |
 

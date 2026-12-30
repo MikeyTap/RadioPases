@@ -19,7 +19,8 @@ from . import config as C, kostka_pase as KP
 
 FS = 48000
 PASO = 2400                       # 50 ms
-CAIDA_MIN = 6.0                   # dB de silenciamiento para dar por presente una portadora
+CAIDA_MIN = 3.5                   # dB de silenciamiento que debe alcanzar un tramo para darlo por portadora
+CAIDA_BORDE = 2.0                 # una vez alcanzado, el tramo se extiende mientras no baje de aquí
 
 
 def es_repetidor(s, freq_mhz):
@@ -46,19 +47,23 @@ def transmisiones(z):
                             for i in range(0, m, 512)])
     suelo = np.percentile(ruido, 80)
     caida = suelo - ruido
-    on = binary_opening(binary_closing(uniform_filter1d(caida, 3) > CAIDA_MIN, np.ones(7), border_value=0), np.ones(5))
+    suave = uniform_filter1d(caida, 3)
+    on = binary_opening(binary_closing(suave > CAIDA_BORDE, np.ones(7), border_value=0), np.ones(5))
     lim = np.flatnonzero(np.diff(np.r_[0, on.astype(np.int8), 0]))
     centro = np.median(b, axis=1)
     return [{"t0": round(a * PASO / FS, 2), "t1": round(e * PASO / FS, 2), "caida_db": round(float(np.median(caida[a:e])), 1),
-             "portadora_hz": round(float(np.median(centro[a:e])))} for a, e in zip(lim[::2], lim[1::2]) if (e - a) * PASO >= .4 * FS]
+             "portadora_hz": round(float(np.median(centro[a:e])))} for a, e in zip(lim[::2], lim[1::2])
+            if (e - a) * PASO >= .4 * FS and np.percentile(suave[a:e], 95) >= CAIDA_MIN]
 
 
 def demodular(z, t0, t1, portadora_hz):
     """Audio de voz (300-3000 Hz) de un tramo, sin chasquidos."""
     a, b = int(t0 * FS), int(t1 * FS)
     x = z[a:b] * np.exp(-2j * np.pi * portadora_hz * np.arange(b - a) / FS)
-    x = fftconvolve(x, firwin(255, 6500, fs=FS), "same")
-    d = _discriminador(x).astype(float)
+    x = fftconvolve(x, firwin(511, 5000, fs=FS), "same")
+    # discriminador ponderado por la amplitud: los instantes en que la señal casi se apaga pesan menos (menos chasquidos)
+    h = np.hanning(15)
+    d = np.angle(fftconvolve(np.r_[0, x[1:] * np.conj(x[:-1])], h / h.sum(), "same")) * (FS / (2 * np.pi))
     malos = np.abs(d - median_filter(d, 97)) > 5500                    # chasquidos del FM en el umbral
     if malos.any() and (~malos).any():
         i = np.arange(len(d))
@@ -136,16 +141,22 @@ def analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None):
     z = np.asarray(iq[1], np.complex64)
     lista = transmisiones(z)
     log(f"Repetidor FM: {len(lista)} transmisión(es) con portadora")
-    partes = []
+    audios = []
     for k, t in enumerate(lista, 1):
         y = demodular(z, max(t["t0"] - .1, 0), min(t["t1"] + .1, len(z) / FS), t["portadora_hz"])
         limpio = reducir_ruido(y)
         voz, cambia = medir_voz(limpio)
         t.update(tono=round(voz, 2), cambio_hz=round(cambia), es_voz=bool(voz >= .15 and cambia >= 12 and t["t1"] - t["t0"] >= .6),
                  calidad="clara" if t["caida_db"] >= 14 else "débil")
-        if t["es_voz"]:
-            partes.append(nivelar(limpio))
+        audios.append(limpio)
         progreso(k / len(lista))
+    # Con voces ya confirmadas en el pase, un tramo débil y largo donde el tono de voz asoma a ratos es otra intervención
+    # que llega apenas: se incluye, marcada como débil, para que la juzgue quien escucha.
+    if any(t["es_voz"] for t in lista):
+        for t in lista:
+            if not t["es_voz"] and t["caida_db"] < 6 and t["t1"] - t["t0"] >= 2 and t["tono"] >= .05 and t["cambio_hz"] >= 12:
+                t["es_voz"] = True
+    partes = [nivelar(a) for a, t in zip(audios, lista) if t["es_voz"]]
     out["transmisiones"] = lista
     voces = [t for t in lista if t["es_voz"]]
     out["n_voces"] = len(voces)

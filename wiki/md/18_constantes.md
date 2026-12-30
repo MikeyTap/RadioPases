@@ -526,7 +526,7 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `MIN_VOCES` | 16 | <code>3</code> |
+| `MIN_VOCES` | 16 | <code>2</code> |
 | `MIN_SEGUNDOS` | 16 | <code>8</code> |
 | `MAX_VIDEO` | 17 | <code>90.0</code> |
 | `FS` | 18 | <code>48000</code> |
@@ -783,5 +783,6 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 |---|---|---|
 | `FS` | 20 | <code>48000</code> |
 | `PASO` | 21 | <code>2400</code> |
-| `CAIDA_MIN` | 22 | <code>6.0</code> |
+| `CAIDA_MIN` | 22 | <code>3.5</code> |
+| `CAIDA_BORDE` | 23 | <code>2.0</code> |
 

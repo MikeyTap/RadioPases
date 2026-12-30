@@ -193,10 +193,10 @@ El orden de los campos sigue `marina.ksy` de satnogs-decoders. Las unidades no e
 
 Cuando la señal elegida es un repetidor de voz FM (ISS, SO-50, AO-91...) y hay grabación IQ, la app:
 
-1. Localiza las transmisiones: con portadora, el ruido del discriminador entre 5 y 8 kHz cae más de 6 dB.
+1. Localiza las transmisiones: con portadora, el ruido del discriminador entre 5 y 8 kHz cae al menos 3,5 dB; el tramo se extiende mientras la caída siga por encima de 2 dB, para no cortar las señales que se apagan.
 2. Demodula cada una desde la IQ, centrada en su portadora, quita chasquidos y deja la banda de 300 a 3000 Hz.
 3. Resta el ruido de fondo y conserva solo las que tienen tono de voz.
-4. Con al menos 3 intervenciones y 8 s de voz crea el paquete de Instagram (video de hasta 90 s, portada, carrusel y texto). No publica nada.
+4. Con al menos 2 intervenciones y 8 s de voz crea el paquete de Instagram (video de hasta 90 s, portada, carrusel y texto). No publica nada.
 
 No añade sonidos ni reconstruye palabras. Las voces y los indicativos son de otras personas: hay que escucharlas antes de publicar.
 

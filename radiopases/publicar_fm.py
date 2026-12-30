@@ -13,7 +13,7 @@ from scipy.io import wavfile
 from . import config as C, ficha, plantilla as T, sat
 from .publish import _cargar, _sha
 
-MIN_VOCES, MIN_SEGUNDOS = 3, 8          # menos que esto no da para una publicacion
+MIN_VOCES, MIN_SEGUNDOS = 2, 8          # menos que esto no da para una publicacion
 MAX_VIDEO = 90.0
 FS = 48000
 
@@ -59,6 +59,7 @@ def paquete(r, log=print):
     subida = re.search(r"subida\s*([\d.,]+)\s*MHz", d.get("detalle") or "", re.I)
     tono = re.search(r"\(?\b(\d{2,3}(?:[.,]\d)?)\s*Hz", d.get("detalle") or "")
     que = "Voces de radioaficionados a través del espacio"
+    debil = all(t.get("calidad") == "débil" for t in d.get("transmisiones") or [] if t.get("es_voz"))   # pase apenas audible: no se adorna
     esp = T.espectrograma(y, fs, 0, 3200, 1024, 40)
     pantalla = T.pantalla(perfil, r, nombre, que, f"{T.mhz(mhz)} · {fecha} · repetidor FM",
                           f"{n} intervenciones · {seg} segundos de voz", "Sube el volumen: es lo que bajó del satélite", esp)
@@ -107,7 +108,7 @@ def paquete(r, log=print):
 
     T.cursor(pantalla, .4).save(car / "3_tarjeta.png")
 
-    b, dr = lam("EN RESUMEN", "Un excelente pase", 4)
+    b, dr = lam("EN RESUMEN", "Voces al límite" if debil else "Un excelente pase", 4)
     datos = [(f"{n} intervenciones de voz", f"{seg} segundos, ya sin el ruido entre una y otra"),
              ("Receptor", T.radio(r)), ("Antena", T.antena(r)), ("Programa", "RadioPases, software libre en Python")]
     for i, (a, c) in enumerate([x for x in datos if x[1]]):
@@ -117,7 +118,7 @@ def paquete(r, log=print):
     b.save(car / "4_conclusion.png")
 
     con = T.equipo(r)
-    cuerpo = [f"Pasó {el} y su repetidor FM estaba lleno de colegas. El {local:%d/%m/%Y} grabé el pase" + (f" con {con}" if con else "") + " 📡",
+    cuerpo = [(f"Pasó {el} y por su repetidor FM llegaron voces muy débiles." if debil else f"Pasó {el} y su repetidor FM estaba lleno de colegas.") + f" El {local:%d/%m/%Y} grabé el pase" + (f" con {con}" if con else "") + " 📡",
               f"Quité el ruido y dejé solo las voces: {n} intervenciones, {seg} segundos.",
               "Recibido, no transmitido: es lo que mi estación escuchó.",
               "¿Te reconoces? Déjame tu indicativo en los comentarios. 🙌"]

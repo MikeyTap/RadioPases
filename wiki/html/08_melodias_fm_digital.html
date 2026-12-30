@@ -204,10 +204,10 @@
 <h2 id="repetidor-fm-solo-las-voces-voz_fmpy-publicar_fmpy">Repetidor FM: solo las voces (<code>voz_fm.py</code>, <code>publicar_fm.py</code>)</h2>
 <p>Cuando la señal elegida es un repetidor de voz FM (ISS, SO-50, AO-91...) y hay grabación IQ, la app:</p>
 <ol>
-<li>Localiza las transmisiones: con portadora, el ruido del discriminador entre 5 y 8 kHz cae más de 6 dB.</li>
+<li>Localiza las transmisiones: con portadora, el ruido del discriminador entre 5 y 8 kHz cae al menos 3,5 dB; el tramo se extiende mientras la caída siga por encima de 2 dB, para no cortar las señales que se apagan.</li>
 <li>Demodula cada una desde la IQ, centrada en su portadora, quita chasquidos y deja la banda de 300 a 3000 Hz.</li>
 <li>Resta el ruido de fondo y conserva solo las que tienen tono de voz.</li>
-<li>Con al menos 3 intervenciones y 8 s de voz crea el paquete de Instagram (video de hasta 90 s, portada, carrusel y texto). No publica nada.</li>
+<li>Con al menos 2 intervenciones y 8 s de voz crea el paquete de Instagram (video de hasta 90 s, portada, carrusel y texto). No publica nada.</li>
 </ol>
 <p>No añade sonidos ni reconstruye palabras. Las voces y los indicativos son de otras personas: hay que escucharlas antes de publicar.</p>
 <h2 id="arica-2-baliza-en-morse-arica2py">ARICA-2: baliza en Morse (<code>arica2.py</code>)</h2>
