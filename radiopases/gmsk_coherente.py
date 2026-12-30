@@ -12,21 +12,13 @@ import collections
 import re
 import numpy as np
 from scipy.signal import fftconvolve, firwin, oaconvolve, resample_poly
+from .comun import crc_x25 as fcs
 
 FS = 48000
 U = 4                                   # sobremuestreo para el reloj de simbolo
 FC_MAX = 8000.0                         # desfase de portadora que se busca (Hz)
 MAX_CANDIDATAS = 90
 BANDERA = bytes([0, 1, 1, 1, 1, 1, 1, 0])
-
-
-def fcs(datos):
-    c = 0xFFFF
-    for v in datos:
-        c ^= v
-        for _ in range(8):
-            c = (c >> 1) ^ 0x8408 if c & 1 else c >> 1
-    return c ^ 0xFFFF
 
 
 def _destuff(p):

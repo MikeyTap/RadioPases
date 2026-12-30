@@ -19,7 +19,9 @@ import numpy as np
 from scipy.ndimage import maximum_filter1d
 from scipy.signal import fftconvolve, firwin, resample_poly
 
-from . import config as C, kostka_pase as KP, marina_imagen
+from . import config as C, marina_imagen
+from .comun import crc_x25 as _crc
+from .audio import leer_iq
 
 NORAD = 69920
 FS = 48000
@@ -114,15 +116,6 @@ def baliza(z):
 
 
 # ---------------------------------------------------------------- AX.25 9600 G3RUH
-def _crc(b):
-    c = 0xFFFF
-    for v in b:
-        c ^= v
-        for _ in range(8):
-            c = (c >> 1) ^ 0x8408 if c & 1 else c >> 1
-    return c ^ 0xFFFF
-
-
 def _indicativos(trama):
     out = []
     for i in range(0, min(len(trama) - 6, 70), 7):
@@ -262,7 +255,7 @@ def es_mensaje(texto):
 def analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None):
     out = {"nombre": "MARINA", "modo": "CW (Morse) y GFSK 9600 AX.25", "n_tramas": 0, "balizas": [], "parciales": [], "paquetes": [],
            "avisos": []}
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != FS:
         out["avisos"].append("MARINA: su baliza y su telemetría se leen desde la grabación IQ (banda base, 48 kHz) del SDR: carga ese WAV o un ZIP que lo incluya.")
         return out

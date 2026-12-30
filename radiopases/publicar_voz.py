@@ -11,8 +11,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy.signal import butter, sosfiltfilt, resample_poly
-from . import config as C, kostka_pase as KP, plantilla as T
+from . import config as C, plantilla as T
 from .publish import _cargar, _sha
+from .audio import leer_iq
 
 MIN_PAQUETES = 8                        # menos de unos 3 s de habla no dan para una publicacion
 FS = 48000
@@ -119,7 +120,7 @@ def _leer_voz(ruta):
 def _tonos(carpeta_audio, inicio, sep):
     """5 s de la señal tal como llega (dos tonos), sacados de la IQ de la captura. None si no hay IQ."""
     iq = next((p for p in sorted(Path(carpeta_audio).glob("*.wav")) if p.stem.lower().endswith("iq")), None)
-    d = KP.leer_iq(iq) if iq else None
+    d = leer_iq(iq) if iq else None
     if not d or d[0] != FS:
         return None
     z = d[1]; a = int(max(0.0, min(inicio, len(z) / FS - 6)) * FS); seg = np.asarray(z[a:a + 5 * FS], np.complex128)

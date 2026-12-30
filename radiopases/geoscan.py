@@ -9,7 +9,8 @@ import csv
 import datetime as dt
 import numpy as np
 from scipy.signal import firwin, fftconvolve
-from . import config as C, digital, geoscan_debil, geoscan_foto, geoscan_tm as TM, iq_generico as IQG, kostka_pase as KP, perfiles as P, sat
+from . import config as C, digital, geoscan_debil, geoscan_foto, geoscan_tm as TM, iq_generico as IQG, perfiles as P, sat
+from .audio import leer_iq
 
 FS = 48000
 SATELITES = {61785: {"nombre": "RTU MIREA1", "alias": ("RTUMIREA1", "RS51S"), "f_hz": 436_200_000}}
@@ -233,7 +234,7 @@ def analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=Non
     if not C.GRSAT or not perfiles:
         out["avisos"].append(f"{nom}: para decodificar sus paquetes hace falta gr_satellites (viene con radioconda).")
         return out
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     z0 = None                                               # IQ centrado, para ubicar las tramas en el tiempo
     senales = []                                            # (etiqueta, funcion que entrega el audio FM)
     if iq and iq[0] == FS:

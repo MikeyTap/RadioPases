@@ -10,7 +10,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy.signal import firwin, fftconvolve
 
-from . import kostka_pase as KP, marina, plantilla as T
+from . import marina, plantilla as T
+from .audio import leer_iq
 
 FS = marina.FS
 TONO = 700
@@ -23,7 +24,7 @@ def _sin_portadora(x, desfase, destino=0):
 
 def baliza(ruta_iq, dur):
     """(audio de 'dur' segundos, imagen de la cascada) de la baliza más fuerte, o None si la grabación no trae ninguna."""
-    iq = KP.leer_iq(ruta_iq) if ruta_iq and ruta_iq.is_file() else None
+    iq = leer_iq(ruta_iq) if ruta_iq and ruta_iq.is_file() else None
     if not iq or iq[0] != FS:
         return None
     z = np.asarray(iq[1], np.complex64)

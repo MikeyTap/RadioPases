@@ -79,17 +79,9 @@ def _filas_ficha(d, y, filas):
     return y
 
 
-def _con_foto(b, y, foto, alto):
-    if foto is None:
-        return y
-    f = Image.open(foto).convert("RGB"); f.thumbnail((800, alto)); ficha.acreditar(f)
-    b.paste(f, ((W - f.width) // 2, y))
-    return y + f.height + 25
-
-
 def presentacion(nombre, fecha, ind, lugar, foto):
     b, d = _base(f"{nombre} · {fecha}", "CONOCE A ORIGAMISAT-2")
-    y = _con_foto(b, 200, foto, 420)
+    y = T.foto(b, 200, foto, 420, ancho=800)
     _filas_ficha(d, y, [("Quién", "OrigamiSat-2 · FO-126"), ("Indicativo", "JS1YRU"), ("Hecho en", "Japón · Institute of Science Tokyo"),
                         ("Lanzado", "23 de abril de 2026"), ("Idea", "Estructuras que se despliegan como origami"), ("Se escucha en", "437,505 MHz · morse y datos")])
     _centro(d, 1180, "Desliza para ver lo que me contó  →", 30, VE, True)
@@ -99,7 +91,7 @@ def presentacion(nombre, fecha, ind, lugar, foto):
 
 def tarjeta_satelite(nombre, ind, lugar, foto, orbita):
     b, d = _base(nombre, "TARJETA DEL SATÉLITE")
-    y = _con_foto(b, 195, foto, 260)
+    y = T.foto(b, 195, foto, 260, ancho=800)
     filas = [("Nombres", "OrigamiSat-2 · FO-126 · JS1YRU"), ("NORAD", "68795"), ("País", "Japón"), ("Lanzamiento", "23/04/2026")]
     if orbita:
         filas += [("Órbita", f"{orbita['tipo']} · {orbita['inc']:.2f}°".replace(".", ",")), ("Altura y periodo", f"≈ {orbita['alt_km']:.0f} km · {orbita['periodo_min']:.1f} min".replace(".", ",")),

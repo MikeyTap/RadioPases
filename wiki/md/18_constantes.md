@@ -8,61 +8,61 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 14 | <code>audio.FS</code> |
+| `FS` | 15 | <code>audio.FS</code> |
 
 ## `radiopases/arica2.py`
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 20 | <code>48000</code> |
-| `NORAD` | 21 | <code>68796</code> |
-| `PASO` | 22 | <code>240</code> |
-| `HEX` | 23 | <code>&quot;0123456789ABCDEF&quot;</code> |
-| `MORSE` | 24 | <code>{&quot;A&quot;: &quot;.-&quot;, &quot;B&quot;: &quot;-...&quot;, &quot;C&quot;: &quot;-.-.&quot;, &quot;D&quot;: &quot;-..&quot;, &quot;E&quot;: &quot;.&quot;, &quot;F&quot;: &quot;..-.&quot;, &quot;G&quot;: &quot;--.&quot;, &quot;H&quot;: &quot;....&quot;, &quot;I&quot;: &quot;..&quot;…</code> |
-| `LARGOS` | 28 | <code>{16: &quot;CW1&quot;, 12: &quot;CW2&quot;, 14: &quot;CW3&quot;}</code> |
-| `VARIANTES` | 29 | <code>[(ancho, umbral) for ancho in (15, 25, 35) for umbral in (0.4, 0.55)]</code> |
-| `CW1` | 173 | <code>[(&quot;mando&quot;, 4), (&quot;configurado&quot;, 1), (&quot;antena&quot;, 1)] + [(f&quot;s1_{i}&quot;, 1) for i in (1, 2, 3, 4, 5)] + [(f&quot;s2_{i}&quot;…</code> |
-| `CW2` | 177 | <code>[(None, 4), (&quot;miniatura&quot;, 1), (&quot;jpeg&quot;, 1), (&quot;gps_nuevo&quot;, 1), (&quot;hora&quot;, 5), (&quot;minuto&quot;, 6), (&quot;segundo&quot;, 6), (N…</code> |
-| `CW3` | 178 | <code>[(&quot;t_bateria&quot;, 9), (&quot;calefactor&quot;, 1), (&quot;flujo&quot;, 1)] + [(None, 8), (&quot;ultimo_mando&quot;, 4), (&quot;t_uhf&quot;, 9), (&quot;subi…</code> |
+| `FS` | 21 | <code>48000</code> |
+| `NORAD` | 22 | <code>68796</code> |
+| `PASO` | 23 | <code>240</code> |
+| `HEX` | 24 | <code>&quot;0123456789ABCDEF&quot;</code> |
+| `MORSE` | 25 | <code>{&quot;A&quot;: &quot;.-&quot;, &quot;B&quot;: &quot;-...&quot;, &quot;C&quot;: &quot;-.-.&quot;, &quot;D&quot;: &quot;-..&quot;, &quot;E&quot;: &quot;.&quot;, &quot;F&quot;: &quot;..-.&quot;, &quot;G&quot;: &quot;--.&quot;, &quot;H&quot;: &quot;....&quot;, &quot;I&quot;: &quot;..&quot;…</code> |
+| `LARGOS` | 29 | <code>{16: &quot;CW1&quot;, 12: &quot;CW2&quot;, 14: &quot;CW3&quot;}</code> |
+| `VARIANTES` | 30 | <code>[(ancho, umbral) for ancho in (15, 25, 35) for umbral in (0.4, 0.55)]</code> |
+| `CW1` | 174 | <code>[(&quot;mando&quot;, 4), (&quot;configurado&quot;, 1), (&quot;antena&quot;, 1)] + [(f&quot;s1_{i}&quot;, 1) for i in (1, 2, 3, 4, 5)] + [(f&quot;s2_{i}&quot;…</code> |
+| `CW2` | 178 | <code>[(None, 4), (&quot;miniatura&quot;, 1), (&quot;jpeg&quot;, 1), (&quot;gps_nuevo&quot;, 1), (&quot;hora&quot;, 5), (&quot;minuto&quot;, 6), (&quot;segundo&quot;, 6), (N…</code> |
+| `CW3` | 179 | <code>[(&quot;t_bateria&quot;, 9), (&quot;calefactor&quot;, 1), (&quot;flujo&quot;, 1)] + [(None, 8), (&quot;ultimo_mando&quot;, 4), (&quot;t_uhf&quot;, 9), (&quot;subi…</code> |
 
 ## `radiopases/audio.py`
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 10 | <code>48000</code> |
-| `_NOMBRE` | 37 | <code>re.compile(r&quot;(20\d{2})[-_]?(\d{2})[-_]?(\d{2})[T_ -]?(\d{2})[-_:h]?(\d{2})[-_:m]?(\d{2})(?:\.\d+)?\s?(Z(?![…</code> |
+| `FS` | 11 | <code>48000</code> |
+| `_NOMBRE` | 38 | <code>re.compile(r&quot;(20\d{2})[-_]?(\d{2})[-_]?(\d{2})[T_ -]?(\d{2})[-_:h]?(\d{2})[-_:m]?(\d{2})(?:\.\d+)?\s?(Z(?![…</code> |
 
 ## `radiopases/camsat.py`
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 17 | <code>48000</code> |
-| `FS_B` | 18 | <code>2000</code> |
-| `FS_E` | 19 | <code>500</code> |
-| `SATELITES` | 20 | <code>{41847: {&quot;nombre&quot;: &quot;CAS-2T&quot;, &quot;alias&quot;: (&quot;CAS2T&quot;,)}}</code> |
-| `N_GRUPOS` | 21 | <code>13</code> |
-| `AJUSTES` | 22 | <code>((25, .50), (35, .45), (30, .50), (20, .55), (45, .50), (25, .40), (30, .35), (35, .38))</code> |
-| `CORTE_RAYA` | 23 | <code>0.14</code> |
-| `CORTE_LETRA` | 23 | <code>0.14</code> |
-| `CORTE_PALABRA` | 23 | <code>0.32</code> |
-| `SILENCIO_TRAMA` | 23 | <code>3.0</code> |
-| `ABREVIADOS` | 24 | <code>{&quot;T&quot;: &quot;0&quot;, &quot;A&quot;: &quot;1&quot;, &quot;U&quot;: &quot;2&quot;, &quot;V&quot;: &quot;3&quot;, &quot;4&quot;: &quot;4&quot;, &quot;E&quot;: &quot;5&quot;, &quot;6&quot;: &quot;6&quot;, &quot;B&quot;: &quot;7&quot;, &quot;D&quot;: &quot;8&quot;, &quot;N&quot;: &quot;9&quot;}</code> |
+| `FS` | 18 | <code>48000</code> |
+| `FS_B` | 19 | <code>2000</code> |
+| `FS_E` | 20 | <code>500</code> |
+| `SATELITES` | 21 | <code>{41847: {&quot;nombre&quot;: &quot;CAS-2T&quot;, &quot;alias&quot;: (&quot;CAS2T&quot;,)}}</code> |
+| `N_GRUPOS` | 22 | <code>13</code> |
+| `AJUSTES` | 23 | <code>((25, .50), (35, .45), (30, .50), (20, .55), (45, .50), (25, .40), (30, .35), (35, .38))</code> |
+| `CORTE_RAYA` | 24 | <code>0.14</code> |
+| `CORTE_LETRA` | 24 | <code>0.14</code> |
+| `CORTE_PALABRA` | 24 | <code>0.32</code> |
+| `SILENCIO_TRAMA` | 24 | <code>3.0</code> |
+| `ABREVIADOS` | 25 | <code>{&quot;T&quot;: &quot;0&quot;, &quot;A&quot;: &quot;1&quot;, &quot;U&quot;: &quot;2&quot;, &quot;V&quot;: &quot;3&quot;, &quot;4&quot;: &quot;4&quot;, &quot;E&quot;: &quot;5&quot;, &quot;6&quot;: &quot;6&quot;, &quot;B&quot;: &quot;7&quot;, &quot;D&quot;: &quot;8&quot;, &quot;N&quot;: &quot;9&quot;}</code> |
 
 ## `radiopases/canvas.py`
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 21 | <code>48000</code> |
-| `BAUD` | 22 | <code>9600</code> |
-| `SPS` | 23 | <code>5</code> |
-| `NORAD` | 24 | <code>68635</code> |
-| `EPOCA` | 25 | <code>dt.datetime(2000, 1, 1)</code> |
-| `CABECERA` | 26 | <code>bytes.fromhex(&quot;86829cac82a6609882a6a04040e103f0&quot;)</code> |
-| `SPEC` | 28 | <code>&quot;&quot;&quot;fsw_major B&#124;fsw_minor B&#124;fsw_patch B&#124;fsw_image B&#124;seq_auto B&#124;seq_op B&#124;seq_buf_auto H&#124;seq_buf_op H&#124;fp_resp …</code> |
-| `CAMPOS` | 29 | <code>[s.split() for s in SPEC.split(&quot;&#124;&quot;)]</code> |
-| `FMT` | 30 | <code>&quot;&gt;&quot; + &quot;&quot;.join(c for _, c in CAMPOS)</code> |
-| `MODOS` | 32 | <code>{0: &quot;PHOENIX&quot;, 1: &quot;SEGURO&quot;, 2: &quot;NOMINAL&quot;}</code> |
-| `SD` | 33 | <code>{0: &quot;apagada&quot;, 1: &quot;encendida&quot;, 11: &quot;lista&quot;, 15: &quot;fallida&quot;}</code> |
+| `FS` | 22 | <code>48000</code> |
+| `BAUD` | 23 | <code>9600</code> |
+| `SPS` | 24 | <code>5</code> |
+| `NORAD` | 25 | <code>68635</code> |
+| `EPOCA` | 26 | <code>dt.datetime(2000, 1, 1)</code> |
+| `CABECERA` | 27 | <code>bytes.fromhex(&quot;86829cac82a6609882a6a04040e103f0&quot;)</code> |
+| `SPEC` | 29 | <code>&quot;&quot;&quot;fsw_major B&#124;fsw_minor B&#124;fsw_patch B&#124;fsw_image B&#124;seq_auto B&#124;seq_op B&#124;seq_buf_auto H&#124;seq_buf_op H&#124;fp_resp …</code> |
+| `CAMPOS` | 30 | <code>[s.split() for s in SPEC.split(&quot;&#124;&quot;)]</code> |
+| `FMT` | 31 | <code>&quot;&gt;&quot; + &quot;&quot;.join(c for _, c in CAMPOS)</code> |
+| `MODOS` | 33 | <code>{0: &quot;PHOENIX&quot;, 1: &quot;SEGURO&quot;, 2: &quot;NOMINAL&quot;}</code> |
+| `SD` | 34 | <code>{0: &quot;apagada&quot;, 1: &quot;encendida&quot;, 11: &quot;lista&quot;, 15: &quot;fallida&quot;}</code> |
 
 ## `radiopases/config.py`
 
@@ -99,15 +99,15 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 22 | <code>48000</code> |
-| `NORAD` | 23 | <code>57175</code> |
-| `F_HZ` | 23 | <code>436_990_000</code> |
-| `CABECERA` | 24 | <code>bytes.fromhex(&quot;8aaa62b0b040608aaa6262a6406103f0&quot;)</code> |
-| `BANDERA` | 25 | <code>[0, 1, 1, 1, 1, 1, 1, 0]</code> |
-| `MIN_VARIANTES` | 26 | <code>3</code> |
-| `MAX_CANDIDATAS` | 27 | <code>160</code> |
-| `BITS_1` | 28 | <code>90</code> |
-| `BITS_2` | 28 | <code>40</code> |
+| `FS` | 24 | <code>48000</code> |
+| `NORAD` | 25 | <code>57175</code> |
+| `F_HZ` | 25 | <code>436_990_000</code> |
+| `CABECERA` | 26 | <code>bytes.fromhex(&quot;8aaa62b0b040608aaa6262a6406103f0&quot;)</code> |
+| `BANDERA` | 27 | <code>[0, 1, 1, 1, 1, 1, 1, 0]</code> |
+| `MIN_VARIANTES` | 28 | <code>3</code> |
+| `MAX_CANDIDATAS` | 29 | <code>160</code> |
+| `BITS_1` | 30 | <code>90</code> |
+| `BITS_2` | 30 | <code>40</code> |
 
 ## `radiopases/cw.py`
 
@@ -162,20 +162,20 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `NORAD` | 15 | <code>39444</code> |
-| `FS` | 16 | <code>9600</code> |
-| `SYMS` | 17 | <code>1200.0</code> |
-| `CAMPOS` | 192 | <code>[(&quot;Batería&quot;, &quot;eps.batteryvoltage&quot;, 1000, &quot;V&quot;, 3), (&quot;Temperatura de batería&quot;, &quot;eps.batterytemp&quot;, 1, &quot;°C&quot;, 0)…</code> |
-| `EN` | 198 | <code>[&quot;Battery voltage&quot;, &quot;Battery temperature&quot;, &quot;Total solar panel current&quot;, &quot;System current&quot;, &quot;5 V rail&quot;, &quot;3.3 …</code> |
+| `NORAD` | 16 | <code>39444</code> |
+| `FS` | 17 | <code>9600</code> |
+| `SYMS` | 18 | <code>1200.0</code> |
+| `CAMPOS` | 193 | <code>[(&quot;Batería&quot;, &quot;eps.batteryvoltage&quot;, 1000, &quot;V&quot;, 3), (&quot;Temperatura de batería&quot;, &quot;eps.batterytemp&quot;, 1, &quot;°C&quot;, 0)…</code> |
+| `EN` | 199 | <code>[&quot;Battery voltage&quot;, &quot;Battery temperature&quot;, &quot;Total solar panel current&quot;, &quot;System current&quot;, &quot;5 V rail&quot;, &quot;3.3 …</code> |
 
 ## `radiopases/geoscan.py`
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 14 | <code>48000</code> |
-| `SATELITES` | 15 | <code>{61785: {&quot;nombre&quot;: &quot;RTU MIREA1&quot;, &quot;alias&quot;: (&quot;RTUMIREA1&quot;, &quot;RS51S&quot;), &quot;f_hz&quot;: 436_200_000}}</code> |
-| `CORTES_HZ` | 18 | <code>(6000, 7500, 10000)</code> |
-| `TROZO` | 71 | <code>54</code> |
+| `FS` | 15 | <code>48000</code> |
+| `SATELITES` | 16 | <code>{61785: {&quot;nombre&quot;: &quot;RTU MIREA1&quot;, &quot;alias&quot;: (&quot;RTUMIREA1&quot;, &quot;RS51S&quot;), &quot;f_hz&quot;: 436_200_000}}</code> |
+| `CORTES_HZ` | 19 | <code>(6000, 7500, 10000)</code> |
+| `TROZO` | 72 | <code>54</code> |
 
 ## `radiopases/geoscan_debil.py`
 
@@ -222,22 +222,22 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 16 | <code>48000</code> |
-| `U` | 17 | <code>4</code> |
-| `FC_MAX` | 18 | <code>8000.0</code> |
-| `MAX_CANDIDATAS` | 19 | <code>90</code> |
-| `BANDERA` | 20 | <code>bytes([0, 1, 1, 1, 1, 1, 1, 0])</code> |
+| `FS` | 17 | <code>48000</code> |
+| `U` | 18 | <code>4</code> |
+| `FC_MAX` | 19 | <code>8000.0</code> |
+| `MAX_CANDIDATAS` | 20 | <code>90</code> |
+| `BANDERA` | 21 | <code>bytes([0, 1, 1, 1, 1, 1, 1, 0])</code> |
 
 ## `radiopases/hades.py`
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `NOMBRES_UNNE` | 15 | <code>{1: &quot;Energía&quot;, 2: &quot;Temperaturas&quot;, 3: &quot;Estado&quot;, 4: &quot;Estadísticas de energía&quot;, 5: &quot;Estadísticas de temperatur…</code> |
-| `NOMBRES_L` | 18 | <code>{3: &quot;Estado&quot;, 7: &quot;Experimento Lofith&quot;, 8: &quot;Despliegue de antena&quot;, 9: &quot;Energía detallada&quot;, 12: &quot;Efemérides&quot;,…</code> |
-| `NOMBRES_EN` | 19 | <code>{1: &quot;Power&quot;, 2: &quot;Temperatures&quot;, 3: &quot;Status&quot;, 4: &quot;Power statistics&quot;, 5: &quot;Temperature statistics&quot;, 6: &quot;Sun se…</code> |
-| `LARGOS_UNNE` | 21 | <code>{1: 31, 2: 17, 3: 29, 4: 35, 5: 27, 6: 135, 8: 31, 9: 123, 10: 17, 12: 64, 14: 38}</code> |
-| `LARGOS_L` | 22 | <code>{1: 31, 2: 17, 3: 41, 4: 35, 5: 27, 7: 23, 8: 31, 9: 123, 11: 37, 12: 64, 14: 38, 15: 101}</code> |
-| `SATELITES` | 24 | <code>{ 101101: {&quot;nombre&quot;: &quot;UNNE-1B (SO-131)&quot;, &quot;base&quot;: &quot;UNNE-1B&quot;, &quot;alias&quot;: (&quot;UNNE1B&quot;, &quot;HADESE2&quot;, &quot;SO131&quot;), &quot;f_hz&quot;…</code> |
+| `NOMBRES_UNNE` | 16 | <code>{1: &quot;Energía&quot;, 2: &quot;Temperaturas&quot;, 3: &quot;Estado&quot;, 4: &quot;Estadísticas de energía&quot;, 5: &quot;Estadísticas de temperatur…</code> |
+| `NOMBRES_L` | 19 | <code>{3: &quot;Estado&quot;, 7: &quot;Experimento Lofith&quot;, 8: &quot;Despliegue de antena&quot;, 9: &quot;Energía detallada&quot;, 12: &quot;Efemérides&quot;,…</code> |
+| `NOMBRES_EN` | 20 | <code>{1: &quot;Power&quot;, 2: &quot;Temperatures&quot;, 3: &quot;Status&quot;, 4: &quot;Power statistics&quot;, 5: &quot;Temperature statistics&quot;, 6: &quot;Sun se…</code> |
+| `LARGOS_UNNE` | 22 | <code>{1: 31, 2: 17, 3: 29, 4: 35, 5: 27, 6: 135, 8: 31, 9: 123, 10: 17, 12: 64, 14: 38}</code> |
+| `LARGOS_L` | 23 | <code>{1: 31, 2: 17, 3: 41, 4: 35, 5: 27, 7: 23, 8: 31, 9: 123, 11: 37, 12: 64, 14: 38, 15: 101}</code> |
+| `SATELITES` | 25 | <code>{ 101101: {&quot;nombre&quot;: &quot;UNNE-1B (SO-131)&quot;, &quot;base&quot;: &quot;UNNE-1B&quot;, &quot;alias&quot;: (&quot;UNNE1B&quot;, &quot;HADESE2&quot;, &quot;SO131&quot;), &quot;f_hz&quot;…</code> |
 
 ## `radiopases/hades_tm.py`
 
@@ -262,9 +262,9 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 16 | <code>48000</code> |
-| `FC_MAX` | 17 | <code>8000</code> |
-| `PUNTAJE_MIN` | 18 | <code>12.0</code> |
+| `FS` | 17 | <code>48000</code> |
+| `FC_MAX` | 18 | <code>8000</code> |
+| `PUNTAJE_MIN` | 19 | <code>12.0</code> |
 
 ## `radiopases/kostka.py`
 
@@ -309,22 +309,14 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 13 | <code>48000</code> |
-| `U` | 13 | <code>4</code> |
-| `L` | 13 | <code>196</code> |
-| `NB` | 13 | <code>198 * 8</code> |
-| `FU` | 14 | <code>FS * U</code> |
-| `CAB` | 15 | <code>b&quot;\x55\x66\xce\x63\xfa\x1c&quot;</code> |
-| `PATRON` | 16 | <code>np.array([(c &gt;&gt; i) &amp; 1 for c in CAB for i in range(8)], np.float32) * 2 - 1</code> |
-| `PASO_S` | 17 | <code>0.19</code> |
-| `CALIDAD` | 18 | <code>(1, 14, 29, 43, 50, 71, 86, 100)</code> |
+| `FORMATO` | 9 | <code>ssdv.Formato(b&quot;\x55\x66\xce\x63\xfa\x1c&quot;, 196)</code> |
 
 ## `radiopases/kostka_pase.py`
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `NOMBRES` | 12 | <code>{&quot;uptime_min&quot;: (&quot;U&quot;, &quot;Tiempo total encendido&quot;, &quot;min&quot;), &quot;reinicios&quot;: (&quot;R&quot;, &quot;Reinicios del radio&quot;, &quot;&quot;), &quot;temp…</code> |
-| `EN` | 14 | <code>{&quot;uptime_min&quot;: &quot;total uptime (min)&quot;, &quot;reinicios&quot;: &quot;radio resets&quot;, &quot;temp_mcu_c&quot;: &quot;MCU temperature (degC)&quot;, &quot;…</code> |
+| `NOMBRES` | 13 | <code>{&quot;uptime_min&quot;: (&quot;U&quot;, &quot;Tiempo total encendido&quot;, &quot;min&quot;), &quot;reinicios&quot;: (&quot;R&quot;, &quot;Reinicios del radio&quot;, &quot;&quot;), &quot;temp…</code> |
+| `EN` | 15 | <code>{&quot;uptime_min&quot;: &quot;total uptime (min)&quot;, &quot;reinicios&quot;: &quot;radio resets&quot;, &quot;temp_mcu_c&quot;: &quot;MCU temperature (degC)&quot;, &quot;…</code> |
 
 ## `radiopases/kostka_tm.py`
 
@@ -354,19 +346,19 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `NORAD` | 24 | <code>69920</code> |
-| `FS` | 25 | <code>48000</code> |
-| `INDICATIVO` | 26 | <code>&quot;OM9MAR&quot;</code> |
-| `MORSE` | 27 | <code>{&quot;.-&quot;: &quot;A&quot;, &quot;-...&quot;: &quot;B&quot;, &quot;-.-.&quot;: &quot;C&quot;, &quot;-..&quot;: &quot;D&quot;, &quot;.&quot;: &quot;E&quot;, &quot;..-.&quot;: &quot;F&quot;, &quot;--.&quot;: &quot;G&quot;, &quot;....&quot;: &quot;H&quot;, &quot;..&quot;: &quot;I&quot;…</code> |
-| `BALIZA` | 31 | <code>re.compile(r&quot;DE OM9MAR = U(\d+)R(\d+)T(\d+)P(\d+) AR&quot;)</code> |
+| `NORAD` | 26 | <code>69920</code> |
+| `FS` | 27 | <code>48000</code> |
+| `INDICATIVO` | 28 | <code>&quot;OM9MAR&quot;</code> |
+| `MORSE` | 29 | <code>{&quot;.-&quot;: &quot;A&quot;, &quot;-...&quot;: &quot;B&quot;, &quot;-.-.&quot;: &quot;C&quot;, &quot;-..&quot;: &quot;D&quot;, &quot;.&quot;: &quot;E&quot;, &quot;..-.&quot;: &quot;F&quot;, &quot;--.&quot;: &quot;G&quot;, &quot;....&quot;: &quot;H&quot;, &quot;..&quot;: &quot;I&quot;…</code> |
+| `BALIZA` | 33 | <code>re.compile(r&quot;DE OM9MAR = U(\d+)R(\d+)T(\d+)P(\d+) AR&quot;)</code> |
 
 ## `radiopases/marina_cw.py`
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 15 | <code>marina.FS</code> |
-| `TONO` | 16 | <code>700</code> |
-| `PX` | 17 | <code>150</code> |
+| `FS` | 16 | <code>marina.FS</code> |
+| `TONO` | 17 | <code>700</code> |
+| `PX` | 18 | <code>150</code> |
 
 ## `radiopases/marina_imagen.py`
 
@@ -402,41 +394,41 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 17 | <code>48000</code> |
-| `SPS` | 18 | <code>10</code> |
-| `NORAD` | 19 | <code>60535</code> |
-| `F_HZ` | 19 | <code>435_350_000</code> |
-| `CICLO_S` | 20 | <code>17.035</code> |
-| `BANDERA` | 21 | <code>[0, 1, 1, 1, 1, 1, 1, 0]</code> |
+| `FS` | 19 | <code>48000</code> |
+| `SPS` | 20 | <code>10</code> |
+| `NORAD` | 21 | <code>60535</code> |
+| `F_HZ` | 21 | <code>435_350_000</code> |
+| `CICLO_S` | 22 | <code>17.035</code> |
+| `BANDERA` | 23 | <code>[0, 1, 1, 1, 1, 1, 1, 0]</code> |
 
 ## `radiopases/ootb.py`
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 20 | <code>48000</code> |
-| `NORAD` | 21 | <code>68428</code> |
-| `F_HZ` | 21 | <code>402_360_000</code> |
-| `U` | 22 | <code>4</code> |
-| `BAUDIOS` | 23 | <code>9600</code> |
-| `DESFASE_TIPICO` | 24 | <code>-2800.0</code> |
-| `CABECERA` | 25 | <code>bytes.fromhex(&quot;fef16e90a0bca56afad1c37f&quot;)</code> |
-| `SINCRO` | 26 | <code>np.array([int(c) for c in &quot;10101010&quot; * 3 + &quot;01111110&quot;], np.float64) * 2 - 1</code> |
-| `MIN_VARIANTES` | 27 | <code>3</code> |
-| `DUDOSOS` | 28 | <code>10</code> |
-| `MAX_RAFAGAS` | 29 | <code>60</code> |
-| `NOTAS` | 30 | <code>(392.0, 440.0, 493.9, 523.3, 587.3)</code> |
+| `FS` | 21 | <code>48000</code> |
+| `NORAD` | 22 | <code>68428</code> |
+| `F_HZ` | 22 | <code>402_360_000</code> |
+| `U` | 23 | <code>4</code> |
+| `BAUDIOS` | 24 | <code>9600</code> |
+| `DESFASE_TIPICO` | 25 | <code>-2800.0</code> |
+| `CABECERA` | 26 | <code>bytes.fromhex(&quot;fef16e90a0bca56afad1c37f&quot;)</code> |
+| `SINCRO` | 27 | <code>np.array([int(c) for c in &quot;10101010&quot; * 3 + &quot;01111110&quot;], np.float64) * 2 - 1</code> |
+| `MIN_VARIANTES` | 28 | <code>3</code> |
+| `DUDOSOS` | 29 | <code>10</code> |
+| `MAX_RAFAGAS` | 30 | <code>60</code> |
+| `NOTAS` | 31 | <code>(392.0, 440.0, 493.9, 523.3, 587.3)</code> |
 
 ## `radiopases/optisat.py`
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `NORADS` | 16 | <code>(68418,)</code> |
-| `FS` | 17 | <code>48000</code> |
-| `F_SAT` | 18 | <code>400_356_000</code> |
-| `HDR` | 19 | <code>bytes.fromhex(&quot;8aa68ea66062e0828486888a8ce103f0&quot;)</code> |
-| `MARCA` | 20 | <code>b&quot;\x11\x01\x33&quot;</code> |
-| `MAX_CANDIDATAS` | 21 | <code>45</code> |
-| `UMBRAL_CABECERA` | 22 | <code>45</code> |
+| `NORADS` | 17 | <code>(68418,)</code> |
+| `FS` | 18 | <code>48000</code> |
+| `F_SAT` | 19 | <code>400_356_000</code> |
+| `HDR` | 20 | <code>bytes.fromhex(&quot;8aa68ea66062e0828486888a8ce103f0&quot;)</code> |
+| `MARCA` | 21 | <code>b&quot;\x11\x01\x33&quot;</code> |
+| `MAX_CANDIDATAS` | 22 | <code>45</code> |
+| `UMBRAL_CABECERA` | 23 | <code>45</code> |
 
 ## `radiopases/optisat_tm.py`
 
@@ -450,16 +442,16 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 19 | <code>48000</code> |
-| `FS_B` | 20 | <code>2000</code> |
-| `FS_E` | 21 | <code>500</code> |
-| `SATELITES` | 22 | <code>{68795: {&quot;nombre&quot;: &quot;FO-126 (OrigamiSat-2)&quot;, &quot;alias&quot;: (&quot;FO126&quot;, &quot;ORIGAMISAT2&quot;)}}</code> |
-| `N_BYTES` | 23 | <code>28</code> |
-| `ANCHOS_HZ` | 24 | <code>(18, 25, 35, 50)</code> |
-| `UMBRALES` | 24 | <code>(0.40, 0.47, 0.54, 0.62)</code> |
-| `BUSCA_HZ` | 25 | <code>1500.0</code> |
-| `TOL_HORA_S` | 26 | <code>120</code> |
-| `MORSE` | 27 | <code>{&#x27;.-&#x27;: &#x27;A&#x27;, &#x27;-...&#x27;: &#x27;B&#x27;, &#x27;-.-.&#x27;: &#x27;C&#x27;, &#x27;-..&#x27;: &#x27;D&#x27;, &#x27;.&#x27;: &#x27;E&#x27;, &#x27;..-.&#x27;: &#x27;F&#x27;, &#x27;--.&#x27;: &#x27;G&#x27;, &#x27;....&#x27;: &#x27;H&#x27;, &#x27;..&#x27;: &#x27;I&#x27;…</code> |
+| `FS` | 20 | <code>48000</code> |
+| `FS_B` | 21 | <code>2000</code> |
+| `FS_E` | 22 | <code>500</code> |
+| `SATELITES` | 23 | <code>{68795: {&quot;nombre&quot;: &quot;FO-126 (OrigamiSat-2)&quot;, &quot;alias&quot;: (&quot;FO126&quot;, &quot;ORIGAMISAT2&quot;)}}</code> |
+| `N_BYTES` | 24 | <code>28</code> |
+| `ANCHOS_HZ` | 25 | <code>(18, 25, 35, 50)</code> |
+| `UMBRALES` | 25 | <code>(0.40, 0.47, 0.54, 0.62)</code> |
+| `BUSCA_HZ` | 26 | <code>1500.0</code> |
+| `TOL_HORA_S` | 27 | <code>120</code> |
+| `MORSE` | 28 | <code>{&#x27;.-&#x27;: &#x27;A&#x27;, &#x27;-...&#x27;: &#x27;B&#x27;, &#x27;-.-.&#x27;: &#x27;C&#x27;, &#x27;-..&#x27;: &#x27;D&#x27;, &#x27;.&#x27;: &#x27;E&#x27;, &#x27;..-.&#x27;: &#x27;F&#x27;, &#x27;--.&#x27;: &#x27;G&#x27;, &#x27;....&#x27;: &#x27;H&#x27;, &#x27;..&#x27;: &#x27;I&#x27;…</code> |
 
 ## `radiopases/patrones.py`
 
@@ -516,25 +508,25 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 20 | <code>48000</code> |
-| `W` | 21 | <code>1080</code> |
-| `H` | 21 | <code>1350</code> |
-| `BG` | 22 | <code>(14, 12, 18)</code> |
-| `OR` | 22 | <code>(255, 214, 120)</code> |
-| `FG` | 22 | <code>(240, 240, 244)</code> |
-| `MU` | 22 | <code>(150, 150, 165)</code> |
-| `AZ` | 22 | <code>(56, 189, 248)</code> |
-| `VE` | 23 | <code>(110, 230, 140)</code> |
-| `AM` | 23 | <code>(255, 176, 64)</code> |
-| `CAJA` | 23 | <code>(26, 24, 34)</code> |
-| `ANTES` | 24 | <code>0.45</code> |
-| `DESPUES` | 24 | <code>0.75</code> |
-| `MAX_RAFAGAS` | 25 | <code>8</code> |
-| `COLOR_SUB` | 245 | <code>{&quot;U&quot;: (56, 189, 248), &quot;MRG&quot;: (56, 189, 248), &quot;OBC&quot;: (167, 139, 250), &quot;EPS&quot;: (250, 204, 21), &quot;SOL&quot;: (251, 14…</code> |
-| `FILA` | 246 | <code>(22, 20, 30)</code> |
-| `FPS` | 247 | <code>25</code> |
-| `T_FILA0` | 248 | <code>0.3</code> |
-| `T_FILA` | 248 | <code>0.2</code> |
+| `FS` | 21 | <code>48000</code> |
+| `W` | 22 | <code>1080</code> |
+| `H` | 22 | <code>1350</code> |
+| `BG` | 23 | <code>(14, 12, 18)</code> |
+| `OR` | 23 | <code>(255, 214, 120)</code> |
+| `FG` | 23 | <code>(240, 240, 244)</code> |
+| `MU` | 23 | <code>(150, 150, 165)</code> |
+| `AZ` | 23 | <code>(56, 189, 248)</code> |
+| `VE` | 24 | <code>(110, 230, 140)</code> |
+| `AM` | 24 | <code>(255, 176, 64)</code> |
+| `CAJA` | 24 | <code>(26, 24, 34)</code> |
+| `ANTES` | 25 | <code>0.45</code> |
+| `DESPUES` | 25 | <code>0.75</code> |
+| `MAX_RAFAGAS` | 26 | <code>8</code> |
+| `COLOR_SUB` | 246 | <code>{&quot;U&quot;: (56, 189, 248), &quot;MRG&quot;: (56, 189, 248), &quot;OBC&quot;: (167, 139, 250), &quot;EPS&quot;: (250, 204, 21), &quot;SOL&quot;: (251, 14…</code> |
+| `FILA` | 247 | <code>(22, 20, 30)</code> |
+| `FPS` | 248 | <code>25</code> |
+| `T_FILA0` | 249 | <code>0.3</code> |
+| `T_FILA` | 249 | <code>0.2</code> |
 
 ## `radiopases/publicar_fm.py`
 
@@ -555,11 +547,11 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `MIN_FILAS` | 17 | <code>24</code> |
-| `FS` | 18 | <code>48000</code> |
-| `DUR` | 19 | <code>12.0</code> |
-| `DUR_MENSAJE` | 20 | <code>22.0</code> |
-| `TRADUCCIONES` | 22 | <code>{&quot;If you can hear me, you are not alone. Happy holidays!&quot;: &quot;Si puedes oírme, no estás solo. ¡Felices fiesta…</code> |
+| `MIN_FILAS` | 18 | <code>24</code> |
+| `FS` | 19 | <code>48000</code> |
+| `DUR` | 20 | <code>12.0</code> |
+| `DUR_MENSAJE` | 21 | <code>22.0</code> |
+| `TRADUCCIONES` | 23 | <code>{&quot;If you can hear me, you are not alone. Happy holidays!&quot;: &quot;Si puedes oírme, no estás solo. ¡Felices fiesta…</code> |
 
 ## `radiopases/publicar_meteor.py`
 
@@ -584,36 +576,36 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `VE` | 19 | <code>(74, 222, 128)</code> |
-| `AM` | 20 | <code>(251, 191, 36)</code> |
-| `LI` | 21 | <code>(167, 139, 250)</code> |
-| `RO` | 22 | <code>(251, 113, 133)</code> |
-| `CAJA` | 23 | <code>(30, 27, 38)</code> |
-| `FPS` | 24 | <code>25</code> |
-| `FS` | 25 | <code>48000</code> |
+| `VE` | 20 | <code>(74, 222, 128)</code> |
+| `AM` | 21 | <code>(251, 191, 36)</code> |
+| `LI` | 22 | <code>(167, 139, 250)</code> |
+| `RO` | 23 | <code>(251, 113, 133)</code> |
+| `CAJA` | 24 | <code>(30, 27, 38)</code> |
+| `FPS` | 25 | <code>25</code> |
+| `FS` | 26 | <code>48000</code> |
 
 ## `radiopases/publicar_texto.py`
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 18 | <code>48000</code> |
-| `INTRO` | 19 | <code>4.0</code> |
-| `ESCRIBE` | 19 | <code>12.0</code> |
-| `QUIETO` | 19 | <code>6.0</code> |
-| `LAMINA` | 19 | <code>4.0</code> |
+| `FS` | 19 | <code>48000</code> |
+| `INTRO` | 20 | <code>4.0</code> |
+| `ESCRIBE` | 20 | <code>12.0</code> |
+| `QUIETO` | 20 | <code>6.0</code> |
+| `LAMINA` | 20 | <code>4.0</code> |
 
 ## `radiopases/publicar_voz.py`
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `MIN_PAQUETES` | 17 | <code>8</code> |
-| `FS` | 18 | <code>48000</code> |
-| `BLANCO` | 19 | <code>T.TXT</code> |
-| `GRIS` | 19 | <code>T.GRIS</code> |
-| `ORO` | 19 | <code>T.ORO</code> |
-| `VERDE` | 19 | <code>T.CURSOR</code> |
-| `REF_QUIJOTE` | 22 | <code>tuple(bytes.fromhex(h) for h in ( &quot;758088c90aecfbcefcc3abd91e3530d85e1a274abc76159d6e6e07deaa5a19b55ca40d&quot;,…</code> |
-| `SATS` | 65 | <code>{ 101101: ((&quot;Quién&quot;, &quot;Satélite de AMSAT-EA, radioaficionados de España&quot;), (&quot;Tamaño&quot;, &quot;PocketQube 1,5P: unos…</code> |
+| `MIN_PAQUETES` | 18 | <code>8</code> |
+| `FS` | 19 | <code>48000</code> |
+| `BLANCO` | 20 | <code>T.TXT</code> |
+| `GRIS` | 20 | <code>T.GRIS</code> |
+| `ORO` | 20 | <code>T.ORO</code> |
+| `VERDE` | 20 | <code>T.CURSOR</code> |
+| `REF_QUIJOTE` | 23 | <code>tuple(bytes.fromhex(h) for h in ( &quot;758088c90aecfbcefcc3abd91e3530d85e1a274abc76159d6e6e07deaa5a19b55ca40d&quot;,…</code> |
+| `SATS` | 66 | <code>{ 101101: ((&quot;Quién&quot;, &quot;Satélite de AMSAT-EA, radioaficionados de España&quot;), (&quot;Tamaño&quot;, &quot;PocketQube 1,5P: unos…</code> |
 
 ## `radiopases/publish.py`
 
@@ -658,25 +650,25 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 29 | <code>48000</code> |
-| `BAUD` | 30 | <code>800</code> |
-| `SEP` | 31 | <code>1600.0</code> |
-| `SPS` | 32 | <code>FS // BAUD</code> |
-| `SATELITES` | 33 | <code>{68446: {&quot;nombre&quot;: &quot;SO-127 (HADES-SA)&quot;, &quot;alias&quot;: (&quot;HADESSA&quot;, &quot;SPINNYONE&quot;, &quot;SO127&quot;, &quot;HADESSASPINNYONE&quot;), &quot;f_…</code> |
-| `VENTANA_S` | 34 | <code>4.5</code> |
-| `SALTO_S` | 34 | <code>1.5</code> |
-| `BUSCA_HZ` | 35 | <code>6000.0</code> |
-| `RELOJ_MIN` | 36 | <code>8.0</code> |
-| `UMBRAL` | 37 | <code>8.0</code> |
-| `PERIODO_SSDV` | 38 | <code>2.71</code> |
-| `SYNC` | 39 | <code>&quot;1011111100110101&quot;</code> |
-| `ANCHO` | 40 | <code>320</code> |
-| `ALTO` | 40 | <code>240</code> |
-| `SA` | 64 | <code>Modo(BAUD, SEP, TM.DIRECCION, TM.LARGOS)</code> |
-| `SA200` | 67 | <code>(Modo(200, 1600.0, TM.DIRECCION, TM.LARGOS, umbral=3.5), Modo(200, 1160.0, TM.DIRECCION, TM.LARGOS, umbral=…</code> |
-| `IMG200_S` | 68 | <code>10.1</code> |
-| `SYN` | 99 | <code>np.array([1.0 if c == &quot;1&quot; else -1.0 for c in SYNC])</code> |
-| `ZZ` | 419 | <code>[0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5, 12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, …</code> |
+| `FS` | 30 | <code>48000</code> |
+| `BAUD` | 31 | <code>800</code> |
+| `SEP` | 32 | <code>1600.0</code> |
+| `SPS` | 33 | <code>FS // BAUD</code> |
+| `SATELITES` | 34 | <code>{68446: {&quot;nombre&quot;: &quot;SO-127 (HADES-SA)&quot;, &quot;alias&quot;: (&quot;HADESSA&quot;, &quot;SPINNYONE&quot;, &quot;SO127&quot;, &quot;HADESSASPINNYONE&quot;), &quot;f_…</code> |
+| `VENTANA_S` | 35 | <code>4.5</code> |
+| `SALTO_S` | 35 | <code>1.5</code> |
+| `BUSCA_HZ` | 36 | <code>6000.0</code> |
+| `RELOJ_MIN` | 37 | <code>8.0</code> |
+| `UMBRAL` | 38 | <code>8.0</code> |
+| `PERIODO_SSDV` | 39 | <code>2.71</code> |
+| `SYNC` | 40 | <code>&quot;1011111100110101&quot;</code> |
+| `ANCHO` | 41 | <code>320</code> |
+| `ALTO` | 41 | <code>240</code> |
+| `SA` | 65 | <code>Modo(BAUD, SEP, TM.DIRECCION, TM.LARGOS)</code> |
+| `SA200` | 68 | <code>(Modo(200, 1600.0, TM.DIRECCION, TM.LARGOS, umbral=3.5), Modo(200, 1160.0, TM.DIRECCION, TM.LARGOS, umbral=…</code> |
+| `IMG200_S` | 69 | <code>10.1</code> |
+| `SYN` | 100 | <code>np.array([1.0 if c == &quot;1&quot; else -1.0 for c in SYNC])</code> |
+| `ZZ` | 420 | <code>[0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5, 12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, …</code> |
 
 ## `radiopases/so127_tm.py`
 
@@ -695,6 +687,17 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `CLAVE` | 18 | <code>bytes.fromhex(&quot;ed15d53b3470e0fded8390dbaa2e25d65e814186bd67795d70a113ce500c19cafb440d&quot;)</code> |
 | `DUR_PAQUETE` | 19 | <code>0.4</code> |
 | `MUESTRAS` | 20 | <code>3200</code> |
+
+## `radiopases/ssdv.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 15 | <code>48000</code> |
+| `U` | 15 | <code>4</code> |
+| `FU` | 16 | <code>FS * U</code> |
+| `SINC` | 17 | <code>b&quot;\x55\x66&quot;</code> |
+| `LARGOS` | 18 | <code>(196, 256)</code> |
+| `CALIDAD` | 19 | <code>(1, 14, 29, 43, 50, 71, 86, 100)</code> |
 
 ## `radiopases/sstv.py`
 
@@ -734,45 +737,57 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `NORADS` | 16 | <code>(66766, 98515)</code> |
-| `FS` | 17 | <code>48000</code> |
-| `HDR` | 18 | <code>bytes.fromhex(&quot;a8a49e9c8ea6e0a8a49e9c4062e103f0&quot;)</code> |
-| `HDRS` | 19 | <code>{1: HDR, 2: bytes.fromhex(&quot;a8a49e9c8ea6e0a8a49e9c4064e103f0&quot;)}</code> |
-| `NORADS_2` | 20 | <code>(68433,)</code> |
-| `MAX_CANDIDATAS` | 21 | <code>60</code> |
-| `MAX_CANDIDATAS_2` | 22 | <code>100</code> |
-| `UMBRAL` | 23 | <code>70</code> |
+| `NORADS` | 17 | <code>(66766, 98515)</code> |
+| `FS` | 18 | <code>48000</code> |
+| `HDR` | 19 | <code>bytes.fromhex(&quot;a8a49e9c8ea6e0a8a49e9c4062e103f0&quot;)</code> |
+| `HDRS` | 20 | <code>{1: HDR, 2: bytes.fromhex(&quot;a8a49e9c8ea6e0a8a49e9c4064e103f0&quot;)}</code> |
+| `NORADS_2` | 21 | <code>(68433,)</code> |
+| `MAX_CANDIDATAS` | 22 | <code>60</code> |
+| `MAX_CANDIDATAS_2` | 23 | <code>100</code> |
+| `UMBRAL` | 24 | <code>70</code> |
+
+## `radiopases/universal.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 16 | <code>48000</code> |
+| `MODOS` | 18 | <code>[(9600, 2400, (&quot;AX.25 G3RUH&quot;, &quot;AX.25&quot;, &quot;AX100 ASM+Golay&quot;, &quot;USP&quot;)), (9600, 4800, (&quot;GEOSCAN&quot;,)), (4800, 1200,…</code> |
+| `DEDICADOS_CW` | 21 | <code>(&quot;kostka&quot;, &quot;marina&quot;, &quot;arica2&quot;, &quot;camsat&quot;, &quot;origami&quot;)</code> |
+| `CON_COMPROBACION` | 54 | <code>(&quot;AX.25&quot;, &quot;AX100&quot;, &quot;CCSDS&quot;, &quot;USP&quot;, &quot;GEOSCAN&quot;, &quot;Mobitex&quot;, &quot;AO-40&quot;, &quot;AALTO&quot;, &quot;NGHam&quot;, &quot;Reed Solomon&quot;)</code> |
+| `PASADAS_MIN` | 56 | <code>6</code> |
+| `PASADAS_MAX` | 56 | <code>12</code> |
+| `DESFASES` | 57 | <code>(0, 3000, -3000, 1500, -1500, 4500)</code> |
 
 ## `radiopases/usp.py`
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 24 | <code>48000</code> |
-| `FS2` | 25 | <code>96000</code> |
-| `SPS` | 26 | <code>10</code> |
-| `SATELITES` | 27 | <code>{67287: {&quot;nombre&quot;: &quot;Luca-1 (RS90S)&quot;, &quot;alias&quot;: (&quot;RS90S&quot;, &quot;LUCA1&quot;, &quot;LUČA1&quot;), &quot;f_hz&quot;: 437_180_000, &quot;base&quot;: &quot;RS…</code> |
-| `FC_MAX` | 35 | <code>3000</code> |
-| `VENTANA_S` | 36 | <code>1.1</code> |
-| `MAX_CANDIDATAS` | 37 | <code>40</code> |
-| `POR_BLOQUE` | 38 | <code>8</code> |
-| `SCRIPT` | 39 | <code>Path(__file__).with_name(&quot;usp_deframe.py&quot;)</code> |
-| `BALIZA` | 41 | <code>(&quot;&lt;bbBBbbBBIIIHHB&quot;, &quot;t_amp t_uhf rss_rx rssi_idle pf pb nres_uhf fl_uhf time_uhf uptime_uhf rxbitrate curre…</code> |
-| `ENERGIA` | 42 | <code>(&quot;&lt;3H3Hh5H4hBBBBHIIBB&quot;, &quot;usb1 usb2 usb3 isb1 isb2 isb3 iab ich1 ich2 ich3 ich4 ich5 t1 t2 t3 t4 flags1 flag…</code> |
-| `BLOQUES` | 43 | <code>{0x4246: BALIZA, 0xED21: ENERGIA}</code> |
+| `FS` | 25 | <code>48000</code> |
+| `FS2` | 26 | <code>96000</code> |
+| `SPS` | 27 | <code>10</code> |
+| `SATELITES` | 28 | <code>{67287: {&quot;nombre&quot;: &quot;Luca-1 (RS90S)&quot;, &quot;alias&quot;: (&quot;RS90S&quot;, &quot;LUCA1&quot;, &quot;LUČA1&quot;), &quot;f_hz&quot;: 437_180_000, &quot;base&quot;: &quot;RS…</code> |
+| `FC_MAX` | 36 | <code>3000</code> |
+| `VENTANA_S` | 37 | <code>1.1</code> |
+| `MAX_CANDIDATAS` | 38 | <code>40</code> |
+| `POR_BLOQUE` | 39 | <code>8</code> |
+| `SCRIPT` | 40 | <code>Path(__file__).with_name(&quot;usp_deframe.py&quot;)</code> |
+| `BALIZA` | 42 | <code>(&quot;&lt;bbBBbbBBIIIHHB&quot;, &quot;t_amp t_uhf rss_rx rssi_idle pf pb nres_uhf fl_uhf time_uhf uptime_uhf rxbitrate curre…</code> |
+| `ENERGIA` | 43 | <code>(&quot;&lt;3H3Hh5H4hBBBBHIIBB&quot;, &quot;usb1 usb2 usb3 isb1 isb2 isb3 iab ich1 ich2 ich3 ich4 ich5 t1 t2 t3 t4 flags1 flag…</code> |
+| `BLOQUES` | 44 | <code>{0x4246: BALIZA, 0xED21: ENERGIA}</code> |
 
 ## `radiopases/uvsq.py`
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 18 | <code>48000</code> |
-| `NORAD` | 19 | <code>63251</code> |
-| `F_HZ` | 19 | <code>401_850_000</code> |
-| `U` | 20 | <code>4</code> |
-| `BAUDIOS` | 21 | <code>(9570, 9573, 9567, 9600)</code> |
-| `BANDERA` | 22 | <code>bytes([0, 1, 1, 1, 1, 1, 1, 0])</code> |
-| `CABECERA` | 23 | <code>bytes.fromhex(&quot;8286a4924040e2aaaca6a240406103f0&quot;)</code> |
-| `MAX_RAFAGAS` | 24 | <code>60</code> |
-| `_TABLA` | 63 | <code>[]</code> |
+| `FS` | 19 | <code>48000</code> |
+| `NORAD` | 20 | <code>63251</code> |
+| `F_HZ` | 20 | <code>401_850_000</code> |
+| `U` | 21 | <code>4</code> |
+| `BAUDIOS` | 22 | <code>(9570, 9573, 9567, 9600)</code> |
+| `BANDERA` | 23 | <code>bytes([0, 1, 1, 1, 1, 1, 1, 0])</code> |
+| `CABECERA` | 24 | <code>bytes.fromhex(&quot;8286a4924040e2aaaca6a240406103f0&quot;)</code> |
+| `MAX_RAFAGAS` | 25 | <code>60</code> |
+| `_TABLA` | 64 | <code>[]</code> |
 
 ## `radiopases/video_pase.py`
 
@@ -795,8 +810,8 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 20 | <code>48000</code> |
-| `PASO` | 21 | <code>2400</code> |
-| `CAIDA_MIN` | 22 | <code>3.5</code> |
-| `CAIDA_BORDE` | 23 | <code>2.0</code> |
+| `FS` | 21 | <code>48000</code> |
+| `PASO` | 22 | <code>2400</code> |
+| `CAIDA_MIN` | 23 | <code>3.5</code> |
+| `CAIDA_BORDE` | 24 | <code>2.0</code> |
 

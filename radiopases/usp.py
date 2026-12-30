@@ -19,7 +19,8 @@ import tempfile
 from pathlib import Path
 import numpy as np
 from scipy.signal import firwin, fftconvolve, resample_poly
-from . import config as C, digital, kostka_pase as KP, sat
+from . import config as C, digital, sat
+from .audio import leer_iq
 
 FS = 48000
 FS2 = 96000
@@ -212,7 +213,7 @@ def analizar(num, ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=
     if not C.GRSAT:
         out["avisos"].append(f"{nom}: para decodificar sus tramas hace falta gr_satellites (viene con radioconda).")
         return out
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != FS:
         out["avisos"].append(f"{nom}: para leer su telemetría 9600 hace falta la grabación IQ (banda base, 48 kHz) del SDR: carga ese WAV (48 kHz, con el nombre terminado en _IQ) o un ZIP que lo incluya. El audio solo no sirve.")
         return out

@@ -103,6 +103,26 @@ El veredicto es el **primero** que se cumple en esta lista:
 
 La regla 5 solo se aplica cuando el decodificador de AO-73, T.MicroSat-1 u OptiSat no llegó a ejecutarse (sin IQ) o terminó con un error. Si se ejecutó y obtuvo cero tramas, se pasa a las reglas siguientes aunque haya avisos.
 
+## Motor general (cualquier satélite)
+
+`universal.py` se ejecuta después de los decodificadores propios y antes del veredicto. Completa lo que falte; no sustituye nada. Meteor queda fuera.
+
+| Paso | Qué intenta | Cuándo |
+|---|---|---|
+| 1 | El perfil del satélite en gr_satellites, directamente sobre la I/Q (vale para BPSK) | Nadie sacó tramas y gr_satellites conoce el NORAD |
+| 1b | Barrido FSK/GFSK de 1200 a 9600 baudios | Satélite sin perfil, sin tramas y sin SSTV. Puede tardar hasta 45 min |
+| 2 | Imagen SSDV dentro de las tramas (paquetes de 256 o 196 bytes, cualquier indicativo) y fragmentos «IMG» | Siempre que haya tramas |
+| 3 | Baliza Morse leída desde la I/Q (lectura tentativa, sin comprobación) | Sin tramas ni SSTV |
+| 4 | Voces de repetidor FM | Sin ningún otro resultado |
+
+Solo se admiten tramas de formatos con CRC o Reed-Solomon. gr_satellites no siempre saca las mismas tramas de una misma grabación, así que el paso 1 la repite entre 6 y 12 veces con pequeños desfases y junta las tramas distintas; en señales al límite el total aún puede variar en una.
+
+La SSTV se busca en cualquier satélite (salvo Meteor), con ayuda de la I/Q si existe.
+
+**Límites.** La imagen SSDV leída directamente de la señal, sin tramas, solo está para KOSTKA. La telemetría traducida sigue siendo propia de cada satélite: en los demás los bytes se muestran en crudo.
+
+**Piezas comunes.** `comun.py` (CRC de AX.25), `audio.leer_iq` (lectura de la I/Q), `digital.tramas_hexdump` (salida de gr_satellites), `plantilla.fila` y `plantilla.foto` (láminas), `ssdv.py` (imágenes SSDV).
+
 ## Progreso
 
 Los porcentajes de la barra son marcas fijas por etapa, no una estimación de tiempo: 12–47 % SSTV, 59–64 % KOSTKA, 60–83 % AO-73 o T.MicroSat, 85 % figuras, 100 % final.

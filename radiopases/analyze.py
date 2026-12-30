@@ -9,7 +9,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.signal import spectrogram
-from . import voz_fm, marina, audio, config as C, cw, cwglide, cubebel, digital, entrada, funcube, geoscan, hades, iq_generico, kostka, kostka_pase, informe, melodia, sat, canvas, sstv, sstv_debil, tmicrosat, optisat, fm_ventanas, usp, so127, origami, camsat, nightjar, lrpt, ootb, uvsq, arica2
+from . import universal, voz_fm, marina, audio, config as C, cw, cwglide, cubebel, digital, entrada, funcube, geoscan, hades, iq_generico, kostka, kostka_pase, informe, melodia, sat, canvas, sstv, sstv_debil, tmicrosat, optisat, fm_ventanas, usp, so127, origami, camsat, nightjar, lrpt, ootb, uvsq, arica2
+from .audio import leer_iq
 
 FS = audio.FS
 
@@ -115,23 +116,20 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     pj = audio.datos_pase(ruta_audio)
     senal = pj.get("captured_signal") or pj.get("selected_signal") or {}
     es_sstv = str(senal.get("kind") or "").upper() == "SSTV"     # pase de SSTV: la IQ sirve si el audio no alcanza
-    ruta_iq = entrada.iq_de(ruta_audio) if dedicado or num_usp or pares_iq or es_ar or es_sstv else None
+    ruta_iq = None if es_mt else entrada.iq_de(ruta_audio)
     es_fm = voz_fm.es_repetidor(senal, freq_mhz)        # repetidor FM de voz: se limpian las voces desde la IQ
-    if es_fm and not ruta_iq:
-        ruta_iq = entrada.iq_de(ruta_audio)
     pref = re.sub(r"_(audio_raw|audio_clean|audio_desde_IQ)$", "", ruta_audio.stem, flags=re.I)
     for extra in [ruta_iq, ruta_original.with_name(re.sub(r"_(audio_raw|audio_clean|audio_desde_IQ)$", "", ruta_original.stem, flags=re.I) + "_pass.json")]:     # viajan con la captura, para poder re-analizar
         if extra and extra.is_file() and extra.resolve() != (carpeta / "audio" / extra.name).resolve():
             shutil.copy2(extra, carpeta / "audio" / extra.name)
-    if es_cv or es_kos or es_datos or es_tm2 or num_gs or num_usp or num_so or num_hd or es_ob or es_ar or es_fm or es_sstv or pares_iq:
-        if ruta_iq:
-            ruta_iq = carpeta / "audio" / ruta_iq.name
-        if ruta_iq and ruta_iq.resolve() == destino.resolve():      # cargaron solo el IQ: se deriva el audio (parte real = USB)
-            iqd = kostka_pase.leer_iq(ruta_iq)
+    if ruta_iq:
+        ruta_iq = carpeta / "audio" / ruta_iq.name
+        if ruta_iq.resolve() == destino.resolve():      # cargaron solo el IQ: se deriva el audio (parte real = USB)
+            iqd = leer_iq(ruta_iq)
             if iqd and iqd[0] == FS:
                 y = iqd[1].real.astype(np.float64); y /= np.abs(y).max() + 1e-9
                 destino = carpeta / "audio" / (re.sub(r"_?baseband.*$", "", ruta_iq.stem, flags=re.I) + "_audio_desde_IQ.wav"); cw.guardar_wav(y * 0.9, destino)
-    iqd = kostka_pase.leer_iq(ruta_iq) if (es_tm2 or es_opt) and ruta_iq else None
+    iqd = leer_iq(ruta_iq) if (es_tm2 or es_opt) and ruta_iq else None
     tm2_iq = bool(iqd and iqd[0] == FS); del iqd          # T.MicroSat-2 manda melodia Y datos: con IQ no se busca SSTV ni CW
     sin_voz = es_datos or tm2_iq or es_mt
     progreso(0.05, "Leyendo audio")
@@ -179,12 +177,14 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
                 res["avisos_datos"].append(f"Meteor: la decodificación falló ({e})"); log(f"Meteor: error {e}")
 
     progreso(0.12, "Buscando SSTV (Robot 36)")
-    segs = [] if sin_voz else sstv.detectar(x, progreso=lambda p: progreso(0.12 + 0.35 * p, "Buscando SSTV"))
+    segs = [] if es_mt else sstv.detectar(x, progreso=lambda p: progreso(0.12 + 0.35 * p, "Buscando SSTV"))
     sstv_t = []
     iq_sstv = None                                              # I/Q del pase SSTV: ayuda con las imágenes ruidosas
-    if es_sstv and ruta_iq and not sin_voz:
+    if segs and not ruta_iq and not es_mt:                     # cualquier satélite: la I/Q junto al audio ayuda
+        ruta_iq = entrada.iq_de(ruta_audio)
+    if (es_sstv or segs) and ruta_iq and not es_mt:
         try:
-            iqd = kostka_pase.leer_iq(ruta_iq)
+            iqd = leer_iq(ruta_iq)
             if iqd and iqd[0] == FS:
                 iq_sstv = iqd[1].astype(np.complex64)
             del iqd
@@ -290,7 +290,7 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     # ---------------- satelites de datos (necesitan el IQ del SDR)
     if es_fc or es_tm or es_opt or es_tm2:
         sat_nom = "AO-73" if es_fc else "OptiSat" if es_opt else f"T.MicroSat-{num_tm}"
-        iqd = kostka_pase.leer_iq(ruta_iq) if ruta_iq else None
+        iqd = leer_iq(ruta_iq) if ruta_iq else None
         if not iqd or iqd[0] != FS:
             aviso = (f"Para decodificar {sat_nom} hace falta la grabación IQ (banda base, 48 kHz) del SDR: carga ese WAV (48 kHz, con el nombre terminado en _IQ) o un ZIP que lo incluya. "
                      + ("El audio FM solo no sirve." if es_datos else "Sin ella solo se busca la melodía en el audio."))
@@ -503,6 +503,17 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
         except Exception as e:
             res["avisos_datos"].append(f"Repetidor FM: la limpieza de voces falló ({e})"); log(f"Repetidor FM: error {e}")
 
+    # ---------------- motor general: paquetes, imagenes, Morse y voz para cualquier satelite
+    if ruta_iq and not es_mt:
+        progreso(0.89, "Motor general")
+        try:
+            universal.analizar(res, ruta_iq, utc0, tle, perfil, f_sint, f_sat, res_dir, _rel, rx=rx, log=log,
+                               progreso=lambda p: progreso(0.89 + 0.07 * p, f"Motor general: {p * 100:.0f} %"))
+            if res.get("ssdv") or (res.get("iqfsk") or {}).get("general"):
+                res["iq"] = _rel(ruta_iq)
+        except Exception as e:
+            res["avisos_datos"].append(f"Motor general: falló ({e})"); log(f"Motor general: error {e}")
+
     # ---------------- ventana de sintonia (radios FM sin Doppler) y portadoras FM presentes en el audio
     try:
         if es_mt:
@@ -638,6 +649,16 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
     if vf.get("n_voces", 0) >= 2 and not res["sstv"] and not (res.get("iqfsk") or {}).get("n_tramas"):
         res["cw_deriva"] = []                            # el habla se confunde con Morse: no es una baliza
         res["veredicto"] = f"REPETIDOR FM: VOCES RECIBIDAS ({vf['n_voces']} intervenciones, {vf['segundos_voz']:.0f} s)"
+    g = res.get("grsat")
+    if g:
+        base = "" if res["veredicto"] in ("SIN RESULTADOS", "INDICIOS: tonos intermitentes por revisar") or res["veredicto"].startswith("SEÑAL FM") else res["veredicto"] + " + "
+        res["veredicto"] = base + f"TRAMAS DE DATOS COMPROBADAS ({g['n_tramas']})"
+    imgs = (res.get("ssdv") or {}).get("imagenes") or []
+    if imgs:
+        base = "" if res["veredicto"] in ("SIN RESULTADOS", "INDICIOS: tonos intermitentes por revisar") or res["veredicto"].startswith("SEÑAL FM") else res["veredicto"] + " + "
+        res["veredicto"] = base + f"IMAGEN SSDV ({sum(i['paquetes'] for i in imgs)} paquetes con CRC32)"
+    elif res.get("cw_iq") and (res["veredicto"] in ("SIN RESULTADOS", "INDICIOS: tonos intermitentes por revisar") or res["veredicto"].startswith("SEÑAL FM")):
+        res["veredicto"] = "BALIZA CW RECIBIDA (lectura tentativa desde la I/Q)"
     try:                                                 # mensajes de texto dentro de las tramas comprobadas
         from . import mensajes
         res["mensajes"] = mensajes.buscar(res)
@@ -866,6 +887,15 @@ def _resumen(r, p):
         cs = r["camsat"]; L += ["", "## Telemetría CW de CAS-2T (desde la IQ)", "Sin suma de comprobación; no se conoce qué mide cada grupo. El número es una hipótesis (abreviaturas morse habituales).", "",
                                 "Por voto: `" + " ".join(c["valor"] for c in cs["consenso"]) + "`", "", "| grupo | leído | transmisiones que lo apoyan | número (hipótesis) |", "|---|---|---|---|"]
         L += [f"| {c['grupo']} | `{c['valor']}` | {c['ciclos']} | {camsat.numero(c['valor'])} |" for c in cs["consenso"]]
+    if r.get("grsat"):
+        L += ["", "## Tramas de datos (perfil del satélite en gr_satellites, con CRC o Reed-Solomon)"]
+        L += [f"- {f['modo']} · {f['bytes']} bytes · `{f['hex'][:96]}…`" for f in r["grsat"]["tramas"]]
+    if (r.get("ssdv") or {}).get("imagenes"):
+        L += ["", "## Imágenes SSDV (CRC32 correcto)"]
+        L += [f"- {i['indicativo']} · imagen {i['id']}: {i['paquetes']} paquetes, {i['bloques']} de {i['total']} bloques · `{Path(i['archivo']).name}`" for i in r["ssdv"]["imagenes"]]
+    if r.get("cw_iq"):
+        L += ["", "## Baliza Morse leída desde la I/Q (lectura TENTATIVA, sin suma de comprobación)"]
+        L += [f"- Segundo {g['segundo']}: `{g['texto']}`" for g in r["cw_iq"]["lecturas"]]
     if r["digital"]:
         L += ["", "## Decodificación digital", "| perfil | tramas | fuertes | controles de ruido |", "|---|---|---|---|"]
         L += [f"| {k} | {v['tramas']} | {len(v['fuertes'])} | {v['controles']} |" for k, v in r["digital"].items()]

@@ -15,7 +15,8 @@ import csv
 import numpy as np
 from scipy.signal import fftconvolve, resample_poly
 
-from . import config as C, kostka_pase as KP, sat
+from . import config as C, sat
+from .audio import leer_iq
 
 FS = 48000
 NORAD, F_HZ = 68428, 402_360_000
@@ -203,7 +204,7 @@ def _leer_rafaga(z, a, b, portadora):
 def analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None):
     out = {"nombre": "Out of the Box", "modo": "GMSK 9600, trama EnduroSat", "n_tramas": 0, "corregidas": 0, "n_rafagas": 0,
            "desfase_hz": None, "tramas": [], "avisos": []}
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != FS:
         out["avisos"].append("Out of the Box: sus paquetes se leen desde la grabación IQ (banda base, 48 kHz) del SDR: carga ese WAV o un ZIP que lo incluya.")
         return out

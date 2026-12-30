@@ -179,3 +179,22 @@ def texto(perfil, gancho, parrafos, frecuencia, satelite, extra=""):
             L += [p, ""]
     L += [f"📻 {mhz(frecuencia)} · {extra or 'análisis con software propio en Python'}", "", f"73 de {firma(perfil)}", "", C.hashtags(satelite)]
     return "\n".join(L) + "\n"
+
+
+def fila(d, y, titulo, detalle):
+    """Recuadro con un título dorado y una línea de detalle."""
+    d.rounded_rectangle((60, y, 1020, y + 118), 16, fill=CAJA)
+    texto_ajustado(d, (90, y + 18), titulo, 34, ORO, 900, True)
+    texto_ajustado(d, (90, y + 68), detalle, 28, TXT, 900)
+
+
+def foto(b, y, ruta, alto=330, ancho=900):
+    """Pega una foto centrada y acreditada a la altura y; devuelve dónde sigue lo de abajo."""
+    if ruta is None:
+        return y
+    from . import ficha
+    im = Image.open(ruta).convert("RGB")
+    im.thumbnail((ancho, alto))
+    ficha.acreditar(im)
+    b.paste(im, ((W - im.width) // 2, y))
+    return y + im.height + 25

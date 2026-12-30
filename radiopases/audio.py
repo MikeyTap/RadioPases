@@ -6,6 +6,7 @@ import datetime as dt, json, re, subprocess
 from pathlib import Path
 import numpy as np
 from . import config as C
+from scipy.io import wavfile
 
 FS = 48000
 
@@ -200,3 +201,14 @@ def exportar_filtrado(entrada, salida, hp=250, lp=4500, ss=None, dur=None, ganan
 def a_flac(entrada, salida):
     r = _run([C.FFMPEG, "-y", "-loglevel", "error", "-i", str(entrada), "-map", "0:a:0", "-c:a", "flac", str(salida)])
     return not r.returncode
+
+
+def leer_iq(ruta):
+    """(fs, IQ complejo) de un WAV estereo I=izquierda Q=derecha, o None."""
+    try:
+        fs, q = wavfile.read(str(ruta), mmap=True)
+    except Exception:
+        return None
+    if q.ndim != 2 or q.shape[1] != 2 or fs < 38400:
+        return None
+    return fs, q[:, 0].astype(np.float32) + 1j * q[:, 1].astype(np.float32)

@@ -12,9 +12,10 @@ import numpy as np
 from PIL import Image, ImageDraw
 from matplotlib import cm
 from scipy.signal import butter, sosfiltfilt, spectrogram
-from . import audio, config as C, entrada, ficha, kostka_pase as KP, plantilla as T, publicar_voz, sat, so127 as S
+from . import audio, config as C, entrada, ficha, plantilla as T, publicar_voz, sat, so127 as S
 from .publicar_datos import AZ, BG, FG, MU, OR, W, H, _centro, _txt
 from .publish import _cargar, _sha
+from .audio import leer_iq
 
 VE = (74, 222, 128)
 AM = (251, 191, 36)
@@ -35,14 +36,6 @@ def _tarjetas(d, y, filas, color, alto=128):
         _txt(d, 90, y + 14, a, 29, color, 900, True); _txt(d, 90, y + 52, c, 24, FG, 900)
         y += alto
     return y
-
-
-def _foto(b, y, ruta, alto=330):
-    if ruta is None:
-        return y
-    im = Image.open(ruta).convert("RGB"); im.thumbnail((900, alto)); ficha.acreditar(im)
-    b.paste(im, ((W - im.width) // 2, y))
-    return y + im.height + 25
 
 
 def bloques(paquetes):
@@ -119,7 +112,7 @@ def diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha):
     k = lambda c: claves.index(c) + 1
 
     b, d = _base(k("quien"), N, "SO-127: CONÓCELO", f"El satélite que escuché · datos de AMSAT-EA · {fecha}", AZ)
-    y = _foto(b, 235, foto)
+    y = T.foto(b, 235, foto)
     y = _tarjetas(d, y, [("Constructor", "AMSAT-EA (España)"), ("Nombre", "HADES-SA «SpinnyONE», designado SO-127"),
                          ("Lanzamiento", "30 de marzo de 2026, en un cohete de SpaceX (misión compartida)"),
                          ("Carga a bordo", "Cámara SSDV de Spinning Around (Reino Unido)"), ("Misión", "Buzón digital de mensajes y de voz CODEC2")], AZ, 122)
@@ -210,7 +203,7 @@ def diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha):
     out.append(("como", b))
 
     b, d = _base(k("ficha"), N, "TARJETA DEL SATÉLITE", "HADES-SA · datos de SatNOGS y del TLE", AZ)
-    y = _foto(b, 232, foto, 360)
+    y = T.foto(b, 232, foto, 360)
     filas = [("Nombres", "HADES-SA · SpinnyONE · SO-127"), ("NORAD", "68446"), ("Origen", "España (AMSAT-EA)"), ("Lanzamiento", "30/03/2026")]
     if orbita:
         filas += [("Órbita", f"{orbita['tipo']} · {orbita['inc']:.2f}°".replace(".", ",")), ("Altura y periodo", f"≈ {orbita['alt_km']:.0f} km · {orbita['periodo_min']:.1f} min".replace(".", ",")),
@@ -325,7 +318,7 @@ def publicar_so127(cid):
         pass
     ruta_audio = C.DATOS / r["audio"]
     ruta_iq = entrada.iq_de(ruta_audio)
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     iq = iq[1] if iq and iq[0] == FS else None
     laminas = diapositivas(o, paquetes, imagen, foto, iq, orb, ind, lugar, fecha)
     seg = _segundos(o); x = audio.leer(ruta_audio); s0 = int(max(0.0, seg[len(seg) // 2] - 0.3) * FS)

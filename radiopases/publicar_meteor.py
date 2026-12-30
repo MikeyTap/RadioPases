@@ -112,11 +112,6 @@ def paquete(r, log=print):
     def linea(dr, yy, txt, tam=34, color=T.TXT, negrita=False):
         T.texto_ajustado(dr, (540, yy), txt, tam, color, 960, negrita, "mm")
 
-    def fila(dr, yy, a, b_):
-        dr.rounded_rectangle((60, yy, 1020, yy + 118), 16, fill=T.CAJA)
-        T.texto_ajustado(dr, (90, yy + 18), a, 34, T.ORO, 900, True)
-        T.texto_ajustado(dr, (90, yy + 68), b_, 28, T.TXT, 900)
-
     def recorte(k):                                             # k de 0 a 1: ventana cuadrada de la imagen
         lado = min(img.width, img.height)
         x = int((img.width - lado) * k)
@@ -134,7 +129,7 @@ def paquete(r, log=print):
              (f"{img.height} líneas seguidas de imagen", f"{canales} canales del sensor"),
              (m.get("modulacion") or "OQPSK", f"Señal digital en {T.mhz(mhz)}")]
     for i, (a, c) in enumerate(filas):
-        fila(dr, 250 + i * 140, a, c)
+        T.fila(dr, 250 + i * 140, a, c)
     T.pon(b, img, (60, 690, 1020, 1200), "encajar")
     b.save(car / "2_datos.png")
 

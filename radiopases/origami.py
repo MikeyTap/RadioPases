@@ -14,7 +14,8 @@ import datetime as dt
 import numpy as np
 from scipy.signal import firwin, fftconvolve, resample_poly
 from scipy.ndimage import median_filter, maximum_filter1d, minimum_filter1d
-from . import cw, kostka_pase as KP
+from . import cw
+from .audio import leer_iq
 
 FS = 48000
 FS_B = 2000                                     # banda estrecha alrededor de la portadora
@@ -223,7 +224,7 @@ def tramas_de(segmentos, inicio_utc=None):
 def analizar(num, ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None):
     nom = SATELITES[num]["nombre"]
     out = {"nombre": nom, "modo": "CW (A1A) desde la IQ", "n_tramas": 0, "tramas": [], "avisos": []}
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != FS:
         out["avisos"].append(f"{nom}: su baliza CW no suena en el audio FM. Hace falta la grabación IQ (banda base, 48 kHz): carga ese WAV (48 kHz, con el nombre terminado en _IQ) o un ZIP que lo incluya.")
         return out

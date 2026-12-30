@@ -216,6 +216,27 @@ def patrones_telemetria():
     caso("Patrones: con ruido no hay texto", int(not P.textos_ocultos([cab + azar.bytes(90) for _ in range(150)])[0]), 1, 1)
 
 
+def motor_general():
+    """Imagen SSDV de cualquier indicativo y tamaño, y Morse: nada sale del ruido."""
+    import zlib
+    from radiopases import analyze, ssdv, universal
+    def paquete(L, indic, n):
+        v = 0
+        for c in reversed(indic):
+            v = v * 40 + (ord(c) - ord("0") + 1 if c.isdigit() else ord(c) - ord("A") + 14)
+        p = bytearray(b"\x55\x66" + v.to_bytes(4, "big") + bytes([1]) + n.to_bytes(2, "big") + bytes([2, 2, 0, 0, 0, 0]))
+        p += bytes((i * 7 + n) % 256 for i in range(L - 36 - len(p)))
+        p += zlib.crc32(bytes(p[1:])).to_bytes(4, "big") + bytes(32)
+        return bytes(p)
+    tramas = [(k, b"cabecera-de-otro-satelite" + paquete(L, "XY9ABC", k)) for k, L in enumerate((256, 196, 160))]
+    hallados = ssdv.en_tramas(tramas)
+    caso("Motor general: SSDV de 256, 196 y 160 bytes dentro de tramas", len(hallados), 3, 3)
+    caso("Motor general: indicativo SSDV leído", sum(ssdv.indicativo(v[0][:6]) == "XY9ABC" for v in hallados.values()), 3, 3)
+    rng = np.random.default_rng(3)
+    ruido = (rng.standard_normal(48000 * 60) + 1j * rng.standard_normal(48000 * 60)).astype(np.complex64)
+    caso("Motor general: con ruido no hay Morse", int(universal.morse(ruido) is None), 1, 1)
+
+
 def sstv_debil():
     """Una imagen Robot 36 enterrada en ruido se lee desde la I/Q; con puro ruido no sale ninguna."""
     import numpy as np
@@ -252,7 +273,7 @@ def sstv_debil():
 
 
 if __name__ == "__main__":
-    quienes = sys.argv[1:] or ["indicativos", "geoscan_framing", "tle", "geoscan_telemetria", "propios", "afsk", "iq_generico", "solo_ruido", "hades", "recorrido", "geoscan_foto", "sstv_debil", "mensajes_texto", "patrones_telemetria"]
+    quienes = sys.argv[1:] or ["indicativos", "geoscan_framing", "tle", "geoscan_telemetria", "propios", "afsk", "iq_generico", "solo_ruido", "hades", "recorrido", "geoscan_foto", "motor_general", "sstv_debil", "mensajes_texto", "patrones_telemetria"]
     for q in quienes:
         globals()[q]()
     print("TODO BIEN" if not FALLOS else f"FALLARON: {FALLOS}")

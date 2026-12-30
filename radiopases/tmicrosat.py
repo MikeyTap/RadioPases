@@ -12,6 +12,7 @@ import numpy as np
 from scipy.signal import firwin, fftconvolve
 from scipy import fft as sfft
 from . import config as C, kostka as K, kostka_debil as D, kostka_pase as KP
+from .audio import leer_iq
 
 NORADS = (66766, 98515)
 FS = 48000
@@ -164,7 +165,7 @@ def _dirs(d):
 def audio_del_iq(ruta_iq, desf):
     """Audio FM demodulado del IQ, centrado en el satelite y con filtro estrecho (sirve para la melodia). Solo demodula y filtra:
     no sintetiza nada. Devuelve float en [-1, 1] a 48 kS/s, o None."""
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != FS:
         return None
     z = iq[1].astype(np.complex64)
@@ -179,7 +180,7 @@ def audio_del_iq(ruta_iq, desf):
 def analizar(ruta_iq, utc0, tle, perfil, f_hz, carpeta, rx=None, log=print, progreso=lambda p: None, num=1):
     nom = f"T.MicroSat-{num}"; hdr = HDRS[num]; maximo = MAX_CANDIDATAS if num == 1 else MAX_CANDIDATAS_2
     out = {"modelo": num, "nombre": nom, "n_tramas": 0, "n_normal": 0, "n_coherente": 0, "avisos": [], "tramas": [], "gps": [], "desfase_hz": None, "n_cabeceras": 0}
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != FS:
         out["avisos"].append(f"{nom} necesita el IQ (baseband) a 48000 muestras/s: carga también el ZIP de baseband.")
         return out

@@ -12,8 +12,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy.signal import firwin, fftconvolve
 
-from . import config as C, ficha, kostka_pase as KP, mensajes, plantilla as T, sat, telemetria_completa as TC
+from . import config as C, ficha, mensajes, plantilla as T, sat, telemetria_completa as TC
 from .publish import _cargar, _sha
+from .audio import leer_iq
 
 FS = 48000
 INTRO, ESCRIBE, QUIETO, LAMINA = 4.0, 12.0, 6.0, 4.0        # segundos de cada parte del video
@@ -67,7 +68,7 @@ def _rafaga(r, segundo):
         if not r.get(clave) or not ruta.is_file():
             continue
         if clave == "iq":
-            iq = KP.leer_iq(ruta)
+            iq = leer_iq(ruta)
             if not iq or iq[0] != FS:
                 continue
             z = np.asarray(iq[1][max(0, int((segundo - .15) * FS)):int((segundo + .9) * FS)], np.complex64)
@@ -90,7 +91,7 @@ def _dibujo_rafaga(r, segundo):
     ruta = C.DATOS / (r.get("iq") or "")
     if segundo is None or not r.get("iq") or not ruta.is_file():
         return None
-    iq = KP.leer_iq(ruta)
+    iq = leer_iq(ruta)
     if not iq or iq[0] != FS:
         return None
     z = np.asarray(iq[1][max(0, int((segundo - .5) * FS)):int((segundo + 1.3) * FS)], np.complex64)

@@ -17,7 +17,9 @@ import numpy as np
 from scipy.ndimage import median_filter, uniform_filter1d
 from scipy.signal import fftconvolve, firwin
 
-from . import config as C, digital, kostka_pase as KP, sat
+from . import config as C, digital, sat
+from .comun import crc_x25 as _fcs
+from .audio import leer_iq
 
 FS = 48000
 NORAD, F_HZ = 57175, 436_990_000
@@ -31,15 +33,6 @@ BITS_1, BITS_2 = 90, 40                    # bits dudosos que se prueban de uno 
 def es_cubebel2(norad, nombre):
     n = "".join(ch for ch in str(nombre or "").upper() if ch.isalnum())
     return int(norad or 0) == NORAD or n in ("CUBEBEL2", "CUBEBEL2EU11S")
-
-
-def _fcs(d):
-    c = 0xFFFF
-    for b in d:
-        c ^= b
-        for _ in range(8):
-            c = (c >> 1) ^ 0x8408 if c & 1 else c >> 1
-    return c ^ 0xFFFF
 
 
 def _descr(ch):
@@ -227,7 +220,7 @@ def resumen_telemetria(tramas):
 
 def analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None):
     out = {"nombre": "CubeBel-2", "modo": "FSK 9600, AX.25 G3RUH", "n_tramas": 0, "fuente": "IQ", "tramas": [], "avisos": []}
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != FS:
         out["avisos"].append("CubeBel-2: sus balizas se leen desde la grabación IQ (banda base, 48 kHz) del SDR: carga ese WAV (48 kHz, con el nombre terminado en _IQ) o un ZIP que lo incluya.")
         return out

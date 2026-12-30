@@ -8,21 +8,11 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, resample_poly, sosfiltfilt, welch
 from . import config as C, cw, kostka, kostka_debil, kostka_imagen, kostka_tm
+from .audio import leer_iq
 
 NOMBRES = {"uptime_min": ("U", "Tiempo total encendido", "min"), "reinicios": ("R", "Reinicios del radio", ""),
            "temp_mcu_c": ("T", "Temperatura del microcontrolador", "°C"), "temp_pa_c": ("P", "Temperatura del amplificador", "°C")}
 EN = {"uptime_min": "total uptime (min)", "reinicios": "radio resets", "temp_mcu_c": "MCU temperature (degC)", "temp_pa_c": "PA temperature (degC)"}
-
-
-def leer_iq(ruta):
-    """(fs, IQ complejo) de un WAV estereo I=izquierda Q=derecha, o None."""
-    try:
-        fs, q = wavfile.read(str(ruta), mmap=True)
-    except Exception:
-        return None
-    if q.ndim != 2 or q.shape[1] != 2 or fs < 38400:
-        return None
-    return fs, q[:, 0].astype(np.float32) + 1j * q[:, 1].astype(np.float32)
 
 
 def ancho_iq(fs, z):

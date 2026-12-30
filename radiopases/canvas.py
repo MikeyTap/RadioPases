@@ -16,7 +16,8 @@ import time
 import numpy as np
 from scipy.ndimage import median_filter, uniform_filter1d
 from scipy.signal import firwin, fftconvolve
-from . import kostka as K, kostka_pase as KP
+from . import kostka as K
+from .audio import leer_iq
 
 FS = 48000
 BAUD = 9600
@@ -172,7 +173,7 @@ def analizar(ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None, extra_s
     """extra_s: tiempo maximo dedicado a recuperar rafagas cambiando bits."""
     out = {"nombre": "CANVAS", "modo": "GMSK 9600 AX.25 CCSDS", "n_tramas": 0, "n_balizas": 0, "n_corregidas": 0, "n_rafagas": 0,
            "estado": [], "tramas": [], "avisos": []}
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != FS:
         out["avisos"].append("CANVAS: sus balizas se leen desde la grabación IQ (banda base, 48 kHz): carga ese WAV o un ZIP que lo incluya.")
         return out

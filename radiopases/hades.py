@@ -10,7 +10,8 @@ HADES-L: 800 Bd, 1600 Hz, con byte de largo, direccion 5, voz tipo 11.
 Un paquete de telemetria solo se acepta si su CRC-16 cierra. Los campos de UNNE-1B se traducen en hades_tm.py; de HADES-L
 se muestran el tipo y los bytes descifrados. Formato segun HADESx-Decoder de N6RFM (MIT) y AMSAT EA (CC BY 4.0)."""
 import csv
-from . import kostka_pase as KP, so127 as SO, so127_tm as TM, so127_voz as VOZ, publicar_voz, hades_tm
+from . import so127 as SO, so127_tm as TM, so127_voz as VOZ, publicar_voz, hades_tm
+from .audio import leer_iq
 
 NOMBRES_UNNE = {1: "Energía", 2: "Temperaturas", 3: "Estado", 4: "Estadísticas de energía", 5: "Estadísticas de temperatura",
                 6: "Sensores solares", 8: "Despliegue de antena", 9: "Energía detallada", 10: "Juego Nebrija (Space Cowboy II)",
@@ -40,7 +41,7 @@ def analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None):
     info = SATELITES[num]; nom = info["nombre"]
     m = info["modos"][0]
     out = {"nombre": nom, "modo": f"FSK {m.baud} Bd: telemetría y voz", "n_tm": 0, "telemetria": [], "voz": None, "avisos": [], "archivos": {}}
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != SO.FS:
         out["avisos"].append(f"{nom}: para leer sus datos hace falta la grabación IQ (banda base, 48 kHz) del SDR: carga ese WAV (48 kHz, con el nombre terminado en _IQ) o un ZIP que lo incluya. El audio solo no sirve.")
         return out

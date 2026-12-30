@@ -11,7 +11,8 @@ import csv
 import re
 import numpy as np
 from scipy.signal import firwin, oaconvolve
-from . import config as C, digital, gmsk_coherente as COH, kostka_pase as KP, sat
+from . import config as C, digital, gmsk_coherente as COH, sat
+from .audio import leer_iq
 
 FS = 48000
 FC_MAX = 8000                                       # desfase que busca el estimador (Hz)
@@ -190,7 +191,7 @@ def analizar(nombre, pares, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, carpe
     out = {"nombre": nombre, "modo": ", ".join(modos), "n_tramas": 0, "fuente": "IQ", "tramas": [], "dudosas": 0, "controles": None, "avisos": []}
     if not C.GRSAT:
         out["avisos"].append(f"{nombre}: para decodificar sus paquetes hace falta gr_satellites (viene con radioconda)."); return out
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != FS:
         out["avisos"].append(f"{nombre}: sus paquetes se leen desde la grabación IQ (banda base, 48 kHz) del SDR: carga ese WAV (48 kHz, con el nombre terminado en _IQ) o un ZIP que lo incluya."); return out
     rx = rx or {}

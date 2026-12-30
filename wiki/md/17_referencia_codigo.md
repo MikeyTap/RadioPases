@@ -11,86 +11,95 @@ Punto de arranque: prepara la consola y abre el servidor. *(12 líneas)*
 
 ## `radiopases/analyze.py`
 
-Orquesta el análisis de una grabación y guarda los resultados. *(903 líneas)*
+Orquesta el análisis de una grabación y guarda los resultados. *(933 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `_rel(p)` (17) | Convierte una ruta en relativa a la carpeta de datos, con barras /. |
-| `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (21) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
-| `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (43) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
-| `_resumen(r, p)` (738) | Arma el resumen en Markdown. |
-| `_registrar(r, loc0, utc0)` (882) | Añade o reemplaza la fila de la captura en el registro CSV. |
-| `listar()` (894) | Lee todas las capturas para el diario. |
+| `_rel(p)` (18) | Convierte una ruta en relativa a la carpeta de datos, con barras /. |
+| `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (22) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
+| `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (44) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
+| `_resumen(r, p)` (759) | Arma el resumen en Markdown. |
+| `_registrar(r, loc0, utc0)` (912) | Añade o reemplaza la fila de la captura en el registro CSV. |
+| `listar()` (924) | Lee todas las capturas para el diario. |
 
 ## `radiopases/arica2.py`
 
-Baliza en Morse de ARICA-2 desde la IQ. *(262 líneas)*
+Baliza en Morse de ARICA-2 desde la IQ. *(263 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `es_arica2(norad, nombre)` (32) | Reconoce a ARICA-2. |
-| `transmisiones(z)` (37) | Localiza las transmisiones en Morse de la IQ. |
-| `_envolvente(z, a, b, desfase, ancho)` (60) | Envolvente filtrada de una transmisión. |
-| `_arbol(letras)` (67) | Árbol de prefijos Morse. |
-| `morse(e, letras, umbral, punto_ms=72)` (77) | Lectura más probable de una envolvente. |
-| `acordar(lecturas)` (140) | Acepta un bloque solo si dos lecturas coinciden. |
-| `_bits(texto)` (160) | Pasa el hexadecimal a bits. |
-| `_campos(bits, plan)` (164) | Reparte los bits en campos. |
-| `interpretar(tipo, texto)` (181) | Campos de CW1, CW2 y CW3 en palabras. |
-| `analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)` (213) | Flujo completo y CSV. |
+| `es_arica2(norad, nombre)` (33) | Reconoce a ARICA-2. |
+| `transmisiones(z)` (38) | Localiza las transmisiones en Morse de la IQ. |
+| `_envolvente(z, a, b, desfase, ancho)` (61) | Envolvente filtrada de una transmisión. |
+| `_arbol(letras)` (68) | Árbol de prefijos Morse. |
+| `morse(e, letras, umbral, punto_ms=72)` (78) | Lectura más probable de una envolvente. |
+| `acordar(lecturas)` (141) | Acepta un bloque solo si dos lecturas coinciden. |
+| `_bits(texto)` (161) | Pasa el hexadecimal a bits. |
+| `_campos(bits, plan)` (165) | Reparte los bits en campos. |
+| `interpretar(tipo, texto)` (182) | Campos de CW1, CW2 y CW3 en palabras. |
+| `analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)` (214) | Flujo completo y CSV. |
 
 ## `radiopases/audio.py`
 
-Lectura de audio, hora de inicio, niveles y exportación con ffmpeg. *(202 líneas)*
+Lectura de audio, hora de inicio, niveles y exportación con ffmpeg. *(214 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `_run(cmd)` (13) | Ejecuta un programa externo capturando su salida, sin ventana en Windows. |
-| `leer(ruta)` (17) | Convierte cualquier audio a mono, 48 kHz, con ffmpeg. |
-| `metadatos(ruta)` (27) | Metadatos del archivo con ffprobe. |
-| `leer_nombre(ruta)` (40) | Extrae fecha y hora del nombre y dice si está en UTC. |
-| `hora_en_nombre(ruta, off_h)` (53) | Hora local según el nombre del archivo. |
-| `hora_manual(texto, off_h, zona='local')` (62) | Interpreta la hora escrita en el formulario y la pasa a UTC. |
-| `datos_pase(ruta)` (78) | Carga el pass.json que acompaña al audio. |
-| `_hora_iso(v)` (95) | Convierte un texto ISO en hora UTC, o nada si no se entiende. |
-| `_hora_ms(v)` (104) | Convierte milisegundos desde 1970 en hora UTC, o nada si no sirven. |
-| `inicio_de_pase(p)` (114) | Hora UTC de inicio según el pass.json. |
-| `hora_inicio(ruta, perfil, manual_local=None, zona='local')` (130) | Elige la fuente de hora por orden de prioridad. |
-| `cortes_memoria(x)` (155) | Busca silencios de 250 a 600 ms. |
-| `niveles(x)` (170) | Duración, pico, RMS y muestras recortadas. |
-| `exportar_filtrado(entrada, salida, hp=250, lp=4500, ss=None, dur=None, ganancia_db=0, banda_f=None, banda_w=None, flac=False)` (175) | Exporta audio filtrado y normalizado. |
-| `a_flac(entrada, salida)` (200) | Convierte a FLAC; devuelve si tuvo éxito. |
+| `_run(cmd)` (14) | Ejecuta un programa externo capturando su salida, sin ventana en Windows. |
+| `leer(ruta)` (18) | Convierte cualquier audio a mono, 48 kHz, con ffmpeg. |
+| `metadatos(ruta)` (28) | Metadatos del archivo con ffprobe. |
+| `leer_nombre(ruta)` (41) | Extrae fecha y hora del nombre y dice si está en UTC. |
+| `hora_en_nombre(ruta, off_h)` (54) | Hora local según el nombre del archivo. |
+| `hora_manual(texto, off_h, zona='local')` (63) | Interpreta la hora escrita en el formulario y la pasa a UTC. |
+| `datos_pase(ruta)` (79) | Carga el pass.json que acompaña al audio. |
+| `_hora_iso(v)` (96) | Convierte un texto ISO en hora UTC, o nada si no se entiende. |
+| `_hora_ms(v)` (105) | Convierte milisegundos desde 1970 en hora UTC, o nada si no sirven. |
+| `inicio_de_pase(p)` (115) | Hora UTC de inicio según el pass.json. |
+| `hora_inicio(ruta, perfil, manual_local=None, zona='local')` (131) | Elige la fuente de hora por orden de prioridad. |
+| `cortes_memoria(x)` (156) | Busca silencios de 250 a 600 ms. |
+| `niveles(x)` (171) | Duración, pico, RMS y muestras recortadas. |
+| `exportar_filtrado(entrada, salida, hp=250, lp=4500, ss=None, dur=None, ganancia_db=0, banda_f=None, banda_w=None, flac=False)` (176) | Exporta audio filtrado y normalizado. |
+| `a_flac(entrada, salida)` (201) | Convierte a FLAC; devuelve si tuvo éxito. |
+| `leer_iq(ruta)` (206) | Lee la I/Q de un WAV estéreo. |
 
 ## `radiopases/camsat.py`
 
-Baliza CW de telemetría de CAS-2T desde la IQ. *(183 líneas)*
+Baliza CW de telemetría de CAS-2T desde la IQ. *(184 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `es_camsat(norad, nombre='')` (27) | Reconoce CAS-2T por NORAD o nombre. |
-| `_seguir(z, hz)` (34) | Centra la portadora siguiendo su deriva. |
-| `_transmisiones(b, ancho, umbral)` (54) | Lee las palabras de cada transmisión con un ajuste. |
-| `_grupos(palabras)` (86) | Sitúa los grupos anclando en CAS2T y CAMSAT. |
-| `leer(b)` (106) | Vota cada grupo entre ajustes y repeticiones. |
-| `numero(grupo)` (136) | Lectura con abreviaturas morse (hipótesis). |
-| `analizar(num, ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None)` (141) | Flujo completo de CAS-2T y archivos de salida. |
+| `es_camsat(norad, nombre='')` (28) | Reconoce CAS-2T por NORAD o nombre. |
+| `_seguir(z, hz)` (35) | Centra la portadora siguiendo su deriva. |
+| `_transmisiones(b, ancho, umbral)` (55) | Lee las palabras de cada transmisión con un ajuste. |
+| `_grupos(palabras)` (87) | Sitúa los grupos anclando en CAS2T y CAMSAT. |
+| `leer(b)` (107) | Vota cada grupo entre ajustes y repeticiones. |
+| `numero(grupo)` (137) | Lectura con abreviaturas morse (hipótesis). |
+| `analizar(num, ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None)` (142) | Flujo completo de CAS-2T y archivos de salida. |
 
 ## `radiopases/canvas.py`
 
-Balizas de CANVAS en GMSK 9600 desde la IQ, con demodulador coherente. *(236 líneas)*
+Balizas de CANVAS en GMSK 9600 desde la IQ, con demodulador coherente. *(237 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `es_canvas(norad, nombre='')` (36) | Reconoce a CANVAS por su NORAD o su nombre. |
-| `fletcher32(d)` (40) | Suma Fletcher-32 que lleva cada paquete del satélite. |
-| `suma_ok(trama)` (48) | Comprueba el Fletcher-32 de una trama. |
-| `rafagas(z, fs=FS)` (52) | Momentos de la grabación con señal en el canal. |
-| `_tramas(a, corregida)` (65) | Tramas AX.25 de CANVAS con CRC en una secuencia de símbolos. |
-| `_leer(s, buscar=False, fin=None)` (74) | Demodula una ráfaga siguiendo la fase de la portadora. |
-| `_corregir(y, v, sg)` (121) | Prueba a cambiar 1 o 2 símbolos dudosos, con doble comprobación. |
-| `interpretar(trama)` (139) | Campos de la baliza de estado. |
-| `resumen_estado(balizas)` (149) | Datos legibles del satélite, solo los de escala clara. |
-| `analizar(ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None, extra_s=420.0)` (171) | Lee las balizas de la grabación IQ y guarda CSV y hex. |
+| `es_canvas(norad, nombre='')` (37) | Reconoce a CANVAS por su NORAD o su nombre. |
+| `fletcher32(d)` (41) | Suma Fletcher-32 que lleva cada paquete del satélite. |
+| `suma_ok(trama)` (49) | Comprueba el Fletcher-32 de una trama. |
+| `rafagas(z, fs=FS)` (53) | Momentos de la grabación con señal en el canal. |
+| `_tramas(a, corregida)` (66) | Tramas AX.25 de CANVAS con CRC en una secuencia de símbolos. |
+| `_leer(s, buscar=False, fin=None)` (75) | Demodula una ráfaga siguiendo la fase de la portadora. |
+| `_corregir(y, v, sg)` (122) | Prueba a cambiar 1 o 2 símbolos dudosos, con doble comprobación. |
+| `interpretar(trama)` (140) | Campos de la baliza de estado. |
+| `resumen_estado(balizas)` (150) | Datos legibles del satélite, solo los de escala clara. |
+| `analizar(ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None, extra_s=420.0)` (172) | Lee las balizas de la grabación IQ y guarda CSV y hex. |
+
+## `radiopases/comun.py`
+
+Piezas que usan varios decodificadores. *(14 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `crc_x25(datos)` (7) | CRC-16/X-25 de las tramas AX.25. |
 
 ## `radiopases/config.py`
 
@@ -153,23 +162,22 @@ Redacta borradores de correo; no envía nada. *(94 líneas)*
 
 ## `radiopases/cubebel.py`
 
-Balizas de CubeBel-2 (FSK 9600, AX.25 G3RUH) desde la IQ. *(269 líneas)*
+Balizas de CubeBel-2 (FSK 9600, AX.25 G3RUH) desde la IQ. *(262 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `es_cubebel2(norad, nombre)` (31) | Reconoce a CubeBel-2 por NORAD o nombre. |
-| `_fcs(d)` (36) | CRC-16 de AX.25. |
-| `_descr(ch)` (45) | Des-mezclado G3RUH y NRZI. |
-| `_trama(nz, p)` (52) | Bytes de la trama que empieza tras una bandera, o nada. |
-| `_valida(fr)` (68) | Cabecera de CubeBel-2 y CRC correcto. |
-| `estructura_ok(d)` (72) | Comprueba que las longitudes internas coincidan con el tamaño. |
-| `rafagas(z)` (78) | Inicio y fin de las ráfagas que sobresalen del ruido. |
-| `_variantes(x)` (96) | Demodulaciones de una ráfaga con distintos desfases, filtros y fases. |
-| `_leer_rafaga(x)` (120) | Trama de una ráfaga, corrigiendo hasta dos bits si varias demodulaciones coinciden. |
-| `_campos(datos, formato, nombres)` (166) | Lee un grupo de campos binarios por nombre. |
-| `campos(d)` (170) | Campos de la baliza, la placa o el transceptor según cubebel2.ksy. |
-| `resumen_telemetria(tramas)` (197) | Resumen legible; marca las unidades deducidas. |
-| `analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (228) | Lee las balizas de la grabación IQ y guarda CSV y KISS. |
+| `es_cubebel2(norad, nombre)` (33) | Reconoce a CubeBel-2 por NORAD o nombre. |
+| `_descr(ch)` (38) | Des-mezclado G3RUH y NRZI. |
+| `_trama(nz, p)` (45) | Bytes de la trama que empieza tras una bandera, o nada. |
+| `_valida(fr)` (61) | Cabecera de CubeBel-2 y CRC correcto. |
+| `estructura_ok(d)` (65) | Comprueba que las longitudes internas coincidan con el tamaño. |
+| `rafagas(z)` (71) | Inicio y fin de las ráfagas que sobresalen del ruido. |
+| `_variantes(x)` (89) | Demodulaciones de una ráfaga con distintos desfases, filtros y fases. |
+| `_leer_rafaga(x)` (113) | Trama de una ráfaga, corrigiendo hasta dos bits si varias demodulaciones coinciden. |
+| `_campos(datos, formato, nombres)` (159) | Lee un grupo de campos binarios por nombre. |
+| `campos(d)` (163) | Campos de la baliza, la placa o el transceptor según cubebel2.ksy. |
+| `resumen_telemetria(tramas)` (190) | Resumen legible; marca las unidades deducidas. |
+| `analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (221) | Lee las balizas de la grabación IQ y guarda CSV y KISS. |
 
 ## `radiopases/cw.py`
 
@@ -205,16 +213,17 @@ Morse cuyo tono se desplaza. *(149 líneas)*
 
 ## `radiopases/digital.py`
 
-Decodificación genérica con gr_satellites y controles de ruido. *(98 líneas)*
+Decodificación genérica con gr_satellites y controles de ruido. *(103 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `perfiles_existentes(norads)` (12) | Perfiles de gr-satellites con el NORAD dado. |
 | `_framings(tx)` (27) | Elige los formatos de trama según la descripción del transmisor. |
 | `generar_perfil(nombre, norad, txs, salida, f_hz)` (37) | Crea un perfil a partir de los transmisores de SatNOGS. |
-| `_correr(perfil, x, tmp)` (56) | Ejecuta gr_satellites sobre un audio y lee las tramas del volcado. |
-| `_indicativo_ax25(b)` (68) | Origen y destino AX.25 si son legibles. |
-| `decodificar(x, norads, nombre, txs, f_sint_hz, carpeta, controles=2, log=print)` (78) | Decodifica el audio y los controles de fase aleatoria. |
+| `tramas_hexdump(salida)` (56) | Tramas de la salida de gr_satellites. |
+| `_correr(perfil, x, tmp)` (66) | Ejecuta gr_satellites sobre un audio y lee las tramas del volcado. |
+| `_indicativo_ax25(b)` (73) | Origen y destino AX.25 si son legibles. |
+| `decodificar(x, norads, nombre, txs, f_sint_hz, carpeta, controles=2, log=print)` (83) | Decodifica el audio y los controles de fase aleatoria. |
 
 ## `radiopases/entrada.py`
 
@@ -259,41 +268,41 @@ Telemetría de AO-73 / FUNcube-1. *(351 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `es_funcube(norad, nombre='')` (20) | Reconoce AO-73 / FUNcube-1. |
-| `_rrc(alfa, sps=8, span=10)` (24) | Filtro raíz de coseno alzado. |
-| `_a9600(z48, f0)` (34) | Centra, filtra y reduce el IQ a 9600 muestras/s. |
-| `_reloj_de(seg)` (40) | Frecuencia y fuerza de la línea del reloj de símbolos. |
-| `medir(z48, log=print)` (49) | Mide portadora, deriva, reloj y tramo útil. |
-| `_derotar(z48, a, b, t0, t1)` (104) | Elimina la portadora medida. |
-| `_remuestrear(y, r0, pend, tc, a_s, z_s)` (112) | Interpola a 8 muestras exactas por símbolo. |
-| `_blandos(y, fase, modo, w)` (124) | Símbolos blandos por detección diferencial o coherente. |
-| `_fec(soft, umbral=22)` (136) | Pasa símbolos por el corrector AO-40 de gr-satellites. |
-| `decodificar_propio(z48, m, log=print, progreso=lambda p: None)` (152) | Recorre las variantes del demodulador y reúne las tramas. |
-| `decodificar_grsat(ruta_iq, f_off, carpeta, log=print)` (171) | Ejecuta gr_satellites como referencia. |
-| `_tipo(n)` (202) | Nombre del tipo de trama. |
-| `telemetria(tramas)` (206) | Interpreta las tramas del modelo de vuelo. |
-| `mensajes(filas)` (223) | Extrae los mensajes de texto de las tramas FM. |
-| `resumen_campos(filas)` (233) | Rangos de los principales sensores. |
-| `historia(filas, tle, utc_rx, carpeta, log=print)` (243) | Reconstruye la historia de la órbita y la compara con la sombra calculada. |
-| `analizar(ruta_iq, utc0, tle, carpeta, log=print, progreso=lambda p: None)` (298) | Flujo completo de AO-73 y archivos de salida. |
+| `es_funcube(norad, nombre='')` (21) | Reconoce AO-73 / FUNcube-1. |
+| `_rrc(alfa, sps=8, span=10)` (25) | Filtro raíz de coseno alzado. |
+| `_a9600(z48, f0)` (35) | Centra, filtra y reduce el IQ a 9600 muestras/s. |
+| `_reloj_de(seg)` (41) | Frecuencia y fuerza de la línea del reloj de símbolos. |
+| `medir(z48, log=print)` (50) | Mide portadora, deriva, reloj y tramo útil. |
+| `_derotar(z48, a, b, t0, t1)` (105) | Elimina la portadora medida. |
+| `_remuestrear(y, r0, pend, tc, a_s, z_s)` (113) | Interpola a 8 muestras exactas por símbolo. |
+| `_blandos(y, fase, modo, w)` (125) | Símbolos blandos por detección diferencial o coherente. |
+| `_fec(soft, umbral=22)` (137) | Pasa símbolos por el corrector AO-40 de gr-satellites. |
+| `decodificar_propio(z48, m, log=print, progreso=lambda p: None)` (153) | Recorre las variantes del demodulador y reúne las tramas. |
+| `decodificar_grsat(ruta_iq, f_off, carpeta, log=print)` (172) | Ejecuta gr_satellites como referencia. |
+| `_tipo(n)` (203) | Nombre del tipo de trama. |
+| `telemetria(tramas)` (207) | Interpreta las tramas del modelo de vuelo. |
+| `mensajes(filas)` (224) | Extrae los mensajes de texto de las tramas FM. |
+| `resumen_campos(filas)` (234) | Rangos de los principales sensores. |
+| `historia(filas, tle, utc_rx, carpeta, log=print)` (244) | Reconstruye la historia de la órbita y la compara con la sombra calculada. |
+| `analizar(ruta_iq, utc0, tle, carpeta, log=print, progreso=lambda p: None)` (299) | Flujo completo de AO-73 y archivos de salida. |
 
 ## `radiopases/geoscan.py`
 
-Paquetes con trama Geoscan (RTU MIREA1). *(349 líneas)*
+Paquetes con trama Geoscan (RTU MIREA1). *(350 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `es_geoscan(norad, nombre='')` (21) | Reconoce un satélite con trama Geoscan por NORAD o nombre. |
-| `_doppler(tle, utc0, n, perfil, f_hz)` (30) | Doppler en cada muestra según la órbita. |
-| `_fm(z, corte)` (36) | Filtra y demodula FM. |
-| `_pn9(n)` (43) | Secuencia PN9 con la que se mezclan los datos de la trama Geoscan. |
-| `ubicar(z, tramas_hex, minimo=0.6)` (53) | Localiza en la IQ el segundo en que sonó cada trama, comparándola con la señal que debió producir. |
-| `censo(z, tramas, minimo=0.55)` (74) | Cuenta las transmisiones oídas, aunque no pasen el CRC, comparando la cabecera con la de las comprobadas. |
-| `_trozo(d)` (124) | Lee un trozo de foto dentro de una trama. |
-| `armar_fotos(tramas)` (133) | Arma las fotos con los trozos recibidos. |
-| `recuperar_trozos(z, perfil, unicas, tmp, segundos, log=print, max_pruebas=150)` (161) | Busca en la grabación los trozos que faltan. |
-| `resumen_telemetria(tele)` (208) | Rango de cada medida de las balizas del pase, para el panel y la publicación. |
-| `analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (229) | Flujo completo Geoscan y archivos de salida. |
+| `es_geoscan(norad, nombre='')` (22) | Reconoce un satélite con trama Geoscan por NORAD o nombre. |
+| `_doppler(tle, utc0, n, perfil, f_hz)` (31) | Doppler en cada muestra según la órbita. |
+| `_fm(z, corte)` (37) | Filtra y demodula FM. |
+| `_pn9(n)` (44) | Secuencia PN9 con la que se mezclan los datos de la trama Geoscan. |
+| `ubicar(z, tramas_hex, minimo=0.6)` (54) | Localiza en la IQ el segundo en que sonó cada trama, comparándola con la señal que debió producir. |
+| `censo(z, tramas, minimo=0.55)` (75) | Cuenta las transmisiones oídas, aunque no pasen el CRC, comparando la cabecera con la de las comprobadas. |
+| `_trozo(d)` (125) | Lee un trozo de foto dentro de una trama. |
+| `armar_fotos(tramas)` (134) | Arma las fotos con los trozos recibidos. |
+| `recuperar_trozos(z, perfil, unicas, tmp, segundos, log=print, max_pruebas=150)` (162) | Busca en la grabación los trozos que faltan. |
+| `resumen_telemetria(tele)` (209) | Rango de cada medida de las balizas del pase, para el panel y la publicación. |
+| `analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (230) | Flujo completo Geoscan y archivos de salida. |
 
 ## `radiopases/geoscan_debil.py`
 
@@ -337,28 +346,27 @@ Campos de la baliza de telemetría Geoscan (según geoscan.ksy). *(43 líneas)*
 
 ## `radiopases/gmsk_coherente.py`
 
-Segundo lector, coherente, de FSK/GMSK AX.25 G3RUH a 4800 y 9600 baudios desde la IQ. *(167 líneas)*
+Segundo lector, coherente, de FSK/GMSK AX.25 G3RUH a 4800 y 9600 baudios desde la IQ. *(159 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `fcs(datos)` (23) | CRC-16 de AX.25. |
-| `_destuff(p)` (32) | Quita el relleno de bits HDLC. |
-| `_indicativo(b)` (45) | Indicativo legible de un campo de dirección AX.25, o nada. |
-| `direccion(trama)` (55) | Origen y destino de una cabecera AX.25 legible. |
-| `tramas(bits)` (63) | Des-mezclado G3RUH, NRZI y HDLC: tramas con CRC y cabeceras legibles. |
-| `candidatas(z, baud, progreso=lambda p: None)` (82) | Posibles ráfagas, por las dos rayas de la señal al cuadrado. |
-| `_portadora(x, baud)` (110) | Desfase de portadora de un trozo. |
-| `demodular(x, baud, portadoras)` (119) | Demodulación coherente con varias portadoras, fases de reloj y memorias de fase. |
-| `buscar(z, baud, log=print, progreso=lambda p: None, nombre='')` (143) | Recorre las ráfagas de la IQ y devuelve tramas y cabeceras. |
+| `_destuff(p)` (24) | Quita el relleno de bits HDLC. |
+| `_indicativo(b)` (37) | Indicativo legible de un campo de dirección AX.25, o nada. |
+| `direccion(trama)` (47) | Origen y destino de una cabecera AX.25 legible. |
+| `tramas(bits)` (55) | Des-mezclado G3RUH, NRZI y HDLC: tramas con CRC y cabeceras legibles. |
+| `candidatas(z, baud, progreso=lambda p: None)` (74) | Posibles ráfagas, por las dos rayas de la señal al cuadrado. |
+| `_portadora(x, baud)` (102) | Desfase de portadora de un trozo. |
+| `demodular(x, baud, portadoras)` (111) | Demodulación coherente con varias portadoras, fases de reloj y memorias de fase. |
+| `buscar(z, baud, log=print, progreso=lambda p: None, nombre='')` (135) | Recorre las ráfagas de la IQ y devuelve tramas y cabeceras. |
 
 ## `radiopases/hades.py`
 
-Telemetría y voz de UNNE-1B y HADES-L (familia HADES de AMSAT EA) desde la IQ. *(80 líneas)*
+Telemetría y voz de UNNE-1B y HADES-L (familia HADES de AMSAT EA) desde la IQ. *(81 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `es_hades(norad, nombre='')` (32) | Reconoce UNNE-1B o HADES-L por NORAD o nombre. |
-| `analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)` (39) | Flujo completo de UNNE-1B y HADES-L: telemetría con CRC, voz y archivos. |
+| `es_hades(norad, nombre='')` (33) | Reconoce UNNE-1B o HADES-L por NORAD o nombre. |
+| `analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)` (40) | Flujo completo de UNNE-1B y HADES-L: telemetría con CRC, voz y archivos. |
 
 ## `radiopases/hades_tm.py`
 
@@ -401,23 +409,23 @@ Informe de recepción en HTML y PDF. *(367 líneas)*
 
 ## `radiopases/iq_generico.py`
 
-Decodificación desde la IQ para cualquier satélite FSK, GFSK, GMSK o AFSK con perfil de gr_satellites. *(242 líneas)*
+Decodificación desde la IQ para cualquier satélite FSK, GFSK, GMSK o AFSK con perfil de gr_satellites. *(243 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `desfase_rafagas(z, baud, desviacion, fc_max=FC_MAX, con_puntaje=False)` (21) | Desfase de portadora de las ráfagas FSK, con la raya doble de la señal al cuadrado. |
-| `audio_fm(z, desfase_hz, corte_hz)` (52) | Demodula la IQ en FM y entrega audio para gr_satellites. |
-| `cortes(baud, desviacion)` (61) | Los tres anchos de filtro previos, según baudios y desviación. |
-| `transmisores(ruta_perfil)` (67) | Lee de un perfil de gr_satellites cada transmisor: baudios, desviación y entramado. |
-| `utiles(rutas, f_hz)` (84) | Transmisores que esta ruta sabe tratar: FSK o AFSK de hasta 9600 baudios cerca de la frecuencia. |
-| `_doppler(tle, utc0, n, perfil, f_hz)` (97) | Doppler en cada muestra, interpolado de la órbita. |
-| `centrar(z, tle, utc0, perfil, f_sat, sintonia, corregido, baud, dev, avisos, nombre)` (102) | Quita la sintonía y el Doppler; si no se sabe si el SDR lo quitó, elige la versión que puntúa más. |
-| `plan(z, pares)` (122) | Lista de pruebas: sin mover y con el desfase estimado, tres filtros cada una. |
-| `decodificar(z, pares, tmp, log=print, progreso=lambda p: None, nombre='')` (142) | Corre todas las pruebas y después los controles de ruido; devuelve tramas únicas y controles. |
-| `admite_coherente(t)` (167) | Dice si un transmisor es de los que lee el segundo lector (gmsk_coherente). |
-| `es_dudosa(datos, trama)` (172) | Dice si una trama AX.25 no tiene indicativos legibles. |
-| `guardar(filas, carpeta, base)` (177) | Escribe el CSV y el KISS de las tramas. |
-| `analizar(nombre, pares, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, carpeta, rx=None, log=print, progreso=lambda p: None)` (188) | Flujo completo de la ruta genérica desde la IQ y archivos de salida. |
+| `desfase_rafagas(z, baud, desviacion, fc_max=FC_MAX, con_puntaje=False)` (22) | Desfase de portadora de las ráfagas FSK, con la raya doble de la señal al cuadrado. |
+| `audio_fm(z, desfase_hz, corte_hz)` (53) | Demodula la IQ en FM y entrega audio para gr_satellites. |
+| `cortes(baud, desviacion)` (62) | Los tres anchos de filtro previos, según baudios y desviación. |
+| `transmisores(ruta_perfil)` (68) | Lee de un perfil de gr_satellites cada transmisor: baudios, desviación y entramado. |
+| `utiles(rutas, f_hz)` (85) | Transmisores que esta ruta sabe tratar: FSK o AFSK de hasta 9600 baudios cerca de la frecuencia. |
+| `_doppler(tle, utc0, n, perfil, f_hz)` (98) | Doppler en cada muestra, interpolado de la órbita. |
+| `centrar(z, tle, utc0, perfil, f_sat, sintonia, corregido, baud, dev, avisos, nombre)` (103) | Quita la sintonía y el Doppler; si no se sabe si el SDR lo quitó, elige la versión que puntúa más. |
+| `plan(z, pares)` (123) | Lista de pruebas: sin mover y con el desfase estimado, tres filtros cada una. |
+| `decodificar(z, pares, tmp, log=print, progreso=lambda p: None, nombre='')` (143) | Corre todas las pruebas y después los controles de ruido; devuelve tramas únicas y controles. |
+| `admite_coherente(t)` (168) | Dice si un transmisor es de los que lee el segundo lector (gmsk_coherente). |
+| `es_dudosa(datos, trama)` (173) | Dice si una trama AX.25 no tiene indicativos legibles. |
+| `guardar(filas, carpeta, base)` (178) | Escribe el CSV y el KISS de las tramas. |
+| `analizar(nombre, pares, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, carpeta, rx=None, log=print, progreso=lambda p: None)` (189) | Flujo completo de la ruta genérica desde la IQ y archivos de salida. |
 
 ## `radiopases/kostka.py`
 
@@ -476,46 +484,32 @@ Lectura de balizas 9600 de KOSTKA con señal débil. *(361 líneas)*
 
 ## `radiopases/kostka_imagen.py`
 
-Imágenes SSDV de KOSTKA con Reed-Solomon y CRC32. *(297 líneas)*
+Imágenes SSDV de KOSTKA (formato propio sobre el lector SSDV común). *(17 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `_portadora(x)` (21) | Desvío de la portadora de un trozo. |
-| `_descifrar(v)` (27) | De símbolos blandos a bits (G3RUH y NRZI). |
-| `_simbolos(m, pos)` (35) | Toma un valor por símbolo y deshace el giro MSK. |
-| `_fase(r, ventana)` (40) | Sigue la fase de la portadora. |
-| `_cabeceras(x)` (44) | Busca cabeceras de paquete en un bloque. |
-| `_agrupar(hallados)` (62) | Deja una posición por paquete y descarta las aisladas. |
-| `_quitar_relleno(bits, conf)` (72) | Quita los bits de relleno HDLC. |
-| `_leer(v, fijo)` (86) | Extrae un paquete y la confianza de cada byte. |
-| `_verificar(p)` (107) | Cabecera y CRC32 correctos. |
-| `_corregir(p, conf, borrados=(0, 6, 12, 18, 24, 28, 31))` (111) | Reed-Solomon con borrados, validado con CRC32. |
-| `_recuperar(z, ini, fijo)` (126) | Demodulación a fondo de un paquete. |
-| `buscar_paquetes(z, log=print, progreso=lambda p: None)` (180) | Todos los paquetes de imagen de un pase. |
-| `armar(paquetes)` (221) | Reconstruye la imagen; lo que falta queda gris. |
-| `analizar(z, carpeta, rel, log=print, progreso=lambda p: None)` (273) | Busca, verifica y guarda las imágenes. |
+| `analizar(z, carpeta, rel, log=print, progreso=lambda p: None)` (12) | Busca, verifica y guarda las imágenes. |
 
 ## `radiopases/kostka_pase.py`
 
-Análisis completo de un pase de KOSTKA y su reporte. *(334 líneas)*
+Análisis completo de un pase de KOSTKA y su reporte. *(324 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `leer_iq(ruta)` (17) | Lee un WAV estéreo como IQ. |
-| `ancho_iq(fs, z)` (28) | Estima el ancho que conserva el IQ. |
-| `doppler_por_muestra(tle, utc0, n, fs, f_hz, perfil)` (42) | Doppler calculado para cada muestra. |
-| `iq_centrado(fs, z, utc0, tle, perfil, rx, f_hz)` (52) | I/Q a 48 kS/s centrado en el satélite. |
-| `senal_debil(fs, z, utc0, tle, perfil, rx, f_hz, log, progreso)` (65) | Prepara el IQ y lanza la lectura débil. |
-| `campos_debil(r)` (71) | Añade nombre, unidad y escala a los campos leídos. |
-| `analizar(x, ruta_iq, utc0, tle, perfil, carpeta_res, log=print, progreso=lambda p: None, rx=None, f_hz=436870000.0, debil_on=True, progreso_debil=lambda p: None)` (86) | CW, AX.25 y, si procede, señal débil. |
-| `_imagenes(k)` (152) | Imágenes recibidas en el resultado. |
-| `veredicto(k)` (156) | Frase de veredicto para KOSTKA, o nada. |
-| `resumen_md(k)` (170) | Sección de KOSTKA del resumen. |
-| `resumen_debil(k)` (194) | Sección de señal débil del resumen. |
-| `_ordenados(m)` (212) | Campos CW en el orden U, R, T, P. |
-| `_confianza(m, c)` (216) | Describe el respaldo de un campo CW. |
-| `_kiss(tramas)` (226) | Codifica tramas en formato KISS. |
-| `crear_reporte(res, destino)` (234) | Carpeta y ZIP del reporte para el equipo. |
+| `ancho_iq(fs, z)` (18) | Estima el ancho que conserva el IQ. |
+| `doppler_por_muestra(tle, utc0, n, fs, f_hz, perfil)` (32) | Doppler calculado para cada muestra. |
+| `iq_centrado(fs, z, utc0, tle, perfil, rx, f_hz)` (42) | I/Q a 48 kS/s centrado en el satélite. |
+| `senal_debil(fs, z, utc0, tle, perfil, rx, f_hz, log, progreso)` (55) | Prepara el IQ y lanza la lectura débil. |
+| `campos_debil(r)` (61) | Añade nombre, unidad y escala a los campos leídos. |
+| `analizar(x, ruta_iq, utc0, tle, perfil, carpeta_res, log=print, progreso=lambda p: None, rx=None, f_hz=436870000.0, debil_on=True, progreso_debil=lambda p: None)` (76) | CW, AX.25 y, si procede, señal débil. |
+| `_imagenes(k)` (142) | Imágenes recibidas en el resultado. |
+| `veredicto(k)` (146) | Frase de veredicto para KOSTKA, o nada. |
+| `resumen_md(k)` (160) | Sección de KOSTKA del resumen. |
+| `resumen_debil(k)` (184) | Sección de señal débil del resumen. |
+| `_ordenados(m)` (202) | Campos CW en el orden U, R, T, P. |
+| `_confianza(m, c)` (206) | Describe el respaldo de un campo CW. |
+| `_kiss(tramas)` (216) | Codifica tramas en formato KISS. |
+| `crear_reporte(res, destino)` (224) | Carpeta y ZIP del reporte para el equipo. |
 
 ## `radiopases/kostka_tm.py`
 
@@ -577,37 +571,36 @@ Imágenes LRPT de Meteor-M desde la I/Q ancha. *(629 líneas)*
 
 ## `radiopases/marina.py`
 
-Baliza en Morse y telemetría AX.25 de MARINA desde la IQ. *(299 líneas)*
+Baliza en Morse y telemetría AX.25 de MARINA desde la IQ. *(292 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `es_marina(norad, nombre='')` (34) | Reconoce a MARINA. |
-| `portadoras_cw(z)` (40) | Localiza las transmisiones en Morse de la IQ. |
-| `_morse(z, desfase, corte, umbral)` (70) | Lee un tramo de Morse por umbral y duraciones. |
-| `baliza(z)` (96) | Lee la baliza y acepta solo las que dos demodulaciones leen igual. |
-| `_crc(b)` (117) | CRC-16 de AX.25. |
-| `_indicativos(trama)` (126) | Indicativos de la cabecera AX.25. |
-| `_tramas_de_bits(bits)` (135) | Separa las tramas HDLC con CRC correcto. |
-| `_rafagas(z)` (150) | Localiza las ráfagas de datos. |
-| `paquetes(z, max_segundos=90, progreso=lambda p: None)` (169) | Demodula 9600 G3RUH con varios filtros, desfases y fases. |
-| `_dur(s)` (199) | Escribe una duración en días, horas y minutos. |
-| `_n(x, dec)` (205) | Número con coma decimal. |
-| `_temp(v)` (209) | Temperatura en centésimas. |
-| `_ejes(v)` (213) | Junta los tres ejes de un sensor. |
-| `campos(linea)` (217) | Traduce una línea de telemetría. |
-| `es_mensaje(texto)` (253) | Distingue un texto para personas de la telemetría. |
-| `analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)` (262) | Análisis completo de MARINA y CSV. |
+| `es_marina(norad, nombre='')` (36) | Reconoce a MARINA. |
+| `portadoras_cw(z)` (42) | Localiza las transmisiones en Morse de la IQ. |
+| `_morse(z, desfase, corte, umbral)` (72) | Lee un tramo de Morse por umbral y duraciones. |
+| `baliza(z)` (98) | Lee la baliza y acepta solo las que dos demodulaciones leen igual. |
+| `_indicativos(trama)` (119) | Indicativos de la cabecera AX.25. |
+| `_tramas_de_bits(bits)` (128) | Separa las tramas HDLC con CRC correcto. |
+| `_rafagas(z)` (143) | Localiza las ráfagas de datos. |
+| `paquetes(z, max_segundos=90, progreso=lambda p: None)` (162) | Demodula 9600 G3RUH con varios filtros, desfases y fases. |
+| `_dur(s)` (192) | Escribe una duración en días, horas y minutos. |
+| `_n(x, dec)` (198) | Número con coma decimal. |
+| `_temp(v)` (202) | Temperatura en centésimas. |
+| `_ejes(v)` (206) | Junta los tres ejes de un sensor. |
+| `campos(linea)` (210) | Traduce una línea de telemetría. |
+| `es_mensaje(texto)` (246) | Distingue un texto para personas de la telemetría. |
+| `analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)` (255) | Análisis completo de MARINA y CSV. |
 
 ## `radiopases/marina_cw.py`
 
-Pitidos limpios y cascada de la baliza Morse de MARINA para las publicaciones. *(66 líneas)*
+Pitidos limpios y cascada de la baliza Morse de MARINA para las publicaciones. *(67 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `_sin_portadora(x, desfase, destino=0)` (20) | Desplaza la portadora. |
-| `baliza(ruta_iq, dur)` (24) | Pitidos y cascada de la baliza más fuerte. |
-| `cascada(esp, t=None, ancho=960, alto=300)` (51) | Recorte fijo o móvil de la cascada. |
-| `poner(b, esp, y, alto, t=None)` (61) | Coloca la cascada con su rótulo. |
+| `_sin_portadora(x, desfase, destino=0)` (21) | Desplaza la portadora. |
+| `baliza(ruta_iq, dur)` (25) | Pitidos y cascada de la baliza más fuerte. |
+| `cascada(esp, t=None, ancho=960, alto=300)` (52) | Recorte fijo o móvil de la cascada. |
+| `poner(b, esp, y, alto, t=None)` (62) | Coloca la cascada con su rótulo. |
 
 ## `radiopases/marina_imagen.py`
 
@@ -654,45 +647,44 @@ Mensajes de texto dentro de las tramas comprobadas de cualquier satélite. *(80 
 
 ## `radiopases/nightjar.py`
 
-Paquetes de NIGHTJAR (FSK 4800, AX.25 G3RUH) desde la IQ. *(188 líneas)*
+Paquetes de NIGHTJAR (FSK 4800, AX.25 G3RUH) desde la IQ. *(181 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `es_nightjar(norad, nombre)` (24) | Reconoce a NIGHTJAR por NORAD o nombre. |
-| `_fcs(d)` (29) | CRC-16 de AX.25. |
-| `_flujos(z, desfases, cortes=(3000, 3800, 5000), fases=range(0, SPS, 2))` (38) | Bits des-mezclados y des-codificados para cada desfase, filtro y fase de muestreo. |
-| `_hdlc(bits)` (55) | Tramas HDLC con CRC correcto e indicativos legibles. |
-| `_esperados(trama)` (77) | Bits que debería dar una trama ya comprobada, para reconocerla aunque tenga errores. |
-| `censo(z, tramas, desfase)` (87) | Ciclos de cuatro paquetes oídos, comparando con los ya comprobados. |
-| `resumen_telemetria(tramas)` (124) | Mensaje, indicativo y contador de segundos: solo lo que se puede afirmar. |
-| `analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (142) | Lee los paquetes de la grabación IQ y guarda CSV y KISS. |
+| `es_nightjar(norad, nombre)` (26) | Reconoce a NIGHTJAR por NORAD o nombre. |
+| `_flujos(z, desfases, cortes=(3000, 3800, 5000), fases=range(0, SPS, 2))` (31) | Bits des-mezclados y des-codificados para cada desfase, filtro y fase de muestreo. |
+| `_hdlc(bits)` (48) | Tramas HDLC con CRC correcto e indicativos legibles. |
+| `_esperados(trama)` (70) | Bits que debería dar una trama ya comprobada, para reconocerla aunque tenga errores. |
+| `censo(z, tramas, desfase)` (80) | Ciclos de cuatro paquetes oídos, comparando con los ya comprobados. |
+| `resumen_telemetria(tramas)` (117) | Mensaje, indicativo y contador de segundos: solo lo que se puede afirmar. |
+| `analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (135) | Lee los paquetes de la grabación IQ y guarda CSV y KISS. |
 
 ## `radiopases/ootb.py`
 
-Paquetes y melodía de Out of the Box desde la IQ. *(250 líneas)*
+Paquetes y melodía de Out of the Box desde la IQ. *(251 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `es_ootb(norad, nombre)` (33) | Reconoce a Out of the Box por NORAD o nombre. |
-| `melodias(y)` (38) | Fragmentos de la melodía en el audio demodulado del IQ; exige notas exactas. |
-| `rafagas(z)` (78) | Ráfagas MSK y la desviación de su portadora, por las dos líneas de la señal al cuadrado. |
-| `_demodular(x, portadora)` (108) | Demodulación coherente de un tramo con varias portadoras, velocidades y fases. |
-| `_bytes(blandos, pol)` (139) | Pasa los símbolos blandos a bytes. |
-| `_valida(b)` (144) | Trama con longitud y CRC correctos, o nada. |
-| `_leer_grupo(grupo)` (152) | Trama de las candidatas de un mismo instante; corrige como mucho un símbolo. |
-| `_leer_rafaga(z, a, b, portadora)` (183) | Todos los paquetes de una ráfaga. |
-| `analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (203) | Lee la IQ, busca las ráfagas y guarda los paquetes con CRC. |
+| `es_ootb(norad, nombre)` (34) | Reconoce a Out of the Box por NORAD o nombre. |
+| `melodias(y)` (39) | Fragmentos de la melodía en el audio demodulado del IQ; exige notas exactas. |
+| `rafagas(z)` (79) | Ráfagas MSK y la desviación de su portadora, por las dos líneas de la señal al cuadrado. |
+| `_demodular(x, portadora)` (109) | Demodulación coherente de un tramo con varias portadoras, velocidades y fases. |
+| `_bytes(blandos, pol)` (140) | Pasa los símbolos blandos a bytes. |
+| `_valida(b)` (145) | Trama con longitud y CRC correctos, o nada. |
+| `_leer_grupo(grupo)` (153) | Trama de las candidatas de un mismo instante; corrige como mucho un símbolo. |
+| `_leer_rafaga(z, a, b, portadora)` (184) | Todos los paquetes de una ráfaga. |
+| `analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (204) | Lee la IQ, busca las ráfagas y guarda los paquetes con CRC. |
 
 ## `radiopases/optisat.py`
 
-Tramas de OptiSat a 4800 baudios. *(146 líneas)*
+Tramas de OptiSat a 4800 baudios. *(147 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `es_optisat(norad, nombre='')` (25) | Reconoce OptiSat por NORAD o por nombre. |
-| `_pulso(bt, sps=20)` (29) | Forma de pulso GMSK para el BT pedido. |
-| `_rafaga(T, fo, trozos, pulsos, plantilla, pols)` (39) | Busca la cabecera y prueba las mejores variantes de una ráfaga. |
-| `analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (67) | Flujo completo de OptiSat y archivos de salida. |
+| `es_optisat(norad, nombre='')` (26) | Reconoce OptiSat por NORAD o por nombre. |
+| `_pulso(bt, sps=20)` (30) | Forma de pulso GMSK para el BT pedido. |
+| `_rafaga(T, fo, trozos, pulsos, plantilla, pols)` (40) | Busca la cabecera y prueba las mejores variantes de una ráfaga. |
+| `analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (68) | Flujo completo de OptiSat y archivos de salida. |
 
 ## `radiopases/optisat_tm.py`
 
@@ -706,24 +698,24 @@ Separa los registros de telemetría dentro de las tramas de OptiSat. *(95 línea
 
 ## `radiopases/origami.py`
 
-Baliza CW con telemetría de FO-126 (OrigamiSat-2) desde la IQ. *(265 líneas)*
+Baliza CW con telemetría de FO-126 (OrigamiSat-2) desde la IQ. *(266 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `es_origami(norad, nombre='')` (33) | Reconoce FO-126 por NORAD o nombre. |
-| `_portadoras(z, maximo=3)` (40) | Busca líneas estrechas que se encienden y apagan. |
-| `_banda_base(z, hz)` (61) | Centra la portadora siguiendo su deriva y reduce el muestreo. |
-| `_tramos(on)` (78) | Parte una señal encendido/apagado en tramos iguales. |
-| `_palabras(on)` (83) | Lee las palabras morse de una señal encendido/apagado. |
-| `_leer(b)` (107) | Vota entre 16 ajustes y separa las tramas por los silencios. |
-| `_parecido(a, b)` (136) | Compara dos palabras tolerando dos letras distintas. |
-| `_byte(w)` (140) | Acepta solo dos dígitos hexadecimales; si no, ??. |
-| `_alinear(resto)` (144) | Deja 28 posiciones sin inventar las dudosas. |
-| `_armar(seg)` (169) | Saca los 28 bytes de un tramo. |
-| `_num(by, i)` (184) | Valor de un byte o None. |
-| `traducir(by)` (188) | Campos deducidos de los 28 bytes. |
-| `tramas_de(segmentos, inicio_utc=None)` (201) | Acepta las tramas con encabezado u hora coherente. |
-| `analizar(num, ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None)` (223) | Flujo completo de FO-126 y archivos de salida. |
+| `es_origami(norad, nombre='')` (34) | Reconoce FO-126 por NORAD o nombre. |
+| `_portadoras(z, maximo=3)` (41) | Busca líneas estrechas que se encienden y apagan. |
+| `_banda_base(z, hz)` (62) | Centra la portadora siguiendo su deriva y reduce el muestreo. |
+| `_tramos(on)` (79) | Parte una señal encendido/apagado en tramos iguales. |
+| `_palabras(on)` (84) | Lee las palabras morse de una señal encendido/apagado. |
+| `_leer(b)` (108) | Vota entre 16 ajustes y separa las tramas por los silencios. |
+| `_parecido(a, b)` (137) | Compara dos palabras tolerando dos letras distintas. |
+| `_byte(w)` (141) | Acepta solo dos dígitos hexadecimales; si no, ??. |
+| `_alinear(resto)` (145) | Deja 28 posiciones sin inventar las dudosas. |
+| `_armar(seg)` (170) | Saca los 28 bytes de un tramo. |
+| `_num(by, i)` (185) | Valor de un byte o None. |
+| `traducir(by)` (189) | Campos deducidos de los 28 bytes. |
+| `tramas_de(segmentos, inicio_utc=None)` (202) | Acepta las tramas con encabezado u hora coherente. |
+| `analizar(num, ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None)` (224) | Flujo completo de FO-126 y archivos de salida. |
 
 ## `radiopases/patrones.py`
 
@@ -762,7 +754,7 @@ Perfiles de gr_satellites que la versión instalada no trae (Geoscan 1 a 6, CANV
 
 ## `radiopases/plantilla.py`
 
-Diseño único de las publicaciones de Instagram. *(181 líneas)*
+Diseño único de las publicaciones de Instagram. *(200 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -786,6 +778,8 @@ Diseño único de las publicaciones de Instagram. *(181 líneas)*
 | `video(salida, cuadro, dur, audio, fps=FPS)` (144) | Une los cuadros con el audio en un MP4 sin metadatos. |
 | `lamina(perfil, nombre, titulo, sub='', color=ORO, k=None, n=None)` (159) | Base de una lámina de carrusel, con cabecera y firma. |
 | `texto(perfil, gancho, parrafos, frecuencia, satelite, extra='')` (174) | Texto de la publicación con frecuencia, firma y 5 etiquetas. |
+| `fila(d, y, titulo, detalle)` (184) | Recuadro con título y detalle. |
+| `foto(b, y, ruta, alto=330, ancho=900)` (191) | Pega una foto centrada y acreditada. |
 
 ## `radiopases/publicar_camsat.py`
 
@@ -803,53 +797,52 @@ Publicación de Instagram de CAS-2T: carrusel, video y texto. *(145 líneas)*
 
 ## `radiopases/publicar_canvas.py`
 
-Publicación de Instagram de CANVAS: carrusel, video y texto. *(183 líneas)*
+Publicación de Instagram de CANVAS: carrusel, video y texto. *(173 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `_filas(d, y, filas, color, alto=104)` (22) | Cajas de título y texto. |
-| `_foto(b, y, ruta, alto)` (31) | Pone la foto del satélite. |
-| `_curva(d, y, x, series, titulo, unidad, dec)` (41) | Dibuja una curva de los datos del pase. |
-| `diapositivas(perfil, cv, foto, orbita, sonido, fecha)` (58) | Arma las diapositivas en orden. |
-| `texto(perfil, cv, fecha, freq)` (114) | Texto de Instagram. |
-| `_sonido(x, segundos, fs=48000)` (123) | Junta las ráfagas reales para el video. |
-| `publicar_canvas(cid)` (137) | Crea el paquete de publicación de CANVAS. |
+| `_curva(d, y, x, series, titulo, unidad, dec)` (31) | Dibuja una curva de los datos del pase. |
+| `diapositivas(perfil, cv, foto, orbita, sonido, fecha)` (48) | Arma las diapositivas en orden. |
+| `texto(perfil, cv, fecha, freq)` (104) | Texto de Instagram. |
+| `_sonido(x, segundos, fs=48000)` (113) | Junta las ráfagas reales para el video. |
+| `publicar_canvas(cid)` (127) | Crea el paquete de publicación de CANVAS. |
 
 ## `radiopases/publicar_datos.py`
 
-Publicación de Instagram para pases que solo traen datos. *(504 líneas)*
+Publicación de Instagram para pases que solo traen datos. *(505 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `_num(x, dec=1)` (28) | Número con coma decimal. |
-| `_rango(valores, unidad, dec=0)` (32) | Primer y último valor de una serie, con su unidad. |
-| `_seg(r, utc)` (37) | Segundo de la grabación que corresponde a una hora UTC. |
-| `tiene_datos(r)` (42) | Dice si la captura tiene datos publicables. |
-| `resumen(r)` (46) | Reúne lo publicable de los datos de una captura. |
-| `_marina(r, ma)` (112) | Valores de la publicación de MARINA. |
-| `_kostka_debil(r, raf)` (139) | Resumen de las balizas KOSTKA sin CRC verificado. |
-| `_trozos(r)` (166) | Carga la IQ y el audio para dibujar y hacer sonar las ráfagas. |
-| `_panel(senal, es_iq, t, ancho, alto)` (177) | Espectrograma de una sola ráfaga. |
-| `_centro(d, y, texto, tam, color, negrita=False, x=W // 2, ancho=W - 110)` (189) | Escribe texto centrado que quepa en su espacio. |
-| `foto_recibida(r)` (196) | Foto armada de las tramas, aclarada si llegó casi negra. |
-| `_tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido=None)` (208) | Dibuja la tarjeta de 1080 por 1350. |
-| `_sonido(sonido, tiempos)` (234) | Une las ráfagas del audio real, filtradas y niveladas. |
-| `_txt(d, x, y, texto, tam, color, ancho, negrita=False, anchor='la')` (251) | Escribe un texto reduciendo la letra hasta que quepa. |
-| `_escena(R, esc, k, n_esc, filas, omit, panel, nombre, perfil)` (258) | Dibuja la escena del video de un subsistema. |
-| `carrusel(r, R, perfil, nombre, foto, hora)` (281) | Genera el informe de telemetría en imágenes para un carrusel. |
-| `_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=())` (347) | Arma el video con las ráfagas, una escena por subsistema y el cierre. |
-| `texto_publicacion(r, R, perfil, nombre, hora, con_video)` (406) | Redacta el texto de Instagram. |
-| `publicar_datos(cid, n=1, correo_op='')` (441) | Crea la tarjeta, el video y el texto de los datos de un pase. |
+| `_num(x, dec=1)` (29) | Número con coma decimal. |
+| `_rango(valores, unidad, dec=0)` (33) | Primer y último valor de una serie, con su unidad. |
+| `_seg(r, utc)` (38) | Segundo de la grabación que corresponde a una hora UTC. |
+| `tiene_datos(r)` (43) | Dice si la captura tiene datos publicables. |
+| `resumen(r)` (47) | Reúne lo publicable de los datos de una captura. |
+| `_marina(r, ma)` (113) | Valores de la publicación de MARINA. |
+| `_kostka_debil(r, raf)` (140) | Resumen de las balizas KOSTKA sin CRC verificado. |
+| `_trozos(r)` (167) | Carga la IQ y el audio para dibujar y hacer sonar las ráfagas. |
+| `_panel(senal, es_iq, t, ancho, alto)` (178) | Espectrograma de una sola ráfaga. |
+| `_centro(d, y, texto, tam, color, negrita=False, x=W // 2, ancho=W - 110)` (190) | Escribe texto centrado que quepa en su espacio. |
+| `foto_recibida(r)` (197) | Foto armada de las tramas, aclarada si llegó casi negra. |
+| `_tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido=None)` (209) | Dibuja la tarjeta de 1080 por 1350. |
+| `_sonido(sonido, tiempos)` (235) | Une las ráfagas del audio real, filtradas y niveladas. |
+| `_txt(d, x, y, texto, tam, color, ancho, negrita=False, anchor='la')` (252) | Escribe un texto reduciendo la letra hasta que quepa. |
+| `_escena(R, esc, k, n_esc, filas, omit, panel, nombre, perfil)` (259) | Dibuja la escena del video de un subsistema. |
+| `carrusel(r, R, perfil, nombre, foto, hora)` (282) | Genera el informe de telemetría en imágenes para un carrusel. |
+| `_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=())` (348) | Arma el video con las ráfagas, una escena por subsistema y el cierre. |
+| `texto_publicacion(r, R, perfil, nombre, hora, con_video)` (407) | Redacta el texto de Instagram. |
+| `publicar_datos(cid, n=1, correo_op='')` (442) | Crea la tarjeta, el video y el texto de los datos de un pase. |
 
 ## `radiopases/publicar_fm.py`
 
-Publicación de Instagram de un pase por un repetidor FM. *(135 líneas)*
+Publicación de Instagram de un pase por un repetidor FM. *(130 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `hay_voces(r)` (21) | Dice si hay voces suficientes para publicar. |
 | `paquete(r, log=print)` (27) | Crea el video, las láminas y el texto. |
-| `publicar_fm(cid)` (134) | Crea el paquete de una captura. |
+| `publicar_fm(cid)` (129) | Crea el paquete de una captura. |
 
 ## `radiopases/publicar_geoscan.py`
 
@@ -861,26 +854,26 @@ Carrusel de Instagram de un pase Geoscan. *(89 líneas)*
 
 ## `radiopases/publicar_marina.py`
 
-Publicaciones de Instagram de la imagen y de los mensajes de MARINA. *(339 líneas)*
+Publicaciones de Instagram de la imagen y de los mensajes de MARINA. *(335 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `_imagen(r)` (25) | Elige la imagen con más filas. |
-| `hay_imagen(r)` (32) | Dice si hay imagen suficiente para publicar. |
-| `_wav(destino, y)` (36) | Escribe el audio del video. |
-| `_sonido(r, destino, dur=DUR, solo_imagen=True)` (44) | Sonido de los paquetes recibidos. |
-| `paquete(r, log=print)` (69) | Crea el video, las láminas y el texto. |
-| `_mensajes(r)` (177) | Textos para personas entre los paquetes. |
-| `hay_mensaje(r)` (181) | Dice si hay mensaje que publicar. |
-| `_renglones(dr, texto, tam, ancho=940)` (185) | Parte el mensaje en renglones. |
-| `_escribir(dr, texto, y, tam, color, n=None, negrita=True, cx=540)` (202) | Escribe el mensaje centrado. |
-| `paquete_mensaje(r, log=print)` (213) | Video, láminas y texto de un mensaje. |
-| `publicar_marina(cid)` (334) | Crea el paquete de una captura. |
-| `publicar_marina_mensaje(cid)` (338) | Crea el paquete del mensaje de una captura. |
+| `_imagen(r)` (26) | Elige la imagen con más filas. |
+| `hay_imagen(r)` (33) | Dice si hay imagen suficiente para publicar. |
+| `_wav(destino, y)` (37) | Escribe el audio del video. |
+| `_sonido(r, destino, dur=DUR, solo_imagen=True)` (45) | Sonido de los paquetes recibidos. |
+| `paquete(r, log=print)` (70) | Crea el video, las láminas y el texto. |
+| `_mensajes(r)` (173) | Textos para personas entre los paquetes. |
+| `hay_mensaje(r)` (177) | Dice si hay mensaje que publicar. |
+| `_renglones(dr, texto, tam, ancho=940)` (181) | Parte el mensaje en renglones. |
+| `_escribir(dr, texto, y, tam, color, n=None, negrita=True, cx=540)` (198) | Escribe el mensaje centrado. |
+| `paquete_mensaje(r, log=print)` (209) | Video, láminas y texto de un mensaje. |
+| `publicar_marina(cid)` (330) | Crea el paquete de una captura. |
+| `publicar_marina_mensaje(cid)` (334) | Crea el paquete del mensaje de una captura. |
 
 ## `radiopases/publicar_meteor.py`
 
-Publicación de Instagram de una imagen LRPT de Meteor. *(162 líneas)*
+Publicación de Instagram de una imagen LRPT de Meteor. *(157 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -889,11 +882,11 @@ Publicación de Instagram de una imagen LRPT de Meteor. *(162 líneas)*
 | `hay_imagen(r)` (39) | Dice si hay imagen suficiente para publicar. |
 | `_sonido(r, destino)` (44) | Saca de la IQ un trozo audible de la señal. |
 | `paquete(r, log=print)` (66) | Crea el video, las láminas y el texto. |
-| `publicar_meteor(cid)` (161) | Crea el paquete de una captura. |
+| `publicar_meteor(cid)` (156) | Crea el paquete de una captura. |
 
 ## `radiopases/publicar_origami.py`
 
-Publicaciones de Instagram de FO-126: CW, telemetría y conjunta. *(264 líneas)*
+Publicaciones de Instagram de FO-126: CW, telemetría y conjunta. *(256 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -904,66 +897,64 @@ Publicaciones de Instagram de FO-126: CW, telemetría y conjunta. *(264 líneas)
 | `_filas(d, y, vals, visibles, alto=118)` (50) | Dibuja los valores en cajas. |
 | `tarjeta_telemetria(nombre, vals, n, fecha, ind, lugar, foto=None)` (58) | Tarjeta de solo telemetría. |
 | `_filas_ficha(d, y, filas)` (70) | Filas de una ficha. |
-| `_con_foto(b, y, foto, alto)` (82) | Pone la foto del satélite. |
-| `presentacion(nombre, fecha, ind, lugar, foto)` (90) | Diapositiva que presenta el satélite. |
-| `tarjeta_satelite(nombre, ind, lugar, foto, orbita)` (100) | Tarjeta pública del satélite, sin datos del pase. |
-| `conclusion(nombre, n, vals, ind, lugar)` (112) | Diapositiva de conclusión. |
-| `_envolvente(x, fs)` (128) | Envolvente del audio CW para la traza. |
-| `_cuadro_cw(fondo, env, t, texto, y0, alto)` (135) | Cuadro de video con la traza de puntos y rayas. |
-| `_texto_visto(palabras, t0, t)` (151) | Indicativo y avance según suena, sin mostrar bytes. |
-| `_video(salida, wav, dur, cuadro)` (161) | Codifica un video con ffmpeg. |
-| `textos(nombre, freq, vals, n, fecha, ind, lugar)` (172) | Los tres textos de Instagram. |
-| `publicar_origami(cid)` (185) | Crea las tres publicaciones de FO-126. |
+| `presentacion(nombre, fecha, ind, lugar, foto)` (82) | Diapositiva que presenta el satélite. |
+| `tarjeta_satelite(nombre, ind, lugar, foto, orbita)` (92) | Tarjeta pública del satélite, sin datos del pase. |
+| `conclusion(nombre, n, vals, ind, lugar)` (104) | Diapositiva de conclusión. |
+| `_envolvente(x, fs)` (120) | Envolvente del audio CW para la traza. |
+| `_cuadro_cw(fondo, env, t, texto, y0, alto)` (127) | Cuadro de video con la traza de puntos y rayas. |
+| `_texto_visto(palabras, t0, t)` (143) | Indicativo y avance según suena, sin mostrar bytes. |
+| `_video(salida, wav, dur, cuadro)` (153) | Codifica un video con ffmpeg. |
+| `textos(nombre, freq, vals, n, fecha, ind, lugar)` (164) | Los tres textos de Instagram. |
+| `publicar_origami(cid)` (177) | Crea las tres publicaciones de FO-126. |
 
 ## `radiopases/publicar_so127.py`
 
-Publicación de Instagram de SO-127: carrusel, video y texto. *(349 líneas)*
+Publicación de Instagram de SO-127: carrusel, video y texto. *(342 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `_base(k, n, titulo, sub, color)` (28) | Fondo y encabezado de una diapositiva. |
-| `_tarjetas(d, y, filas, color, alto=128)` (32) | Cajas de título y texto. |
-| `_foto(b, y, ruta, alto=330)` (40) | Pone la foto del satélite. |
-| `bloques(paquetes)` (48) | Bloques de imagen que traen los paquetes. |
-| `_historia(d, y, serie, color)` (57) | Dibuja la curva de una serie de 30 muestras. |
-| `_datos_tm(o)` (71) | Filas de estado y series de la telemetría. |
-| `_segundos(o)` (84) | Momentos con un paquete comprobado. |
-| `_voz_48k(o)` (90) | La voz recuperada, lista para el video. |
-| `_recibido(o)` (96) | Lista en orden de todo lo leído, con su comprobación. |
-| `diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha)` (110) | Arma las diapositivas en orden. |
-| `texto(o, n_bloques, fecha, freq, ind, lugar, nombre, id0)` (239) | Texto de Instagram. |
-| `_video(salida, wav, laminas, paquetes, o, x, total_bloques, gancho=None)` (257) | Video con las diapositivas y el sonido real. |
-| `publicar_so127(cid)` (307) | Crea el paquete de publicación de SO-127. |
+| `_base(k, n, titulo, sub, color)` (29) | Fondo y encabezado de una diapositiva. |
+| `_tarjetas(d, y, filas, color, alto=128)` (33) | Cajas de título y texto. |
+| `bloques(paquetes)` (41) | Bloques de imagen que traen los paquetes. |
+| `_historia(d, y, serie, color)` (50) | Dibuja la curva de una serie de 30 muestras. |
+| `_datos_tm(o)` (64) | Filas de estado y series de la telemetría. |
+| `_segundos(o)` (77) | Momentos con un paquete comprobado. |
+| `_voz_48k(o)` (83) | La voz recuperada, lista para el video. |
+| `_recibido(o)` (89) | Lista en orden de todo lo leído, con su comprobación. |
+| `diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha)` (103) | Arma las diapositivas en orden. |
+| `texto(o, n_bloques, fecha, freq, ind, lugar, nombre, id0)` (232) | Texto de Instagram. |
+| `_video(salida, wav, laminas, paquetes, o, x, total_bloques, gancho=None)` (250) | Video con las diapositivas y el sonido real. |
+| `publicar_so127(cid)` (300) | Crea el paquete de publicación de SO-127. |
 
 ## `radiopases/publicar_texto.py`
 
-Publicación de Instagram de un mensaje de texto recibido. *(225 líneas)*
+Publicación de Instagram de un mensaje de texto recibido. *(226 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `hay_mensaje(r)` (22) | Dice si el propio satélite envió texto. |
-| `_mono(tam)` (27) | Letra de ancho fijo para los dibujos de texto. |
-| `_renglones(texto)` (39) | Parte el mensaje en renglones. |
-| `_escribir(dr, texto, y0, alto, visibles=None)` (46) | Dibuja el mensaje, entero o a medio escribir. |
-| `_rafaga(r, segundo)` (61) | Sonido real del paquete del mensaje. |
-| `_dibujo_rafaga(r, segundo)` (88) | Espectrograma de la ráfaga del mensaje. |
-| `paquete(r, nota='', log=print)` (103) | Crea el video, las láminas y el texto. |
-| `publicar_texto(cid)` (224) | Crea el paquete de una captura. |
+| `hay_mensaje(r)` (23) | Dice si el propio satélite envió texto. |
+| `_mono(tam)` (28) | Letra de ancho fijo para los dibujos de texto. |
+| `_renglones(texto)` (40) | Parte el mensaje en renglones. |
+| `_escribir(dr, texto, y0, alto, visibles=None)` (47) | Dibuja el mensaje, entero o a medio escribir. |
+| `_rafaga(r, segundo)` (62) | Sonido real del paquete del mensaje. |
+| `_dibujo_rafaga(r, segundo)` (89) | Espectrograma de la ráfaga del mensaje. |
+| `paquete(r, nota='', log=print)` (104) | Crea el video, las láminas y el texto. |
+| `publicar_texto(cid)` (225) | Crea el paquete de una captura. |
 
 ## `radiopases/publicar_voz.py`
 
-Paquete de Instagram cuando un análisis recupera voz digital CODEC2. *(263 líneas)*
+Paquete de Instagram cuando un análisis recupera voz digital CODEC2. *(264 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `reconocer(grupos)` (37) | Dice si los paquetes son de la grabación conocida del Quijote. |
-| `fuente(r)` (50) | Datos de voz de una captura. |
-| `hay_voz(r)` (59) | Dice si hay voz suficiente para publicar. |
-| `escena_quijote(w, h)` (71) | Ilustración propia de molinos y satélite. |
-| `_leer_voz(ruta)` (110) | Filtra y nivela la voz. |
-| `_tonos(carpeta_audio, inicio, sep)` (119) | Recorta los dos tonos de la señal desde la IQ. |
-| `paquete(r, log=print)` (137) | Crea el video, la portada, el carrusel y el texto. |
-| `publicar_voz(cid)` (262) | Crea el paquete de voz de una captura. |
+| `reconocer(grupos)` (38) | Dice si los paquetes son de la grabación conocida del Quijote. |
+| `fuente(r)` (51) | Datos de voz de una captura. |
+| `hay_voz(r)` (60) | Dice si hay voz suficiente para publicar. |
+| `escena_quijote(w, h)` (72) | Ilustración propia de molinos y satélite. |
+| `_leer_voz(ruta)` (111) | Filtra y nivela la voz. |
+| `_tonos(carpeta_audio, inicio, sep)` (120) | Recorta los dos tonos de la señal desde la IQ. |
+| `paquete(r, log=print)` (138) | Crea el video, la portada, el carrusel y el texto. |
+| `publicar_voz(cid)` (263) | Crea el paquete de voz de una captura. |
 
 ## `radiopases/publish.py`
 
@@ -1051,40 +1042,40 @@ Servidor local y API. *(314 líneas)*
 
 ## `radiopases/so127.py`
 
-Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK de 800 y 200 baudios desde la IQ. *(623 líneas)*
+Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK de 800 y 200 baudios desde la IQ. *(624 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `class Modo` (44) | Cómo transmite un satélite de la familia HADES: baudios, tonos, dirección y largos. |
-| `Modo.sps(self)` (56) | Muestras por símbolo. |
-| `Modo.ventana_s(self)` (60) | Duración de la ventana de análisis. |
-| `es_so127(norad, nombre='')` (71) | Reconoce SO-127 (HADES-SA) por NORAD o nombre. |
-| `_tonos(x, sep=SEP, margen=0.0)` (78) | Busca la pareja de tonos separados 1600 Hz de una ventana. |
-| `_crc_ok(p)` (95) | Dice si el CRC32 de un paquete SSDV cierra. |
-| `_blandos(x, lo, hi, desvios=(0.0,), largos=(720, 1200), mezcla=(), sps=SPS)` (102) | Demodula la FSK de forma no coherente y coherente. |
-| `_bits1(v)` (124) | Cuenta los bits en uno de un valor. |
-| `_cabeceras(v, modo=SA)` (128) | Busca sincronías seguidas de un largo y tipo conocidos. |
-| `_ssdv(v, vistos, borrados=(0, 10, 18, 26))` (153) | Acepta un paquete de imagen si cierra el CRC32, directo o tras Reed-Solomon con borrados. |
-| `_ventana(z, a, n)` (174) | Trozo de la IQ normalizado. |
-| `rastrear(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')` (179) | Recorre la IQ por ventanas y junta imagen, telemetría y posiciones de voz. |
-| `_rejilla(z, r, progreso=lambda p: None)` (226) | Reintenta las posiciones de imagen cada 2,71 s. |
-| `_voz(z, posiciones, progreso=lambda p: None, modo=SA)` (261) | Arma los mensajes de voz paquete a paquete. |
-| `reloj_de_simbolos(z, fuertes, baud=BAUD, maximo=20)` (307) | Mide el reloj de símbolos en las ventanas con dos tonos, para decir si hubo señal. |
-| `_imagen200(z, r, modo, log=print)` (330) | Busca paquetes de imagen a 200 Bd, que duran 10 s; solo con CRC32. |
-| `_telemetria200(z, r, modo)` (368) | Segunda pasada a 200 Bd con filtros cortos; solo con CRC. |
-| `buscar_200(z, log=print, progreso=lambda p: None, nombre='SO-127')` (394) | Telemetría, voz e imagen en el modo de 200 Bd. |
-| `buscar_paquetes(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')` (409) | Junta el rastreo, la rejilla de imagen y la voz. |
-| `_tablas_jpeg()` (423) | Tablas Huffman y de cuantización estándar de JPEG. |
-| `_construir(cnt, vals)` (441) | Arma la tabla de códigos Huffman. |
-| `class _Fin` (450) | Aviso interno: se acabaron los bits del paquete. |
-| `class _Bits` (454) | Lector de bits de la carga de un paquete SSDV. |
-| `_Bits.__init__(self, data, pos)` (455) | Prepara el lector en una posición de bit. |
-| `_Bits.leer(self, k)` (458) | Lee n bits; avisa al llegar al final. |
-| `_Bits.huff(self, tab)` (466) | Lee un código Huffman con la tabla dada. |
-| `_ext(v, n)` (475) | Extiende el signo de un valor JPEG de n bits. |
-| `_mcus_de(p, HT)` (479) | Decodifica los macrobloques de un paquete SSDV. |
-| `imagen(paquetes)` (509) | Arma la imagen parcial 320x240 con los paquetes válidos. |
-| `analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)` (534) | Flujo completo de SO-127 y archivos de salida. |
+| `class Modo` (45) | Cómo transmite un satélite de la familia HADES: baudios, tonos, dirección y largos. |
+| `Modo.sps(self)` (57) | Muestras por símbolo. |
+| `Modo.ventana_s(self)` (61) | Duración de la ventana de análisis. |
+| `es_so127(norad, nombre='')` (72) | Reconoce SO-127 (HADES-SA) por NORAD o nombre. |
+| `_tonos(x, sep=SEP, margen=0.0)` (79) | Busca la pareja de tonos separados 1600 Hz de una ventana. |
+| `_crc_ok(p)` (96) | Dice si el CRC32 de un paquete SSDV cierra. |
+| `_blandos(x, lo, hi, desvios=(0.0,), largos=(720, 1200), mezcla=(), sps=SPS)` (103) | Demodula la FSK de forma no coherente y coherente. |
+| `_bits1(v)` (125) | Cuenta los bits en uno de un valor. |
+| `_cabeceras(v, modo=SA)` (129) | Busca sincronías seguidas de un largo y tipo conocidos. |
+| `_ssdv(v, vistos, borrados=(0, 10, 18, 26))` (154) | Acepta un paquete de imagen si cierra el CRC32, directo o tras Reed-Solomon con borrados. |
+| `_ventana(z, a, n)` (175) | Trozo de la IQ normalizado. |
+| `rastrear(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')` (180) | Recorre la IQ por ventanas y junta imagen, telemetría y posiciones de voz. |
+| `_rejilla(z, r, progreso=lambda p: None)` (227) | Reintenta las posiciones de imagen cada 2,71 s. |
+| `_voz(z, posiciones, progreso=lambda p: None, modo=SA)` (262) | Arma los mensajes de voz paquete a paquete. |
+| `reloj_de_simbolos(z, fuertes, baud=BAUD, maximo=20)` (308) | Mide el reloj de símbolos en las ventanas con dos tonos, para decir si hubo señal. |
+| `_imagen200(z, r, modo, log=print)` (331) | Busca paquetes de imagen a 200 Bd, que duran 10 s; solo con CRC32. |
+| `_telemetria200(z, r, modo)` (369) | Segunda pasada a 200 Bd con filtros cortos; solo con CRC. |
+| `buscar_200(z, log=print, progreso=lambda p: None, nombre='SO-127')` (395) | Telemetría, voz e imagen en el modo de 200 Bd. |
+| `buscar_paquetes(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')` (410) | Junta el rastreo, la rejilla de imagen y la voz. |
+| `_tablas_jpeg()` (424) | Tablas Huffman y de cuantización estándar de JPEG. |
+| `_construir(cnt, vals)` (442) | Arma la tabla de códigos Huffman. |
+| `class _Fin` (451) | Aviso interno: se acabaron los bits del paquete. |
+| `class _Bits` (455) | Lector de bits de la carga de un paquete SSDV. |
+| `_Bits.__init__(self, data, pos)` (456) | Prepara el lector en una posición de bit. |
+| `_Bits.leer(self, k)` (459) | Lee n bits; avisa al llegar al final. |
+| `_Bits.huff(self, tab)` (467) | Lee un código Huffman con la tabla dada. |
+| `_ext(v, n)` (476) | Extiende el signo de un valor JPEG de n bits. |
+| `_mcus_de(p, HT)` (480) | Decodifica los macrobloques de un paquete SSDV. |
+| `imagen(paquetes)` (510) | Arma la imagen parcial 320x240 con los paquetes válidos. |
+| `analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)` (535) | Flujo completo de SO-127 y archivos de salida. |
 
 ## `radiopases/so127_tm.py`
 
@@ -1109,6 +1100,31 @@ Voz CODEC2 700C de SO-127. *(56 líneas)*
 | `c2dec()` (23) | Localiza el programa c2dec. |
 | `tramas(carga)` (31) | Convierte un paquete en las 10 tramas de CODEC2. |
 | `a_wav(grupos, ruta)` (37) | Escribe el audio, con silencio donde faltan paquetes. |
+
+## `radiopases/ssdv.py`
+
+Imágenes SSDV con Reed-Solomon y CRC32, para cualquier satélite. *(344 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `class Formato` (22) | Cabecera, largo y relleno de un formato SSDV. |
+| `Formato.__init__(self, cab, largo, relleno=True)` (24) | Guarda la cabecera, el largo y el relleno. |
+| `indicativo(cab)` (30) | Indicativo escrito en la cabecera SSDV. |
+| `_portadora(x)` (42) | Desvío de la portadora de un trozo. |
+| `_descifrar(v)` (48) | De símbolos blandos a bits (G3RUH y NRZI). |
+| `_simbolos(m, pos)` (56) | Toma un valor por símbolo y deshace el giro MSK. |
+| `_fase(r, ventana)` (61) | Sigue la fase de la portadora. |
+| `_cabeceras(x, f)` (65) | Busca cabeceras de paquete en un bloque. |
+| `_agrupar(hallados)` (83) | Deja una posición por paquete y descarta las aisladas. |
+| `_quitar_relleno(bits, conf, f)` (93) | Quita los bits de relleno HDLC. |
+| `_leer(v, fijo, f)` (109) | Extrae un paquete y la confianza de cada byte. |
+| `_verificar(p)` (131) | Cabecera y CRC32 correctos. |
+| `_corregir(p, conf, borrados=(0, 6, 12, 18, 24, 28, 31))` (136) | Reed-Solomon con borrados, validado con CRC32. |
+| `_recuperar(z, ini, fijo, f)` (152) | Demodulación a fondo de un paquete. |
+| `buscar_paquetes(z, f, log=print, progreso=lambda p: None, nombre='SSDV')` (207) | Todos los paquetes de imagen de un pase. |
+| `en_tramas(tramas)` (251) | Paquetes SSDV dentro de tramas ya comprobadas. |
+| `armar(paquetes)` (266) | Reconstruye la imagen; lo que falta queda gris. |
+| `guardar(paquetes, detectados, carpeta, rel, log=print, nombre='SSDV', etiqueta='imagen')` (319) | Guarda las imágenes armadas y su resumen. |
 
 ## `radiopases/sstv.py`
 
@@ -1182,39 +1198,52 @@ Reúne todos los datos recibidos para las láminas, el video y el texto de Insta
 
 ## `radiopases/tmicrosat.py`
 
-Tramas de T.MicroSat-1 y T.MicroSat-2. *(271 líneas)*
+Tramas de T.MicroSat-1 y T.MicroSat-2. *(272 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `modelo(norad, nombre='')` (26) | Reconoce T.MicroSat-1 o T.MicroSat-2. |
-| `detector(z, ventana=0.16, salto=0.02, max_desf=4500)` (37) | Puntaje de ráfaga 9600 y desfase a lo largo del tiempo. |
-| `_demodular(pre, g1, g2, nmax=1400)` (52) | Decisiones de símbolo con lazo de fase. |
-| `_a_trama(pre, a, hdr=HDR)` (62) | De símbolos a trama; solo si el CRC cuadra. |
-| `candidata(T, f, trozos, t_ini, pols=(1, -1), hdr=HDR)` (92) | Prueba las variantes coherentes en una ráfaga. |
-| `_registros(tramas)` (112) | Une los fragmentos numerados de las balizas. |
-| `gps(tramas, tle)` (132) | Compara los bloques GPS con la órbita. |
-| `_dirs(d)` (158) | Origen y destino de una trama. |
-| `audio_del_iq(ruta_iq, desf)` (164) | Audio FM demodulado del IQ, centrado en el satélite. |
-| `analizar(ruta_iq, utc0, tle, perfil, f_hz, carpeta, rx=None, log=print, progreso=lambda p: None, num=1)` (179) | Flujo completo de T.MicroSat y archivos de salida. |
+| `modelo(norad, nombre='')` (27) | Reconoce T.MicroSat-1 o T.MicroSat-2. |
+| `detector(z, ventana=0.16, salto=0.02, max_desf=4500)` (38) | Puntaje de ráfaga 9600 y desfase a lo largo del tiempo. |
+| `_demodular(pre, g1, g2, nmax=1400)` (53) | Decisiones de símbolo con lazo de fase. |
+| `_a_trama(pre, a, hdr=HDR)` (63) | De símbolos a trama; solo si el CRC cuadra. |
+| `candidata(T, f, trozos, t_ini, pols=(1, -1), hdr=HDR)` (93) | Prueba las variantes coherentes en una ráfaga. |
+| `_registros(tramas)` (113) | Une los fragmentos numerados de las balizas. |
+| `gps(tramas, tle)` (133) | Compara los bloques GPS con la órbita. |
+| `_dirs(d)` (159) | Origen y destino de una trama. |
+| `audio_del_iq(ruta_iq, desf)` (165) | Audio FM demodulado del IQ, centrado en el satélite. |
+| `analizar(ruta_iq, utc0, tle, perfil, f_hz, carpeta, rx=None, log=print, progreso=lambda p: None, num=1)` (180) | Flujo completo de T.MicroSat y archivos de salida. |
+
+## `radiopases/universal.py`
+
+Motor general: lo que se intenta con la I/Q de cualquier satélite. *(211 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `_perfiles_ciegos(carpeta, f_hz)` (24) | Perfiles para satélites sin perfil propio. |
+| `_con_senal(z, pares)` (42) | Deja las velocidades en las que hay ráfagas. |
+| `del_satelite(ruta_iq, norad, log=print)` (60) | Decodifica la I/Q con el perfil del satélite, varias veces. |
+| `_con_sentido(segundo, palabras)` (89) | Descarta lecturas Morse que son ruido. |
+| `morse(z)` (99) | Baliza Morse leída desde la I/Q. |
+| `analizar(res, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, res_dir, rel, rx=None, log=print, progreso=lambda p: None)` (123) | Completa el resultado con lo que encuentre el motor general. |
 
 ## `radiopases/usp.py`
 
-Telemetría USP 9600 de Luča-1 (RS90S) desde la IQ. *(238 líneas)*
+Telemetría USP 9600 de Luča-1 (RS90S) desde la IQ. *(239 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `es_usp(norad, nombre='')` (46) | Reconoce un satélite con trama USP por NORAD o nombre. |
-| `telemetria(trama)` (54) | Separa los campos de los bloques conocidos de una trama. |
-| `candidatas(z, maximo=MAX_CANDIDATAS, progreso=lambda p: None)` (69) | Busca las posibles ráfagas de 9600 baudios en la IQ. |
-| `_portadora_fina(y)` (100) | Afina la portadora de una ráfaga. |
-| `variantes(y, fc)` (108) | Demodula un trozo con varias combinaciones de ajustes. |
-| `simbolos(z, centro, fc_gruesa)` (125) | Junta todos los símbolos de una ráfaga candidata. |
-| `_leer_bloque(rutas)` (141) | Llama al lector USP en un proceso aparte. |
-| `buscar_tramas(z, log=print, progreso=lambda p: None, maximo=MAX_CANDIDATAS)` (154) | De una IQ centrada a las tramas distintas. |
-| `_doppler(tle, utc0, n, perfil, f_hz)` (174) | Doppler en cada muestra según la órbita. |
-| `_centrar(z, tle, utc0, perfil, f_sat, sintonia, corregido, avisos)` (180) | Deja el satélite cerca de 0 Hz en la IQ. |
-| `_guardar(filas, tramas, carpeta, base)` (197) | Escribe el CSV y el KISS. |
-| `analizar(num, ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (209) | Flujo completo USP y archivos de salida. |
+| `es_usp(norad, nombre='')` (47) | Reconoce un satélite con trama USP por NORAD o nombre. |
+| `telemetria(trama)` (55) | Separa los campos de los bloques conocidos de una trama. |
+| `candidatas(z, maximo=MAX_CANDIDATAS, progreso=lambda p: None)` (70) | Busca las posibles ráfagas de 9600 baudios en la IQ. |
+| `_portadora_fina(y)` (101) | Afina la portadora de una ráfaga. |
+| `variantes(y, fc)` (109) | Demodula un trozo con varias combinaciones de ajustes. |
+| `simbolos(z, centro, fc_gruesa)` (126) | Junta todos los símbolos de una ráfaga candidata. |
+| `_leer_bloque(rutas)` (142) | Llama al lector USP en un proceso aparte. |
+| `buscar_tramas(z, log=print, progreso=lambda p: None, maximo=MAX_CANDIDATAS)` (155) | De una IQ centrada a las tramas distintas. |
+| `_doppler(tle, utc0, n, perfil, f_hz)` (175) | Doppler en cada muestra según la órbita. |
+| `_centrar(z, tle, utc0, perfil, f_sat, sintonia, corregido, avisos)` (181) | Deja el satélite cerca de 0 Hz en la IQ. |
+| `_guardar(filas, tramas, carpeta, base)` (198) | Escribe el CSV y el KISS. |
+| `analizar(num, ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (210) | Flujo completo USP y archivos de salida. |
 
 ## `radiopases/usp_deframe.py`
 
@@ -1226,18 +1255,18 @@ Programa auxiliar: lector USP de gr_satellites. *(29 líneas)*
 
 ## `radiopases/uvsq.py`
 
-Paquetes BPSK AX.25 de UVSQ-SAT NG desde la IQ. *(196 líneas)*
+Paquetes BPSK AX.25 de UVSQ-SAT NG desde la IQ. *(197 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `es_uvsq(norad, nombre)` (27) | Reconoce a UVSQ-SAT NG. |
-| `rafagas(z)` (32) | Localiza las ráfagas en la IQ. |
-| `_rrc(a, sps, span=8)` (54) | Filtro adaptado de raíz de coseno alzado. |
-| `crc_ok(b)` (71) | Comprueba el CRC-16 de AX.25. |
-| `tramas(simbolos)` (78) | Tramas HDLC con CRC en una fila de símbolos. |
-| `leer_rafaga(z, t, dur)` (118) | Demodula una ráfaga BPSK. |
-| `_indicativo(c)` (147) | Indicativo de un campo AX.25. |
-| `analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (151) | Flujo completo y archivos de salida. |
+| `es_uvsq(norad, nombre)` (28) | Reconoce a UVSQ-SAT NG. |
+| `rafagas(z)` (33) | Localiza las ráfagas en la IQ. |
+| `_rrc(a, sps, span=8)` (55) | Filtro adaptado de raíz de coseno alzado. |
+| `crc_ok(b)` (72) | Comprueba el CRC-16 de AX.25. |
+| `tramas(simbolos)` (79) | Tramas HDLC con CRC en una fila de símbolos. |
+| `leer_rafaga(z, t, dur)` (119) | Demodula una ráfaga BPSK. |
+| `_indicativo(c)` (148) | Indicativo de un campo AX.25. |
+| `analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (152) | Flujo completo y archivos de salida. |
 
 ## `radiopases/video_pase.py`
 
@@ -1262,17 +1291,17 @@ Video del recorrido del satélite (hora, altitud, longitud, latitud) que une las
 
 ## `radiopases/voz_fm.py`
 
-Voces de un repetidor FM, sin ruido, desde la IQ. *(179 líneas)*
+Voces de un repetidor FM, sin ruido, desde la IQ. *(180 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `es_repetidor(s, freq_mhz)` (26) | Dice si la señal elegida es un repetidor de voz FM. |
-| `_discriminador(z)` (32) | Demodulador FM de la IQ. |
-| `transmisiones(z)` (38) | Localiza los tramos con portadora por el silenciamiento del ruido. |
-| `demodular(z, t0, t1, portadora_hz)` (59) | Audio de voz de un tramo, sin chasquidos. |
-| `reducir_ruido(y, suelo_db=-20)` (75) | Resta el ruido de fondo (Ephraim-Malah). |
-| `medir_voz(y)` (94) | Mide si el tramo tiene tono de voz. |
-| `nivelar(y, objetivo=0.16)` (115) | Iguala el volumen de cada intervención. |
-| `_guardar(ruta, y)` (127) | Escribe el WAV. |
-| `analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)` (135) | Junta las voces limpias y la lista de transmisiones. |
+| `es_repetidor(s, freq_mhz)` (27) | Dice si la señal elegida es un repetidor de voz FM. |
+| `_discriminador(z)` (33) | Demodulador FM de la IQ. |
+| `transmisiones(z)` (39) | Localiza los tramos con portadora por el silenciamiento del ruido. |
+| `demodular(z, t0, t1, portadora_hz)` (60) | Audio de voz de un tramo, sin chasquidos. |
+| `reducir_ruido(y, suelo_db=-20)` (76) | Resta el ruido de fondo (Ephraim-Malah). |
+| `medir_voz(y)` (95) | Mide si el tramo tiene tono de voz. |
+| `nivelar(y, objetivo=0.16)` (116) | Iguala el volumen de cada intervención. |
+| `_guardar(ruta, y)` (128) | Escribe el WAV. |
+| `analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)` (136) | Junta las voces limpias y la lista de transmisiones. |
 

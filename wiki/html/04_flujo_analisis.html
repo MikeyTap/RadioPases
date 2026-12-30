@@ -148,6 +148,48 @@
 </table>
 <p><strong>Veredictos de los módulos posteriores.</strong> Entre las reglas 3 y 4 el código ya comprobaba, en este orden, Geoscan («TRAMAS GEOSCAN CON CRC»), SO-127, FO-126, CAS-2T y USP; la tabla de arriba no los listaba. En v8.5 se suman, justo después de USP (también antes de la regla 4): <strong>UNNE-1B / HADES-L con telemetría</strong> («TELEMETRÍA DECODIFICADA (n paquetes con CRC)», con «+ VOZ CODEC2» si la hay), la <strong>ruta de IQ genérica</strong> («NOMBRE: TRAMAS CON CRC (n)», solo si los controles de ruido aceptados son cero) y, a continuación, <strong>solo voz</strong> de HADES. Los módulos nuevos de esta versión son <code>iq_generico.py</code>, <code>perfiles.py</code>, <code>hades.py</code> y <code>geoscan_tm.py</code>.</p>
 <p>La regla 5 solo se aplica cuando el decodificador de AO-73, T.MicroSat-1 u OptiSat no llegó a ejecutarse (sin IQ) o terminó con un error. Si se ejecutó y obtuvo cero tramas, se pasa a las reglas siguientes aunque haya avisos.</p>
+<h2 id="motor-general-cualquier-satelite">Motor general (cualquier satélite)</h2>
+<p><code>universal.py</code> se ejecuta después de los decodificadores propios y antes del veredicto. Completa lo que falte; no sustituye nada. Meteor queda fuera.</p>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Qué intenta</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>El perfil del satélite en gr_satellites, directamente sobre la I/Q (vale para BPSK)</td>
+<td>Nadie sacó tramas y gr_satellites conoce el NORAD</td>
+</tr>
+<tr>
+<td>1b</td>
+<td>Barrido FSK/GFSK de 1200 a 9600 baudios</td>
+<td>Satélite sin perfil, sin tramas y sin SSTV. Puede tardar hasta 45 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Imagen SSDV dentro de las tramas (paquetes de 256 o 196 bytes, cualquier indicativo) y fragmentos «IMG»</td>
+<td>Siempre que haya tramas</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Baliza Morse leída desde la I/Q (lectura tentativa, sin comprobación)</td>
+<td>Sin tramas ni SSTV</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Voces de repetidor FM</td>
+<td>Sin ningún otro resultado</td>
+</tr>
+</tbody>
+</table>
+<p>Solo se admiten tramas de formatos con CRC o Reed-Solomon. gr_satellites no siempre saca las mismas tramas de una misma grabación, así que el paso 1 la repite entre 6 y 12 veces con pequeños desfases y junta las tramas distintas; en señales al límite el total aún puede variar en una.</p>
+<p>La SSTV se busca en cualquier satélite (salvo Meteor), con ayuda de la I/Q si existe.</p>
+<p><strong>Límites.</strong> La imagen SSDV leída directamente de la señal, sin tramas, solo está para KOSTKA. La telemetría traducida sigue siendo propia de cada satélite: en los demás los bytes se muestran en crudo.</p>
+<p><strong>Piezas comunes.</strong> <code>comun.py</code> (CRC de AX.25), <code>audio.leer_iq</code> (lectura de la I/Q), <code>digital.tramas_hexdump</code> (salida de gr_satellites), <code>plantilla.fila</code> y <code>plantilla.foto</code> (láminas), <code>ssdv.py</code> (imágenes SSDV).</p>
 <h2 id="progreso">Progreso</h2>
 <p>Los porcentajes de la barra son marcas fijas por etapa, no una estimación de tiempo: 12–47 % SSTV, 59–64 % KOSTKA, 60–83 % AO-73 o T.MicroSat, 85 % figuras, 100 % final.</p>
 <h2 id="reanalisis">Reanálisis</h2>

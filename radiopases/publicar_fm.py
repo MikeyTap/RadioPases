@@ -74,11 +74,6 @@ def paquete(r, log=print):
     def linea(dr, yy, txt, tam=34, color=T.TXT, negrita=False):
         T.texto_ajustado(dr, (540, yy), txt, tam, color, 960, negrita, "mm")
 
-    def fila(dr, yy, a, b_):
-        dr.rounded_rectangle((60, yy, 1020, yy + 118), 16, fill=T.CAJA)
-        T.texto_ajustado(dr, (90, yy + 18), a, 34, T.ORO, 900, True)
-        T.texto_ajustado(dr, (90, yy + 68), b_, 28, T.TXT, 900)
-
     try:
         foto = ficha.foto(sat.buscar_satelite(int(r["norad"]))[0])
     except Exception:
@@ -101,7 +96,7 @@ def paquete(r, log=print):
              ("3 · Lo oye media región", "Cualquiera bajo el satélite con una radio y una antena"),
              ("4 · Todo en pocos minutos", "Cuando el satélite se va, se acaba la conversación")]
     for i, (a, c) in enumerate(filas):
-        fila(dr, 260 + i * 140, a, c)
+        T.fila(dr, 260 + i * 140, a, c)
     T.pon(b, esp, (60, 850, 1020, 1190))
     linea(dr, 1230, "Las voces de mi grabación", 26, T.GRIS)
     b.save(car / "2_como_funciona.png")
@@ -112,7 +107,7 @@ def paquete(r, log=print):
     datos = [(f"{n} intervenciones de voz", f"{seg} segundos, ya sin el ruido entre una y otra"),
              ("Receptor", T.radio(r)), ("Antena", T.antena(r)), ("Programa", "RadioPases, software libre en Python")]
     for i, (a, c) in enumerate([x for x in datos if x[1]]):
-        fila(dr, 270 + i * 140, a, c)
+        T.fila(dr, 270 + i * 140, a, c)
     linea(dr, 1040, "Gracias a los colegas del pase", 40, T.TXT, True)
     linea(dr, 1150, "¿Nos escuchamos en el próximo?", 36, T.CURSOR, True)
     b.save(car / "4_conclusion.png")

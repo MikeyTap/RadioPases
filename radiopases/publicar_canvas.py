@@ -28,16 +28,6 @@ def _filas(d, y, filas, color, alto=104):
     return y
 
 
-def _foto(b, y, ruta, alto):
-    if ruta is None:
-        return y
-    im = Image.open(ruta).convert("RGB")
-    im.thumbnail((900, alto))
-    ficha.acreditar(im)
-    b.paste(im, ((W - im.width) // 2, y))
-    return y + im.height + 25
-
-
 def _curva(d, y, x, series, titulo, unidad, dec):
     """series: [(valores, color)] sobre el mismo eje."""
     d.rounded_rectangle((60, y, 1020, y + 320), 14, fill=T.CAJA)
@@ -62,7 +52,7 @@ def diapositivas(perfil, cv, foto, orbita, sonido, fecha):
     base = lambda c, titulo, sub, color: T.lamina(perfil, "CANVAS", titulo, sub, color, claves.index(c) + 1, N)
 
     b, d = base("quien", "CANVAS: CONÓCELO", f"El satélite que escuché · {fecha}", AZ)
-    y = _foto(b, 232, foto, 330)
+    y = T.foto(b, 232, foto, 330)
     y = _filas(d, y, [("Quién lo hizo", "LASP, Universidad de Colorado en Boulder (EE. UU.)"), ("Qué es", "Un CubeSat de 3 unidades"),
                       ("Su misión", "Medir ondas de muy baja frecuencia (VLF) en el espacio"), ("Lanzamiento", "7 de abril de 2026, desde Vandenberg")], AZ)
     _centro(d, y + 30, "Desliza para ver qué me contó  →", 30, VE, True)
@@ -88,7 +78,7 @@ def diapositivas(perfil, cv, foto, orbita, sonido, fecha):
     out.append(("curvas", b))
 
     b, d = base("ficha", "TARJETA DEL SATÉLITE", "CANVAS · datos del TLE y de SatNOGS", AZ)
-    y = _foto(b, 232, foto, 360)
+    y = T.foto(b, 232, foto, 360)
     filas = [("Nombre", "CANVAS"), ("NORAD", "68635")]
     if orbita:
         filas += [("Órbita", f"{orbita['tipo']} · {orbita['inc']:.2f}°".replace(".", ",")),

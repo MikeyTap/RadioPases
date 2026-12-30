@@ -11,8 +11,9 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy.signal import firwin, fftconvolve
 
-from . import config as C, ficha, kostka_pase as KP, marina, marina_cw as CW, marina_imagen, plantilla as T, sat
+from . import config as C, ficha, marina, marina_cw as CW, marina_imagen, plantilla as T, sat
 from .publish import _cargar, _sha
+from .audio import leer_iq
 
 MIN_FILAS = 24                  # con menos no se ve nada que publicar
 FS = 48000
@@ -50,7 +51,7 @@ def _sonido(r, destino, dur=DUR, solo_imagen=True):
     if r.get("iq"):
         ruta = C.DATOS / r["iq"]
     if ruta.is_file():
-        iq = KP.leer_iq(ruta)
+        iq = leer_iq(ruta)
     if iq and iq[0] == FS and segundos:
         z = np.asarray(iq[1], np.complex64)
         trozos = []
@@ -134,11 +135,6 @@ def paquete(r, log=print):
     def linea(dr, yy, txt, tam=34, color=T.TXT, negrita=False):
         T.texto_ajustado(dr, (540, yy), txt, tam, color, 960, negrita, "mm")
 
-    def fila(dr, yy, a, b_):
-        dr.rounded_rectangle((60, yy, 1020, yy + 118), 16, fill=T.CAJA)
-        T.texto_ajustado(dr, (90, yy + 18), a, 34, T.ORO, 900, True)
-        T.texto_ajustado(dr, (90, yy + 68), b_, 28, T.TXT, 900)
-
     b, dr = lam("ME LLEGÓ UNA IMAGEN", "Lo que recibí el " + fecha, 1)
     T.pon(b, grande, (60, 250, 1020, 1100), "encajar")
     linea(dr, 1150, "Enviada por el satélite MARINA", 32)
@@ -150,7 +146,7 @@ def paquete(r, log=print):
              (estado, "La imagen va comprimida: se lee desde el principio hasta el primer hueco"),
              ("GFSK 9600 AX.25", f"Señal digital en {T.mhz(mhz)}")]
     for i, (a, c) in enumerate(filas):
-        fila(dr, 270 + i * 140, a, c)
+        T.fila(dr, 270 + i * 140, a, c)
     T.pon(b, grande, (60, 710, 1020, 1240), "encajar")
     b.save(car / "2_datos.png")
 

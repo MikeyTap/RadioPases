@@ -15,7 +15,8 @@ from scipy.ndimage import binary_closing, binary_opening, median_filter, uniform
 from scipy.signal import butter, fftconvolve, firwin, istft, sosfiltfilt, stft
 from scipy.special import exp1
 
-from . import config as C, kostka_pase as KP
+from . import config as C
+from .audio import leer_iq
 
 FS = 48000
 PASO = 2400                       # 50 ms
@@ -134,7 +135,7 @@ def _guardar(ruta, y):
 
 def analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None):
     out = {"nombre": "Repetidor FM", "transmisiones": [], "n_voces": 0, "segundos_voz": 0, "otras": 0, "avisos": []}
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != FS:
         out["avisos"].append("Voces del repetidor: se limpian desde la grabación IQ (banda base, 48 kHz) del SDR: carga ese WAV o un ZIP que lo incluya.")
         return out

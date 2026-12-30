@@ -11,7 +11,8 @@ import csv, datetime as dt, re
 import numpy as np
 from scipy.signal import firwin, fftconvolve, resample_poly
 from scipy.special import erf
-from . import config as C, kostka_debil as D, kostka_pase as KP, optisat_tm as OT, tmicrosat as TM
+from . import config as C, kostka_debil as D, optisat_tm as OT, tmicrosat as TM
+from .audio import leer_iq
 
 NORADS = (68418,)
 FS = 48000
@@ -68,7 +69,7 @@ def analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print
     nom = "OptiSat"
     out = {"modelo": "optisat", "nombre": nom, "modo": "GMSK 4800 G3RUH", "baud": 4800, "n_tramas": 0, "n_normal": 0, "n_coherente": 0,
            "n_cabeceras": 0, "avisos": [], "tramas": [], "gps": [], "desfase_hz": None}
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != FS:
         out["avisos"].append(f"{nom} necesita el IQ (baseband) a 48000 muestras/s: carga también el ZIP de baseband.")
         return out

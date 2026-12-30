@@ -9,7 +9,7 @@ import re
 import struct
 
 SECCIONES = ("usp", "geoscan", "iqfsk", "tmicrosat", "nightjar", "cubebel", "ootb", "canvas", "uvsq", "funcube",
-             "optisat", "so127", "kostka")
+             "optisat", "so127", "kostka", "grsat")
 DE_TERCEROS = ("kostka",)                 # repetidores: el texto lo escribe otra estación, no el satélite
 TROZO = re.compile(r"[\x20-\x7e\r\n\t¡-ÿЀ-ӿ]{16,}")
 # traducciones revisadas de los mensajes que ya se han recibido; uno nuevo sale solo en su idioma

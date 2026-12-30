@@ -308,6 +308,9 @@ function mostrar(r){actual=r;$('#tabRes').hidden=false;ver('resultado');const ok
   if(r.nightjar)h+=panelGeoscan(r.nightjar);
   if(r.cubebel)h+=panelGeoscan(r.cubebel);
   if(r.iqfsk)h+=panelGeoscan(r.iqfsk);
+  if(((r.ssdv||{}).imagenes||[]).length)h+=`<div class="panel"><h2>Imágenes SSDV (comprobadas con CRC32)</h2>`+r.ssdv.imagenes.map(i=>`<figure><img src="/datos/${esc(i.archivo)}" style="max-width:100%;image-rendering:pixelated"><figcaption>${esc(i.indicativo)} · imagen ${i.id}: ${i.paquetes} paquetes, ${i.bloques} de ${i.total} bloques. Lo que no llegó queda gris.</figcaption></figure>`).join('')+`</div>`;
+  if(r.grsat)h+=`<div class="panel"><h2>Tramas de datos (${r.grsat.n_tramas})</h2><div class="aviso">Leídas de la I/Q con el perfil del satélite en gr_satellites, comprobadas con CRC o Reed-Solomon. Los campos se muestran en crudo.</div>`+r.grsat.tramas.map(f=>`<div>${esc(f.modo)} · ${f.bytes} bytes<br><code style="word-break:break-all">${f.hex.slice(0,128)}…</code></div>`).join('')+`</div>`;
+  if(r.cw_iq)h+=`<div class="panel"><h2>Baliza Morse (lectura tentativa)</h2><div class="aviso">Leída desde la I/Q, sin suma de comprobación.</div>`+r.cw_iq.lecturas.map(g=>`<div>Segundo ${g.segundo}: <code>${esc(g.texto)}</code></div>`).join('')+`</div>`;
   if(r.ootb)h+=panelOotb(r.ootb);
   if(r.uvsq)h+=panelUvsq(r.uvsq);
   if(r.arica2)h+=panelArica2(r.arica2);

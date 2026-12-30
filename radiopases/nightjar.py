@@ -12,7 +12,9 @@ import struct
 import numpy as np
 from scipy.signal import fftconvolve, firwin
 
-from . import config as C, digital, iq_generico as IQG, kostka_pase as KP, sat
+from . import config as C, digital, iq_generico as IQG, sat
+from .comun import crc_x25 as _fcs
+from .audio import leer_iq
 
 FS = 48000
 SPS = 10                                  # muestras por bit a 4800 baudios
@@ -24,15 +26,6 @@ BANDERA = [0, 1, 1, 1, 1, 1, 1, 0]
 def es_nightjar(norad, nombre):
     n = "".join(ch for ch in str(nombre or "").upper() if ch.isalnum())
     return int(norad or 0) == NORAD or n == "NIGHTJAR"
-
-
-def _fcs(d):
-    c = 0xFFFF
-    for b in d:
-        c ^= b
-        for _ in range(8):
-            c = (c >> 1) ^ 0x8408 if c & 1 else c >> 1
-    return c ^ 0xFFFF
 
 
 def _flujos(z, desfases, cortes=(3000, 3800, 5000), fases=range(0, SPS, 2)):
@@ -141,7 +134,7 @@ def resumen_telemetria(tramas):
 
 def analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None):
     out = {"nombre": "NIGHTJAR", "modo": "FSK 4800, AX.25 G3RUH", "n_tramas": 0, "fuente": "IQ", "tramas": [], "avisos": []}
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != FS:
         out["avisos"].append("NIGHTJAR: sus paquetes se leen desde la grabación IQ (banda base, 48 kHz) del SDR: carga ese WAV (48 kHz, con el nombre terminado en _IQ) o un ZIP que lo incluya.")
         return out

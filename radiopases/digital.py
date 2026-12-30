@@ -53,16 +53,21 @@ def generar_perfil(nombre, norad, txs, salida, f_hz):
     open(salida, "w", encoding="utf-8").write("\n".join(L) + "\n"); return salida
 
 
+def tramas_hexdump(salida):
+    """Tramas de la salida --hexdump de gr_satellites: [{"tx", "bytes"}]."""
+    tramas = []
+    for bloque in salida.split("***** VERBOSE PDU DEBUG PRINT ******")[1:]:
+        tx = re.search(r"transmitter \. ([^)]+)\)", bloque)
+        hexs = re.findall(r"^[0-9a-f]{4}: ((?:[0-9a-f]{2} ?)+)", bloque, re.M)
+        tramas.append({"tx": tx.group(1) if tx else "?", "bytes": bytes.fromhex("".join(h.replace(" ", "") for h in hexs))})
+    return tramas
+
+
 def _correr(perfil, x, tmp):
     x.astype("<f4").tofile(tmp)
     r = subprocess.run([C.GRSAT, perfil, "--rawfile", str(tmp), "--samp_rate", str(FS), "--hexdump"], env=C.entorno_gr(),
                        capture_output=True, text=True, errors="replace")
-    tramas = []
-    for bloque in r.stdout.split("***** VERBOSE PDU DEBUG PRINT ******")[1:]:
-        tx = re.search(r"transmitter \. ([^)]+)\)", bloque)
-        hexs = re.findall(r"^[0-9a-f]{4}: ((?:[0-9a-f]{2} ?)+)", bloque, re.M)
-        tramas.append({"tx": tx.group(1) if tx else "?", "bytes": bytes.fromhex("".join(h.replace(" ", "") for h in hexs))})
-    return tramas, r.stdout
+    return tramas_hexdump(r.stdout), r.stdout
 
 
 def _indicativo_ax25(b):

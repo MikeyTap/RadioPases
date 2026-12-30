@@ -18,7 +18,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(903 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(933 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -28,33 +28,33 @@
 </thead>
 <tbody>
 <tr>
-<td><code>_rel(p)</code> (17)</td>
+<td><code>_rel(p)</code> (18)</td>
 <td>Convierte una ruta en relativa a la carpeta de datos, con barras /.</td>
 </tr>
 <tr>
-<td><code>_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)</code> (21)</td>
+<td><code>_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)</code> (22)</td>
 <td>Dibuja los cuatro paneles: audio, elevación, desfase y planitud.</td>
 </tr>
 <tr>
-<td><code>analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')</code> (43)</td>
+<td><code>analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')</code> (44)</td>
 <td>Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos.</td>
 </tr>
 <tr>
-<td><code>_resumen(r, p)</code> (738)</td>
+<td><code>_resumen(r, p)</code> (759)</td>
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (882)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (912)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (894)</td>
+<td><code>listar()</code> (924)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasesarica2py"><code>radiopases/arica2.py</code></h2>
-<p>Baliza en Morse de ARICA-2 desde la IQ. <em>(262 líneas)</em></p>
+<p>Baliza en Morse de ARICA-2 desde la IQ. <em>(263 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -64,49 +64,49 @@
 </thead>
 <tbody>
 <tr>
-<td><code>es_arica2(norad, nombre)</code> (32)</td>
+<td><code>es_arica2(norad, nombre)</code> (33)</td>
 <td>Reconoce a ARICA-2.</td>
 </tr>
 <tr>
-<td><code>transmisiones(z)</code> (37)</td>
+<td><code>transmisiones(z)</code> (38)</td>
 <td>Localiza las transmisiones en Morse de la IQ.</td>
 </tr>
 <tr>
-<td><code>_envolvente(z, a, b, desfase, ancho)</code> (60)</td>
+<td><code>_envolvente(z, a, b, desfase, ancho)</code> (61)</td>
 <td>Envolvente filtrada de una transmisión.</td>
 </tr>
 <tr>
-<td><code>_arbol(letras)</code> (67)</td>
+<td><code>_arbol(letras)</code> (68)</td>
 <td>Árbol de prefijos Morse.</td>
 </tr>
 <tr>
-<td><code>morse(e, letras, umbral, punto_ms=72)</code> (77)</td>
+<td><code>morse(e, letras, umbral, punto_ms=72)</code> (78)</td>
 <td>Lectura más probable de una envolvente.</td>
 </tr>
 <tr>
-<td><code>acordar(lecturas)</code> (140)</td>
+<td><code>acordar(lecturas)</code> (141)</td>
 <td>Acepta un bloque solo si dos lecturas coinciden.</td>
 </tr>
 <tr>
-<td><code>_bits(texto)</code> (160)</td>
+<td><code>_bits(texto)</code> (161)</td>
 <td>Pasa el hexadecimal a bits.</td>
 </tr>
 <tr>
-<td><code>_campos(bits, plan)</code> (164)</td>
+<td><code>_campos(bits, plan)</code> (165)</td>
 <td>Reparte los bits en campos.</td>
 </tr>
 <tr>
-<td><code>interpretar(tipo, texto)</code> (181)</td>
+<td><code>interpretar(tipo, texto)</code> (182)</td>
 <td>Campos de CW1, CW2 y CW3 en palabras.</td>
 </tr>
 <tr>
-<td><code>analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (213)</td>
+<td><code>analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (214)</td>
 <td>Flujo completo y CSV.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasesaudiopy"><code>radiopases/audio.py</code></h2>
-<p>Lectura de audio, hora de inicio, niveles y exportación con ffmpeg. <em>(202 líneas)</em></p>
+<p>Lectura de audio, hora de inicio, niveles y exportación con ffmpeg. <em>(214 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -116,69 +116,73 @@
 </thead>
 <tbody>
 <tr>
-<td><code>_run(cmd)</code> (13)</td>
+<td><code>_run(cmd)</code> (14)</td>
 <td>Ejecuta un programa externo capturando su salida, sin ventana en Windows.</td>
 </tr>
 <tr>
-<td><code>leer(ruta)</code> (17)</td>
+<td><code>leer(ruta)</code> (18)</td>
 <td>Convierte cualquier audio a mono, 48 kHz, con ffmpeg.</td>
 </tr>
 <tr>
-<td><code>metadatos(ruta)</code> (27)</td>
+<td><code>metadatos(ruta)</code> (28)</td>
 <td>Metadatos del archivo con ffprobe.</td>
 </tr>
 <tr>
-<td><code>leer_nombre(ruta)</code> (40)</td>
+<td><code>leer_nombre(ruta)</code> (41)</td>
 <td>Extrae fecha y hora del nombre y dice si está en UTC.</td>
 </tr>
 <tr>
-<td><code>hora_en_nombre(ruta, off_h)</code> (53)</td>
+<td><code>hora_en_nombre(ruta, off_h)</code> (54)</td>
 <td>Hora local según el nombre del archivo.</td>
 </tr>
 <tr>
-<td><code>hora_manual(texto, off_h, zona='local')</code> (62)</td>
+<td><code>hora_manual(texto, off_h, zona='local')</code> (63)</td>
 <td>Interpreta la hora escrita en el formulario y la pasa a UTC.</td>
 </tr>
 <tr>
-<td><code>datos_pase(ruta)</code> (78)</td>
+<td><code>datos_pase(ruta)</code> (79)</td>
 <td>Carga el pass.json que acompaña al audio.</td>
 </tr>
 <tr>
-<td><code>_hora_iso(v)</code> (95)</td>
+<td><code>_hora_iso(v)</code> (96)</td>
 <td>Convierte un texto ISO en hora UTC, o nada si no se entiende.</td>
 </tr>
 <tr>
-<td><code>_hora_ms(v)</code> (104)</td>
+<td><code>_hora_ms(v)</code> (105)</td>
 <td>Convierte milisegundos desde 1970 en hora UTC, o nada si no sirven.</td>
 </tr>
 <tr>
-<td><code>inicio_de_pase(p)</code> (114)</td>
+<td><code>inicio_de_pase(p)</code> (115)</td>
 <td>Hora UTC de inicio según el pass.json.</td>
 </tr>
 <tr>
-<td><code>hora_inicio(ruta, perfil, manual_local=None, zona='local')</code> (130)</td>
+<td><code>hora_inicio(ruta, perfil, manual_local=None, zona='local')</code> (131)</td>
 <td>Elige la fuente de hora por orden de prioridad.</td>
 </tr>
 <tr>
-<td><code>cortes_memoria(x)</code> (155)</td>
+<td><code>cortes_memoria(x)</code> (156)</td>
 <td>Busca silencios de 250 a 600 ms.</td>
 </tr>
 <tr>
-<td><code>niveles(x)</code> (170)</td>
+<td><code>niveles(x)</code> (171)</td>
 <td>Duración, pico, RMS y muestras recortadas.</td>
 </tr>
 <tr>
-<td><code>exportar_filtrado(entrada, salida, hp=250, lp=4500, ss=None, dur=None, ganancia_db=0, banda_f=None, banda_w=None, flac=False)</code> (175)</td>
+<td><code>exportar_filtrado(entrada, salida, hp=250, lp=4500, ss=None, dur=None, ganancia_db=0, banda_f=None, banda_w=None, flac=False)</code> (176)</td>
 <td>Exporta audio filtrado y normalizado.</td>
 </tr>
 <tr>
-<td><code>a_flac(entrada, salida)</code> (200)</td>
+<td><code>a_flac(entrada, salida)</code> (201)</td>
 <td>Convierte a FLAC; devuelve si tuvo éxito.</td>
+</tr>
+<tr>
+<td><code>leer_iq(ruta)</code> (206)</td>
+<td>Lee la I/Q de un WAV estéreo.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasescamsatpy"><code>radiopases/camsat.py</code></h2>
-<p>Baliza CW de telemetría de CAS-2T desde la IQ. <em>(183 líneas)</em></p>
+<p>Baliza CW de telemetría de CAS-2T desde la IQ. <em>(184 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -188,37 +192,37 @@
 </thead>
 <tbody>
 <tr>
-<td><code>es_camsat(norad, nombre='')</code> (27)</td>
+<td><code>es_camsat(norad, nombre='')</code> (28)</td>
 <td>Reconoce CAS-2T por NORAD o nombre.</td>
 </tr>
 <tr>
-<td><code>_seguir(z, hz)</code> (34)</td>
+<td><code>_seguir(z, hz)</code> (35)</td>
 <td>Centra la portadora siguiendo su deriva.</td>
 </tr>
 <tr>
-<td><code>_transmisiones(b, ancho, umbral)</code> (54)</td>
+<td><code>_transmisiones(b, ancho, umbral)</code> (55)</td>
 <td>Lee las palabras de cada transmisión con un ajuste.</td>
 </tr>
 <tr>
-<td><code>_grupos(palabras)</code> (86)</td>
+<td><code>_grupos(palabras)</code> (87)</td>
 <td>Sitúa los grupos anclando en CAS2T y CAMSAT.</td>
 </tr>
 <tr>
-<td><code>leer(b)</code> (106)</td>
+<td><code>leer(b)</code> (107)</td>
 <td>Vota cada grupo entre ajustes y repeticiones.</td>
 </tr>
 <tr>
-<td><code>numero(grupo)</code> (136)</td>
+<td><code>numero(grupo)</code> (137)</td>
 <td>Lectura con abreviaturas morse (hipótesis).</td>
 </tr>
 <tr>
-<td><code>analizar(num, ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None)</code> (141)</td>
+<td><code>analizar(num, ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None)</code> (142)</td>
 <td>Flujo completo de CAS-2T y archivos de salida.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasescanvaspy"><code>radiopases/canvas.py</code></h2>
-<p>Balizas de CANVAS en GMSK 9600 desde la IQ, con demodulador coherente. <em>(236 líneas)</em></p>
+<p>Balizas de CANVAS en GMSK 9600 desde la IQ, con demodulador coherente. <em>(237 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -228,44 +232,60 @@
 </thead>
 <tbody>
 <tr>
-<td><code>es_canvas(norad, nombre='')</code> (36)</td>
+<td><code>es_canvas(norad, nombre='')</code> (37)</td>
 <td>Reconoce a CANVAS por su NORAD o su nombre.</td>
 </tr>
 <tr>
-<td><code>fletcher32(d)</code> (40)</td>
+<td><code>fletcher32(d)</code> (41)</td>
 <td>Suma Fletcher-32 que lleva cada paquete del satélite.</td>
 </tr>
 <tr>
-<td><code>suma_ok(trama)</code> (48)</td>
+<td><code>suma_ok(trama)</code> (49)</td>
 <td>Comprueba el Fletcher-32 de una trama.</td>
 </tr>
 <tr>
-<td><code>rafagas(z, fs=FS)</code> (52)</td>
+<td><code>rafagas(z, fs=FS)</code> (53)</td>
 <td>Momentos de la grabación con señal en el canal.</td>
 </tr>
 <tr>
-<td><code>_tramas(a, corregida)</code> (65)</td>
+<td><code>_tramas(a, corregida)</code> (66)</td>
 <td>Tramas AX.25 de CANVAS con CRC en una secuencia de símbolos.</td>
 </tr>
 <tr>
-<td><code>_leer(s, buscar=False, fin=None)</code> (74)</td>
+<td><code>_leer(s, buscar=False, fin=None)</code> (75)</td>
 <td>Demodula una ráfaga siguiendo la fase de la portadora.</td>
 </tr>
 <tr>
-<td><code>_corregir(y, v, sg)</code> (121)</td>
+<td><code>_corregir(y, v, sg)</code> (122)</td>
 <td>Prueba a cambiar 1 o 2 símbolos dudosos, con doble comprobación.</td>
 </tr>
 <tr>
-<td><code>interpretar(trama)</code> (139)</td>
+<td><code>interpretar(trama)</code> (140)</td>
 <td>Campos de la baliza de estado.</td>
 </tr>
 <tr>
-<td><code>resumen_estado(balizas)</code> (149)</td>
+<td><code>resumen_estado(balizas)</code> (150)</td>
 <td>Datos legibles del satélite, solo los de escala clara.</td>
 </tr>
 <tr>
-<td><code>analizar(ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None, extra_s=420.0)</code> (171)</td>
+<td><code>analizar(ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None, extra_s=420.0)</code> (172)</td>
 <td>Lee las balizas de la grabación IQ y guarda CSV y hex.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasescomunpy"><code>radiopases/comun.py</code></h2>
+<p>Piezas que usan varios decodificadores. <em>(14 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crc_x25(datos)</code> (7)</td>
+<td>CRC-16/X-25 de las tramas AX.25.</td>
 </tr>
 </tbody>
 </table>
@@ -458,7 +478,7 @@
 </tbody>
 </table>
 <h2 id="radiopasescubebelpy"><code>radiopases/cubebel.py</code></h2>
-<p>Balizas de CubeBel-2 (FSK 9600, AX.25 G3RUH) desde la IQ. <em>(269 líneas)</em></p>
+<p>Balizas de CubeBel-2 (FSK 9600, AX.25 G3RUH) desde la IQ. <em>(262 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -468,55 +488,51 @@
 </thead>
 <tbody>
 <tr>
-<td><code>es_cubebel2(norad, nombre)</code> (31)</td>
+<td><code>es_cubebel2(norad, nombre)</code> (33)</td>
 <td>Reconoce a CubeBel-2 por NORAD o nombre.</td>
 </tr>
 <tr>
-<td><code>_fcs(d)</code> (36)</td>
-<td>CRC-16 de AX.25.</td>
-</tr>
-<tr>
-<td><code>_descr(ch)</code> (45)</td>
+<td><code>_descr(ch)</code> (38)</td>
 <td>Des-mezclado G3RUH y NRZI.</td>
 </tr>
 <tr>
-<td><code>_trama(nz, p)</code> (52)</td>
+<td><code>_trama(nz, p)</code> (45)</td>
 <td>Bytes de la trama que empieza tras una bandera, o nada.</td>
 </tr>
 <tr>
-<td><code>_valida(fr)</code> (68)</td>
+<td><code>_valida(fr)</code> (61)</td>
 <td>Cabecera de CubeBel-2 y CRC correcto.</td>
 </tr>
 <tr>
-<td><code>estructura_ok(d)</code> (72)</td>
+<td><code>estructura_ok(d)</code> (65)</td>
 <td>Comprueba que las longitudes internas coincidan con el tamaño.</td>
 </tr>
 <tr>
-<td><code>rafagas(z)</code> (78)</td>
+<td><code>rafagas(z)</code> (71)</td>
 <td>Inicio y fin de las ráfagas que sobresalen del ruido.</td>
 </tr>
 <tr>
-<td><code>_variantes(x)</code> (96)</td>
+<td><code>_variantes(x)</code> (89)</td>
 <td>Demodulaciones de una ráfaga con distintos desfases, filtros y fases.</td>
 </tr>
 <tr>
-<td><code>_leer_rafaga(x)</code> (120)</td>
+<td><code>_leer_rafaga(x)</code> (113)</td>
 <td>Trama de una ráfaga, corrigiendo hasta dos bits si varias demodulaciones coinciden.</td>
 </tr>
 <tr>
-<td><code>_campos(datos, formato, nombres)</code> (166)</td>
+<td><code>_campos(datos, formato, nombres)</code> (159)</td>
 <td>Lee un grupo de campos binarios por nombre.</td>
 </tr>
 <tr>
-<td><code>campos(d)</code> (170)</td>
+<td><code>campos(d)</code> (163)</td>
 <td>Campos de la baliza, la placa o el transceptor según cubebel2.ksy.</td>
 </tr>
 <tr>
-<td><code>resumen_telemetria(tramas)</code> (197)</td>
+<td><code>resumen_telemetria(tramas)</code> (190)</td>
 <td>Resumen legible; marca las unidades deducidas.</td>
 </tr>
 <tr>
-<td><code>analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (228)</td>
+<td><code>analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (221)</td>
 <td>Lee las balizas de la grabación IQ y guarda CSV y KISS.</td>
 </tr>
 </tbody>
@@ -618,7 +634,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesdigitalpy"><code>radiopases/digital.py</code></h2>
-<p>Decodificación genérica con gr_satellites y controles de ruido. <em>(98 líneas)</em></p>
+<p>Decodificación genérica con gr_satellites y controles de ruido. <em>(103 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -640,15 +656,19 @@
 <td>Crea un perfil a partir de los transmisores de SatNOGS.</td>
 </tr>
 <tr>
-<td><code>_correr(perfil, x, tmp)</code> (56)</td>
+<td><code>tramas_hexdump(salida)</code> (56)</td>
+<td>Tramas de la salida de gr_satellites.</td>
+</tr>
+<tr>
+<td><code>_correr(perfil, x, tmp)</code> (66)</td>
 <td>Ejecuta gr_satellites sobre un audio y lee las tramas del volcado.</td>
 </tr>
 <tr>
-<td><code>_indicativo_ax25(b)</code> (68)</td>
+<td><code>_indicativo_ax25(b)</code> (73)</td>
 <td>Origen y destino AX.25 si son legibles.</td>
 </tr>
 <tr>
-<td><code>decodificar(x, norads, nombre, txs, f_sint_hz, carpeta, controles=2, log=print)</code> (78)</td>
+<td><code>decodificar(x, norads, nombre, txs, f_sint_hz, carpeta, controles=2, log=print)</code> (83)</td>
 <td>Decodifica el audio y los controles de fase aleatoria.</td>
 </tr>
 </tbody>
@@ -764,77 +784,77 @@
 </thead>
 <tbody>
 <tr>
-<td><code>es_funcube(norad, nombre='')</code> (20)</td>
+<td><code>es_funcube(norad, nombre='')</code> (21)</td>
 <td>Reconoce AO-73 / FUNcube-1.</td>
 </tr>
 <tr>
-<td><code>_rrc(alfa, sps=8, span=10)</code> (24)</td>
+<td><code>_rrc(alfa, sps=8, span=10)</code> (25)</td>
 <td>Filtro raíz de coseno alzado.</td>
 </tr>
 <tr>
-<td><code>_a9600(z48, f0)</code> (34)</td>
+<td><code>_a9600(z48, f0)</code> (35)</td>
 <td>Centra, filtra y reduce el IQ a 9600 muestras/s.</td>
 </tr>
 <tr>
-<td><code>_reloj_de(seg)</code> (40)</td>
+<td><code>_reloj_de(seg)</code> (41)</td>
 <td>Frecuencia y fuerza de la línea del reloj de símbolos.</td>
 </tr>
 <tr>
-<td><code>medir(z48, log=print)</code> (49)</td>
+<td><code>medir(z48, log=print)</code> (50)</td>
 <td>Mide portadora, deriva, reloj y tramo útil.</td>
 </tr>
 <tr>
-<td><code>_derotar(z48, a, b, t0, t1)</code> (104)</td>
+<td><code>_derotar(z48, a, b, t0, t1)</code> (105)</td>
 <td>Elimina la portadora medida.</td>
 </tr>
 <tr>
-<td><code>_remuestrear(y, r0, pend, tc, a_s, z_s)</code> (112)</td>
+<td><code>_remuestrear(y, r0, pend, tc, a_s, z_s)</code> (113)</td>
 <td>Interpola a 8 muestras exactas por símbolo.</td>
 </tr>
 <tr>
-<td><code>_blandos(y, fase, modo, w)</code> (124)</td>
+<td><code>_blandos(y, fase, modo, w)</code> (125)</td>
 <td>Símbolos blandos por detección diferencial o coherente.</td>
 </tr>
 <tr>
-<td><code>_fec(soft, umbral=22)</code> (136)</td>
+<td><code>_fec(soft, umbral=22)</code> (137)</td>
 <td>Pasa símbolos por el corrector AO-40 de gr-satellites.</td>
 </tr>
 <tr>
-<td><code>decodificar_propio(z48, m, log=print, progreso=lambda p: None)</code> (152)</td>
+<td><code>decodificar_propio(z48, m, log=print, progreso=lambda p: None)</code> (153)</td>
 <td>Recorre las variantes del demodulador y reúne las tramas.</td>
 </tr>
 <tr>
-<td><code>decodificar_grsat(ruta_iq, f_off, carpeta, log=print)</code> (171)</td>
+<td><code>decodificar_grsat(ruta_iq, f_off, carpeta, log=print)</code> (172)</td>
 <td>Ejecuta gr_satellites como referencia.</td>
 </tr>
 <tr>
-<td><code>_tipo(n)</code> (202)</td>
+<td><code>_tipo(n)</code> (203)</td>
 <td>Nombre del tipo de trama.</td>
 </tr>
 <tr>
-<td><code>telemetria(tramas)</code> (206)</td>
+<td><code>telemetria(tramas)</code> (207)</td>
 <td>Interpreta las tramas del modelo de vuelo.</td>
 </tr>
 <tr>
-<td><code>mensajes(filas)</code> (223)</td>
+<td><code>mensajes(filas)</code> (224)</td>
 <td>Extrae los mensajes de texto de las tramas FM.</td>
 </tr>
 <tr>
-<td><code>resumen_campos(filas)</code> (233)</td>
+<td><code>resumen_campos(filas)</code> (234)</td>
 <td>Rangos de los principales sensores.</td>
 </tr>
 <tr>
-<td><code>historia(filas, tle, utc_rx, carpeta, log=print)</code> (243)</td>
+<td><code>historia(filas, tle, utc_rx, carpeta, log=print)</code> (244)</td>
 <td>Reconstruye la historia de la órbita y la compara con la sombra calculada.</td>
 </tr>
 <tr>
-<td><code>analizar(ruta_iq, utc0, tle, carpeta, log=print, progreso=lambda p: None)</code> (298)</td>
+<td><code>analizar(ruta_iq, utc0, tle, carpeta, log=print, progreso=lambda p: None)</code> (299)</td>
 <td>Flujo completo de AO-73 y archivos de salida.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasesgeoscanpy"><code>radiopases/geoscan.py</code></h2>
-<p>Paquetes con trama Geoscan (RTU MIREA1). <em>(349 líneas)</em></p>
+<p>Paquetes con trama Geoscan (RTU MIREA1). <em>(350 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -844,47 +864,47 @@
 </thead>
 <tbody>
 <tr>
-<td><code>es_geoscan(norad, nombre='')</code> (21)</td>
+<td><code>es_geoscan(norad, nombre='')</code> (22)</td>
 <td>Reconoce un satélite con trama Geoscan por NORAD o nombre.</td>
 </tr>
 <tr>
-<td><code>_doppler(tle, utc0, n, perfil, f_hz)</code> (30)</td>
+<td><code>_doppler(tle, utc0, n, perfil, f_hz)</code> (31)</td>
 <td>Doppler en cada muestra según la órbita.</td>
 </tr>
 <tr>
-<td><code>_fm(z, corte)</code> (36)</td>
+<td><code>_fm(z, corte)</code> (37)</td>
 <td>Filtra y demodula FM.</td>
 </tr>
 <tr>
-<td><code>_pn9(n)</code> (43)</td>
+<td><code>_pn9(n)</code> (44)</td>
 <td>Secuencia PN9 con la que se mezclan los datos de la trama Geoscan.</td>
 </tr>
 <tr>
-<td><code>ubicar(z, tramas_hex, minimo=0.6)</code> (53)</td>
+<td><code>ubicar(z, tramas_hex, minimo=0.6)</code> (54)</td>
 <td>Localiza en la IQ el segundo en que sonó cada trama, comparándola con la señal que debió producir.</td>
 </tr>
 <tr>
-<td><code>censo(z, tramas, minimo=0.55)</code> (74)</td>
+<td><code>censo(z, tramas, minimo=0.55)</code> (75)</td>
 <td>Cuenta las transmisiones oídas, aunque no pasen el CRC, comparando la cabecera con la de las comprobadas.</td>
 </tr>
 <tr>
-<td><code>_trozo(d)</code> (124)</td>
+<td><code>_trozo(d)</code> (125)</td>
 <td>Lee un trozo de foto dentro de una trama.</td>
 </tr>
 <tr>
-<td><code>armar_fotos(tramas)</code> (133)</td>
+<td><code>armar_fotos(tramas)</code> (134)</td>
 <td>Arma las fotos con los trozos recibidos.</td>
 </tr>
 <tr>
-<td><code>recuperar_trozos(z, perfil, unicas, tmp, segundos, log=print, max_pruebas=150)</code> (161)</td>
+<td><code>recuperar_trozos(z, perfil, unicas, tmp, segundos, log=print, max_pruebas=150)</code> (162)</td>
 <td>Busca en la grabación los trozos que faltan.</td>
 </tr>
 <tr>
-<td><code>resumen_telemetria(tele)</code> (208)</td>
+<td><code>resumen_telemetria(tele)</code> (209)</td>
 <td>Rango de cada medida de las balizas del pase, para el panel y la publicación.</td>
 </tr>
 <tr>
-<td><code>analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (229)</td>
+<td><code>analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (230)</td>
 <td>Flujo completo Geoscan y archivos de salida.</td>
 </tr>
 </tbody>
@@ -1002,7 +1022,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesgmsk_coherentepy"><code>radiopases/gmsk_coherente.py</code></h2>
-<p>Segundo lector, coherente, de FSK/GMSK AX.25 G3RUH a 4800 y 9600 baudios desde la IQ. <em>(167 líneas)</em></p>
+<p>Segundo lector, coherente, de FSK/GMSK AX.25 G3RUH a 4800 y 9600 baudios desde la IQ. <em>(159 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -1012,45 +1032,41 @@
 </thead>
 <tbody>
 <tr>
-<td><code>fcs(datos)</code> (23)</td>
-<td>CRC-16 de AX.25.</td>
-</tr>
-<tr>
-<td><code>_destuff(p)</code> (32)</td>
+<td><code>_destuff(p)</code> (24)</td>
 <td>Quita el relleno de bits HDLC.</td>
 </tr>
 <tr>
-<td><code>_indicativo(b)</code> (45)</td>
+<td><code>_indicativo(b)</code> (37)</td>
 <td>Indicativo legible de un campo de dirección AX.25, o nada.</td>
 </tr>
 <tr>
-<td><code>direccion(trama)</code> (55)</td>
+<td><code>direccion(trama)</code> (47)</td>
 <td>Origen y destino de una cabecera AX.25 legible.</td>
 </tr>
 <tr>
-<td><code>tramas(bits)</code> (63)</td>
+<td><code>tramas(bits)</code> (55)</td>
 <td>Des-mezclado G3RUH, NRZI y HDLC: tramas con CRC y cabeceras legibles.</td>
 </tr>
 <tr>
-<td><code>candidatas(z, baud, progreso=lambda p: None)</code> (82)</td>
+<td><code>candidatas(z, baud, progreso=lambda p: None)</code> (74)</td>
 <td>Posibles ráfagas, por las dos rayas de la señal al cuadrado.</td>
 </tr>
 <tr>
-<td><code>_portadora(x, baud)</code> (110)</td>
+<td><code>_portadora(x, baud)</code> (102)</td>
 <td>Desfase de portadora de un trozo.</td>
 </tr>
 <tr>
-<td><code>demodular(x, baud, portadoras)</code> (119)</td>
+<td><code>demodular(x, baud, portadoras)</code> (111)</td>
 <td>Demodulación coherente con varias portadoras, fases de reloj y memorias de fase.</td>
 </tr>
 <tr>
-<td><code>buscar(z, baud, log=print, progreso=lambda p: None, nombre='')</code> (143)</td>
+<td><code>buscar(z, baud, log=print, progreso=lambda p: None, nombre='')</code> (135)</td>
 <td>Recorre las ráfagas de la IQ y devuelve tramas y cabeceras.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopaseshadespy"><code>radiopases/hades.py</code></h2>
-<p>Telemetría y voz de UNNE-1B y HADES-L (familia HADES de AMSAT EA) desde la IQ. <em>(80 líneas)</em></p>
+<p>Telemetría y voz de UNNE-1B y HADES-L (familia HADES de AMSAT EA) desde la IQ. <em>(81 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -1060,11 +1076,11 @@
 </thead>
 <tbody>
 <tr>
-<td><code>es_hades(norad, nombre='')</code> (32)</td>
+<td><code>es_hades(norad, nombre='')</code> (33)</td>
 <td>Reconoce UNNE-1B o HADES-L por NORAD o nombre.</td>
 </tr>
 <tr>
-<td><code>analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (39)</td>
+<td><code>analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (40)</td>
 <td>Flujo completo de UNNE-1B y HADES-L: telemetría con CRC, voz y archivos.</td>
 </tr>
 </tbody>
@@ -1194,7 +1210,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesiq_genericopy"><code>radiopases/iq_generico.py</code></h2>
-<p>Decodificación desde la IQ para cualquier satélite FSK, GFSK, GMSK o AFSK con perfil de gr_satellites. <em>(242 líneas)</em></p>
+<p>Decodificación desde la IQ para cualquier satélite FSK, GFSK, GMSK o AFSK con perfil de gr_satellites. <em>(243 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -1204,55 +1220,55 @@
 </thead>
 <tbody>
 <tr>
-<td><code>desfase_rafagas(z, baud, desviacion, fc_max=FC_MAX, con_puntaje=False)</code> (21)</td>
+<td><code>desfase_rafagas(z, baud, desviacion, fc_max=FC_MAX, con_puntaje=False)</code> (22)</td>
 <td>Desfase de portadora de las ráfagas FSK, con la raya doble de la señal al cuadrado.</td>
 </tr>
 <tr>
-<td><code>audio_fm(z, desfase_hz, corte_hz)</code> (52)</td>
+<td><code>audio_fm(z, desfase_hz, corte_hz)</code> (53)</td>
 <td>Demodula la IQ en FM y entrega audio para gr_satellites.</td>
 </tr>
 <tr>
-<td><code>cortes(baud, desviacion)</code> (61)</td>
+<td><code>cortes(baud, desviacion)</code> (62)</td>
 <td>Los tres anchos de filtro previos, según baudios y desviación.</td>
 </tr>
 <tr>
-<td><code>transmisores(ruta_perfil)</code> (67)</td>
+<td><code>transmisores(ruta_perfil)</code> (68)</td>
 <td>Lee de un perfil de gr_satellites cada transmisor: baudios, desviación y entramado.</td>
 </tr>
 <tr>
-<td><code>utiles(rutas, f_hz)</code> (84)</td>
+<td><code>utiles(rutas, f_hz)</code> (85)</td>
 <td>Transmisores que esta ruta sabe tratar: FSK o AFSK de hasta 9600 baudios cerca de la frecuencia.</td>
 </tr>
 <tr>
-<td><code>_doppler(tle, utc0, n, perfil, f_hz)</code> (97)</td>
+<td><code>_doppler(tle, utc0, n, perfil, f_hz)</code> (98)</td>
 <td>Doppler en cada muestra, interpolado de la órbita.</td>
 </tr>
 <tr>
-<td><code>centrar(z, tle, utc0, perfil, f_sat, sintonia, corregido, baud, dev, avisos, nombre)</code> (102)</td>
+<td><code>centrar(z, tle, utc0, perfil, f_sat, sintonia, corregido, baud, dev, avisos, nombre)</code> (103)</td>
 <td>Quita la sintonía y el Doppler; si no se sabe si el SDR lo quitó, elige la versión que puntúa más.</td>
 </tr>
 <tr>
-<td><code>plan(z, pares)</code> (122)</td>
+<td><code>plan(z, pares)</code> (123)</td>
 <td>Lista de pruebas: sin mover y con el desfase estimado, tres filtros cada una.</td>
 </tr>
 <tr>
-<td><code>decodificar(z, pares, tmp, log=print, progreso=lambda p: None, nombre='')</code> (142)</td>
+<td><code>decodificar(z, pares, tmp, log=print, progreso=lambda p: None, nombre='')</code> (143)</td>
 <td>Corre todas las pruebas y después los controles de ruido; devuelve tramas únicas y controles.</td>
 </tr>
 <tr>
-<td><code>admite_coherente(t)</code> (167)</td>
+<td><code>admite_coherente(t)</code> (168)</td>
 <td>Dice si un transmisor es de los que lee el segundo lector (gmsk_coherente).</td>
 </tr>
 <tr>
-<td><code>es_dudosa(datos, trama)</code> (172)</td>
+<td><code>es_dudosa(datos, trama)</code> (173)</td>
 <td>Dice si una trama AX.25 no tiene indicativos legibles.</td>
 </tr>
 <tr>
-<td><code>guardar(filas, carpeta, base)</code> (177)</td>
+<td><code>guardar(filas, carpeta, base)</code> (178)</td>
 <td>Escribe el CSV y el KISS de las tramas.</td>
 </tr>
 <tr>
-<td><code>analizar(nombre, pares, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (188)</td>
+<td><code>analizar(nombre, pares, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (189)</td>
 <td>Flujo completo de la ruta genérica desde la IQ y archivos de salida.</td>
 </tr>
 </tbody>
@@ -1446,7 +1462,7 @@
 </tbody>
 </table>
 <h2 id="radiopaseskostka_imagenpy"><code>radiopases/kostka_imagen.py</code></h2>
-<p>Imágenes SSDV de KOSTKA con Reed-Solomon y CRC32. <em>(297 líneas)</em></p>
+<p>Imágenes SSDV de KOSTKA (formato propio sobre el lector SSDV común). <em>(17 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -1456,65 +1472,13 @@
 </thead>
 <tbody>
 <tr>
-<td><code>_portadora(x)</code> (21)</td>
-<td>Desvío de la portadora de un trozo.</td>
-</tr>
-<tr>
-<td><code>_descifrar(v)</code> (27)</td>
-<td>De símbolos blandos a bits (G3RUH y NRZI).</td>
-</tr>
-<tr>
-<td><code>_simbolos(m, pos)</code> (35)</td>
-<td>Toma un valor por símbolo y deshace el giro MSK.</td>
-</tr>
-<tr>
-<td><code>_fase(r, ventana)</code> (40)</td>
-<td>Sigue la fase de la portadora.</td>
-</tr>
-<tr>
-<td><code>_cabeceras(x)</code> (44)</td>
-<td>Busca cabeceras de paquete en un bloque.</td>
-</tr>
-<tr>
-<td><code>_agrupar(hallados)</code> (62)</td>
-<td>Deja una posición por paquete y descarta las aisladas.</td>
-</tr>
-<tr>
-<td><code>_quitar_relleno(bits, conf)</code> (72)</td>
-<td>Quita los bits de relleno HDLC.</td>
-</tr>
-<tr>
-<td><code>_leer(v, fijo)</code> (86)</td>
-<td>Extrae un paquete y la confianza de cada byte.</td>
-</tr>
-<tr>
-<td><code>_verificar(p)</code> (107)</td>
-<td>Cabecera y CRC32 correctos.</td>
-</tr>
-<tr>
-<td><code>_corregir(p, conf, borrados=(0, 6, 12, 18, 24, 28, 31))</code> (111)</td>
-<td>Reed-Solomon con borrados, validado con CRC32.</td>
-</tr>
-<tr>
-<td><code>_recuperar(z, ini, fijo)</code> (126)</td>
-<td>Demodulación a fondo de un paquete.</td>
-</tr>
-<tr>
-<td><code>buscar_paquetes(z, log=print, progreso=lambda p: None)</code> (180)</td>
-<td>Todos los paquetes de imagen de un pase.</td>
-</tr>
-<tr>
-<td><code>armar(paquetes)</code> (221)</td>
-<td>Reconstruye la imagen; lo que falta queda gris.</td>
-</tr>
-<tr>
-<td><code>analizar(z, carpeta, rel, log=print, progreso=lambda p: None)</code> (273)</td>
+<td><code>analizar(z, carpeta, rel, log=print, progreso=lambda p: None)</code> (12)</td>
 <td>Busca, verifica y guarda las imágenes.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopaseskostka_pasepy"><code>radiopases/kostka_pase.py</code></h2>
-<p>Análisis completo de un pase de KOSTKA y su reporte. <em>(334 líneas)</em></p>
+<p>Análisis completo de un pase de KOSTKA y su reporte. <em>(324 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -1524,63 +1488,59 @@
 </thead>
 <tbody>
 <tr>
-<td><code>leer_iq(ruta)</code> (17)</td>
-<td>Lee un WAV estéreo como IQ.</td>
-</tr>
-<tr>
-<td><code>ancho_iq(fs, z)</code> (28)</td>
+<td><code>ancho_iq(fs, z)</code> (18)</td>
 <td>Estima el ancho que conserva el IQ.</td>
 </tr>
 <tr>
-<td><code>doppler_por_muestra(tle, utc0, n, fs, f_hz, perfil)</code> (42)</td>
+<td><code>doppler_por_muestra(tle, utc0, n, fs, f_hz, perfil)</code> (32)</td>
 <td>Doppler calculado para cada muestra.</td>
 </tr>
 <tr>
-<td><code>iq_centrado(fs, z, utc0, tle, perfil, rx, f_hz)</code> (52)</td>
+<td><code>iq_centrado(fs, z, utc0, tle, perfil, rx, f_hz)</code> (42)</td>
 <td>I/Q a 48 kS/s centrado en el satélite.</td>
 </tr>
 <tr>
-<td><code>senal_debil(fs, z, utc0, tle, perfil, rx, f_hz, log, progreso)</code> (65)</td>
+<td><code>senal_debil(fs, z, utc0, tle, perfil, rx, f_hz, log, progreso)</code> (55)</td>
 <td>Prepara el IQ y lanza la lectura débil.</td>
 </tr>
 <tr>
-<td><code>campos_debil(r)</code> (71)</td>
+<td><code>campos_debil(r)</code> (61)</td>
 <td>Añade nombre, unidad y escala a los campos leídos.</td>
 </tr>
 <tr>
-<td><code>analizar(x, ruta_iq, utc0, tle, perfil, carpeta_res, log=print, progreso=lambda p: None, rx=None, f_hz=436870000.0, debil_on=True, progreso_debil=lambda p: None)</code> (86)</td>
+<td><code>analizar(x, ruta_iq, utc0, tle, perfil, carpeta_res, log=print, progreso=lambda p: None, rx=None, f_hz=436870000.0, debil_on=True, progreso_debil=lambda p: None)</code> (76)</td>
 <td>CW, AX.25 y, si procede, señal débil.</td>
 </tr>
 <tr>
-<td><code>_imagenes(k)</code> (152)</td>
+<td><code>_imagenes(k)</code> (142)</td>
 <td>Imágenes recibidas en el resultado.</td>
 </tr>
 <tr>
-<td><code>veredicto(k)</code> (156)</td>
+<td><code>veredicto(k)</code> (146)</td>
 <td>Frase de veredicto para KOSTKA, o nada.</td>
 </tr>
 <tr>
-<td><code>resumen_md(k)</code> (170)</td>
+<td><code>resumen_md(k)</code> (160)</td>
 <td>Sección de KOSTKA del resumen.</td>
 </tr>
 <tr>
-<td><code>resumen_debil(k)</code> (194)</td>
+<td><code>resumen_debil(k)</code> (184)</td>
 <td>Sección de señal débil del resumen.</td>
 </tr>
 <tr>
-<td><code>_ordenados(m)</code> (212)</td>
+<td><code>_ordenados(m)</code> (202)</td>
 <td>Campos CW en el orden U, R, T, P.</td>
 </tr>
 <tr>
-<td><code>_confianza(m, c)</code> (216)</td>
+<td><code>_confianza(m, c)</code> (206)</td>
 <td>Describe el respaldo de un campo CW.</td>
 </tr>
 <tr>
-<td><code>_kiss(tramas)</code> (226)</td>
+<td><code>_kiss(tramas)</code> (216)</td>
 <td>Codifica tramas en formato KISS.</td>
 </tr>
 <tr>
-<td><code>crear_reporte(res, destino)</code> (234)</td>
+<td><code>crear_reporte(res, destino)</code> (224)</td>
 <td>Carpeta y ZIP del reporte para el equipo.</td>
 </tr>
 </tbody>
@@ -1786,7 +1746,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesmarinapy"><code>radiopases/marina.py</code></h2>
-<p>Baliza en Morse y telemetría AX.25 de MARINA desde la IQ. <em>(299 líneas)</em></p>
+<p>Baliza en Morse y telemetría AX.25 de MARINA desde la IQ. <em>(292 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -1796,73 +1756,69 @@
 </thead>
 <tbody>
 <tr>
-<td><code>es_marina(norad, nombre='')</code> (34)</td>
+<td><code>es_marina(norad, nombre='')</code> (36)</td>
 <td>Reconoce a MARINA.</td>
 </tr>
 <tr>
-<td><code>portadoras_cw(z)</code> (40)</td>
+<td><code>portadoras_cw(z)</code> (42)</td>
 <td>Localiza las transmisiones en Morse de la IQ.</td>
 </tr>
 <tr>
-<td><code>_morse(z, desfase, corte, umbral)</code> (70)</td>
+<td><code>_morse(z, desfase, corte, umbral)</code> (72)</td>
 <td>Lee un tramo de Morse por umbral y duraciones.</td>
 </tr>
 <tr>
-<td><code>baliza(z)</code> (96)</td>
+<td><code>baliza(z)</code> (98)</td>
 <td>Lee la baliza y acepta solo las que dos demodulaciones leen igual.</td>
 </tr>
 <tr>
-<td><code>_crc(b)</code> (117)</td>
-<td>CRC-16 de AX.25.</td>
-</tr>
-<tr>
-<td><code>_indicativos(trama)</code> (126)</td>
+<td><code>_indicativos(trama)</code> (119)</td>
 <td>Indicativos de la cabecera AX.25.</td>
 </tr>
 <tr>
-<td><code>_tramas_de_bits(bits)</code> (135)</td>
+<td><code>_tramas_de_bits(bits)</code> (128)</td>
 <td>Separa las tramas HDLC con CRC correcto.</td>
 </tr>
 <tr>
-<td><code>_rafagas(z)</code> (150)</td>
+<td><code>_rafagas(z)</code> (143)</td>
 <td>Localiza las ráfagas de datos.</td>
 </tr>
 <tr>
-<td><code>paquetes(z, max_segundos=90, progreso=lambda p: None)</code> (169)</td>
+<td><code>paquetes(z, max_segundos=90, progreso=lambda p: None)</code> (162)</td>
 <td>Demodula 9600 G3RUH con varios filtros, desfases y fases.</td>
 </tr>
 <tr>
-<td><code>_dur(s)</code> (199)</td>
+<td><code>_dur(s)</code> (192)</td>
 <td>Escribe una duración en días, horas y minutos.</td>
 </tr>
 <tr>
-<td><code>_n(x, dec)</code> (205)</td>
+<td><code>_n(x, dec)</code> (198)</td>
 <td>Número con coma decimal.</td>
 </tr>
 <tr>
-<td><code>_temp(v)</code> (209)</td>
+<td><code>_temp(v)</code> (202)</td>
 <td>Temperatura en centésimas.</td>
 </tr>
 <tr>
-<td><code>_ejes(v)</code> (213)</td>
+<td><code>_ejes(v)</code> (206)</td>
 <td>Junta los tres ejes de un sensor.</td>
 </tr>
 <tr>
-<td><code>campos(linea)</code> (217)</td>
+<td><code>campos(linea)</code> (210)</td>
 <td>Traduce una línea de telemetría.</td>
 </tr>
 <tr>
-<td><code>es_mensaje(texto)</code> (253)</td>
+<td><code>es_mensaje(texto)</code> (246)</td>
 <td>Distingue un texto para personas de la telemetría.</td>
 </tr>
 <tr>
-<td><code>analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (262)</td>
+<td><code>analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (255)</td>
 <td>Análisis completo de MARINA y CSV.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasesmarina_cwpy"><code>radiopases/marina_cw.py</code></h2>
-<p>Pitidos limpios y cascada de la baliza Morse de MARINA para las publicaciones. <em>(66 líneas)</em></p>
+<p>Pitidos limpios y cascada de la baliza Morse de MARINA para las publicaciones. <em>(67 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -1872,19 +1828,19 @@
 </thead>
 <tbody>
 <tr>
-<td><code>_sin_portadora(x, desfase, destino=0)</code> (20)</td>
+<td><code>_sin_portadora(x, desfase, destino=0)</code> (21)</td>
 <td>Desplaza la portadora.</td>
 </tr>
 <tr>
-<td><code>baliza(ruta_iq, dur)</code> (24)</td>
+<td><code>baliza(ruta_iq, dur)</code> (25)</td>
 <td>Pitidos y cascada de la baliza más fuerte.</td>
 </tr>
 <tr>
-<td><code>cascada(esp, t=None, ancho=960, alto=300)</code> (51)</td>
+<td><code>cascada(esp, t=None, ancho=960, alto=300)</code> (52)</td>
 <td>Recorte fijo o móvil de la cascada.</td>
 </tr>
 <tr>
-<td><code>poner(b, esp, y, alto, t=None)</code> (61)</td>
+<td><code>poner(b, esp, y, alto, t=None)</code> (62)</td>
 <td>Coloca la cascada con su rótulo.</td>
 </tr>
 </tbody>
@@ -2014,7 +1970,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesnightjarpy"><code>radiopases/nightjar.py</code></h2>
-<p>Paquetes de NIGHTJAR (FSK 4800, AX.25 G3RUH) desde la IQ. <em>(188 líneas)</em></p>
+<p>Paquetes de NIGHTJAR (FSK 4800, AX.25 G3RUH) desde la IQ. <em>(181 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2024,41 +1980,37 @@
 </thead>
 <tbody>
 <tr>
-<td><code>es_nightjar(norad, nombre)</code> (24)</td>
+<td><code>es_nightjar(norad, nombre)</code> (26)</td>
 <td>Reconoce a NIGHTJAR por NORAD o nombre.</td>
 </tr>
 <tr>
-<td><code>_fcs(d)</code> (29)</td>
-<td>CRC-16 de AX.25.</td>
-</tr>
-<tr>
-<td><code>_flujos(z, desfases, cortes=(3000, 3800, 5000), fases=range(0, SPS, 2))</code> (38)</td>
+<td><code>_flujos(z, desfases, cortes=(3000, 3800, 5000), fases=range(0, SPS, 2))</code> (31)</td>
 <td>Bits des-mezclados y des-codificados para cada desfase, filtro y fase de muestreo.</td>
 </tr>
 <tr>
-<td><code>_hdlc(bits)</code> (55)</td>
+<td><code>_hdlc(bits)</code> (48)</td>
 <td>Tramas HDLC con CRC correcto e indicativos legibles.</td>
 </tr>
 <tr>
-<td><code>_esperados(trama)</code> (77)</td>
+<td><code>_esperados(trama)</code> (70)</td>
 <td>Bits que debería dar una trama ya comprobada, para reconocerla aunque tenga errores.</td>
 </tr>
 <tr>
-<td><code>censo(z, tramas, desfase)</code> (87)</td>
+<td><code>censo(z, tramas, desfase)</code> (80)</td>
 <td>Ciclos de cuatro paquetes oídos, comparando con los ya comprobados.</td>
 </tr>
 <tr>
-<td><code>resumen_telemetria(tramas)</code> (124)</td>
+<td><code>resumen_telemetria(tramas)</code> (117)</td>
 <td>Mensaje, indicativo y contador de segundos: solo lo que se puede afirmar.</td>
 </tr>
 <tr>
-<td><code>analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (142)</td>
+<td><code>analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (135)</td>
 <td>Lee los paquetes de la grabación IQ y guarda CSV y KISS.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasesootbpy"><code>radiopases/ootb.py</code></h2>
-<p>Paquetes y melodía de Out of the Box desde la IQ. <em>(250 líneas)</em></p>
+<p>Paquetes y melodía de Out of the Box desde la IQ. <em>(251 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2068,45 +2020,45 @@
 </thead>
 <tbody>
 <tr>
-<td><code>es_ootb(norad, nombre)</code> (33)</td>
+<td><code>es_ootb(norad, nombre)</code> (34)</td>
 <td>Reconoce a Out of the Box por NORAD o nombre.</td>
 </tr>
 <tr>
-<td><code>melodias(y)</code> (38)</td>
+<td><code>melodias(y)</code> (39)</td>
 <td>Fragmentos de la melodía en el audio demodulado del IQ; exige notas exactas.</td>
 </tr>
 <tr>
-<td><code>rafagas(z)</code> (78)</td>
+<td><code>rafagas(z)</code> (79)</td>
 <td>Ráfagas MSK y la desviación de su portadora, por las dos líneas de la señal al cuadrado.</td>
 </tr>
 <tr>
-<td><code>_demodular(x, portadora)</code> (108)</td>
+<td><code>_demodular(x, portadora)</code> (109)</td>
 <td>Demodulación coherente de un tramo con varias portadoras, velocidades y fases.</td>
 </tr>
 <tr>
-<td><code>_bytes(blandos, pol)</code> (139)</td>
+<td><code>_bytes(blandos, pol)</code> (140)</td>
 <td>Pasa los símbolos blandos a bytes.</td>
 </tr>
 <tr>
-<td><code>_valida(b)</code> (144)</td>
+<td><code>_valida(b)</code> (145)</td>
 <td>Trama con longitud y CRC correctos, o nada.</td>
 </tr>
 <tr>
-<td><code>_leer_grupo(grupo)</code> (152)</td>
+<td><code>_leer_grupo(grupo)</code> (153)</td>
 <td>Trama de las candidatas de un mismo instante; corrige como mucho un símbolo.</td>
 </tr>
 <tr>
-<td><code>_leer_rafaga(z, a, b, portadora)</code> (183)</td>
+<td><code>_leer_rafaga(z, a, b, portadora)</code> (184)</td>
 <td>Todos los paquetes de una ráfaga.</td>
 </tr>
 <tr>
-<td><code>analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (203)</td>
+<td><code>analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (204)</td>
 <td>Lee la IQ, busca las ráfagas y guarda los paquetes con CRC.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasesoptisatpy"><code>radiopases/optisat.py</code></h2>
-<p>Tramas de OptiSat a 4800 baudios. <em>(146 líneas)</em></p>
+<p>Tramas de OptiSat a 4800 baudios. <em>(147 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2116,19 +2068,19 @@
 </thead>
 <tbody>
 <tr>
-<td><code>es_optisat(norad, nombre='')</code> (25)</td>
+<td><code>es_optisat(norad, nombre='')</code> (26)</td>
 <td>Reconoce OptiSat por NORAD o por nombre.</td>
 </tr>
 <tr>
-<td><code>_pulso(bt, sps=20)</code> (29)</td>
+<td><code>_pulso(bt, sps=20)</code> (30)</td>
 <td>Forma de pulso GMSK para el BT pedido.</td>
 </tr>
 <tr>
-<td><code>_rafaga(T, fo, trozos, pulsos, plantilla, pols)</code> (39)</td>
+<td><code>_rafaga(T, fo, trozos, pulsos, plantilla, pols)</code> (40)</td>
 <td>Busca la cabecera y prueba las mejores variantes de una ráfaga.</td>
 </tr>
 <tr>
-<td><code>analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (67)</td>
+<td><code>analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (68)</td>
 <td>Flujo completo de OptiSat y archivos de salida.</td>
 </tr>
 </tbody>
@@ -2158,7 +2110,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesorigamipy"><code>radiopases/origami.py</code></h2>
-<p>Baliza CW con telemetría de FO-126 (OrigamiSat-2) desde la IQ. <em>(265 líneas)</em></p>
+<p>Baliza CW con telemetría de FO-126 (OrigamiSat-2) desde la IQ. <em>(266 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2168,59 +2120,59 @@
 </thead>
 <tbody>
 <tr>
-<td><code>es_origami(norad, nombre='')</code> (33)</td>
+<td><code>es_origami(norad, nombre='')</code> (34)</td>
 <td>Reconoce FO-126 por NORAD o nombre.</td>
 </tr>
 <tr>
-<td><code>_portadoras(z, maximo=3)</code> (40)</td>
+<td><code>_portadoras(z, maximo=3)</code> (41)</td>
 <td>Busca líneas estrechas que se encienden y apagan.</td>
 </tr>
 <tr>
-<td><code>_banda_base(z, hz)</code> (61)</td>
+<td><code>_banda_base(z, hz)</code> (62)</td>
 <td>Centra la portadora siguiendo su deriva y reduce el muestreo.</td>
 </tr>
 <tr>
-<td><code>_tramos(on)</code> (78)</td>
+<td><code>_tramos(on)</code> (79)</td>
 <td>Parte una señal encendido/apagado en tramos iguales.</td>
 </tr>
 <tr>
-<td><code>_palabras(on)</code> (83)</td>
+<td><code>_palabras(on)</code> (84)</td>
 <td>Lee las palabras morse de una señal encendido/apagado.</td>
 </tr>
 <tr>
-<td><code>_leer(b)</code> (107)</td>
+<td><code>_leer(b)</code> (108)</td>
 <td>Vota entre 16 ajustes y separa las tramas por los silencios.</td>
 </tr>
 <tr>
-<td><code>_parecido(a, b)</code> (136)</td>
+<td><code>_parecido(a, b)</code> (137)</td>
 <td>Compara dos palabras tolerando dos letras distintas.</td>
 </tr>
 <tr>
-<td><code>_byte(w)</code> (140)</td>
+<td><code>_byte(w)</code> (141)</td>
 <td>Acepta solo dos dígitos hexadecimales; si no, ??.</td>
 </tr>
 <tr>
-<td><code>_alinear(resto)</code> (144)</td>
+<td><code>_alinear(resto)</code> (145)</td>
 <td>Deja 28 posiciones sin inventar las dudosas.</td>
 </tr>
 <tr>
-<td><code>_armar(seg)</code> (169)</td>
+<td><code>_armar(seg)</code> (170)</td>
 <td>Saca los 28 bytes de un tramo.</td>
 </tr>
 <tr>
-<td><code>_num(by, i)</code> (184)</td>
+<td><code>_num(by, i)</code> (185)</td>
 <td>Valor de un byte o None.</td>
 </tr>
 <tr>
-<td><code>traducir(by)</code> (188)</td>
+<td><code>traducir(by)</code> (189)</td>
 <td>Campos deducidos de los 28 bytes.</td>
 </tr>
 <tr>
-<td><code>tramas_de(segmentos, inicio_utc=None)</code> (201)</td>
+<td><code>tramas_de(segmentos, inicio_utc=None)</code> (202)</td>
 <td>Acepta las tramas con encabezado u hora coherente.</td>
 </tr>
 <tr>
-<td><code>analizar(num, ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None)</code> (223)</td>
+<td><code>analizar(num, ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None)</code> (224)</td>
 <td>Flujo completo de FO-126 y archivos de salida.</td>
 </tr>
 </tbody>
@@ -2334,7 +2286,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesplantillapy"><code>radiopases/plantilla.py</code></h2>
-<p>Diseño único de las publicaciones de Instagram. <em>(181 líneas)</em></p>
+<p>Diseño único de las publicaciones de Instagram. <em>(200 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2423,6 +2375,14 @@
 <td><code>texto(perfil, gancho, parrafos, frecuencia, satelite, extra='')</code> (174)</td>
 <td>Texto de la publicación con frecuencia, firma y 5 etiquetas.</td>
 </tr>
+<tr>
+<td><code>fila(d, y, titulo, detalle)</code> (184)</td>
+<td>Recuadro con título y detalle.</td>
+</tr>
+<tr>
+<td><code>foto(b, y, ruta, alto=330, ancho=900)</code> (191)</td>
+<td>Pega una foto centrada y acreditada.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_camsatpy"><code>radiopases/publicar_camsat.py</code></h2>
@@ -2466,7 +2426,7 @@
 </tbody>
 </table>
 <h2 id="radiopasespublicar_canvaspy"><code>radiopases/publicar_canvas.py</code></h2>
-<p>Publicación de Instagram de CANVAS: carrusel, video y texto. <em>(183 líneas)</em></p>
+<p>Publicación de Instagram de CANVAS: carrusel, video y texto. <em>(173 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2480,33 +2440,29 @@
 <td>Cajas de título y texto.</td>
 </tr>
 <tr>
-<td><code>_foto(b, y, ruta, alto)</code> (31)</td>
-<td>Pone la foto del satélite.</td>
-</tr>
-<tr>
-<td><code>_curva(d, y, x, series, titulo, unidad, dec)</code> (41)</td>
+<td><code>_curva(d, y, x, series, titulo, unidad, dec)</code> (31)</td>
 <td>Dibuja una curva de los datos del pase.</td>
 </tr>
 <tr>
-<td><code>diapositivas(perfil, cv, foto, orbita, sonido, fecha)</code> (58)</td>
+<td><code>diapositivas(perfil, cv, foto, orbita, sonido, fecha)</code> (48)</td>
 <td>Arma las diapositivas en orden.</td>
 </tr>
 <tr>
-<td><code>texto(perfil, cv, fecha, freq)</code> (114)</td>
+<td><code>texto(perfil, cv, fecha, freq)</code> (104)</td>
 <td>Texto de Instagram.</td>
 </tr>
 <tr>
-<td><code>_sonido(x, segundos, fs=48000)</code> (123)</td>
+<td><code>_sonido(x, segundos, fs=48000)</code> (113)</td>
 <td>Junta las ráfagas reales para el video.</td>
 </tr>
 <tr>
-<td><code>publicar_canvas(cid)</code> (137)</td>
+<td><code>publicar_canvas(cid)</code> (127)</td>
 <td>Crea el paquete de publicación de CANVAS.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_datospy"><code>radiopases/publicar_datos.py</code></h2>
-<p>Publicación de Instagram para pases que solo traen datos. <em>(504 líneas)</em></p>
+<p>Publicación de Instagram para pases que solo traen datos. <em>(505 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2516,85 +2472,85 @@
 </thead>
 <tbody>
 <tr>
-<td><code>_num(x, dec=1)</code> (28)</td>
+<td><code>_num(x, dec=1)</code> (29)</td>
 <td>Número con coma decimal.</td>
 </tr>
 <tr>
-<td><code>_rango(valores, unidad, dec=0)</code> (32)</td>
+<td><code>_rango(valores, unidad, dec=0)</code> (33)</td>
 <td>Primer y último valor de una serie, con su unidad.</td>
 </tr>
 <tr>
-<td><code>_seg(r, utc)</code> (37)</td>
+<td><code>_seg(r, utc)</code> (38)</td>
 <td>Segundo de la grabación que corresponde a una hora UTC.</td>
 </tr>
 <tr>
-<td><code>tiene_datos(r)</code> (42)</td>
+<td><code>tiene_datos(r)</code> (43)</td>
 <td>Dice si la captura tiene datos publicables.</td>
 </tr>
 <tr>
-<td><code>resumen(r)</code> (46)</td>
+<td><code>resumen(r)</code> (47)</td>
 <td>Reúne lo publicable de los datos de una captura.</td>
 </tr>
 <tr>
-<td><code>_marina(r, ma)</code> (112)</td>
+<td><code>_marina(r, ma)</code> (113)</td>
 <td>Valores de la publicación de MARINA.</td>
 </tr>
 <tr>
-<td><code>_kostka_debil(r, raf)</code> (139)</td>
+<td><code>_kostka_debil(r, raf)</code> (140)</td>
 <td>Resumen de las balizas KOSTKA sin CRC verificado.</td>
 </tr>
 <tr>
-<td><code>_trozos(r)</code> (166)</td>
+<td><code>_trozos(r)</code> (167)</td>
 <td>Carga la IQ y el audio para dibujar y hacer sonar las ráfagas.</td>
 </tr>
 <tr>
-<td><code>_panel(senal, es_iq, t, ancho, alto)</code> (177)</td>
+<td><code>_panel(senal, es_iq, t, ancho, alto)</code> (178)</td>
 <td>Espectrograma de una sola ráfaga.</td>
 </tr>
 <tr>
-<td><code>_centro(d, y, texto, tam, color, negrita=False, x=W // 2, ancho=W - 110)</code> (189)</td>
+<td><code>_centro(d, y, texto, tam, color, negrita=False, x=W // 2, ancho=W - 110)</code> (190)</td>
 <td>Escribe texto centrado que quepa en su espacio.</td>
 </tr>
 <tr>
-<td><code>foto_recibida(r)</code> (196)</td>
+<td><code>foto_recibida(r)</code> (197)</td>
 <td>Foto armada de las tramas, aclarada si llegó casi negra.</td>
 </tr>
 <tr>
-<td><code>_tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido=None)</code> (208)</td>
+<td><code>_tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido=None)</code> (209)</td>
 <td>Dibuja la tarjeta de 1080 por 1350.</td>
 </tr>
 <tr>
-<td><code>_sonido(sonido, tiempos)</code> (234)</td>
+<td><code>_sonido(sonido, tiempos)</code> (235)</td>
 <td>Une las ráfagas del audio real, filtradas y niveladas.</td>
 </tr>
 <tr>
-<td><code>_txt(d, x, y, texto, tam, color, ancho, negrita=False, anchor='la')</code> (251)</td>
+<td><code>_txt(d, x, y, texto, tam, color, ancho, negrita=False, anchor='la')</code> (252)</td>
 <td>Escribe un texto reduciendo la letra hasta que quepa.</td>
 </tr>
 <tr>
-<td><code>_escena(R, esc, k, n_esc, filas, omit, panel, nombre, perfil)</code> (258)</td>
+<td><code>_escena(R, esc, k, n_esc, filas, omit, panel, nombre, perfil)</code> (259)</td>
 <td>Dibuja la escena del video de un subsistema.</td>
 </tr>
 <tr>
-<td><code>carrusel(r, R, perfil, nombre, foto, hora)</code> (281)</td>
+<td><code>carrusel(r, R, perfil, nombre, foto, hora)</code> (282)</td>
 <td>Genera el informe de telemetría en imágenes para un carrusel.</td>
 </tr>
 <tr>
-<td><code>_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=())</code> (347)</td>
+<td><code>_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=())</code> (348)</td>
 <td>Arma el video con las ráfagas, una escena por subsistema y el cierre.</td>
 </tr>
 <tr>
-<td><code>texto_publicacion(r, R, perfil, nombre, hora, con_video)</code> (406)</td>
+<td><code>texto_publicacion(r, R, perfil, nombre, hora, con_video)</code> (407)</td>
 <td>Redacta el texto de Instagram.</td>
 </tr>
 <tr>
-<td><code>publicar_datos(cid, n=1, correo_op='')</code> (441)</td>
+<td><code>publicar_datos(cid, n=1, correo_op='')</code> (442)</td>
 <td>Crea la tarjeta, el video y el texto de los datos de un pase.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_fmpy"><code>radiopases/publicar_fm.py</code></h2>
-<p>Publicación de Instagram de un pase por un repetidor FM. <em>(135 líneas)</em></p>
+<p>Publicación de Instagram de un pase por un repetidor FM. <em>(130 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2612,7 +2568,7 @@
 <td>Crea el video, las láminas y el texto.</td>
 </tr>
 <tr>
-<td><code>publicar_fm(cid)</code> (134)</td>
+<td><code>publicar_fm(cid)</code> (129)</td>
 <td>Crea el paquete de una captura.</td>
 </tr>
 </tbody>
@@ -2634,7 +2590,7 @@
 </tbody>
 </table>
 <h2 id="radiopasespublicar_marinapy"><code>radiopases/publicar_marina.py</code></h2>
-<p>Publicaciones de Instagram de la imagen y de los mensajes de MARINA. <em>(339 líneas)</em></p>
+<p>Publicaciones de Instagram de la imagen y de los mensajes de MARINA. <em>(335 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2644,57 +2600,57 @@
 </thead>
 <tbody>
 <tr>
-<td><code>_imagen(r)</code> (25)</td>
+<td><code>_imagen(r)</code> (26)</td>
 <td>Elige la imagen con más filas.</td>
 </tr>
 <tr>
-<td><code>hay_imagen(r)</code> (32)</td>
+<td><code>hay_imagen(r)</code> (33)</td>
 <td>Dice si hay imagen suficiente para publicar.</td>
 </tr>
 <tr>
-<td><code>_wav(destino, y)</code> (36)</td>
+<td><code>_wav(destino, y)</code> (37)</td>
 <td>Escribe el audio del video.</td>
 </tr>
 <tr>
-<td><code>_sonido(r, destino, dur=DUR, solo_imagen=True)</code> (44)</td>
+<td><code>_sonido(r, destino, dur=DUR, solo_imagen=True)</code> (45)</td>
 <td>Sonido de los paquetes recibidos.</td>
 </tr>
 <tr>
-<td><code>paquete(r, log=print)</code> (69)</td>
+<td><code>paquete(r, log=print)</code> (70)</td>
 <td>Crea el video, las láminas y el texto.</td>
 </tr>
 <tr>
-<td><code>_mensajes(r)</code> (177)</td>
+<td><code>_mensajes(r)</code> (173)</td>
 <td>Textos para personas entre los paquetes.</td>
 </tr>
 <tr>
-<td><code>hay_mensaje(r)</code> (181)</td>
+<td><code>hay_mensaje(r)</code> (177)</td>
 <td>Dice si hay mensaje que publicar.</td>
 </tr>
 <tr>
-<td><code>_renglones(dr, texto, tam, ancho=940)</code> (185)</td>
+<td><code>_renglones(dr, texto, tam, ancho=940)</code> (181)</td>
 <td>Parte el mensaje en renglones.</td>
 </tr>
 <tr>
-<td><code>_escribir(dr, texto, y, tam, color, n=None, negrita=True, cx=540)</code> (202)</td>
+<td><code>_escribir(dr, texto, y, tam, color, n=None, negrita=True, cx=540)</code> (198)</td>
 <td>Escribe el mensaje centrado.</td>
 </tr>
 <tr>
-<td><code>paquete_mensaje(r, log=print)</code> (213)</td>
+<td><code>paquete_mensaje(r, log=print)</code> (209)</td>
 <td>Video, láminas y texto de un mensaje.</td>
 </tr>
 <tr>
-<td><code>publicar_marina(cid)</code> (334)</td>
+<td><code>publicar_marina(cid)</code> (330)</td>
 <td>Crea el paquete de una captura.</td>
 </tr>
 <tr>
-<td><code>publicar_marina_mensaje(cid)</code> (338)</td>
+<td><code>publicar_marina_mensaje(cid)</code> (334)</td>
 <td>Crea el paquete del mensaje de una captura.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_meteorpy"><code>radiopases/publicar_meteor.py</code></h2>
-<p>Publicación de Instagram de una imagen LRPT de Meteor. <em>(162 líneas)</em></p>
+<p>Publicación de Instagram de una imagen LRPT de Meteor. <em>(157 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2724,13 +2680,13 @@
 <td>Crea el video, las láminas y el texto.</td>
 </tr>
 <tr>
-<td><code>publicar_meteor(cid)</code> (161)</td>
+<td><code>publicar_meteor(cid)</code> (156)</td>
 <td>Crea el paquete de una captura.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_origamipy"><code>radiopases/publicar_origami.py</code></h2>
-<p>Publicaciones de Instagram de FO-126: CW, telemetría y conjunta. <em>(264 líneas)</em></p>
+<p>Publicaciones de Instagram de FO-126: CW, telemetría y conjunta. <em>(256 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2768,49 +2724,45 @@
 <td>Filas de una ficha.</td>
 </tr>
 <tr>
-<td><code>_con_foto(b, y, foto, alto)</code> (82)</td>
-<td>Pone la foto del satélite.</td>
-</tr>
-<tr>
-<td><code>presentacion(nombre, fecha, ind, lugar, foto)</code> (90)</td>
+<td><code>presentacion(nombre, fecha, ind, lugar, foto)</code> (82)</td>
 <td>Diapositiva que presenta el satélite.</td>
 </tr>
 <tr>
-<td><code>tarjeta_satelite(nombre, ind, lugar, foto, orbita)</code> (100)</td>
+<td><code>tarjeta_satelite(nombre, ind, lugar, foto, orbita)</code> (92)</td>
 <td>Tarjeta pública del satélite, sin datos del pase.</td>
 </tr>
 <tr>
-<td><code>conclusion(nombre, n, vals, ind, lugar)</code> (112)</td>
+<td><code>conclusion(nombre, n, vals, ind, lugar)</code> (104)</td>
 <td>Diapositiva de conclusión.</td>
 </tr>
 <tr>
-<td><code>_envolvente(x, fs)</code> (128)</td>
+<td><code>_envolvente(x, fs)</code> (120)</td>
 <td>Envolvente del audio CW para la traza.</td>
 </tr>
 <tr>
-<td><code>_cuadro_cw(fondo, env, t, texto, y0, alto)</code> (135)</td>
+<td><code>_cuadro_cw(fondo, env, t, texto, y0, alto)</code> (127)</td>
 <td>Cuadro de video con la traza de puntos y rayas.</td>
 </tr>
 <tr>
-<td><code>_texto_visto(palabras, t0, t)</code> (151)</td>
+<td><code>_texto_visto(palabras, t0, t)</code> (143)</td>
 <td>Indicativo y avance según suena, sin mostrar bytes.</td>
 </tr>
 <tr>
-<td><code>_video(salida, wav, dur, cuadro)</code> (161)</td>
+<td><code>_video(salida, wav, dur, cuadro)</code> (153)</td>
 <td>Codifica un video con ffmpeg.</td>
 </tr>
 <tr>
-<td><code>textos(nombre, freq, vals, n, fecha, ind, lugar)</code> (172)</td>
+<td><code>textos(nombre, freq, vals, n, fecha, ind, lugar)</code> (164)</td>
 <td>Los tres textos de Instagram.</td>
 </tr>
 <tr>
-<td><code>publicar_origami(cid)</code> (185)</td>
+<td><code>publicar_origami(cid)</code> (177)</td>
 <td>Crea las tres publicaciones de FO-126.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_so127py"><code>radiopases/publicar_so127.py</code></h2>
-<p>Publicación de Instagram de SO-127: carrusel, video y texto. <em>(349 líneas)</em></p>
+<p>Publicación de Instagram de SO-127: carrusel, video y texto. <em>(342 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2820,61 +2772,57 @@
 </thead>
 <tbody>
 <tr>
-<td><code>_base(k, n, titulo, sub, color)</code> (28)</td>
+<td><code>_base(k, n, titulo, sub, color)</code> (29)</td>
 <td>Fondo y encabezado de una diapositiva.</td>
 </tr>
 <tr>
-<td><code>_tarjetas(d, y, filas, color, alto=128)</code> (32)</td>
+<td><code>_tarjetas(d, y, filas, color, alto=128)</code> (33)</td>
 <td>Cajas de título y texto.</td>
 </tr>
 <tr>
-<td><code>_foto(b, y, ruta, alto=330)</code> (40)</td>
-<td>Pone la foto del satélite.</td>
-</tr>
-<tr>
-<td><code>bloques(paquetes)</code> (48)</td>
+<td><code>bloques(paquetes)</code> (41)</td>
 <td>Bloques de imagen que traen los paquetes.</td>
 </tr>
 <tr>
-<td><code>_historia(d, y, serie, color)</code> (57)</td>
+<td><code>_historia(d, y, serie, color)</code> (50)</td>
 <td>Dibuja la curva de una serie de 30 muestras.</td>
 </tr>
 <tr>
-<td><code>_datos_tm(o)</code> (71)</td>
+<td><code>_datos_tm(o)</code> (64)</td>
 <td>Filas de estado y series de la telemetría.</td>
 </tr>
 <tr>
-<td><code>_segundos(o)</code> (84)</td>
+<td><code>_segundos(o)</code> (77)</td>
 <td>Momentos con un paquete comprobado.</td>
 </tr>
 <tr>
-<td><code>_voz_48k(o)</code> (90)</td>
+<td><code>_voz_48k(o)</code> (83)</td>
 <td>La voz recuperada, lista para el video.</td>
 </tr>
 <tr>
-<td><code>_recibido(o)</code> (96)</td>
+<td><code>_recibido(o)</code> (89)</td>
 <td>Lista en orden de todo lo leído, con su comprobación.</td>
 </tr>
 <tr>
-<td><code>diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha)</code> (110)</td>
+<td><code>diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha)</code> (103)</td>
 <td>Arma las diapositivas en orden.</td>
 </tr>
 <tr>
-<td><code>texto(o, n_bloques, fecha, freq, ind, lugar, nombre, id0)</code> (239)</td>
+<td><code>texto(o, n_bloques, fecha, freq, ind, lugar, nombre, id0)</code> (232)</td>
 <td>Texto de Instagram.</td>
 </tr>
 <tr>
-<td><code>_video(salida, wav, laminas, paquetes, o, x, total_bloques, gancho=None)</code> (257)</td>
+<td><code>_video(salida, wav, laminas, paquetes, o, x, total_bloques, gancho=None)</code> (250)</td>
 <td>Video con las diapositivas y el sonido real.</td>
 </tr>
 <tr>
-<td><code>publicar_so127(cid)</code> (307)</td>
+<td><code>publicar_so127(cid)</code> (300)</td>
 <td>Crea el paquete de publicación de SO-127.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_textopy"><code>radiopases/publicar_texto.py</code></h2>
-<p>Publicación de Instagram de un mensaje de texto recibido. <em>(225 líneas)</em></p>
+<p>Publicación de Instagram de un mensaje de texto recibido. <em>(226 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2884,41 +2832,41 @@
 </thead>
 <tbody>
 <tr>
-<td><code>hay_mensaje(r)</code> (22)</td>
+<td><code>hay_mensaje(r)</code> (23)</td>
 <td>Dice si el propio satélite envió texto.</td>
 </tr>
 <tr>
-<td><code>_mono(tam)</code> (27)</td>
+<td><code>_mono(tam)</code> (28)</td>
 <td>Letra de ancho fijo para los dibujos de texto.</td>
 </tr>
 <tr>
-<td><code>_renglones(texto)</code> (39)</td>
+<td><code>_renglones(texto)</code> (40)</td>
 <td>Parte el mensaje en renglones.</td>
 </tr>
 <tr>
-<td><code>_escribir(dr, texto, y0, alto, visibles=None)</code> (46)</td>
+<td><code>_escribir(dr, texto, y0, alto, visibles=None)</code> (47)</td>
 <td>Dibuja el mensaje, entero o a medio escribir.</td>
 </tr>
 <tr>
-<td><code>_rafaga(r, segundo)</code> (61)</td>
+<td><code>_rafaga(r, segundo)</code> (62)</td>
 <td>Sonido real del paquete del mensaje.</td>
 </tr>
 <tr>
-<td><code>_dibujo_rafaga(r, segundo)</code> (88)</td>
+<td><code>_dibujo_rafaga(r, segundo)</code> (89)</td>
 <td>Espectrograma de la ráfaga del mensaje.</td>
 </tr>
 <tr>
-<td><code>paquete(r, nota='', log=print)</code> (103)</td>
+<td><code>paquete(r, nota='', log=print)</code> (104)</td>
 <td>Crea el video, las láminas y el texto.</td>
 </tr>
 <tr>
-<td><code>publicar_texto(cid)</code> (224)</td>
+<td><code>publicar_texto(cid)</code> (225)</td>
 <td>Crea el paquete de una captura.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_vozpy"><code>radiopases/publicar_voz.py</code></h2>
-<p>Paquete de Instagram cuando un análisis recupera voz digital CODEC2. <em>(263 líneas)</em></p>
+<p>Paquete de Instagram cuando un análisis recupera voz digital CODEC2. <em>(264 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2928,35 +2876,35 @@
 </thead>
 <tbody>
 <tr>
-<td><code>reconocer(grupos)</code> (37)</td>
+<td><code>reconocer(grupos)</code> (38)</td>
 <td>Dice si los paquetes son de la grabación conocida del Quijote.</td>
 </tr>
 <tr>
-<td><code>fuente(r)</code> (50)</td>
+<td><code>fuente(r)</code> (51)</td>
 <td>Datos de voz de una captura.</td>
 </tr>
 <tr>
-<td><code>hay_voz(r)</code> (59)</td>
+<td><code>hay_voz(r)</code> (60)</td>
 <td>Dice si hay voz suficiente para publicar.</td>
 </tr>
 <tr>
-<td><code>escena_quijote(w, h)</code> (71)</td>
+<td><code>escena_quijote(w, h)</code> (72)</td>
 <td>Ilustración propia de molinos y satélite.</td>
 </tr>
 <tr>
-<td><code>_leer_voz(ruta)</code> (110)</td>
+<td><code>_leer_voz(ruta)</code> (111)</td>
 <td>Filtra y nivela la voz.</td>
 </tr>
 <tr>
-<td><code>_tonos(carpeta_audio, inicio, sep)</code> (119)</td>
+<td><code>_tonos(carpeta_audio, inicio, sep)</code> (120)</td>
 <td>Recorta los dos tonos de la señal desde la IQ.</td>
 </tr>
 <tr>
-<td><code>paquete(r, log=print)</code> (137)</td>
+<td><code>paquete(r, log=print)</code> (138)</td>
 <td>Crea el video, la portada, el carrusel y el texto.</td>
 </tr>
 <tr>
-<td><code>publicar_voz(cid)</code> (262)</td>
+<td><code>publicar_voz(cid)</code> (263)</td>
 <td>Crea el paquete de voz de una captura.</td>
 </tr>
 </tbody>
@@ -3234,7 +3182,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesso127py"><code>radiopases/so127.py</code></h2>
-<p>Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK de 800 y 200 baudios desde la IQ. <em>(623 líneas)</em></p>
+<p>Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK de 800 y 200 baudios desde la IQ. <em>(624 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -3244,123 +3192,123 @@
 </thead>
 <tbody>
 <tr>
-<td><code>class Modo</code> (44)</td>
+<td><code>class Modo</code> (45)</td>
 <td>Cómo transmite un satélite de la familia HADES: baudios, tonos, dirección y largos.</td>
 </tr>
 <tr>
-<td><code>Modo.sps(self)</code> (56)</td>
+<td><code>Modo.sps(self)</code> (57)</td>
 <td>Muestras por símbolo.</td>
 </tr>
 <tr>
-<td><code>Modo.ventana_s(self)</code> (60)</td>
+<td><code>Modo.ventana_s(self)</code> (61)</td>
 <td>Duración de la ventana de análisis.</td>
 </tr>
 <tr>
-<td><code>es_so127(norad, nombre='')</code> (71)</td>
+<td><code>es_so127(norad, nombre='')</code> (72)</td>
 <td>Reconoce SO-127 (HADES-SA) por NORAD o nombre.</td>
 </tr>
 <tr>
-<td><code>_tonos(x, sep=SEP, margen=0.0)</code> (78)</td>
+<td><code>_tonos(x, sep=SEP, margen=0.0)</code> (79)</td>
 <td>Busca la pareja de tonos separados 1600 Hz de una ventana.</td>
 </tr>
 <tr>
-<td><code>_crc_ok(p)</code> (95)</td>
+<td><code>_crc_ok(p)</code> (96)</td>
 <td>Dice si el CRC32 de un paquete SSDV cierra.</td>
 </tr>
 <tr>
-<td><code>_blandos(x, lo, hi, desvios=(0.0,), largos=(720, 1200), mezcla=(), sps=SPS)</code> (102)</td>
+<td><code>_blandos(x, lo, hi, desvios=(0.0,), largos=(720, 1200), mezcla=(), sps=SPS)</code> (103)</td>
 <td>Demodula la FSK de forma no coherente y coherente.</td>
 </tr>
 <tr>
-<td><code>_bits1(v)</code> (124)</td>
+<td><code>_bits1(v)</code> (125)</td>
 <td>Cuenta los bits en uno de un valor.</td>
 </tr>
 <tr>
-<td><code>_cabeceras(v, modo=SA)</code> (128)</td>
+<td><code>_cabeceras(v, modo=SA)</code> (129)</td>
 <td>Busca sincronías seguidas de un largo y tipo conocidos.</td>
 </tr>
 <tr>
-<td><code>_ssdv(v, vistos, borrados=(0, 10, 18, 26))</code> (153)</td>
+<td><code>_ssdv(v, vistos, borrados=(0, 10, 18, 26))</code> (154)</td>
 <td>Acepta un paquete de imagen si cierra el CRC32, directo o tras Reed-Solomon con borrados.</td>
 </tr>
 <tr>
-<td><code>_ventana(z, a, n)</code> (174)</td>
+<td><code>_ventana(z, a, n)</code> (175)</td>
 <td>Trozo de la IQ normalizado.</td>
 </tr>
 <tr>
-<td><code>rastrear(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')</code> (179)</td>
+<td><code>rastrear(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')</code> (180)</td>
 <td>Recorre la IQ por ventanas y junta imagen, telemetría y posiciones de voz.</td>
 </tr>
 <tr>
-<td><code>_rejilla(z, r, progreso=lambda p: None)</code> (226)</td>
+<td><code>_rejilla(z, r, progreso=lambda p: None)</code> (227)</td>
 <td>Reintenta las posiciones de imagen cada 2,71 s.</td>
 </tr>
 <tr>
-<td><code>_voz(z, posiciones, progreso=lambda p: None, modo=SA)</code> (261)</td>
+<td><code>_voz(z, posiciones, progreso=lambda p: None, modo=SA)</code> (262)</td>
 <td>Arma los mensajes de voz paquete a paquete.</td>
 </tr>
 <tr>
-<td><code>reloj_de_simbolos(z, fuertes, baud=BAUD, maximo=20)</code> (307)</td>
+<td><code>reloj_de_simbolos(z, fuertes, baud=BAUD, maximo=20)</code> (308)</td>
 <td>Mide el reloj de símbolos en las ventanas con dos tonos, para decir si hubo señal.</td>
 </tr>
 <tr>
-<td><code>_imagen200(z, r, modo, log=print)</code> (330)</td>
+<td><code>_imagen200(z, r, modo, log=print)</code> (331)</td>
 <td>Busca paquetes de imagen a 200 Bd, que duran 10 s; solo con CRC32.</td>
 </tr>
 <tr>
-<td><code>_telemetria200(z, r, modo)</code> (368)</td>
+<td><code>_telemetria200(z, r, modo)</code> (369)</td>
 <td>Segunda pasada a 200 Bd con filtros cortos; solo con CRC.</td>
 </tr>
 <tr>
-<td><code>buscar_200(z, log=print, progreso=lambda p: None, nombre='SO-127')</code> (394)</td>
+<td><code>buscar_200(z, log=print, progreso=lambda p: None, nombre='SO-127')</code> (395)</td>
 <td>Telemetría, voz e imagen en el modo de 200 Bd.</td>
 </tr>
 <tr>
-<td><code>buscar_paquetes(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')</code> (409)</td>
+<td><code>buscar_paquetes(z, log=print, progreso=lambda p: None, modo=SA, nombre='SO-127')</code> (410)</td>
 <td>Junta el rastreo, la rejilla de imagen y la voz.</td>
 </tr>
 <tr>
-<td><code>_tablas_jpeg()</code> (423)</td>
+<td><code>_tablas_jpeg()</code> (424)</td>
 <td>Tablas Huffman y de cuantización estándar de JPEG.</td>
 </tr>
 <tr>
-<td><code>_construir(cnt, vals)</code> (441)</td>
+<td><code>_construir(cnt, vals)</code> (442)</td>
 <td>Arma la tabla de códigos Huffman.</td>
 </tr>
 <tr>
-<td><code>class _Fin</code> (450)</td>
+<td><code>class _Fin</code> (451)</td>
 <td>Aviso interno: se acabaron los bits del paquete.</td>
 </tr>
 <tr>
-<td><code>class _Bits</code> (454)</td>
+<td><code>class _Bits</code> (455)</td>
 <td>Lector de bits de la carga de un paquete SSDV.</td>
 </tr>
 <tr>
-<td><code>_Bits.__init__(self, data, pos)</code> (455)</td>
+<td><code>_Bits.__init__(self, data, pos)</code> (456)</td>
 <td>Prepara el lector en una posición de bit.</td>
 </tr>
 <tr>
-<td><code>_Bits.leer(self, k)</code> (458)</td>
+<td><code>_Bits.leer(self, k)</code> (459)</td>
 <td>Lee n bits; avisa al llegar al final.</td>
 </tr>
 <tr>
-<td><code>_Bits.huff(self, tab)</code> (466)</td>
+<td><code>_Bits.huff(self, tab)</code> (467)</td>
 <td>Lee un código Huffman con la tabla dada.</td>
 </tr>
 <tr>
-<td><code>_ext(v, n)</code> (475)</td>
+<td><code>_ext(v, n)</code> (476)</td>
 <td>Extiende el signo de un valor JPEG de n bits.</td>
 </tr>
 <tr>
-<td><code>_mcus_de(p, HT)</code> (479)</td>
+<td><code>_mcus_de(p, HT)</code> (480)</td>
 <td>Decodifica los macrobloques de un paquete SSDV.</td>
 </tr>
 <tr>
-<td><code>imagen(paquetes)</code> (509)</td>
+<td><code>imagen(paquetes)</code> (510)</td>
 <td>Arma la imagen parcial 320x240 con los paquetes válidos.</td>
 </tr>
 <tr>
-<td><code>analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (534)</td>
+<td><code>analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (535)</td>
 <td>Flujo completo de SO-127 y archivos de salida.</td>
 </tr>
 </tbody>
@@ -3426,6 +3374,90 @@
 <tr>
 <td><code>a_wav(grupos, ruta)</code> (37)</td>
 <td>Escribe el audio, con silencio donde faltan paquetes.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesssdvpy"><code>radiopases/ssdv.py</code></h2>
+<p>Imágenes SSDV con Reed-Solomon y CRC32, para cualquier satélite. <em>(344 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>class Formato</code> (22)</td>
+<td>Cabecera, largo y relleno de un formato SSDV.</td>
+</tr>
+<tr>
+<td><code>Formato.__init__(self, cab, largo, relleno=True)</code> (24)</td>
+<td>Guarda la cabecera, el largo y el relleno.</td>
+</tr>
+<tr>
+<td><code>indicativo(cab)</code> (30)</td>
+<td>Indicativo escrito en la cabecera SSDV.</td>
+</tr>
+<tr>
+<td><code>_portadora(x)</code> (42)</td>
+<td>Desvío de la portadora de un trozo.</td>
+</tr>
+<tr>
+<td><code>_descifrar(v)</code> (48)</td>
+<td>De símbolos blandos a bits (G3RUH y NRZI).</td>
+</tr>
+<tr>
+<td><code>_simbolos(m, pos)</code> (56)</td>
+<td>Toma un valor por símbolo y deshace el giro MSK.</td>
+</tr>
+<tr>
+<td><code>_fase(r, ventana)</code> (61)</td>
+<td>Sigue la fase de la portadora.</td>
+</tr>
+<tr>
+<td><code>_cabeceras(x, f)</code> (65)</td>
+<td>Busca cabeceras de paquete en un bloque.</td>
+</tr>
+<tr>
+<td><code>_agrupar(hallados)</code> (83)</td>
+<td>Deja una posición por paquete y descarta las aisladas.</td>
+</tr>
+<tr>
+<td><code>_quitar_relleno(bits, conf, f)</code> (93)</td>
+<td>Quita los bits de relleno HDLC.</td>
+</tr>
+<tr>
+<td><code>_leer(v, fijo, f)</code> (109)</td>
+<td>Extrae un paquete y la confianza de cada byte.</td>
+</tr>
+<tr>
+<td><code>_verificar(p)</code> (131)</td>
+<td>Cabecera y CRC32 correctos.</td>
+</tr>
+<tr>
+<td><code>_corregir(p, conf, borrados=(0, 6, 12, 18, 24, 28, 31))</code> (136)</td>
+<td>Reed-Solomon con borrados, validado con CRC32.</td>
+</tr>
+<tr>
+<td><code>_recuperar(z, ini, fijo, f)</code> (152)</td>
+<td>Demodulación a fondo de un paquete.</td>
+</tr>
+<tr>
+<td><code>buscar_paquetes(z, f, log=print, progreso=lambda p: None, nombre='SSDV')</code> (207)</td>
+<td>Todos los paquetes de imagen de un pase.</td>
+</tr>
+<tr>
+<td><code>en_tramas(tramas)</code> (251)</td>
+<td>Paquetes SSDV dentro de tramas ya comprobadas.</td>
+</tr>
+<tr>
+<td><code>armar(paquetes)</code> (266)</td>
+<td>Reconstruye la imagen; lo que falta queda gris.</td>
+</tr>
+<tr>
+<td><code>guardar(paquetes, detectados, carpeta, rel, log=print, nombre='SSDV', etiqueta='imagen')</code> (319)</td>
+<td>Guarda las imágenes armadas y su resumen.</td>
 </tr>
 </tbody>
 </table>
@@ -3662,7 +3694,7 @@
 </tbody>
 </table>
 <h2 id="radiopasestmicrosatpy"><code>radiopases/tmicrosat.py</code></h2>
-<p>Tramas de T.MicroSat-1 y T.MicroSat-2. <em>(271 líneas)</em></p>
+<p>Tramas de T.MicroSat-1 y T.MicroSat-2. <em>(272 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -3672,49 +3704,49 @@
 </thead>
 <tbody>
 <tr>
-<td><code>modelo(norad, nombre='')</code> (26)</td>
+<td><code>modelo(norad, nombre='')</code> (27)</td>
 <td>Reconoce T.MicroSat-1 o T.MicroSat-2.</td>
 </tr>
 <tr>
-<td><code>detector(z, ventana=0.16, salto=0.02, max_desf=4500)</code> (37)</td>
+<td><code>detector(z, ventana=0.16, salto=0.02, max_desf=4500)</code> (38)</td>
 <td>Puntaje de ráfaga 9600 y desfase a lo largo del tiempo.</td>
 </tr>
 <tr>
-<td><code>_demodular(pre, g1, g2, nmax=1400)</code> (52)</td>
+<td><code>_demodular(pre, g1, g2, nmax=1400)</code> (53)</td>
 <td>Decisiones de símbolo con lazo de fase.</td>
 </tr>
 <tr>
-<td><code>_a_trama(pre, a, hdr=HDR)</code> (62)</td>
+<td><code>_a_trama(pre, a, hdr=HDR)</code> (63)</td>
 <td>De símbolos a trama; solo si el CRC cuadra.</td>
 </tr>
 <tr>
-<td><code>candidata(T, f, trozos, t_ini, pols=(1, -1), hdr=HDR)</code> (92)</td>
+<td><code>candidata(T, f, trozos, t_ini, pols=(1, -1), hdr=HDR)</code> (93)</td>
 <td>Prueba las variantes coherentes en una ráfaga.</td>
 </tr>
 <tr>
-<td><code>_registros(tramas)</code> (112)</td>
+<td><code>_registros(tramas)</code> (113)</td>
 <td>Une los fragmentos numerados de las balizas.</td>
 </tr>
 <tr>
-<td><code>gps(tramas, tle)</code> (132)</td>
+<td><code>gps(tramas, tle)</code> (133)</td>
 <td>Compara los bloques GPS con la órbita.</td>
 </tr>
 <tr>
-<td><code>_dirs(d)</code> (158)</td>
+<td><code>_dirs(d)</code> (159)</td>
 <td>Origen y destino de una trama.</td>
 </tr>
 <tr>
-<td><code>audio_del_iq(ruta_iq, desf)</code> (164)</td>
+<td><code>audio_del_iq(ruta_iq, desf)</code> (165)</td>
 <td>Audio FM demodulado del IQ, centrado en el satélite.</td>
 </tr>
 <tr>
-<td><code>analizar(ruta_iq, utc0, tle, perfil, f_hz, carpeta, rx=None, log=print, progreso=lambda p: None, num=1)</code> (179)</td>
+<td><code>analizar(ruta_iq, utc0, tle, perfil, f_hz, carpeta, rx=None, log=print, progreso=lambda p: None, num=1)</code> (180)</td>
 <td>Flujo completo de T.MicroSat y archivos de salida.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="radiopasesusppy"><code>radiopases/usp.py</code></h2>
-<p>Telemetría USP 9600 de Luča-1 (RS90S) desde la IQ. <em>(238 líneas)</em></p>
+<h2 id="radiopasesuniversalpy"><code>radiopases/universal.py</code></h2>
+<p>Motor general: lo que se intenta con la I/Q de cualquier satélite. <em>(211 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -3724,51 +3756,87 @@
 </thead>
 <tbody>
 <tr>
-<td><code>es_usp(norad, nombre='')</code> (46)</td>
+<td><code>_perfiles_ciegos(carpeta, f_hz)</code> (24)</td>
+<td>Perfiles para satélites sin perfil propio.</td>
+</tr>
+<tr>
+<td><code>_con_senal(z, pares)</code> (42)</td>
+<td>Deja las velocidades en las que hay ráfagas.</td>
+</tr>
+<tr>
+<td><code>del_satelite(ruta_iq, norad, log=print)</code> (60)</td>
+<td>Decodifica la I/Q con el perfil del satélite, varias veces.</td>
+</tr>
+<tr>
+<td><code>_con_sentido(segundo, palabras)</code> (89)</td>
+<td>Descarta lecturas Morse que son ruido.</td>
+</tr>
+<tr>
+<td><code>morse(z)</code> (99)</td>
+<td>Baliza Morse leída desde la I/Q.</td>
+</tr>
+<tr>
+<td><code>analizar(res, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, res_dir, rel, rx=None, log=print, progreso=lambda p: None)</code> (123)</td>
+<td>Completa el resultado con lo que encuentre el motor general.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="radiopasesusppy"><code>radiopases/usp.py</code></h2>
+<p>Telemetría USP 9600 de Luča-1 (RS90S) desde la IQ. <em>(239 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>es_usp(norad, nombre='')</code> (47)</td>
 <td>Reconoce un satélite con trama USP por NORAD o nombre.</td>
 </tr>
 <tr>
-<td><code>telemetria(trama)</code> (54)</td>
+<td><code>telemetria(trama)</code> (55)</td>
 <td>Separa los campos de los bloques conocidos de una trama.</td>
 </tr>
 <tr>
-<td><code>candidatas(z, maximo=MAX_CANDIDATAS, progreso=lambda p: None)</code> (69)</td>
+<td><code>candidatas(z, maximo=MAX_CANDIDATAS, progreso=lambda p: None)</code> (70)</td>
 <td>Busca las posibles ráfagas de 9600 baudios en la IQ.</td>
 </tr>
 <tr>
-<td><code>_portadora_fina(y)</code> (100)</td>
+<td><code>_portadora_fina(y)</code> (101)</td>
 <td>Afina la portadora de una ráfaga.</td>
 </tr>
 <tr>
-<td><code>variantes(y, fc)</code> (108)</td>
+<td><code>variantes(y, fc)</code> (109)</td>
 <td>Demodula un trozo con varias combinaciones de ajustes.</td>
 </tr>
 <tr>
-<td><code>simbolos(z, centro, fc_gruesa)</code> (125)</td>
+<td><code>simbolos(z, centro, fc_gruesa)</code> (126)</td>
 <td>Junta todos los símbolos de una ráfaga candidata.</td>
 </tr>
 <tr>
-<td><code>_leer_bloque(rutas)</code> (141)</td>
+<td><code>_leer_bloque(rutas)</code> (142)</td>
 <td>Llama al lector USP en un proceso aparte.</td>
 </tr>
 <tr>
-<td><code>buscar_tramas(z, log=print, progreso=lambda p: None, maximo=MAX_CANDIDATAS)</code> (154)</td>
+<td><code>buscar_tramas(z, log=print, progreso=lambda p: None, maximo=MAX_CANDIDATAS)</code> (155)</td>
 <td>De una IQ centrada a las tramas distintas.</td>
 </tr>
 <tr>
-<td><code>_doppler(tle, utc0, n, perfil, f_hz)</code> (174)</td>
+<td><code>_doppler(tle, utc0, n, perfil, f_hz)</code> (175)</td>
 <td>Doppler en cada muestra según la órbita.</td>
 </tr>
 <tr>
-<td><code>_centrar(z, tle, utc0, perfil, f_sat, sintonia, corregido, avisos)</code> (180)</td>
+<td><code>_centrar(z, tle, utc0, perfil, f_sat, sintonia, corregido, avisos)</code> (181)</td>
 <td>Deja el satélite cerca de 0 Hz en la IQ.</td>
 </tr>
 <tr>
-<td><code>_guardar(filas, tramas, carpeta, base)</code> (197)</td>
+<td><code>_guardar(filas, tramas, carpeta, base)</code> (198)</td>
 <td>Escribe el CSV y el KISS.</td>
 </tr>
 <tr>
-<td><code>analizar(num, ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (209)</td>
+<td><code>analizar(num, ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (210)</td>
 <td>Flujo completo USP y archivos de salida.</td>
 </tr>
 </tbody>
@@ -3790,7 +3858,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesuvsqpy"><code>radiopases/uvsq.py</code></h2>
-<p>Paquetes BPSK AX.25 de UVSQ-SAT NG desde la IQ. <em>(196 líneas)</em></p>
+<p>Paquetes BPSK AX.25 de UVSQ-SAT NG desde la IQ. <em>(197 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -3800,35 +3868,35 @@
 </thead>
 <tbody>
 <tr>
-<td><code>es_uvsq(norad, nombre)</code> (27)</td>
+<td><code>es_uvsq(norad, nombre)</code> (28)</td>
 <td>Reconoce a UVSQ-SAT NG.</td>
 </tr>
 <tr>
-<td><code>rafagas(z)</code> (32)</td>
+<td><code>rafagas(z)</code> (33)</td>
 <td>Localiza las ráfagas en la IQ.</td>
 </tr>
 <tr>
-<td><code>_rrc(a, sps, span=8)</code> (54)</td>
+<td><code>_rrc(a, sps, span=8)</code> (55)</td>
 <td>Filtro adaptado de raíz de coseno alzado.</td>
 </tr>
 <tr>
-<td><code>crc_ok(b)</code> (71)</td>
+<td><code>crc_ok(b)</code> (72)</td>
 <td>Comprueba el CRC-16 de AX.25.</td>
 </tr>
 <tr>
-<td><code>tramas(simbolos)</code> (78)</td>
+<td><code>tramas(simbolos)</code> (79)</td>
 <td>Tramas HDLC con CRC en una fila de símbolos.</td>
 </tr>
 <tr>
-<td><code>leer_rafaga(z, t, dur)</code> (118)</td>
+<td><code>leer_rafaga(z, t, dur)</code> (119)</td>
 <td>Demodula una ráfaga BPSK.</td>
 </tr>
 <tr>
-<td><code>_indicativo(c)</code> (147)</td>
+<td><code>_indicativo(c)</code> (148)</td>
 <td>Indicativo de un campo AX.25.</td>
 </tr>
 <tr>
-<td><code>analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (151)</td>
+<td><code>analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (152)</td>
 <td>Flujo completo y archivos de salida.</td>
 </tr>
 </tbody>
@@ -3902,7 +3970,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesvoz_fmpy"><code>radiopases/voz_fm.py</code></h2>
-<p>Voces de un repetidor FM, sin ruido, desde la IQ. <em>(179 líneas)</em></p>
+<p>Voces de un repetidor FM, sin ruido, desde la IQ. <em>(180 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -3912,39 +3980,39 @@
 </thead>
 <tbody>
 <tr>
-<td><code>es_repetidor(s, freq_mhz)</code> (26)</td>
+<td><code>es_repetidor(s, freq_mhz)</code> (27)</td>
 <td>Dice si la señal elegida es un repetidor de voz FM.</td>
 </tr>
 <tr>
-<td><code>_discriminador(z)</code> (32)</td>
+<td><code>_discriminador(z)</code> (33)</td>
 <td>Demodulador FM de la IQ.</td>
 </tr>
 <tr>
-<td><code>transmisiones(z)</code> (38)</td>
+<td><code>transmisiones(z)</code> (39)</td>
 <td>Localiza los tramos con portadora por el silenciamiento del ruido.</td>
 </tr>
 <tr>
-<td><code>demodular(z, t0, t1, portadora_hz)</code> (59)</td>
+<td><code>demodular(z, t0, t1, portadora_hz)</code> (60)</td>
 <td>Audio de voz de un tramo, sin chasquidos.</td>
 </tr>
 <tr>
-<td><code>reducir_ruido(y, suelo_db=-20)</code> (75)</td>
+<td><code>reducir_ruido(y, suelo_db=-20)</code> (76)</td>
 <td>Resta el ruido de fondo (Ephraim-Malah).</td>
 </tr>
 <tr>
-<td><code>medir_voz(y)</code> (94)</td>
+<td><code>medir_voz(y)</code> (95)</td>
 <td>Mide si el tramo tiene tono de voz.</td>
 </tr>
 <tr>
-<td><code>nivelar(y, objetivo=0.16)</code> (115)</td>
+<td><code>nivelar(y, objetivo=0.16)</code> (116)</td>
 <td>Iguala el volumen de cada intervención.</td>
 </tr>
 <tr>
-<td><code>_guardar(ruta, y)</code> (127)</td>
+<td><code>_guardar(ruta, y)</code> (128)</td>
 <td>Escribe el WAV.</td>
 </tr>
 <tr>
-<td><code>analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (135)</td>
+<td><code>analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (136)</td>
 <td>Junta las voces limpias y la lista de transmisiones.</td>
 </tr>
 </tbody>

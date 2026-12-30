@@ -12,7 +12,7 @@ import numpy as np
 from PIL import ImageDraw
 from . import config as C, ficha, plantilla as T, sat
 from .publicar_datos import OR, FG, MU, _centro
-from .publicar_origami import VE, CAJA, _base, _pie, _filas_ficha, _con_foto, _video
+from .publicar_origami import VE, CAJA, _base, _pie, _filas_ficha, _video
 from .publish import _cargar, _sha
 
 DUR_CW = 39.0
@@ -26,7 +26,7 @@ def _legibles(consenso):
 
 def presentacion(nombre, fecha, ind, lugar, foto):
     b, d = _base(f"{nombre} · {fecha}", "CONOCE A CAS-2T")
-    y = _con_foto(b, 200, foto, 420)
+    y = T.foto(b, 200, foto, 420, ancho=800)
     _filas_ficha(d, y, [("Quién", "CAS-2T"), ("Hecho en", "China · CAMSAT y estudiantes"), ("Lanzado", "9 de noviembre de 2016"),
                         ("Tamaño", "CubeSat 2U"), ("Lleva", "Baliza morse y transpondedor FM"), ("Baliza", "435,710 MHz · CW")])
     _centro(d, 1180, "Desliza para ver lo que me contó  →", 30, VE, True)
@@ -52,7 +52,7 @@ def datos(nombre, fecha, n, consenso, ind, lugar):
 
 def tarjeta_satelite(nombre, ind, lugar, foto, orbita):
     b, d = _base(nombre, "TARJETA DEL SATÉLITE")
-    y = _con_foto(b, 195, foto, 280)
+    y = T.foto(b, 195, foto, 280, ancho=800)
     filas = [("Nombre", "CAS-2T"), ("NORAD", "41847"), ("País", "China"), ("Lanzamiento", "09/11/2016")]
     if orbita:
         filas += [("Órbita", f"{orbita['tipo']} · {orbita['inc']:.2f}°".replace(".", ",")), ("Altura y periodo", f"≈ {orbita['alt_km']:.0f} km · {orbita['periodo_min']:.1f} min".replace(".", ",")),

@@ -14,8 +14,9 @@ import numpy as np
 from PIL import Image, ImageDraw
 from matplotlib import cm
 from scipy.signal import butter, sosfiltfilt, spectrogram
-from . import audio, config as C, ficha, geoscan, kostka_pase as KP, kostka_tm, plantilla as T, publicar_geoscan, sat, telemetria_completa as TC, hades_tm
+from . import audio, config as C, ficha, geoscan, kostka_tm, plantilla as T, publicar_geoscan, sat, telemetria_completa as TC, hades_tm
 from .publish import _cargar, _sha
+from .audio import leer_iq
 
 FS = 48000
 W, H = 1080, 1350
@@ -168,7 +169,7 @@ def _trozos(r):
     sonido = audio.leer(C.DATOS / r["audio"])
     carpeta = (C.DATOS / r["audio"]).parent
     for p in sorted(carpeta.glob("*baseband*IQ*.wav")):
-        iq = KP.leer_iq(p)
+        iq = leer_iq(p)
         if iq and iq[0] == FS:
             return iq[1], True, sonido
     return sonido, False, sonido

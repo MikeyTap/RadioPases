@@ -15,7 +15,8 @@ import collections
 import numpy as np
 from scipy.signal import firwin, fftconvolve
 
-from . import config as C, kostka_pase as KP
+from . import config as C
+from .audio import leer_iq
 
 FS = 48000
 NORAD = 68796
@@ -212,7 +213,7 @@ def interpretar(tipo, texto):
 
 def analizar(ruta_iq, carpeta, log=print, progreso=lambda p: None):
     out = {"nombre": "ARICA-2", "modo": "CW (Morse)", "n_tramas": 0, "indicativo": None, "bloques": [], "parciales": [], "desfase_hz": None, "avisos": []}
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != FS:
         out["avisos"].append("ARICA-2: su baliza en Morse se lee desde la grabación IQ (banda base, 48 kHz) del SDR: carga ese WAV o un ZIP que lo incluya.")
         return out

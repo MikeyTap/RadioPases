@@ -13,7 +13,8 @@ import itertools
 import numpy as np
 from scipy.signal import fftconvolve, firwin, resample_poly
 
-from . import config as C, kostka_pase as KP, sat
+from . import config as C, sat
+from .audio import leer_iq
 
 FS = 48000
 NORAD, F_HZ = 63251, 401_850_000
@@ -150,7 +151,7 @@ def _indicativo(c):
 
 def analizar(ruta_iq, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None):
     out = {"nombre": "UVSQ-SAT NG", "modo": "BPSK 9600 AX.25", "n_tramas": 0, "n_rafagas": 0, "tramas": [], "avisos": []}
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != FS:
         out["avisos"].append("UVSQ-SAT NG: sus paquetes se leen desde la grabación IQ (banda base, 48 kHz) del SDR: carga ese WAV o un ZIP que lo incluya.")
         return out

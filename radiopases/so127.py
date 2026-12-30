@@ -24,7 +24,8 @@ from pathlib import Path
 import numpy as np
 from scipy.signal import fftconvolve, welch
 from scipy.ndimage import uniform_filter1d
-from . import config as C, kostka_pase as KP, rs_ccsds, so127_tm as TM, so127_voz as VOZ, publicar_voz
+from . import config as C, rs_ccsds, so127_tm as TM, so127_voz as VOZ, publicar_voz
+from .audio import leer_iq
 
 FS = 48000
 BAUD = 800
@@ -535,7 +536,7 @@ def analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None):
     info = SATELITES[num]; nom = info["nombre"]
     out = {"nombre": nom, "modo": "FSK 800 Bd: imagen, telemetría y voz", "n_paquetes": 0, "n_mcus": 0, "mcus_total": (ANCHO // 16) * (ALTO // 16), "paquetes": [],
            "telemetria": [], "n_tm": 0, "voz": None, "avisos": [], "archivos": {}}
-    iq = KP.leer_iq(ruta_iq) if ruta_iq else None
+    iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != FS:
         out["avisos"].append(f"{nom}: para leer sus datos hace falta la grabación IQ (banda base, 48 kHz) del SDR: carga ese WAV (48 kHz, con el nombre terminado en _IQ) o un ZIP que lo incluya. El audio solo no sirve.")
         return out

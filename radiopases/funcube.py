@@ -11,6 +11,7 @@ import numpy as np
 from scipy.signal import firwin, fftconvolve
 from scipy import fft as sfft
 from . import config as C
+from .audio import leer_iq
 
 NORAD = 39444
 FS = 9600
@@ -296,7 +297,6 @@ def historia(filas, tle, utc_rx, carpeta, log=print):
 
 
 def analizar(ruta_iq, utc0, tle, carpeta, log=print, progreso=lambda p: None):
-    from .kostka_pase import leer_iq
     out = {"n_tramas": 0, "avisos": [], "tramas": [], "mensajes": [], "campos": []}
     iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != 48000:

@@ -86,7 +86,7 @@ RESPALDO = {
     "kostka_debil": ["MAX_CANDIDATAS = 14", "UMBRAL_RAFAGA = 75", "UMBRAL_CABECERA = 35", "MARGEN_FALSO = 1.15", "ventana=0.16, salto=0.02", "> 1.0 for r in out", "range(0, 20, 5)", "_bits(bytes_cabecera(), 24)",
                      "np.arange(-25, 25.01, 0.25)", "ancho=3500, maxlen=130", "len(buenas) >= 3", "len(campos) < 3", "np.ceil(0.6 * total)", "np.ceil(0.8 * total)", "0 if i <= 8 else 1 if i <= 10 else 2",
                      "tolerancia=2.0", "umbral=2.0", "size=121"],
-    "kostka_pase": ["ancho < 7000", "not baliza and ancho >= 7000", "fs < 38400", "doppler_correction"],
+    "kostka_pase": ["ancho < 7000", "not baliza and ancho >= 7000", "doppler_correction"],
     "funcube": ["range(-3000, 3001, 500)", "(f > 1194) & (f < 1210)", "< 6.0", "range(600)", "abs(b) < 3", "< 8", "for alfa in (0.5, 0.35, 0.8)", "(\"coh\", 33)", "range(8)", "syncword_threshold=umbral", "\"--syncword_threshold\", \"12\"",
                 "timeout=900", "np.clip(s, -4, 4)", "t[0] >> 6 != 2", "len(s) >= 8", "c < 20", "range(centro - 6, centro + 7)", "len(mejor) < 2"],
     "tmicrosat": ["MAX_CANDIDATAS = 60", "MAX_CANDIDATAS_2 = 100", "NORADS_2 = (68433,)", "firwin(511, 3600, fs=FS)", "firwin(1023, 1400, fs=FS)", "UMBRAL = 70", "max_desf=4500", "> 0.3 for j in sel", "sel[:10]", "(desf, desf + 120, desf - 130)", "(None, 6000, 7500)", "e[\"puntaje\"] >= 35", "(0, -2, 2, -4, 4)",
