@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, resample_poly, sosfiltfilt, welch
-from . import config as C, cw, kostka, kostka_debil, kostka_tm
+from . import config as C, cw, kostka, kostka_debil, kostka_imagen, kostka_tm
 
 NOMBRES = {"uptime_min": ("U", "Tiempo total encendido", "min"), "reinicios": ("R", "Reinicios del radio", ""),
            "temp_mcu_c": ("T", "Temperatura del microcontrolador", "°C"), "temp_pa_c": ("P", "Temperatura del amplificador", "°C")}
@@ -49,8 +49,8 @@ def doppler_por_muestra(tle, utc0, n, fs, f_hz, perfil):
     return np.interp(np.arange(n) / fs, ts, fd)
 
 
-def senal_debil(fs, z, utc0, tle, perfil, rx, f_hz, log, progreso):
-    """Prepara el IQ (48 kS/s, centrado en el satelite) y lanza el decodificador de señal debil."""
+def iq_centrado(fs, z, utc0, tle, perfil, rx, f_hz):
+    """(IQ a 48 kS/s centrado en el satelite, Doppler por muestra o None)."""
     if fs != 48000:
         z = resample_poly(np.asarray(z), 48000, fs); fs = 48000
     z = np.asarray(z).astype(np.complex64); fd = None
@@ -59,6 +59,12 @@ def senal_debil(fs, z, utc0, tle, perfil, rx, f_hz, log, progreso):
         fd = doppler_por_muestra(tle, utc0, len(z), fs, f_hz, perfil)
         if not corregido:                                      # IQ sin corregir: se corrige aqui
             z = (z * np.exp(-2j * np.pi * np.cumsum(fd) / fs)).astype(np.complex64)
+    return z, fd
+
+
+def senal_debil(fs, z, utc0, tle, perfil, rx, f_hz, log, progreso):
+    """Prepara el IQ y lanza el decodificador de señal debil."""
+    z, fd = iq_centrado(fs, z, utc0, tle, perfil, rx, f_hz)
     return kostka_debil.buscar(z, fd, log=log, progreso=progreso)
 
 
@@ -113,6 +119,19 @@ def analizar(x, ruta_iq, utc0, tle, perfil, carpeta_res, log=print, progreso=lam
     log(f"KOSTKA 9600 Bd: {len(tramas)} trama(s) de OK0KST, {len(otras)} de otras estaciones, {azar} coincidencia(s) de CRC sin indicativo (descartadas)")
     baliza = [f for f in tramas if f["tipo"] == "baliza"]; digi = [f for f in tramas if f["tipo"] == "digipeater"]
 
+    imagen = None
+    if iq and ancho >= 7000:
+        log("KOSTKA: buscando imágenes SSDV en el IQ…")
+        try:
+            z_c, _ = iq_centrado(iq[0], iq[1], utc0, tle, perfil, rx, f_hz)
+            rel = lambda p: str(Path(p).resolve().relative_to(C.DATOS.resolve())).replace("\\", "/")
+            imagen = kostka_imagen.analizar(z_c, Path(carpeta_res) / "KOSTKA_imagen", rel, log=log, progreso=progreso_debil)
+            for i in (imagen or {}).get("imagenes", []):
+                i["utc"] = iso(utc0 + dt.timedelta(seconds=i["segundo"]))
+        except Exception as e:
+            log(f"KOSTKA imagen: error {type(e).__name__}: {e}")
+            avisos.append(f"La búsqueda de imágenes falló ({type(e).__name__}).")
+
     debil = None
     if debil_on and iq and not baliza and ancho >= 7000:
         log("KOSTKA: el decodificador normal no sacó balizas; empieza la lectura de señal débil (puede tardar entre 5 y 15 minutos)")
@@ -125,12 +144,19 @@ def analizar(x, ruta_iq, utc0, tle, perfil, carpeta_res, log=print, progreso=lam
         except Exception as e:
             log(f"KOSTKA señal débil: error {type(e).__name__}: {e}")
             avisos.append(f"La lectura de señal débil falló ({type(e).__name__}).")
-    return {"debil": debil, "cw": mensajes, "tramas": tramas, "otras_tramas": otras, "crc_descartadas": azar, "fuente_9k6": fuente,
+    return {"imagen": imagen, "debil": debil, "cw": mensajes, "tramas": tramas, "otras_tramas": otras, "crc_descartadas": azar, "fuente_9k6": fuente,
             "iq_semiancho_hz": None if ancho is None else round(ancho), "avisos": avisos,
             "qsl_paquetes": bool(baliza or digi), "n_balizas": len(baliza), "n_digi": len(digi)}
 
 
+def _imagenes(k):
+    return ((k or {}).get("imagen") or {}).get("imagenes") or []
+
+
 def veredicto(k):
+    if _imagenes(k):
+        n = sum(i["paquetes"] for i in _imagenes(k))
+        return f"KOSTKA: IMAGEN RECIBIDA ({n} paquetes con CRC)" + (f" + TRAMA AX.25 ({len(k['tramas'])})" if k["tramas"] else "")
     if k["tramas"]:
         return f"KOSTKA: TRAMA AX.25 DECODIFICADA ({len(k['tramas'])})"
     if (k.get("debil") or {}).get("rafagas"):
@@ -157,6 +183,9 @@ def resumen_md(k):
         L.append(f"  - {f['utc'][11:19]} UTC · {f['tipo']} · {f['origen']}>{f['destino']} · `{f['info_texto']}`")
         for c in (f.get("telemetria") or {}).get("campos", []):
             L.append(f"    - {c['etiqueta']}: {c['valor']} {c['unidad']}")
+    for i in _imagenes(k):
+        L.append(f"- Imagen SSDV n.º {i['id']} ({i['ancho']}×{i['alto']}) · {i['utc'][11:19]} UTC · {i['paquetes']} paquete(s) con CRC32 · "
+                 f"{i['bloques']} de {i['total']} bloques · `{i['archivo']}` (lo gris no llegó)")
     L += resumen_debil(k)
     L += [f"- ⚠ {a}" for a in k["avisos"]]
     return L
@@ -206,7 +235,7 @@ def crear_reporte(res, destino):
     """Carpeta (y ZIP) con el borrador del correo en ingles y los datos. Solo locator de 4 caracteres."""
     k = res.get("kostka")
     dr = ((k or {}).get("debil") or {}).get("rafagas") or []
-    if not k or not (k["cw"] or k["tramas"] or dr):
+    if not k or not (k["cw"] or k["tramas"] or dr or _imagenes(k)):
         return None
     destino = Path(destino); destino.mkdir(parents=True, exist_ok=True)
     for viejo in destino.iterdir():
@@ -224,6 +253,9 @@ def crear_reporte(res, destino):
         intro = ("I would like to share a partial reception of your 9k6 beacon. The signal was too weak for a standard decoder, so I used a soft-decision "
                  "sequence decoder. I do NOT have a frame with an independently verified CRC: please check the values below against your logs. "
                  "If you issue QSL cards and this kind of reception qualifies, I would be very happy to receive one.")
+    elif _imagenes(k):
+        asunto = f"KOSTKA SSDV image reception report - {call} - {ini[:10]}"
+        intro = "I would like to share a reception of your SSDV image transmission. Every packet used passes its CRC-32."
     else:
         asunto = f"KOSTKA CW reception report - {call} - {ini[:10]}"
         intro = "I would like to share a reception of your CW beacon. I did not decode any AX.25 packet in this recording, so this is a CW report only."
@@ -254,6 +286,9 @@ def crear_reporte(res, destino):
             if c["coincide"]:
                 L.append(f"  The uptime counters advance by {c['contador_s']} s; the bursts are {c['grabacion_s']:.1f} s apart in my recording.")
         L.append("  The FCS is computed inside the decoder search, so it is not evidence by itself.")
+    if _imagenes(k):
+        L += [""] + [f"SSDV image #{i['id']} ({i['ancho']}x{i['alto']}) at {i['utc'][11:19]} UTC: {i['paquetes']} packets with a valid CRC-32 "
+                     f"(numbers {', '.join(map(str, i['numeros']))}), {i['bloques']} of {i['total']} blocks. Picture and packets attached." for i in _imagenes(k)]
     L += ["", "I can also send the audio or IQ recording if it is useful.", "", "73,", f"{firma} - {call}"]
     (destino / "email_draft_EN.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
     if k["cw"]:
@@ -291,5 +326,9 @@ def crear_reporte(res, destino):
     with zipfile.ZipFile(destino / f"reporte_KOSTKA_{call}_{res['inicio_utc'][:10]}.zip", "w", zipfile.ZIP_DEFLATED) as zf:
         for f in destino.iterdir():
             if f.suffix in (".csv", ".kss") or f.name in ("email_draft_EN.txt", "full_telemetry_EN.md"):
+                zf.write(f, f.name)
+        for i in _imagenes(k):
+            img = C.DATOS / i["archivo"]
+            for f in [img, *img.parent.glob(f"ssdv_img{i['id']:02d}_*.bin")]:
                 zf.write(f, f.name)
     return destino

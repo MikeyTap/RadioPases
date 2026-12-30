@@ -385,19 +385,19 @@ Traduce los campos de la telemetría de UNNE-1B. *(169 líneas)*
 
 ## `radiopases/informe.py`
 
-Informe de recepción en HTML y PDF. *(361 líneas)*
+Informe de recepción en HTML y PDF. *(367 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `calidad(r, idioma)` (16) | Describe el pase sin dar la elevación. |
 | `_so_txt(t, en)` (36) | Traduce al inglés la telemetría de SO-127. |
 | `hallazgos(r, idioma='en')` (45) | Lista lo obtenido y si está verificado. |
-| `_img(ruta, ancho='100%')` (238) | Incrusta una imagen en el HTML. |
-| `_html(r, perfil, idioma, elevacion)` (245) | Construye el informe. |
-| `_edge()` (313) | Localiza Edge o Chrome. |
-| `_esperar_archivo(ruta, limite=30.0, paso=0.5)` (321) | Espera a que el PDF exista y deje de crecer. |
-| `a_pdf(ruta_html, ruta_pdf)` (334) | Imprime el HTML a PDF con el navegador oculto. |
-| `crear(r, idioma='en', elevacion=False, perfil=None)` (351) | Guarda HTML y PDF en la carpeta de la captura. |
+| `_img(ruta, ancho='100%')` (242) | Incrusta una imagen en el HTML. |
+| `_html(r, perfil, idioma, elevacion)` (249) | Construye el informe. |
+| `_edge()` (319) | Localiza Edge o Chrome. |
+| `_esperar_archivo(ruta, limite=30.0, paso=0.5)` (327) | Espera a que el PDF exista y deje de crecer. |
+| `a_pdf(ruta_html, ruta_pdf)` (340) | Imprime el HTML a PDF con el navegador oculto. |
+| `crear(r, idioma='en', elevacion=False, perfil=None)` (357) | Guarda HTML y PDF en la carpeta de la captura. |
 
 ## `radiopases/iq_generico.py`
 
@@ -474,25 +474,48 @@ Lectura de balizas 9600 de KOSTKA con señal débil. *(361 líneas)*
 | `coherencia_contadores(rafagas, tolerancia=2.0)` (292) | Compara contadores de balizas U con el tiempo grabado. |
 | `buscar(z, fd=None, log=print, progreso=lambda p: None)` (307) | Flujo completo de señal débil. |
 
+## `radiopases/kostka_imagen.py`
+
+Imágenes SSDV de KOSTKA con Reed-Solomon y CRC32. *(297 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `_portadora(x)` (21) | Desvío de la portadora de un trozo. |
+| `_descifrar(v)` (27) | De símbolos blandos a bits (G3RUH y NRZI). |
+| `_simbolos(m, pos)` (35) | Toma un valor por símbolo y deshace el giro MSK. |
+| `_fase(r, ventana)` (40) | Sigue la fase de la portadora. |
+| `_cabeceras(x)` (44) | Busca cabeceras de paquete en un bloque. |
+| `_agrupar(hallados)` (62) | Deja una posición por paquete y descarta las aisladas. |
+| `_quitar_relleno(bits, conf)` (72) | Quita los bits de relleno HDLC. |
+| `_leer(v, fijo)` (86) | Extrae un paquete y la confianza de cada byte. |
+| `_verificar(p)` (107) | Cabecera y CRC32 correctos. |
+| `_corregir(p, conf, borrados=(0, 6, 12, 18, 24, 28, 31))` (111) | Reed-Solomon con borrados, validado con CRC32. |
+| `_recuperar(z, ini, fijo)` (126) | Demodulación a fondo de un paquete. |
+| `buscar_paquetes(z, log=print, progreso=lambda p: None)` (180) | Todos los paquetes de imagen de un pase. |
+| `armar(paquetes)` (221) | Reconstruye la imagen; lo que falta queda gris. |
+| `analizar(z, carpeta, rel, log=print, progreso=lambda p: None)` (273) | Busca, verifica y guarda las imágenes. |
+
 ## `radiopases/kostka_pase.py`
 
-Análisis completo de un pase de KOSTKA y su reporte. *(295 líneas)*
+Análisis completo de un pase de KOSTKA y su reporte. *(334 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `leer_iq(ruta)` (17) | Lee un WAV estéreo como IQ. |
 | `ancho_iq(fs, z)` (28) | Estima el ancho que conserva el IQ. |
 | `doppler_por_muestra(tle, utc0, n, fs, f_hz, perfil)` (42) | Doppler calculado para cada muestra. |
-| `senal_debil(fs, z, utc0, tle, perfil, rx, f_hz, log, progreso)` (52) | Prepara el IQ y lanza la lectura débil. |
-| `campos_debil(r)` (65) | Añade nombre, unidad y escala a los campos leídos. |
-| `analizar(x, ruta_iq, utc0, tle, perfil, carpeta_res, log=print, progreso=lambda p: None, rx=None, f_hz=436870000.0, debil_on=True, progreso_debil=lambda p: None)` (80) | CW, AX.25 y, si procede, señal débil. |
-| `veredicto(k)` (133) | Frase de veredicto para KOSTKA, o nada. |
-| `resumen_md(k)` (144) | Sección de KOSTKA del resumen. |
-| `resumen_debil(k)` (165) | Sección de señal débil del resumen. |
-| `_ordenados(m)` (183) | Campos CW en el orden U, R, T, P. |
-| `_confianza(m, c)` (187) | Describe el respaldo de un campo CW. |
-| `_kiss(tramas)` (197) | Codifica tramas en formato KISS. |
-| `crear_reporte(res, destino)` (205) | Carpeta y ZIP del reporte para el equipo. |
+| `iq_centrado(fs, z, utc0, tle, perfil, rx, f_hz)` (52) | I/Q a 48 kS/s centrado en el satélite. |
+| `senal_debil(fs, z, utc0, tle, perfil, rx, f_hz, log, progreso)` (65) | Prepara el IQ y lanza la lectura débil. |
+| `campos_debil(r)` (71) | Añade nombre, unidad y escala a los campos leídos. |
+| `analizar(x, ruta_iq, utc0, tle, perfil, carpeta_res, log=print, progreso=lambda p: None, rx=None, f_hz=436870000.0, debil_on=True, progreso_debil=lambda p: None)` (86) | CW, AX.25 y, si procede, señal débil. |
+| `_imagenes(k)` (152) | Imágenes recibidas en el resultado. |
+| `veredicto(k)` (156) | Frase de veredicto para KOSTKA, o nada. |
+| `resumen_md(k)` (170) | Sección de KOSTKA del resumen. |
+| `resumen_debil(k)` (194) | Sección de señal débil del resumen. |
+| `_ordenados(m)` (212) | Campos CW en el orden U, R, T, P. |
+| `_confianza(m, c)` (216) | Describe el respaldo de un campo CW. |
+| `_kiss(tramas)` (226) | Codifica tramas en formato KISS. |
+| `crear_reporte(res, destino)` (234) | Carpeta y ZIP del reporte para el equipo. |
 
 ## `radiopases/kostka_tm.py`
 

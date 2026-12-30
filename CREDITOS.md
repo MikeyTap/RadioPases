@@ -17,7 +17,7 @@ La GPL versión 3 permite combinar este programa con código bajo AGPL versión 
 
 Implementaciones propias en Python de formatos publicados por:
 
-- **SSDV**, de Philip Heron (fsphil): [codeberg.org/fsphil/ssdv](https://codeberg.org/fsphil/ssdv) (GPL-3.0). Su código Reed-Solomon es de Phil Karn, KA9Q; `rs_ccsds.py` implementa el mismo código CCSDS.
+- **SSDV**, de Philip Heron (fsphil): [codeberg.org/fsphil/ssdv](https://codeberg.org/fsphil/ssdv) (GPL-3.0). Su código Reed-Solomon es de Phil Karn, KA9Q; `rs_ccsds.py` implementa el mismo código CCSDS. `kostka_imagen.py` y `so127.py` leen paquetes en este formato.
 - **KOSTKA (OK0KST)**: equipo YSpace (VUT, Chequia) y la página [cubesat.cz/telemetry-beacons](https://cubesat.cz/telemetry-beacons). Se usan los datos del formato; no se copia texto de la web.
 - **LRPT de Meteor-M** (OQPSK, códigos CCSDS y JPEG del instrumento MSU-MR): formato conocido gracias a [SatDump](https://github.com/SatDump/SatDump) (GPL-3.0) y [meteor_decode](https://github.com/dbdexter-dev/meteor_decode) de dbdexter (MIT). `lrpt.py` es una implementación propia, sin código de esos proyectos; usa el decodificador Viterbi de GNU Radio.
 - **Out of the Box**: la estructura de la trama EnduroSat es la que describe `endurosat_deframer` de [gr-satellites](https://github.com/daniestevez/gr-satellites) (GPL-3.0), de Daniel Estévez. `ootb.py` tiene demodulador propio, sin código de ese proyecto.

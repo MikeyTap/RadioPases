@@ -219,6 +219,10 @@ def hallazgos(r, idioma="en"):
             l.append(f"{m['utc'][11:19]} UTC, CW ~{m['wpm']} wpm: {campos or m.get('texto_literal', '')}")
         l.append("Automatic CW reading (majority vote); please verify." if en else "Lectura CW automática (por mayoría); conviene verificarla.")
         out.append(("KOSTKA CW beacon" if en else "Baliza CW de KOSTKA", l, False))
+    for i in (k.get("imagen") or {}).get("imagenes") or []:
+        out.append(("KOSTKA SSDV image (CRC-32 valid)" if en else "Imagen SSDV de KOSTKA (con CRC32)",
+                    [f"#{i['id']}, {i['utc'][11:19]} UTC: {i['paquetes']} packets, {i['bloques']}/{i['total']} blocks; grey areas were not received" if en
+                     else f"N.º {i['id']}, {i['utc'][11:19]} UTC: {i['paquetes']} paquetes, {i['bloques']}/{i['total']} bloques; lo gris no llegó"], True))
     d = k.get("debil") or {}
     if d.get("rafagas"):
         l = [f"{x['utc'][11:19]} UTC: {x['texto']}" for x in d["rafagas"]]
@@ -264,6 +268,8 @@ def _html(r, perfil, idioma, elevacion):
         marca = "" if ok else f" <span class='w'>· {T('tentative / unverified', 'tentativo / sin verificar')}</span>"
         h.append(f"<h3>{E(titulo)}{marca}</h3><ul>" + "".join(f"<li>{E(x)}</li>" for x in lineas) + "</ul>")
     if r.get("kostka"):
+        for i in (r["kostka"].get("imagen") or {}).get("imagenes") or []:
+            h.append(_img(i["archivo"], "70%"))
         h.append(kostka_tm.html_tablas(r, en))
     so = r.get("so127") or {}
     if so.get("telemetria"):

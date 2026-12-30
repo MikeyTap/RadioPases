@@ -8,7 +8,7 @@ Esta página reúne, en un solo lugar, **todo lo que la app decodifica o reconoc
 | SSTV (ISS y otros) | `sstv.py` | SSTV en audio FM | No | Imágenes y paquete de publicación | Grabaciones reales | [SSTV](06_sstv.md) |
 | Balizas CW | `cw.py`, `cwglide.py` | Telegrafía en audio | No | Texto, deriva del tono | Grabaciones reales | [CW](07_cw.md) |
 | Melodías de baliza | `melodia.py` | Notas en FM | Mejor con IQ | Secuencia de notas, audio limpio | Una melodía real | [Melodías, FM y digital](08_melodias_fm_digital.md) |
-| KOSTKA | `kostka*.py` | CW y 9600 baudios (señal débil) | Sí | Balizas **sin CRC verificado** | Un pase | [KOSTKA](09_kostka.md) |
+| KOSTKA | `kostka*.py` | CW, 9600 baudios (señal débil) e imagen SSDV | Sí | Imagen SSDV con CRC32; balizas débiles **sin CRC verificado** | Un pase | [KOSTKA](09_kostka.md) |
 | Meteor-M N2-4 y N2-3 | `lrpt.py` | LRPT OQPSK 72k/80k, 137 MHz | I/Q ancha (140 kHz o más) | Imagen por canales y compuesta; solo lo que pasa Reed-Solomon | Un pase de N2-4 (72k) | [Satélites soportados](22_satelites_soportados.md) |
 | AO-73 (FUNcube-1) | `funcube.py` | BPSK 1200 | Sí | Tramas con CRC, mensaje y órbita | Un pase | [AO-73](11_ao73.md) |
 | T.MicroSat-1 y 2 | `tmicrosat.py` | AX.25 9600 | Sí | Tramas con CRC; melodía en el 2 | Un pase de cada uno | [T.MicroSat](12_tmicrosat1.md) |

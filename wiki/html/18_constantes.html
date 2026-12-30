@@ -1171,6 +1171,63 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopaseskostka_imagenpy"><code>radiopases/kostka_imagen.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FS</code></td>
+<td>13</td>
+<td><code>48000</code></td>
+</tr>
+<tr>
+<td><code>U</code></td>
+<td>13</td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>L</code></td>
+<td>13</td>
+<td><code>196</code></td>
+</tr>
+<tr>
+<td><code>NB</code></td>
+<td>13</td>
+<td><code>198 * 8</code></td>
+</tr>
+<tr>
+<td><code>FU</code></td>
+<td>14</td>
+<td><code>FS * U</code></td>
+</tr>
+<tr>
+<td><code>CAB</code></td>
+<td>15</td>
+<td><code>b&quot;\x55\x66\xce\x63\xfa\x1c&quot;</code></td>
+</tr>
+<tr>
+<td><code>PATRON</code></td>
+<td>16</td>
+<td><code>np.array([(c &gt;&gt; i) &amp; 1 for c in CAB for i in range(8)], np.float32) * 2 - 1</code></td>
+</tr>
+<tr>
+<td><code>PASO_S</code></td>
+<td>17</td>
+<td><code>0.19</code></td>
+</tr>
+<tr>
+<td><code>CALIDAD</code></td>
+<td>18</td>
+<td><code>(1, 14, 29, 43, 50, 71, 86, 100)</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopaseskostka_pasepy"><code>radiopases/kostka_pase.py</code></h2>
 <table>
 <thead>

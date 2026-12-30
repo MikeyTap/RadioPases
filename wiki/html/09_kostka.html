@@ -2,7 +2,62 @@
 <h1 id="kostka-cw-y-ax25-9600">KOSTKA: CW y AX.25 9600</h1>
 <p>KOSTKA (OK0KST, NORAD 69935) transmite una baliza en morse y telemetría AX.25 a 9600 baudios con codificación G3RUH.</p>
 <h2 id="analisis-completo-del-pase">Análisis completo del pase</h2>
-<figure><div class="lienzo"><svg class="dg" viewBox="0 0 512 616" width="512" role="img" aria-label="kostka_pase.analizar" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,50 121,84"/><polyline class="ar" marker-end="url(#fl)" points="121,120 121,154"/><polyline class="ar" marker-end="url(#fl)" points="228,172 391,172 391,232"/><polyline class="ar" marker-end="url(#fl)" points="121,191 121,225"/><polyline class="ar" marker-end="url(#fl)" points="121,286 121,320"/><polyline class="ar" marker-end="url(#fl)" points="391,278 391,343 228,343"/><polyline class="ar" marker-end="url(#fl)" points="121,366 121,400"/><polyline class="ar" marker-end="url(#fl)" points="228,426 391,426 391,486"/><polyline class="ar" marker-end="url(#fl)" points="121,452 121,556"/><polyline class="ar" marker-end="url(#fl)" points="391,522 391,579 228,579"/><polygon class="nd dat" points="28,14 228,14 214,50 14,50"/><text class="tx" x="121" y="36" text-anchor="middle">Audio, IQ (opcional), TLE</text><rect class="nd pas" x="14" y="84" width="214" height="36" rx="5"/><text class="tx" x="121" y="106" text-anchor="middle">CW: decodificar_cw_completo</text><polygon class="nd dec" points="14,172 30,154 212,154 228,172 212,191 30,191"/><text class="tx" x="121" y="176" text-anchor="middle">¿Hay IQ?</text><rect class="nd pas" x="284" y="232" width="214" height="46" rx="5"/><text class="tx" x="391" y="252" text-anchor="middle">Sin IQ: probar con el audio y</text><text class="tx" x="391" y="267" text-anchor="middle">avisar</text><rect class="nd pas" x="14" y="225" width="214" height="61" rx="5"/><text class="tx" x="121" y="244" text-anchor="middle">Medir el ancho que conserva el</text><text class="tx" x="121" y="260" text-anchor="middle">IQ; avisar si es menor de ±7</text><text class="tx" x="121" y="274" text-anchor="middle">kHz</text><rect class="nd pas" x="14" y="320" width="214" height="46" rx="5"/><text class="tx" x="121" y="340" text-anchor="middle">decodificar_g3ruh y</text><text class="tx" x="121" y="354" text-anchor="middle">clasificar_tramas</text><polygon class="nd dec" points="14,426 30,400 212,400 228,426 212,452 30,452"/><text class="tx" x="121" y="422" text-anchor="middle">¿Sin balizas, con IQ y</text><text class="tx" x="121" y="438" text-anchor="middle">ancho suficiente?</text><rect class="nd pas" x="284" y="486" width="214" height="36" rx="5"/><text class="tx" x="391" y="508" text-anchor="middle">Lectura de señal débil</text><rect class="nd fin" x="14" y="556" width="214" height="46" rx="23"/><text class="tx" x="121" y="576" text-anchor="middle">CW, tramas, lecturas débiles y</text><text class="tx" x="121" y="590" text-anchor="middle">avisos</text><text class="et" x="233" y="166" text-anchor="start">no</text><text class="et" x="127" y="205" text-anchor="start">sí</text><text class="et" x="233" y="420" text-anchor="start">sí</text><text class="et" x="127" y="466" text-anchor="start">no</text></svg></div><figcaption>kostka_pase.analizar</figcaption></figure>
+<figure><div class="lienzo"><svg class="dg" viewBox="0 0 512 686" width="512" role="img" aria-label="kostka_pase.analizar" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="punta"/></marker></defs><polyline class="ar" marker-end="url(#fl)" points="121,50 121,84"/><polyline class="ar" marker-end="url(#fl)" points="121,120 121,154"/><polyline class="ar" marker-end="url(#fl)" points="228,172 391,172 391,232"/><polyline class="ar" marker-end="url(#fl)" points="121,191 121,225"/><polyline class="ar" marker-end="url(#fl)" points="121,286 121,320"/><polyline class="ar" marker-end="url(#fl)" points="391,278 391,343 228,343"/><polyline class="ar" marker-end="url(#fl)" points="121,366 121,400"/><polyline class="ar" marker-end="url(#fl)" points="121,436 121,470"/><polyline class="ar" marker-end="url(#fl)" points="228,496 391,496 391,556"/><polyline class="ar" marker-end="url(#fl)" points="121,522 121,626"/><polyline class="ar" marker-end="url(#fl)" points="391,592 391,649 228,649"/><polygon class="nd dat" points="28,14 228,14 214,50 14,50"/><text class="tx" x="121" y="36" text-anchor="middle">Audio, IQ (opcional), TLE</text><rect class="nd pas" x="14" y="84" width="214" height="36" rx="5"/><text class="tx" x="121" y="106" text-anchor="middle">CW: decodificar_cw_completo</text><polygon class="nd dec" points="14,172 30,154 212,154 228,172 212,191 30,191"/><text class="tx" x="121" y="176" text-anchor="middle">¿Hay IQ?</text><rect class="nd pas" x="284" y="232" width="214" height="46" rx="5"/><text class="tx" x="391" y="252" text-anchor="middle">Sin IQ: probar con el audio y</text><text class="tx" x="391" y="267" text-anchor="middle">avisar</text><rect class="nd pas" x="14" y="225" width="214" height="61" rx="5"/><text class="tx" x="121" y="244" text-anchor="middle">Medir el ancho que conserva el</text><text class="tx" x="121" y="260" text-anchor="middle">IQ; avisar si es menor de ±7</text><text class="tx" x="121" y="274" text-anchor="middle">kHz</text><rect class="nd pas" x="14" y="320" width="214" height="46" rx="5"/><text class="tx" x="121" y="340" text-anchor="middle">decodificar_g3ruh y</text><text class="tx" x="121" y="354" text-anchor="middle">clasificar_tramas</text><rect class="nd pas" x="14" y="400" width="214" height="36" rx="5"/><text class="tx" x="121" y="422" text-anchor="middle">Buscar imágenes SSDV en el IQ</text><polygon class="nd dec" points="14,496 30,470 212,470 228,496 212,522 30,522"/><text class="tx" x="121" y="492" text-anchor="middle">¿Sin balizas, con IQ y</text><text class="tx" x="121" y="508" text-anchor="middle">ancho suficiente?</text><rect class="nd pas" x="284" y="556" width="214" height="36" rx="5"/><text class="tx" x="391" y="578" text-anchor="middle">Lectura de señal débil</text><rect class="nd fin" x="14" y="626" width="214" height="46" rx="23"/><text class="tx" x="121" y="646" text-anchor="middle">CW, tramas, lecturas débiles y</text><text class="tx" x="121" y="660" text-anchor="middle">avisos</text><text class="et" x="233" y="166" text-anchor="start">no</text><text class="et" x="127" y="205" text-anchor="start">sí</text><text class="et" x="233" y="490" text-anchor="start">sí</text><text class="et" x="127" y="536" text-anchor="start">no</text></svg></div><figcaption>kostka_pase.analizar</figcaption></figure>
+<h2 id="imagenes-ssdv">Imágenes SSDV</h2>
+<p>KOSTKA también envía imágenes a 9600 baudios, en formato SSDV (320 × 240). <code>kostka_imagen</code> las busca en el I/Q, sin necesitar el audio.</p>
+<table>
+<thead>
+<tr>
+<th>Parte del paquete (196 bytes)</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-1</td>
+<td><code>55 66</code></td>
+</tr>
+<tr>
+<td>2-5</td>
+<td>Indicativo OK0KST en base 40</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Número de imagen</td>
+</tr>
+<tr>
+<td>7-8</td>
+<td>Número de paquete</td>
+</tr>
+<tr>
+<td>9-11</td>
+<td>Ancho y alto en bloques de 16, e indicador de calidad</td>
+</tr>
+<tr>
+<td>12-14</td>
+<td>Primer bloque que empieza en el paquete</td>
+</tr>
+<tr>
+<td>15-159</td>
+<td>Datos JPEG</td>
+</tr>
+<tr>
+<td>160-163</td>
+<td>CRC32</td>
+</tr>
+<tr>
+<td>164-195</td>
+<td>Reed-Solomon</td>
+</tr>
+</tbody>
+</table>
+<p>La descripción sale de una sola recepción; no se ha contrastado con documentación del equipo.</p>
+<ul>
+<li>Primero se buscan las cabeceras en todo el pase. Se sale un paquete cada 0,19 s.</li>
+<li>Cada paquete se demodula a fondo y se corrige con Reed-Solomon. <strong>Solo se acepta si pasa el CRC32.</strong></li>
+<li>Lo que no llega queda gris: no se rellena ni se retoca.</li>
+<li>Probado con un solo pase real: 18 de 58 paquetes detectados, unos 6 minutos de cálculo.</li>
+</ul>
 <h2 id="la-baliza-cw">La baliza CW</h2>
 <p>El mensaje esperado es <code>DE OK0KST = U&lt;min&gt; R&lt;n&gt; T&lt;c&gt; P&lt;c&gt; AR</code>.</p>
 <table>

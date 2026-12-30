@@ -1146,7 +1146,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesinformepy"><code>radiopases/informe.py</code></h2>
-<p>Informe de recepción en HTML y PDF. <em>(361 líneas)</em></p>
+<p>Informe de recepción en HTML y PDF. <em>(367 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -1168,27 +1168,27 @@
 <td>Lista lo obtenido y si está verificado.</td>
 </tr>
 <tr>
-<td><code>_img(ruta, ancho='100%')</code> (238)</td>
+<td><code>_img(ruta, ancho='100%')</code> (242)</td>
 <td>Incrusta una imagen en el HTML.</td>
 </tr>
 <tr>
-<td><code>_html(r, perfil, idioma, elevacion)</code> (245)</td>
+<td><code>_html(r, perfil, idioma, elevacion)</code> (249)</td>
 <td>Construye el informe.</td>
 </tr>
 <tr>
-<td><code>_edge()</code> (313)</td>
+<td><code>_edge()</code> (319)</td>
 <td>Localiza Edge o Chrome.</td>
 </tr>
 <tr>
-<td><code>_esperar_archivo(ruta, limite=30.0, paso=0.5)</code> (321)</td>
+<td><code>_esperar_archivo(ruta, limite=30.0, paso=0.5)</code> (327)</td>
 <td>Espera a que el PDF exista y deje de crecer.</td>
 </tr>
 <tr>
-<td><code>a_pdf(ruta_html, ruta_pdf)</code> (334)</td>
+<td><code>a_pdf(ruta_html, ruta_pdf)</code> (340)</td>
 <td>Imprime el HTML a PDF con el navegador oculto.</td>
 </tr>
 <tr>
-<td><code>crear(r, idioma='en', elevacion=False, perfil=None)</code> (351)</td>
+<td><code>crear(r, idioma='en', elevacion=False, perfil=None)</code> (357)</td>
 <td>Guarda HTML y PDF en la carpeta de la captura.</td>
 </tr>
 </tbody>
@@ -1445,8 +1445,76 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopaseskostka_imagenpy"><code>radiopases/kostka_imagen.py</code></h2>
+<p>Imágenes SSDV de KOSTKA con Reed-Solomon y CRC32. <em>(297 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_portadora(x)</code> (21)</td>
+<td>Desvío de la portadora de un trozo.</td>
+</tr>
+<tr>
+<td><code>_descifrar(v)</code> (27)</td>
+<td>De símbolos blandos a bits (G3RUH y NRZI).</td>
+</tr>
+<tr>
+<td><code>_simbolos(m, pos)</code> (35)</td>
+<td>Toma un valor por símbolo y deshace el giro MSK.</td>
+</tr>
+<tr>
+<td><code>_fase(r, ventana)</code> (40)</td>
+<td>Sigue la fase de la portadora.</td>
+</tr>
+<tr>
+<td><code>_cabeceras(x)</code> (44)</td>
+<td>Busca cabeceras de paquete en un bloque.</td>
+</tr>
+<tr>
+<td><code>_agrupar(hallados)</code> (62)</td>
+<td>Deja una posición por paquete y descarta las aisladas.</td>
+</tr>
+<tr>
+<td><code>_quitar_relleno(bits, conf)</code> (72)</td>
+<td>Quita los bits de relleno HDLC.</td>
+</tr>
+<tr>
+<td><code>_leer(v, fijo)</code> (86)</td>
+<td>Extrae un paquete y la confianza de cada byte.</td>
+</tr>
+<tr>
+<td><code>_verificar(p)</code> (107)</td>
+<td>Cabecera y CRC32 correctos.</td>
+</tr>
+<tr>
+<td><code>_corregir(p, conf, borrados=(0, 6, 12, 18, 24, 28, 31))</code> (111)</td>
+<td>Reed-Solomon con borrados, validado con CRC32.</td>
+</tr>
+<tr>
+<td><code>_recuperar(z, ini, fijo)</code> (126)</td>
+<td>Demodulación a fondo de un paquete.</td>
+</tr>
+<tr>
+<td><code>buscar_paquetes(z, log=print, progreso=lambda p: None)</code> (180)</td>
+<td>Todos los paquetes de imagen de un pase.</td>
+</tr>
+<tr>
+<td><code>armar(paquetes)</code> (221)</td>
+<td>Reconstruye la imagen; lo que falta queda gris.</td>
+</tr>
+<tr>
+<td><code>analizar(z, carpeta, rel, log=print, progreso=lambda p: None)</code> (273)</td>
+<td>Busca, verifica y guarda las imágenes.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopaseskostka_pasepy"><code>radiopases/kostka_pase.py</code></h2>
-<p>Análisis completo de un pase de KOSTKA y su reporte. <em>(295 líneas)</em></p>
+<p>Análisis completo de un pase de KOSTKA y su reporte. <em>(334 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -1468,43 +1536,51 @@
 <td>Doppler calculado para cada muestra.</td>
 </tr>
 <tr>
-<td><code>senal_debil(fs, z, utc0, tle, perfil, rx, f_hz, log, progreso)</code> (52)</td>
+<td><code>iq_centrado(fs, z, utc0, tle, perfil, rx, f_hz)</code> (52)</td>
+<td>I/Q a 48 kS/s centrado en el satélite.</td>
+</tr>
+<tr>
+<td><code>senal_debil(fs, z, utc0, tle, perfil, rx, f_hz, log, progreso)</code> (65)</td>
 <td>Prepara el IQ y lanza la lectura débil.</td>
 </tr>
 <tr>
-<td><code>campos_debil(r)</code> (65)</td>
+<td><code>campos_debil(r)</code> (71)</td>
 <td>Añade nombre, unidad y escala a los campos leídos.</td>
 </tr>
 <tr>
-<td><code>analizar(x, ruta_iq, utc0, tle, perfil, carpeta_res, log=print, progreso=lambda p: None, rx=None, f_hz=436870000.0, debil_on=True, progreso_debil=lambda p: None)</code> (80)</td>
+<td><code>analizar(x, ruta_iq, utc0, tle, perfil, carpeta_res, log=print, progreso=lambda p: None, rx=None, f_hz=436870000.0, debil_on=True, progreso_debil=lambda p: None)</code> (86)</td>
 <td>CW, AX.25 y, si procede, señal débil.</td>
 </tr>
 <tr>
-<td><code>veredicto(k)</code> (133)</td>
+<td><code>_imagenes(k)</code> (152)</td>
+<td>Imágenes recibidas en el resultado.</td>
+</tr>
+<tr>
+<td><code>veredicto(k)</code> (156)</td>
 <td>Frase de veredicto para KOSTKA, o nada.</td>
 </tr>
 <tr>
-<td><code>resumen_md(k)</code> (144)</td>
+<td><code>resumen_md(k)</code> (170)</td>
 <td>Sección de KOSTKA del resumen.</td>
 </tr>
 <tr>
-<td><code>resumen_debil(k)</code> (165)</td>
+<td><code>resumen_debil(k)</code> (194)</td>
 <td>Sección de señal débil del resumen.</td>
 </tr>
 <tr>
-<td><code>_ordenados(m)</code> (183)</td>
+<td><code>_ordenados(m)</code> (212)</td>
 <td>Campos CW en el orden U, R, T, P.</td>
 </tr>
 <tr>
-<td><code>_confianza(m, c)</code> (187)</td>
+<td><code>_confianza(m, c)</code> (216)</td>
 <td>Describe el respaldo de un campo CW.</td>
 </tr>
 <tr>
-<td><code>_kiss(tramas)</code> (197)</td>
+<td><code>_kiss(tramas)</code> (226)</td>
 <td>Codifica tramas en formato KISS.</td>
 </tr>
 <tr>
-<td><code>crear_reporte(res, destino)</code> (205)</td>
+<td><code>crear_reporte(res, destino)</code> (234)</td>
 <td>Carpeta y ZIP del reporte para el equipo.</td>
 </tr>
 </tbody>

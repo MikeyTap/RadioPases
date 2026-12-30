@@ -97,6 +97,9 @@ function panelKostka(k){let h='<div class="panel"><h2>KOSTKA · baliza CW</h2>';
   for(const f of k.tramas){const t=f.telemetria;h+=`<div><b>${f.utc.slice(11,19)} UTC · ${esc(t?t.tipo:f.tipo)}</b> · ${esc(f.origen)} → ${esc(f.destino)} ${esc((f.via||[]).join(', '))}<br><code>${esc(f.info_texto)}</code></div>`;
     if(t&&t.campos.length)h+=`<table class="tabla"><tbody>${t.campos.map(c=>`<tr><td>${esc(c.etiqueta)}</td><td>${esc(c.valor)} ${esc(c.unidad)}</td></tr>`).join('')}</tbody></table>`;if(t&&t.aviso)h+=`<div class="aviso">${esc(t.aviso)}</div>`}
   h+='</div>';
+  if(k.imagen&&k.imagen.imagenes.length){h+='<div class="panel"><h2>KOSTKA · imagen SSDV</h2>';
+    for(const i of k.imagen.imagenes)h+=`<div>Imagen n.º ${i.id} · ${i.utc.slice(11,19)} UTC · <b>${i.paquetes}</b> paquete(s) con CRC32 (${i.con_rs} corregidos con Reed-Solomon) · ${i.bloques} de ${i.total} bloques</div><img src="${U(i.archivo)}" style="width:100%;max-width:960px;border-radius:6px"><div>${bajar(i.archivo)}</div>`;
+    h+=`<div class="aviso">Paquetes detectados: ${k.imagen.detectados}. Lo gris no llegó: no se rellena ni se retoca.</div></div>`}
   if(k.debil)h+=panelDebil(k.debil);
   if(k.reporte)h+=`<div class="panel"><h2>Reporte para el equipo KOSTKA</h2><div class="aviso">${k.qsl_paquetes?'✔ Hay paquetes AX.25 verificados: el borrador permite pedir la QSL de paquetes.':(k.debil&&k.debil.rafagas.length)?'Hay lecturas de señal débil sin CRC verificado: el borrador lo dice y pide al equipo que las confirme.':'Todavía no hay paquetes AX.25 ni digipeater: el borrador es solo de CW y no pide esa QSL.'} La app no envía nada.</div><div class="acciones"><button class="boton" id="abrirKostka">Abrir carpeta del reporte</button></div></div>`;
   return h}

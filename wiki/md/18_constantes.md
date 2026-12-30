@@ -305,6 +305,20 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `_PRIOR` | 36 | <code>np.log(np.r_[np.full(10, 0.070), [0.22], np.full(29, 0.08 / 29), 0.0015, 0.0015]).astype(np.float32)</code> |
 | `_CODES` | 37 | <code>np.array([ord(c) for c in ALFA], np.int64)</code> |
 
+## `radiopases/kostka_imagen.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `FS` | 13 | <code>48000</code> |
+| `U` | 13 | <code>4</code> |
+| `L` | 13 | <code>196</code> |
+| `NB` | 13 | <code>198 * 8</code> |
+| `FU` | 14 | <code>FS * U</code> |
+| `CAB` | 15 | <code>b&quot;\x55\x66\xce\x63\xfa\x1c&quot;</code> |
+| `PATRON` | 16 | <code>np.array([(c &gt;&gt; i) &amp; 1 for c in CAB for i in range(8)], np.float32) * 2 - 1</code> |
+| `PASO_S` | 17 | <code>0.19</code> |
+| `CALIDAD` | 18 | <code>(1, 14, 29, 43, 50, 71, 86, 100)</code> |
+
 ## `radiopases/kostka_pase.py`
 
 | Constante | Línea | Valor en el código |

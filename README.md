@@ -18,6 +18,7 @@ Aplicación **local** para analizar grabaciones de pases de satélites de radioa
 | CubeBel-2, NIGHTJAR, Geoscan-2, Luča-1, UMKA-1 | Paquetes con CRC y telemetría | Sí | Uno o pocos pases |
 | Out of the Box (402,36 MHz) | Paquetes con CRC y fragmentos de la «Oda a la alegría» | Sí | Un pase |
 | SO-127 y UNNE-1B | Telemetría, imagen y voz | Sí | Uno o dos pases |
+| Imágenes de KOSTKA | La foto SSDV armada con los paquetes que pasan el CRC32; lo que falta queda gris | Sí | Un pase |
 | KOSTKA, FO-126, CAS-2T | Balizas, **sin suma de comprobación o con señal débil** | Sí | Un pase |
 | Otros satélites FSK/GMSK hasta 9600 baudios con perfil en gr-satellites | Tramas con CRC o Reed-Solomon; en AX.25 G3RUH 4800/9600 hay un segundo lector para señales débiles | Sí | Sobre todo señal sintética |
 

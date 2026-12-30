@@ -12,20 +12,45 @@ c [0,2] decision: ¿Hay IQ?
 d [1,3] paso: Sin IQ: probar con el audio y avisar
 e [0,3] paso: Medir el ancho que conserva el IQ; avisar si es menor de ±7 kHz
 f [0,4] paso: decodificar_g3ruh y clasificar_tramas
-g [0,5] decision: ¿Sin balizas, con IQ y ancho suficiente?
-h [1,6] paso: Lectura de señal débil
-i [0,7] fin: CW, tramas, lecturas débiles y avisos
+j [0,5] paso: Buscar imágenes SSDV en el IQ
+g [0,6] decision: ¿Sin balizas, con IQ y ancho suficiente?
+h [1,7] paso: Lectura de señal débil
+i [0,8] fin: CW, tramas, lecturas débiles y avisos
 a -> b
 b -> c
 c -> d : no
 c -> e : sí
 e -> f
 d -> f
-f -> g
+f -> j
+j -> g
 g -> h : sí
 g -> i : no
 h -> i
 ```
+
+## Imágenes SSDV
+
+KOSTKA también envía imágenes a 9600 baudios, en formato SSDV (320 × 240). `kostka_imagen` las busca en el I/Q, sin necesitar el audio.
+
+| Parte del paquete (196 bytes) | Contenido |
+|---|---|
+| 0-1 | `55 66` |
+| 2-5 | Indicativo OK0KST en base 40 |
+| 6 | Número de imagen |
+| 7-8 | Número de paquete |
+| 9-11 | Ancho y alto en bloques de 16, e indicador de calidad |
+| 12-14 | Primer bloque que empieza en el paquete |
+| 15-159 | Datos JPEG |
+| 160-163 | CRC32 |
+| 164-195 | Reed-Solomon |
+
+La descripción sale de una sola recepción; no se ha contrastado con documentación del equipo.
+
+- Primero se buscan las cabeceras en todo el pase. Se sale un paquete cada 0,19 s.
+- Cada paquete se demodula a fondo y se corrige con Reed-Solomon. **Solo se acepta si pasa el CRC32.**
+- Lo que no llega queda gris: no se rellena ni se retoca.
+- Probado con un solo pase real: 18 de 58 paquetes detectados, unos 6 minutos de cálculo.
 
 ## La baliza CW
 
