@@ -203,8 +203,9 @@ def paquete(r, nota="", log=print):
         y[:] = np.resize(baliza, len(y))
         if x is not None:
             y[int(INTRO * FS):int((INTRO + ESCRIBE) * FS)] = 0
-    if x is not None:                                        # la ráfaga, repetida mientras se escribe el mensaje
-        for t in np.arange(INTRO, INTRO + ESCRIBE - len(x) / FS, len(x) / FS + 0.6):
+    if x is not None:                                        # la ráfaga repetida; sin baliza, durante todo el video
+        desde, hasta = (INTRO, INTRO + ESCRIBE) if baliza is not None else (0.3, dur)
+        for t in np.arange(desde, hasta - len(x) / FS, len(x) / FS + 0.6):
             i = int(t * FS)
             y[i:i + len(x)] = x
     sonido = au / f"{corto}_mensaje.wav"
@@ -232,7 +233,7 @@ def paquete(r, nota="", log=print):
               f"🎂 En español: «{trad}»" if trad else "",
               "Llegó dibujado con letras; míralo completo en la segunda imagen." if "\n" in m["texto"] else "",
               f"Equipo: {equipo} y RadioPases." if equipo else "Analizado con RadioPases.",
-              ("En el video suena la ráfaga real que traía el mensaje, repetida mientras aparece el texto. " if x is not None else "")
+              ((f"En el video suena la ráfaga real que traía el mensaje, repetida {'mientras aparece el texto' if baliza is not None else 'de principio a fin'}. ") if x is not None else "")
               + ("También suena la baliza Morse real que emitió en el mismo pase. " if baliza is not None else "")
               + "¿Tú también lo recibiste? 👇"]
     (ig / "texto_publicacion_instagram.txt").write_text(T.texto(perfil, "🛰️ Un mensaje desde el espacio", cuerpo, f_mhz, nombre), encoding="utf-8")

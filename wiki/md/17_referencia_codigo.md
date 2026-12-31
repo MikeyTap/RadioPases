@@ -930,7 +930,7 @@ Publicación de Instagram de SO-127: carrusel, video y texto. *(342 líneas)*
 
 ## `radiopases/publicar_texto.py`
 
-Publicación de Instagram de un mensaje de texto recibido. *(245 líneas)*
+Publicación de Instagram de un mensaje de texto recibido. *(246 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -942,7 +942,7 @@ Publicación de Instagram de un mensaje de texto recibido. *(245 líneas)*
 | `_baliza(r)` (89) | La baliza Morse real del pase a tono fijo, para que el video no quede mudo. |
 | `_dibujo_rafaga(r, segundo)` (102) | Espectrograma de la ráfaga del mensaje. |
 | `paquete(r, nota='', log=print)` (117) | Crea el video, las láminas y el texto. |
-| `publicar_texto(cid)` (244) | Crea el paquete de una captura. |
+| `publicar_texto(cid)` (245) | Crea el paquete de una captura. |
 
 ## `radiopases/publicar_voz.py`
 
