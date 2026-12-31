@@ -86,6 +86,19 @@ def _rafaga(r, segundo):
     return None
 
 
+def _baliza(r):
+    """La baliza Morse real del pase a tono fijo (la mas larga), o None."""
+    rutas = [C.DATOS / v for t in r.get("cw_deriva") or [] for v in (t.get("archivos") or {}).values() if str(v).endswith(".wav")]
+    rutas = [x for x in rutas if x.is_file()]
+    if not rutas:
+        return None
+    with wave.open(str(max(rutas, key=lambda x: x.stat().st_size))) as w:
+        if w.getframerate() != FS or w.getsampwidth() != 2:
+            return None
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16)[::w.getnchannels()].astype("f8")
+    return 0.3 * x / (np.percentile(np.abs(x), 99) + 1e-9)
+
+
 def _dibujo_rafaga(r, segundo):
     """Espectrograma de la señal de radio (I/Q) alrededor del mensaje: la ráfaga se ve brillante. None si no hay I/Q."""
     ruta = C.DATOS / (r.get("iq") or "")
@@ -185,6 +198,11 @@ def paquete(r, nota="", log=print):
 
     dur = INTRO + ESCRIBE + QUIETO + LAMINA * (len(tele) + 1)
     y = np.zeros(int(FS * dur))
+    baliza = _baliza(r)                                      # la baliza real del pase suena donde no va la rafaga
+    if baliza is not None:
+        y[:] = np.resize(baliza, len(y))
+        if x is not None:
+            y[int(INTRO * FS):int((INTRO + ESCRIBE) * FS)] = 0
     if x is not None:                                        # la ráfaga, repetida mientras se escribe el mensaje
         for t in np.arange(INTRO, INTRO + ESCRIBE - len(x) / FS, len(x) / FS + 0.6):
             i = int(t * FS)
@@ -215,6 +233,7 @@ def paquete(r, nota="", log=print):
               "Llegó dibujado con letras; míralo completo en la segunda imagen." if "\n" in m["texto"] else "",
               f"Equipo: {equipo} y RadioPases." if equipo else "Analizado con RadioPases.",
               ("En el video suena la ráfaga real que traía el mensaje, repetida mientras aparece el texto. " if x is not None else "")
+              + ("También suena la baliza Morse real que emitió en el mismo pase. " if baliza is not None else "")
               + "¿Tú también lo recibiste? 👇"]
     (ig / "texto_publicacion_instagram.txt").write_text(T.texto(perfil, "🛰️ Un mensaje desde el espacio", cuerpo, f_mhz, nombre), encoding="utf-8")
     _sha(P)

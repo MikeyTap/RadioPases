@@ -1,6 +1,6 @@
 # Referencia del código
 
-Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se **leen del código** al generar este wiki (2026-12-30); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.
+Todas las funciones, clases y métodos de primer nivel. Los nombres, las firmas y los números de línea se **leen del código** al generar este wiki (2026-12-31); las descripciones se escribieron tras revisar el código. Las funciones definidas dentro de otras no se listan.
 
 ## `run.py`
 
@@ -409,7 +409,7 @@ Informe de recepción en HTML y PDF. *(367 líneas)*
 
 ## `radiopases/iq_generico.py`
 
-Decodificación desde la IQ para cualquier satélite FSK, GFSK, GMSK o AFSK con perfil de gr_satellites. *(243 líneas)*
+Decodificación desde la IQ para cualquier satélite FSK, GFSK, GMSK o AFSK con perfil de gr_satellites. *(276 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -422,10 +422,12 @@ Decodificación desde la IQ para cualquier satélite FSK, GFSK, GMSK o AFSK con 
 | `centrar(z, tle, utc0, perfil, f_sat, sintonia, corregido, baud, dev, avisos, nombre)` (103) | Quita la sintonía y el Doppler; si no se sabe si el SDR lo quitó, elige la versión que puntúa más. |
 | `plan(z, pares)` (123) | Lista de pruebas: sin mover y con el desfase estimado, tres filtros cada una. |
 | `decodificar(z, pares, tmp, log=print, progreso=lambda p: None, nombre='')` (143) | Corre todas las pruebas y después los controles de ruido; devuelve tramas únicas y controles. |
-| `admite_coherente(t)` (168) | Dice si un transmisor es de los que lee el segundo lector (gmsk_coherente). |
-| `es_dudosa(datos, trama)` (173) | Dice si una trama AX.25 no tiene indicativos legibles. |
-| `guardar(filas, carpeta, base)` (178) | Escribe el CSV y el KISS de las tramas. |
-| `analizar(nombre, pares, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, carpeta, rx=None, log=print, progreso=lambda p: None)` (189) | Flujo completo de la ruta genérica desde la IQ y archivos de salida. |
+| `_inicio_rafaga(z)` (168) | Segundo en que empieza la ráfaga más fuerte de un trozo. |
+| `ubicar(z, pares, datos, variantes, tmp)` (178) | Segundo de la grabación en que llegó una trama, partiendo en mitades con el mismo decodificador. |
+| `admite_coherente(t)` (196) | Dice si un transmisor es de los que lee el segundo lector (gmsk_coherente). |
+| `es_dudosa(datos, trama)` (201) | Dice si una trama AX.25 no tiene indicativos legibles. |
+| `guardar(filas, carpeta, base)` (206) | Escribe el CSV y el KISS de las tramas. |
+| `analizar(nombre, pares, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, carpeta, rx=None, log=print, progreso=lambda p: None)` (217) | Flujo completo de la ruta genérica desde la IQ y archivos de salida. |
 
 ## `radiopases/kostka.py`
 
@@ -928,7 +930,7 @@ Publicación de Instagram de SO-127: carrusel, video y texto. *(342 líneas)*
 
 ## `radiopases/publicar_texto.py`
 
-Publicación de Instagram de un mensaje de texto recibido. *(226 líneas)*
+Publicación de Instagram de un mensaje de texto recibido. *(245 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -937,9 +939,10 @@ Publicación de Instagram de un mensaje de texto recibido. *(226 líneas)*
 | `_renglones(texto)` (40) | Parte el mensaje en renglones. |
 | `_escribir(dr, texto, y0, alto, visibles=None)` (47) | Dibuja el mensaje, entero o a medio escribir. |
 | `_rafaga(r, segundo)` (62) | Sonido real del paquete del mensaje. |
-| `_dibujo_rafaga(r, segundo)` (89) | Espectrograma de la ráfaga del mensaje. |
-| `paquete(r, nota='', log=print)` (104) | Crea el video, las láminas y el texto. |
-| `publicar_texto(cid)` (225) | Crea el paquete de una captura. |
+| `_baliza(r)` (89) | La baliza Morse real del pase a tono fijo, para que el video no quede mudo. |
+| `_dibujo_rafaga(r, segundo)` (102) | Espectrograma de la ráfaga del mensaje. |
+| `paquete(r, nota='', log=print)` (117) | Crea el video, las láminas y el texto. |
+| `publicar_texto(cid)` (244) | Crea el paquete de una captura. |
 
 ## `radiopases/publicar_voz.py`
 

@@ -11,7 +11,7 @@ import csv
 import re
 import numpy as np
 from scipy.signal import firwin, oaconvolve
-from . import config as C, digital, gmsk_coherente as COH, sat
+from . import config as C, digital, gmsk_coherente as COH, mensajes, sat
 from .audio import leer_iq
 
 FS = 48000
@@ -165,6 +165,34 @@ def decodificar(z, pares, tmp, log=print, progreso=lambda p: None, nombre=""):
     return unicas, (tuple(controles) if controles else None), desf, len(variantes)
 
 
+def _inicio_rafaga(z):
+    """Segundo (dentro del trozo) donde empieza la rafaga mas fuerte."""
+    p = np.abs(oaconvolve(z, firwin(255, 7500, fs=FS).astype(np.float32), "same")) ** 2
+    p = np.convolve(p, np.ones(960) / 960, "same")                 # 20 ms
+    k = int(np.argmax(p)); medio = (p[k] + np.median(p)) / 2
+    while k > 0 and p[k - 1] > medio:
+        k -= 1
+    return k / FS
+
+
+def ubicar(z, pares, datos, variantes, tmp):
+    """Segundo de la grabacion en que llego una trama, partiendo en mitades con el mismo decodificador. None si no se logra."""
+    rutas = {t["nombre"]: ruta for ruta, t in pares}
+    for ruta, f, corte in [v for v in plan(z, pares)[0] if v[0] in rutas.values() and (v[1], v[2]) in variantes]:
+        x = audio_fm(z, f, corte); a, b = 0, len(x)
+        while b - a > 4 * FS:
+            m = (a + b) // 2
+            for c, d in ((a, m + FS), (m - FS, b)):               # mitades solapadas: la rafaga queda entera en una
+                if any(t["bytes"] == datos for t in digital._correr(ruta, x[c:d], tmp)[0]):
+                    a, b = c, d
+                    break
+            else:
+                break
+        if b - a <= 8 * FS:
+            return round(a / FS + _inicio_rafaga(z[a:b]), 2)
+    return None
+
+
 def admite_coherente(t):
     """FSK/GMSK AX.25 con G3RUH a 4800 o 9600 Bd: lo que sabe leer gmsk_coherente."""
     return "AFSK" not in t["modulacion"] and int(t["baud"]) in (4800, 9600) and "G3RUH" in t["trama"].upper()
@@ -203,6 +231,9 @@ def analizar(nombre, pares, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, carpe
     carpeta.mkdir(parents=True, exist_ok=True); tmp = carpeta / "_tmp.raw"
     try:
         unicas, controles, desf, n_var = decodificar(z, pares, tmp, log=log, progreso=progreso, nombre=nombre)
+        for datos, info in unicas.items():                        # la hora de los mensajes: el video usa su sonido real
+            if mensajes.extraer(datos):
+                info["segundo"] = ubicar(z, pares, datos, info["variantes"], tmp)
     finally:
         tmp.unlink(missing_ok=True)
     cabeceras = {}
@@ -210,7 +241,9 @@ def analizar(nombre, pares, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, carpe
         tx = next(t["nombre"] for _, t in pares if admite_coherente(t) and int(t["baud"]) == baud)
         halladas, cabs = COH.buscar(z, baud, log=log, progreso=lambda p: progreso(0.99), nombre=nombre)
         for datos in halladas:
-            unicas.setdefault(datos, {"tx": tx, "variantes": {("coherente", baud)}})
+            info = unicas.setdefault(datos, {"tx": tx, "variantes": {("coherente", baud)}})
+            if info.get("segundo") is None:
+                info["segundo"] = halladas[datos]
         for c, veces in cabs.items():
             if len(veces) >= 2:                     # leida en al menos dos rafagas distintas
                 cabeceras[c] = veces
@@ -224,7 +257,7 @@ def analizar(nombre, pares, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, carpe
         if es_dudosa(datos, tramas.get(info["tx"], info["tx"])):
             out["dudosas"] += 1; continue
         out["tramas"].append({"n": len(out["tramas"]) + 1, "bytes": len(datos), "indicativos": digital._indicativo_ax25(datos) or "",
-                              "transmisor": info["tx"], "variantes": len(info["variantes"]), "hex": datos.hex()})
+                              "transmisor": info["tx"], "variantes": len(info["variantes"]), "segundo": info.get("segundo"), "hex": datos.hex()})
     out["n_tramas"] = len(out["tramas"])
     if out["tramas"]:
         out["archivos"] = guardar(out["tramas"], carpeta, re.sub(r"[^A-Za-z0-9._-]+", "-", nombre))
