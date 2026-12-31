@@ -9,7 +9,11 @@ Todo lo que se da por recibido pasa una comprobación (CRC o Reed-Solomon). El M
 import collections
 import re
 import subprocess
+from pathlib import Path
+import tempfile
+import concurrent.futures
 import numpy as np
+from scipy.io import wavfile
 from . import config as C, camsat, digital, iq_generico, marina_imagen, mensajes, origami, patrones, perfiles as P, ssdv, voz_fm
 from .audio import leer_iq
 
@@ -57,25 +61,72 @@ PASADAS_MIN, PASADAS_MAX = 6, 12
 DESFASES = (0, 3000, -3000, 1500, -1500, 4500)          # Hz; cada vuelta mira un poco al lado y aparecen otras tramas
 
 
+def _perfiles_del_satelite(norad):
+    """Perfiles de gr_satellites del satélite cuyos formatos comprueban la trama (CRC o Reed-Solomon)."""
+    for pf in digital.perfiles_existentes([norad]):
+        texto = open(pf, encoding="utf-8", errors="replace").read()
+        if any(k in m for m in re.findall(r"^\s*framing:\s*(.+)$", texto, re.M) for k in CON_COMPROBACION):
+            yield pf
+
+
+def _correr_iq(pf, ruta_iq, desfase=0):
+    r = subprocess.run([C.GRSAT, pf, "--wavfile", str(ruta_iq), "--samp_rate", str(FS), "--iq", "--hexdump", "--f_offset", str(desfase)],
+                       env=C.entorno_gr(), capture_output=True, text=True, errors="replace", timeout=900)
+    return digital.tramas_hexdump(r.stdout)
+
+
+def ubicar(ruta_iq, norad, tramas, log=print, rafagas=8, ventana=4, paso=3):
+    """Pone 'segundo' a tramas del perfil del satélite, para que las publicaciones usen su sonido real.
+
+    Decodifica trozos cortos en paralelo y para cuando tiene 'rafagas' momentos distintos y todos los mensajes de texto."""
+    iq = wavfile.read(str(ruta_iq), mmap=True)[1]
+    faltan = {t["hex"]: t for t in tramas if t.get("segundo") is None}
+    textos = {x for h in faltan if (x := mensajes.extraer(bytes.fromhex(h)))}
+    perfiles, momentos = list(_perfiles_del_satelite(norad)), []
+    with tempfile.TemporaryDirectory() as tmp, concurrent.futures.ThreadPoolExecutor(6) as hilos:
+        def mirar(a, dur=ventana):
+            ruta = Path(tmp) / f"{a}_{dur}.wav"
+            wavfile.write(str(ruta), FS, np.asarray(iq[int(a * FS):int((a + dur) * FS)]))
+            hallados = [t["bytes"].hex() for pf in perfiles for t in _correr_iq(pf, ruta)]
+            ruta.unlink()
+            return a, hallados
+        inicios = list(range(0, max(1, len(iq) // FS - 1), paso))
+        for k in range(0, len(inicios), 12):
+            for a, hallados in hilos.map(mirar, inicios[k:k + 12]):
+                nuevas = [h for h in hallados if h in faltan]
+                if not nuevas:
+                    continue
+                # trozos de 1,5 s dentro del acierto: la trama está donde coinciden los que la vuelven a sacar.
+                # (la señal más fuerte no sirve: en un repetidor puede ser una voz y no los datos)
+                finos = list(hilos.map(lambda d: mirar(a + d, 1.5), (0, 0.5, 1, 1.5, 2, 2.5)))
+                for h in nuevas:
+                    donde = [ini for ini, hs in finos if h in hs]
+                    if not donde:                          # no se deja ubicar con precisión: mejor sin hora que mal puesta
+                        continue
+                    lo, hi = max(donde), min(donde) + 1.5
+                    segundo = round(lo if lo < hi else min(donde), 2)
+                    faltan.pop(h)["segundo"] = segundo
+                    textos.discard(mensajes.extraer(bytes.fromhex(h)))
+                    if all(abs(segundo - m) > 1.5 for m in momentos):
+                        momentos.append(segundo)
+            if len(momentos) >= rafagas and not textos:
+                break
+    log(f"Motor general: ubicados {len(momentos)} momentos con tramas en la grabación")
+
+
 def del_satelite(ruta_iq, norad, log=print):
     """El perfil propio del satélite en gr_satellites, directamente sobre la I/Q: vale para cualquier modulación (BPSK incluida).
 
     El audio FM no sirve para BPSK. Solo se admiten tramas de formatos con CRC o Reed-Solomon."""
     out, vistas = [], set()
-    for pf in digital.perfiles_existentes([norad]):
-        texto = open(pf, encoding="utf-8", errors="replace").read()
-        if not any(k in m for m in re.findall(r"^\s*framing:\s*(.+)$", texto, re.M) for k in CON_COMPROBACION):
-            continue
+    for pf in _perfiles_del_satelite(norad):
         log("Motor general: decodificando la I/Q con el perfil del satélite en gr_satellites")
         # gr_satellites no siempre saca las mismas tramas de la misma grabación: se repite y se juntan.
         # Se para cuando dos vueltas seguidas no traen nada nuevo (al menos PASADAS_MIN, como mucho PASADAS_MAX).
         sin_nada = 0
         for k in range(1, PASADAS_MAX + 1):
-            r = subprocess.run([C.GRSAT, pf, "--wavfile", str(ruta_iq), "--samp_rate", str(FS), "--iq", "--hexdump", "--f_offset",
-                                str(DESFASES[(k - 1) % len(DESFASES)])], env=C.entorno_gr(),
-                               capture_output=True, text=True, errors="replace", timeout=900)
             antes = len(out)
-            for t in digital.tramas_hexdump(r.stdout):
+            for t in _correr_iq(pf, ruta_iq, DESFASES[(k - 1) % len(DESFASES)]):
                 h = t["bytes"].hex()
                 if h and h not in vistas:
                     vistas.add(h)
@@ -120,7 +171,7 @@ def morse(z):
     return None
 
 
-def analizar(res, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, res_dir, rel, rx=None, log=print, progreso=lambda p: None):
+def analizar(res, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, res_dir, rel, rx=None, log=print, progreso=lambda p: None, propio=False):
     """Completa 'res' con lo que el motor general encuentre. No sustituye nada de los decodificadores propios."""
     iq = leer_iq(ruta_iq) if ruta_iq else None
     if not iq or iq[0] != FS:
@@ -130,7 +181,7 @@ def analizar(res, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, res_dir, rel, r
     z = z / (np.std(z) + 1e-20)
     sintonia = float(rx.get("nominal_hz") or f_sintonia)
     zc = iq_generico.centrar(z, tle, utc0, perfil, f_sat, sintonia, rx.get("doppler_correction"), 9600, 2400, [], res["nombre"])
-    hay_tramas = bool(patrones.tramas_de(res))
+    hay_tramas = bool(patrones.tramas_de(res) or (res.get("kostka") or {}).get("tramas"))
 
     # 1) paquetes: primero el perfil propio del satélite (si gr_satellites lo conoce)
     if not hay_tramas and C.GRSAT and res.get("norad"):
@@ -139,12 +190,13 @@ def analizar(res, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, res_dir, rel, r
             if d:
                 res["grsat"] = d
                 hay_tramas = True
+                ubicar(ruta_iq, int(res["norad"]), d["tramas"], log)
         except Exception as e:
             avisos.append(f"Motor general (perfil del satélite): falló ({e})"); log(f"Motor general, perfil: {e}")
 
     # 1b) barrido de modos corrientes
-    # el barrido es lento (hasta 45 min en un pase con muchas ráfagas): solo para satélites sin perfil propio
-    if (not hay_tramas and not res.get("sstv") and C.GRSAT and not (res.get("iqfsk") or {}).get("n_tramas")
+    # el barrido es lento (hasta 45 min en un pase con muchas ráfagas): solo para satélites sin decodificador ni perfil propio
+    if (not propio and not hay_tramas and not res.get("sstv") and C.GRSAT and not (res.get("iqfsk") or {}).get("n_tramas")
             and not digital.perfiles_existentes([int(res.get("norad") or 0)])):
         try:
             pares = _con_senal(zc, _perfiles_ciegos(res_dir / "universal", f_sat))

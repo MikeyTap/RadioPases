@@ -42,7 +42,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(935 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(946 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -64,15 +64,15 @@
 <td>Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos.</td>
 </tr>
 <tr>
-<td><code>_resumen(r, p)</code> (759)</td>
+<td><code>_resumen(r, p)</code> (770)</td>
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (914)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (925)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (926)</td>
+<td><code>listar()</code> (937)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -1422,7 +1422,7 @@
 </tbody>
 </table>
 <h2 id="radiopaseskostka_debilpy"><code>radiopases/kostka_debil.py</code></h2>
-<p>Lectura de balizas 9600 de KOSTKA con señal débil. <em>(361 líneas)</em></p>
+<p>Lectura de balizas 9600 de KOSTKA con señal débil. <em>(370 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -1432,67 +1432,71 @@
 </thead>
 <tbody>
 <tr>
-<td><code>_pulso()</code> (41)</td>
+<td><code>_pulso()</code> (42)</td>
 <td>Pulso principal de Laurent de GMSK.</td>
 </tr>
 <tr>
-<td><code>_secuencia()</code> (54)</td>
+<td><code>_secuencia()</code> (55)</td>
 <td>Secuencia del scrambler y su FFT, en caché.</td>
 </tr>
 <tr>
-<td><code>_dir(call, byte_final)</code> (66)</td>
+<td><code>_dir(call, byte_final)</code> (67)</td>
 <td>Codifica una dirección AX.25.</td>
 </tr>
 <tr>
-<td><code>bytes_cabecera(src='OK0KST', dst='CQ')</code> (70)</td>
+<td><code>bytes_cabecera(src='OK0KST', dst='CQ')</code> (71)</td>
 <td>Cabecera esperada de la baliza.</td>
 </tr>
 <tr>
-<td><code>_bits(datos, banderas)</code> (74)</td>
+<td><code>_bits(datos, banderas)</code> (75)</td>
 <td>Bits con relleno, precedidos de banderas.</td>
 </tr>
 <tr>
-<td><code>_canal(bits)</code> (84)</td>
+<td><code>_canal(bits)</code> (85)</td>
 <td>Aplica NRZI, scrambler y la conversión MSK a una plantilla.</td>
 </tr>
 <tr>
-<td><code>limpiar(z, fd, umbral=2.0)</code> (95)</td>
+<td><code>limpiar(z, fd, umbral=2.0)</code> (96)</td>
 <td>Atenúa interferencias fijas en tierra.</td>
 </tr>
 <tr>
-<td><code>detectar_rafagas(z, ventana=0.16, salto=0.02)</code> (113)</td>
+<td><code>detectar_rafagas(z, ventana=0.16, salto=0.02)</code> (114)</td>
 <td>Busca ráfagas GMSK por las dos líneas de la señal al cuadrado.</td>
 </tr>
 <tr>
-<td><code>_simbolos(z, t0, t1, fo, fase, pulso=None)</code> (138)</td>
+<td><code>_simbolos(z, t0, t1, fo, fase, pulso=None)</code> (139)</td>
 <td>Muestrea símbolos con el filtro adaptado.</td>
 </tr>
 <tr>
-<td><code>buscar_cabecera(z, t0, t1, fo, plantilla, fases=range(0, 20, 5), pols=(1, -1), bloque=32)</code> (146)</td>
+<td><code>buscar_cabecera(z, t0, t1, fo, plantilla, fases=range(0, 20, 5), pols=(1, -1), bloque=32)</code> (147)</td>
 <td>Correlación coherente con la cabecera en todos los estados.</td>
 </tr>
 <tr>
-<td><code>_preparar(z, e, plantilla, ddf=0.0, pulso=None)</code> (169)</td>
+<td><code>_preparar(z, e, plantilla, ddf=0.0, pulso=None)</code> (170)</td>
 <td>Ajusta frecuencia, fase y amplitud, y fija el estado inicial.</td>
 </tr>
 <tr>
-<td><code>_paso(S, y, s2, g1, g2, bits, mask)</code> (196)</td>
+<td><code>_paso(S, y, s2, g1, g2, bits, mask)</code> (197)</td>
 <td>Avanza un bit en todos los caminos de la búsqueda.</td>
 </tr>
 <tr>
-<td><code>decodificar_secuencia(pre, hdr, g1=0.015, g2=0.0001, ancho=3500, maxlen=130, final=1200)</code> (224)</td>
+<td><code>decodificar_secuencia(pre, hdr, g1=0.015, g2=0.0001, ancho=3500, maxlen=130, final=1200)</code> (225)</td>
 <td>Búsqueda en haz del texto.</td>
 </tr>
 <tr>
-<td><code>acordar(textos, total=None)</code> (262)</td>
+<td><code>acordar(textos, total=None)</code> (263)</td>
 <td>Acuerdo campo a campo con nivel de confianza.</td>
 </tr>
 <tr>
-<td><code>coherencia_contadores(rafagas, tolerancia=2.0)</code> (292)</td>
+<td><code>coherencia_contadores(rafagas, tolerancia=2.0)</code> (293)</td>
 <td>Compara contadores de balizas U con el tiempo grabado.</td>
 </tr>
 <tr>
-<td><code>buscar(z, fd=None, log=print, progreso=lambda p: None)</code> (307)</td>
+<td><code>_una_rafaga(entradas, inicio, T, punt, fo, pl, pl_falsa, hdr)</code> (308)</td>
+<td>Lee una ráfaga candidata a partir de su propio trozo de IQ.</td>
+</tr>
+<tr>
+<td><code>buscar(z, fd=None, log=print, progreso=lambda p: None)</code> (337)</td>
 <td>Flujo completo de señal débil.</td>
 </tr>
 </tbody>
@@ -2213,6 +2217,22 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopasesparalelopy"><code>radiopases/paralelo.py</code></h2>
+<p>Reparto de trabajos lentos entre varios núcleos. <em>(28 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>repartir(funcion, tareas)</code> (15)</td>
+<td>Ejecuta una función sobre muchas tareas en varios procesos y entrega los resultados en orden.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopasespatronespy"><code>radiopases/patrones.py</code></h2>
 <p>Búsqueda estadística de campos, textos escondidos y fotos en las tramas. <em>(460 líneas)</em></p>
 <table>
@@ -2322,7 +2342,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesplantillapy"><code>radiopases/plantilla.py</code></h2>
-<p>Diseño único de las publicaciones de Instagram. <em>(200 líneas)</em></p>
+<p>Diseño único de las publicaciones de Instagram. <em>(255 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2332,97 +2352,113 @@
 </thead>
 <tbody>
 <tr>
-<td><code>fnt(s, b=False)</code> (26)</td>
+<td><code>fnt(s, b=False)</code> (28)</td>
 <td>Fuente del tamaño pedido.</td>
 </tr>
 <tr>
-<td><code>texto_ajustado(d, xy, texto, tam, color, ancho=W - 120, negrita=False, anchor='la')</code> (33)</td>
+<td><code>con_pase(funcion)</code> (39)</td>
+<td>Decorador que deja a mano la captura de cada publicación.</td>
+</tr>
+<tr>
+<td><code>geometria(r=None)</code> (51)</td>
+<td>Altura máxima, distancia mínima, rumbo y dificultad del pase, redondeados.</td>
+</tr>
+<tr>
+<td><code>linea_pase(r=None)</code> (68)</td>
+<td>Línea corta del pase para láminas y tarjetas.</td>
+</tr>
+<tr>
+<td><code>texto_pase(r=None)</code> (74)</td>
+<td>Frase del pase para el texto de Instagram.</td>
+</tr>
+<tr>
+<td><code>texto_ajustado(d, xy, texto, tam, color, ancho=W - 120, negrita=False, anchor='la')</code> (84)</td>
 <td>Escribe una línea y reduce la letra hasta que quepa.</td>
 </tr>
 <tr>
-<td><code>lugar(perfil)</code> (40)</td>
+<td><code>lugar(perfil)</code> (91)</td>
 <td>Ciudad y locator de 4 caracteres.</td>
 </tr>
 <tr>
-<td><code>firma(perfil)</code> (45)</td>
+<td><code>firma(perfil)</code> (96)</td>
 <td>Indicativo, ciudad y locator de 4 caracteres.</td>
 </tr>
 <tr>
-<td><code>radio(r)</code> (49)</td>
+<td><code>radio(r)</code> (100)</td>
 <td>Radio de la captura, sin el modo.</td>
 </tr>
 <tr>
-<td><code>antena(r)</code> (53)</td>
+<td><code>antena(r)</code> (104)</td>
 <td>Antena de la captura, si está descrita.</td>
 </tr>
 <tr>
-<td><code>equipo(r)</code> (59)</td>
+<td><code>equipo(r)</code> (110)</td>
 <td>Radio y antena.</td>
 </tr>
 <tr>
-<td><code>con_que(r)</code> (63)</td>
+<td><code>con_que(r)</code> (114)</td>
 <td>Frase según se recibiera con SDR o con radio de mano.</td>
 </tr>
 <tr>
-<td><code>fecha(r, seg=0.0)</code> (67)</td>
+<td><code>fecha(r, seg=0.0)</code> (118)</td>
 <td>Fecha local, sin hora.</td>
 </tr>
 <tr>
-<td><code>mhz(f)</code> (71)</td>
+<td><code>mhz(f)</code> (122)</td>
 <td>Frecuencia con coma decimal.</td>
 </tr>
 <tr>
-<td><code>pantalla(perfil, r, nombre, que, tecnica, explica='', nota='', visual=None, ajuste='estirar', caja=CAJA_VISUAL)</code> (75)</td>
+<td><code>pantalla(perfil, r, nombre, que, tecnica, explica='', nota='', visual=None, ajuste='estirar', caja=CAJA_VISUAL)</code> (126)</td>
 <td>La pantalla estándar: nombre, qué es, línea técnica, señal, nota y firma.</td>
 </tr>
 <tr>
-<td><code>pon(b, visual, caja=CAJA_VISUAL, ajuste='estirar')</code> (92)</td>
+<td><code>pon(b, visual, caja=CAJA_VISUAL, ajuste='estirar')</code> (144)</td>
 <td>Coloca una imagen en el recuadro de la señal.</td>
 </tr>
 <tr>
-<td><code>espectrograma(x, fs, fmin=0.0, fmax=2000.0, nperseg=2048, piso=30)</code> (104)</td>
+<td><code>espectrograma(x, fs, fmin=0.0, fmax=2000.0, nperseg=2048, piso=30)</code> (156)</td>
 <td>Espectrograma de un audio como imagen.</td>
 </tr>
 <tr>
-<td><code>ejes(b, fmin, fmax, caja=CAJA_VISUAL)</code> (111)</td>
+<td><code>ejes(b, fmin, fmax, caja=CAJA_VISUAL)</code> (163)</td>
 <td>Escribe las frecuencias sobre el espectrograma.</td>
 </tr>
 <tr>
-<td><code>revelado(im, parte)</code> (117)</td>
+<td><code>revelado(im, parte)</code> (169)</td>
 <td>Imagen en penumbra que se va descubriendo.</td>
 </tr>
 <tr>
-<td><code>pantalla_cw(perfil, r, nombre, clip, fs, tono=None, nota='Señal real: solo filtrada y nivelada.', que='')</code> (125)</td>
+<td><code>pantalla_cw(perfil, r, nombre, clip, fs, tono=None, nota='Señal real: solo filtrada y nivelada.', que='')</code> (177)</td>
 <td>La pantalla estándar de una baliza CW.</td>
 </tr>
 <tr>
-<td><code>cursor(b, parte, caja=CAJA_VISUAL)</code> (137)</td>
+<td><code>cursor(b, parte, caja=CAJA_VISUAL)</code> (189)</td>
 <td>Copia con el cursor en la posición pedida.</td>
 </tr>
 <tr>
-<td><code>video(salida, cuadro, dur, audio, fps=FPS)</code> (144)</td>
+<td><code>video(salida, cuadro, dur, audio, fps=FPS)</code> (196)</td>
 <td>Une los cuadros con el audio en un MP4 sin metadatos.</td>
 </tr>
 <tr>
-<td><code>lamina(perfil, nombre, titulo, sub='', color=ORO, k=None, n=None)</code> (159)</td>
+<td><code>lamina(perfil, nombre, titulo, sub='', color=ORO, k=None, n=None)</code> (211)</td>
 <td>Base de una lámina de carrusel, con cabecera y firma.</td>
 </tr>
 <tr>
-<td><code>texto(perfil, gancho, parrafos, frecuencia, satelite, extra='')</code> (174)</td>
+<td><code>texto(perfil, gancho, parrafos, frecuencia, satelite, extra='')</code> (227)</td>
 <td>Texto de la publicación con frecuencia, firma y 5 etiquetas.</td>
 </tr>
 <tr>
-<td><code>fila(d, y, titulo, detalle)</code> (184)</td>
+<td><code>fila(d, y, titulo, detalle)</code> (239)</td>
 <td>Recuadro con título y detalle.</td>
 </tr>
 <tr>
-<td><code>foto(b, y, ruta, alto=330, ancho=900)</code> (191)</td>
+<td><code>foto(b, y, ruta, alto=330, ancho=900)</code> (246)</td>
 <td>Pega una foto centrada y acreditada.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_camsatpy"><code>radiopases/publicar_camsat.py</code></h2>
-<p>Publicación de Instagram de CAS-2T: carrusel, video y texto. <em>(145 líneas)</em></p>
+<p>Publicación de Instagram de CAS-2T: carrusel, video y texto. <em>(146 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2456,13 +2492,13 @@
 <td>Texto de Instagram.</td>
 </tr>
 <tr>
-<td><code>publicar_camsat(cid)</code> (88)</td>
+<td><code>publicar_camsat(cid)</code> (89)</td>
 <td>Crea el paquete de publicación de CAS-2T.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_canvaspy"><code>radiopases/publicar_canvas.py</code></h2>
-<p>Publicación de Instagram de CANVAS: carrusel, video y texto. <em>(173 líneas)</em></p>
+<p>Publicación de Instagram de CANVAS: carrusel, video y texto. <em>(174 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2492,13 +2528,13 @@
 <td>Junta las ráfagas reales para el video.</td>
 </tr>
 <tr>
-<td><code>publicar_canvas(cid)</code> (127)</td>
+<td><code>publicar_canvas(cid)</code> (128)</td>
 <td>Crea el paquete de publicación de CANVAS.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_datospy"><code>radiopases/publicar_datos.py</code></h2>
-<p>Publicación de Instagram para pases que solo traen datos. <em>(508 líneas)</em></p>
+<p>Publicación de Instagram para pases que solo traen datos. <em>(509 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2580,13 +2616,13 @@
 <td>Redacta el texto de Instagram.</td>
 </tr>
 <tr>
-<td><code>publicar_datos(cid, n=1, correo_op='')</code> (445)</td>
+<td><code>publicar_datos(cid, n=1, correo_op='')</code> (446)</td>
 <td>Crea la tarjeta, el video y el texto de los datos de un pase.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_fmpy"><code>radiopases/publicar_fm.py</code></h2>
-<p>Publicación de Instagram de un pase por un repetidor FM. <em>(130 líneas)</em></p>
+<p>Publicación de Instagram de un pase por un repetidor FM. <em>(132 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2600,11 +2636,11 @@
 <td>Dice si hay voces suficientes para publicar.</td>
 </tr>
 <tr>
-<td><code>paquete(r, log=print)</code> (27)</td>
+<td><code>paquete(r, log=print)</code> (28)</td>
 <td>Crea el video, las láminas y el texto.</td>
 </tr>
 <tr>
-<td><code>publicar_fm(cid)</code> (129)</td>
+<td><code>publicar_fm(cid)</code> (131)</td>
 <td>Crea el paquete de una captura.</td>
 </tr>
 </tbody>
@@ -2626,7 +2662,7 @@
 </tbody>
 </table>
 <h2 id="radiopasespublicar_marinapy"><code>radiopases/publicar_marina.py</code></h2>
-<p>Publicaciones de Instagram de la imagen y de los mensajes de MARINA. <em>(335 líneas)</em></p>
+<p>Publicaciones de Instagram de la imagen y de los mensajes de MARINA. <em>(339 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2652,41 +2688,41 @@
 <td>Sonido de los paquetes recibidos.</td>
 </tr>
 <tr>
-<td><code>paquete(r, log=print)</code> (70)</td>
+<td><code>paquete(r, log=print)</code> (71)</td>
 <td>Crea el video, las láminas y el texto.</td>
 </tr>
 <tr>
-<td><code>_mensajes(r)</code> (173)</td>
+<td><code>_mensajes(r)</code> (174)</td>
 <td>Textos para personas entre los paquetes.</td>
 </tr>
 <tr>
-<td><code>hay_mensaje(r)</code> (177)</td>
+<td><code>hay_mensaje(r)</code> (178)</td>
 <td>Dice si hay mensaje que publicar.</td>
 </tr>
 <tr>
-<td><code>_renglones(dr, texto, tam, ancho=940)</code> (181)</td>
+<td><code>_renglones(dr, texto, tam, ancho=940)</code> (182)</td>
 <td>Parte el mensaje en renglones.</td>
 </tr>
 <tr>
-<td><code>_escribir(dr, texto, y, tam, color, n=None, negrita=True, cx=540)</code> (198)</td>
+<td><code>_escribir(dr, texto, y, tam, color, n=None, negrita=True, cx=540)</code> (199)</td>
 <td>Escribe el mensaje centrado.</td>
 </tr>
 <tr>
-<td><code>paquete_mensaje(r, log=print)</code> (209)</td>
+<td><code>paquete_mensaje(r, log=print)</code> (211)</td>
 <td>Video, láminas y texto de un mensaje.</td>
 </tr>
 <tr>
-<td><code>publicar_marina(cid)</code> (330)</td>
+<td><code>publicar_marina(cid)</code> (333)</td>
 <td>Crea el paquete de una captura.</td>
 </tr>
 <tr>
-<td><code>publicar_marina_mensaje(cid)</code> (334)</td>
+<td><code>publicar_marina_mensaje(cid)</code> (338)</td>
 <td>Crea el paquete del mensaje de una captura.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_meteorpy"><code>radiopases/publicar_meteor.py</code></h2>
-<p>Publicación de Instagram de una imagen LRPT de Meteor. <em>(157 líneas)</em></p>
+<p>Publicación de Instagram de una imagen LRPT de Meteor. <em>(159 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2712,17 +2748,17 @@
 <td>Saca de la IQ un trozo audible de la señal.</td>
 </tr>
 <tr>
-<td><code>paquete(r, log=print)</code> (66)</td>
+<td><code>paquete(r, log=print)</code> (67)</td>
 <td>Crea el video, las láminas y el texto.</td>
 </tr>
 <tr>
-<td><code>publicar_meteor(cid)</code> (156)</td>
+<td><code>publicar_meteor(cid)</code> (158)</td>
 <td>Crea el paquete de una captura.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_origamipy"><code>radiopases/publicar_origami.py</code></h2>
-<p>Publicaciones de Instagram de FO-126: CW, telemetría y conjunta. <em>(256 líneas)</em></p>
+<p>Publicaciones de Instagram de FO-126: CW, telemetría y conjunta. <em>(257 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2792,13 +2828,13 @@
 <td>Los tres textos de Instagram.</td>
 </tr>
 <tr>
-<td><code>publicar_origami(cid)</code> (177)</td>
+<td><code>publicar_origami(cid)</code> (178)</td>
 <td>Crea las tres publicaciones de FO-126.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_so127py"><code>radiopases/publicar_so127.py</code></h2>
-<p>Publicación de Instagram de SO-127: carrusel, video y texto. <em>(342 líneas)</em></p>
+<p>Publicación de Instagram de SO-127: carrusel, video y texto. <em>(343 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2852,13 +2888,13 @@
 <td>Video con las diapositivas y el sonido real.</td>
 </tr>
 <tr>
-<td><code>publicar_so127(cid)</code> (300)</td>
+<td><code>publicar_so127(cid)</code> (301)</td>
 <td>Crea el paquete de publicación de SO-127.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_textopy"><code>radiopases/publicar_texto.py</code></h2>
-<p>Publicación de Instagram de un mensaje de texto recibido. <em>(246 líneas)</em></p>
+<p>Publicación de Instagram de un mensaje de texto recibido. <em>(248 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2896,17 +2932,17 @@
 <td>Espectrograma de la ráfaga del mensaje.</td>
 </tr>
 <tr>
-<td><code>paquete(r, nota='', log=print)</code> (117)</td>
+<td><code>paquete(r, nota='', log=print)</code> (118)</td>
 <td>Crea el video, las láminas y el texto.</td>
 </tr>
 <tr>
-<td><code>publicar_texto(cid)</code> (245)</td>
+<td><code>publicar_texto(cid)</code> (247)</td>
 <td>Crea el paquete de una captura.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublicar_vozpy"><code>radiopases/publicar_voz.py</code></h2>
-<p>Paquete de Instagram cuando un análisis recupera voz digital CODEC2. <em>(264 líneas)</em></p>
+<p>Paquete de Instagram cuando un análisis recupera voz digital CODEC2. <em>(266 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2940,17 +2976,17 @@
 <td>Recorta los dos tonos de la señal desde la IQ.</td>
 </tr>
 <tr>
-<td><code>paquete(r, log=print)</code> (138)</td>
+<td><code>paquete(r, log=print)</code> (139)</td>
 <td>Crea el video, la portada, el carrusel y el texto.</td>
 </tr>
 <tr>
-<td><code>publicar_voz(cid)</code> (263)</td>
+<td><code>publicar_voz(cid)</code> (265)</td>
 <td>Crea el paquete de voz de una captura.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="radiopasespublishpy"><code>radiopases/publish.py</code></h2>
-<p>Paquetes para publicar o reportar. <em>(368 líneas)</em></p>
+<p>Paquetes para publicar o reportar. <em>(373 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2972,35 +3008,35 @@
 <td>Formatea una hora.</td>
 </tr>
 <tr>
-<td><code>publicar_sstv(cid, n=1, correo_op='')</code> (32)</td>
+<td><code>publicar_sstv(cid, n=1, correo_op='')</code> (33)</td>
 <td>Paquete de una imagen SSTV.</td>
 </tr>
 <tr>
-<td><code>_ariss(P, r, s, perfil, loc)</code> (77)</td>
+<td><code>_ariss(P, r, s, perfil, loc)</code> (78)</td>
 <td>Texto con los campos del formulario de ARISS.</td>
 </tr>
 <tr>
-<td><code>_comunidad(P, r, s, perfil, loc, correo_op)</code> (102)</td>
+<td><code>_comunidad(P, r, s, perfil, loc, correo_op)</code> (103)</td>
 <td>Reporte de recepción para compartir.</td>
 </tr>
 <tr>
-<td><code>publicar_cw(cid, correo_op='')</code> (121)</td>
+<td><code>publicar_cw(cid, correo_op='')</code> (123)</td>
 <td>Paquete de CW de tono fijo.</td>
 </tr>
 <tr>
-<td><code>publicar_melodia(cid, n=1, correo_op='')</code> (158)</td>
+<td><code>publicar_melodia(cid, n=1, correo_op='')</code> (161)</td>
 <td>Paquete de una melodía.</td>
 </tr>
 <tr>
-<td><code>publicar_cw_deriva(cid, n=1, correo_op='')</code> (194)</td>
+<td><code>publicar_cw_deriva(cid, n=1, correo_op='')</code> (198)</td>
 <td>Paquete de CW con deriva.</td>
 </tr>
 <tr>
-<td><code>_escenas_pase(r)</code> (233)</td>
+<td><code>_escenas_pase(r)</code> (237)</td>
 <td>Elige las escenas del video del pase.</td>
 </tr>
 <tr>
-<td><code>publicar_pase(cid, n=1, correo_op='')</code> (288)</td>
+<td><code>publicar_pase(cid, n=1, correo_op='')</code> (293)</td>
 <td>Un solo video con todos los hallazgos publicables.</td>
 </tr>
 </tbody>
@@ -3422,7 +3458,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesssdvpy"><code>radiopases/ssdv.py</code></h2>
-<p>Imágenes SSDV con Reed-Solomon y CRC32, para cualquier satélite. <em>(357 líneas)</em></p>
+<p>Imágenes SSDV con Reed-Solomon y CRC32, para cualquier satélite. <em>(369 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -3488,19 +3524,27 @@
 <td>Demodulación a fondo de un paquete.</td>
 </tr>
 <tr>
-<td><code>buscar_paquetes(z, f, log=print, progreso=lambda p: None, nombre='SSDV')</code> (207)</td>
+<td><code>_de_bloque(x, f)</code> (207)</td>
+<td>Busca cabeceras de paquete en un bloque de señal.</td>
+</tr>
+<tr>
+<td><code>_tarea(z, ini, fijo, f)</code> (211)</td>
+<td>Recorta la señal que necesita un paquete para enviarla a un proceso.</td>
+</tr>
+<tr>
+<td><code>buscar_paquetes(z, f, log=print, progreso=lambda p: None, nombre='SSDV')</code> (217)</td>
 <td>Todos los paquetes de imagen de un pase.</td>
 </tr>
 <tr>
-<td><code>en_tramas(tramas)</code> (251)</td>
+<td><code>en_tramas(tramas)</code> (263)</td>
 <td>Paquetes SSDV dentro de tramas ya comprobadas.</td>
 </tr>
 <tr>
-<td><code>armar(paquetes)</code> (266)</td>
+<td><code>armar(paquetes)</code> (278)</td>
 <td>Reconstruye la imagen; lo que falta queda gris.</td>
 </tr>
 <tr>
-<td><code>guardar(paquetes, detectados, carpeta, rel, log=print, nombre='SSDV', etiqueta='imagen')</code> (319)</td>
+<td><code>guardar(paquetes, detectados, carpeta, rel, log=print, nombre='SSDV', etiqueta='imagen')</code> (331)</td>
 <td>Guarda las imágenes armadas y su resumen.</td>
 </tr>
 </tbody>
@@ -3790,7 +3834,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesuniversalpy"><code>radiopases/universal.py</code></h2>
-<p>Motor general: lo que se intenta con la I/Q de cualquier satélite. <em>(211 líneas)</em></p>
+<p>Motor general: lo que se intenta con la I/Q de cualquier satélite. <em>(263 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -3800,27 +3844,39 @@
 </thead>
 <tbody>
 <tr>
-<td><code>_perfiles_ciegos(carpeta, f_hz)</code> (24)</td>
+<td><code>_perfiles_ciegos(carpeta, f_hz)</code> (28)</td>
 <td>Perfiles para satélites sin perfil propio.</td>
 </tr>
 <tr>
-<td><code>_con_senal(z, pares)</code> (42)</td>
+<td><code>_con_senal(z, pares)</code> (46)</td>
 <td>Deja las velocidades en las que hay ráfagas.</td>
 </tr>
 <tr>
-<td><code>del_satelite(ruta_iq, norad, log=print)</code> (60)</td>
+<td><code>_perfiles_del_satelite(norad)</code> (64)</td>
+<td>Perfiles de gr_satellites que sirven para ese número de catálogo.</td>
+</tr>
+<tr>
+<td><code>_correr_iq(pf, ruta_iq, desfase=0)</code> (72)</td>
+<td>Pasa una I/Q por un perfil de gr_satellites y devuelve sus tramas.</td>
+</tr>
+<tr>
+<td><code>ubicar(ruta_iq, norad, tramas, log=print, rafagas=8, ventana=4, paso=3)</code> (78)</td>
+<td>Averigua en qué segundo de la grabación sonó cada trama.</td>
+</tr>
+<tr>
+<td><code>del_satelite(ruta_iq, norad, log=print)</code> (117)</td>
 <td>Decodifica la I/Q con el perfil del satélite, varias veces.</td>
 </tr>
 <tr>
-<td><code>_con_sentido(segundo, palabras)</code> (89)</td>
+<td><code>_con_sentido(segundo, palabras)</code> (140)</td>
 <td>Descarta lecturas Morse que son ruido.</td>
 </tr>
 <tr>
-<td><code>morse(z)</code> (99)</td>
+<td><code>morse(z)</code> (150)</td>
 <td>Baliza Morse leída desde la I/Q.</td>
 </tr>
 <tr>
-<td><code>analizar(res, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, res_dir, rel, rx=None, log=print, progreso=lambda p: None)</code> (123)</td>
+<td><code>analizar(res, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, res_dir, rel, rx=None, log=print, progreso=lambda p: None, propio=False)</code> (174)</td>
 <td>Completa el resultado con lo que encuentre el motor general.</td>
 </tr>
 </tbody>

@@ -10,7 +10,7 @@ import collections, zlib
 from pathlib import Path
 import numpy as np
 from scipy.signal import fftconvolve, firwin, resample_poly
-from . import acumula, rs_ccsds
+from . import acumula, paralelo, rs_ccsds
 
 FS, U = 48000, 4
 FU = FS * U
@@ -204,15 +204,25 @@ def _recuperar(z, ini, fijo, f):
     return None
 
 
+def _de_bloque(x, f):
+    return _cabeceras(x / (np.std(x) + 1e-20), f)
+
+
+def _tarea(z, ini, fijo, f):
+    """El trozo que necesita _recuperar para el paquete que empieza en 'ini' (así viaja poco a cada proceso)."""
+    a = max(0, ini - int(0.02 * FS))
+    return z[a:a + int((f.nb * 1.2 / 9600 + 0.042) * FS)], ini - a, fijo, f
+
+
 def buscar_paquetes(z, f, log=print, progreso=lambda p: None, nombre="SSDV"):
     """(z: IQ a 48 kS/s centrado en el satelite) -> ({(imagen, numero): (paquete, segundo, corregidos)}, detectados)."""
     z = np.asarray(z, np.complex64); paso, solape = 10 * FS, FS // 4
     hallados = {}
     inicios = range(0, max(1, len(z) - FS), paso)
-    for k, a in enumerate(inicios):
+    bloques = paralelo.repartir(_de_bloque, [(z[a:a + paso + solape], f) for a in inicios])
+    for k, (a, de_bloque) in enumerate(zip(inicios, bloques)):
         progreso(0.25 * k / len(inicios))
-        x = z[a:a + paso + solape]
-        for m, c in _cabeceras(x / (np.std(x) + 1e-20), f).items():
+        for m, c in de_bloque.items():
             hallados[a + m] = max(c, hallados.get(a + m, 0))
     posiciones = _agrupar(hallados)
     if not posiciones:
@@ -223,9 +233,9 @@ def buscar_paquetes(z, f, log=print, progreso=lambda p: None, nombre="SSDV"):
     def guardar(ini, p, corr):
         paquetes[(p[6], int.from_bytes(p[7:9], "big"))] = (p, round(ini / FS, 3), corr); hechos.add(ini)
 
-    for k, ini in enumerate(posiciones):
+    primera = paralelo.repartir(_recuperar, [_tarea(z, ini, f.cab, f) for ini in posiciones])
+    for k, (ini, r) in enumerate(zip(posiciones, primera)):
         progreso(0.25 + 0.4 * k / len(posiciones))
-        r = _recuperar(z, ini, f.cab, f)
         if r:
             guardar(ini, *r)
     # segunda vuelta: con la imagen ya identificada se conoce el numero de imagen, el tamaño y el numero de paquete
@@ -234,15 +244,17 @@ def buscar_paquetes(z, f, log=print, progreso=lambda p: None, nombre="SSDV"):
     orden = sorted((n, seg) for (_, n), (_, seg, _) in paquetes.items())
     pasos = [(b[1] - a[1]) / (b[0] - a[0]) for a, b in zip(orden, orden[1:]) if b[0] > a[0] and b[1] > a[1]]
     paso_s = float(np.median(pasos)) if pasos else f.nb * 1.2 / 9600
-    for k, ini in enumerate(pendientes):
-        progreso(0.65 + 0.35 * k / len(pendientes))
+    segunda = []
+    for ini in pendientes:
         if not paquetes:
             break
         (img, num), (p, seg, _) = min(paquetes.items(), key=lambda q: abs(q[1][1] - ini / FS))
         n = num + int(round((ini / FS - seg) / paso_s))
         if not 0 <= n < 65536 or (img, n) in paquetes:
             continue
-        r = _recuperar(z, ini, f.cab + bytes([img]) + n.to_bytes(2, "big") + p[9:12], f)
+        segunda.append((ini, _tarea(z, ini, f.cab + bytes([img]) + n.to_bytes(2, "big") + p[9:12], f)))
+    for k, ((ini, _), r) in enumerate(zip(segunda, paralelo.repartir(_recuperar, [t for _, t in segunda]))):
+        progreso(0.65 + 0.35 * k / len(segunda))
         if r:
             guardar(ini, *r)
     return paquetes, len(posiciones)
@@ -341,7 +353,7 @@ def guardar(paquetes, detectados, carpeta, rel, log=print, nombre="SSDV", etique
         ruta = carpeta / f"{etiqueta}_{img:02d}.png"
         dibujo(rgb, ruta)
         uno = next(iter(ps.values()))[0]
-        todos, pases = acumula.sumar(carpeta, f"ssdv:{indicativo(uno[:6])}:{img}:{uno[9]}x{uno[10]}", {n: v[0] for n, v in ps.items()})
+        todos, pases = acumula.sumar(carpeta, f"ssdv:{indicativo(uno[:6])}:{img}:{uno[9]}x{uno[10]}", {n: v[0][:-32] + bytes(32) for n, v in ps.items()})   # sin la paridad: no la cubre el CRC
         sumada = None
         if pases > 1:                                     # la imagen se completa con pases cercanos, rotulado
             try:

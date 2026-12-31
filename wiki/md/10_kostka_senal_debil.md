@@ -39,6 +39,8 @@ flowchart TD
   n_i --> n_j
 ```
 
+Las ráfagas se leen **en paralelo**: cada proceso recibe solo su trozo de IQ (`paralelo.py`). El resultado es el mismo que leyéndolas una tras otra.
+
 ## 1. Quitar interferencias fijas
 
 Una interferencia generada en tierra está quieta en la frecuencia original, mientras que el satélite se mueve por el Doppler. `limpiar` **deshace** la corrección Doppler, busca en bloques de unos 12 s las líneas que sobresalen más de 2 dB del fondo, las atenúa y vuelve a aplicar la corrección. Solo se usa si el `pass.json` indica si el IQ venía corregido.

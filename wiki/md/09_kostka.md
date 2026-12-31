@@ -52,7 +52,8 @@ La descripción sale de una sola recepción; no se ha contrastado con documentac
 - Primero se buscan las cabeceras en todo el pase. Se sale un paquete cada 0,19 s.
 - Cada paquete se demodula a fondo y se corrige con Reed-Solomon. **Solo se acepta si pasa el CRC32.**
 - Lo que no llega queda gris: no se rellena ni se retoca.
-- Probado con un solo pase real: 18 de 58 paquetes detectados, unos 6 minutos de cálculo.
+- La búsqueda y la corrección se reparten entre varios núcleos. En una grabación real de 8 minutos, el análisis completo bajó de unos 24 a 10,5 minutos en un equipo de 12 hilos, con los mismos 21 paquetes y 2 balizas.
+- Los paquetes de dos pases se comparan sin los bytes de Reed-Solomon (el CRC32 no los cubre y pueden variar). Con dos pases reales: 18 + 21 paquetes, 4 repetidos idénticos, 35 distintos (150 de 300 bloques).
 
 ## La baliza CW
 

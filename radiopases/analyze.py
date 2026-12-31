@@ -508,7 +508,8 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
         progreso(0.89, "Motor general")
         try:
             universal.analizar(res, ruta_iq, utc0, tle, perfil, f_sint, f_sat, res_dir, _rel, rx=rx, log=log,
-                               progreso=lambda p: progreso(0.89 + 0.07 * p, f"Motor general: {p * 100:.0f} %"))
+                               progreso=lambda p: progreso(0.89 + 0.07 * p, f"Motor general: {p * 100:.0f} %"),
+                               propio=bool(dedicado or num_usp or es_ar))
             if res.get("ssdv") or (res.get("iqfsk") or {}).get("general"):
                 res["iq"] = _rel(ruta_iq)
         except Exception as e:
@@ -724,6 +725,16 @@ def analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_fre
             (carpeta / "resultado.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
     except Exception as e:
         log(f"Paquete del mensaje: error {e}")
+
+    # ---------------- telemetria y paquetes de datos: su paquete de Instagram tambien se deja listo solo (no publica nada)
+    try:
+        from . import publicar_datos
+        if publicar_datos.tiene_datos(res):
+            progreso(0.99, "Datos recibidos: creando el paquete de Instagram")
+            res["paquete_datos"] = publicar_datos.publicar_datos(res["id"])
+            (carpeta / "resultado.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    except Exception as e:
+        log(f"Paquete de datos: error {e}")
 
     # ---------------- imagen de Meteor: el paquete de Instagram se deja listo solo (no publica nada)
     try:

@@ -18,6 +18,7 @@ from scipy import fft as sfft
 from scipy.ndimage import median_filter
 from scipy.signal import firwin, fftconvolve, resample_poly, stft, istft
 from scipy.special import erf
+from . import paralelo
 from . import kostka as K
 
 FS = 48000; BAUD = 9600; UP = 4; SPS = FS * UP // BAUD
@@ -304,6 +305,35 @@ def coherencia_contadores(rafagas, tolerancia=2.0):
 
 
 # ---------------------------------------------------------------- programa principal
+def _una_rafaga(entradas, inicio, T, punt, fo, pl, pl_falsa, hdr):
+    """Lee una ráfaga de su propio trozo de IQ. 'entradas' = [sin filtrar, filtrada]; 'inicio' = segundo donde empieza el trozo.
+    Devuelve (lectura o None, mensaje para el registro)."""
+    t = T - inicio
+    e = buscar_cabecera(entradas[0], t - VENTANA[0], t + VENTANA[1], fo, pl)
+    if not e or e["puntaje"] < UMBRAL_CABECERA:
+        return None, ""
+    lecturas = []
+    for i, (g1, g2, ddf, filtro) in enumerate(CONFIGS):
+        pre = _preparar(entradas[filtro], e, pl, ddf)
+        lecturas.append(decodificar_secuencia(pre, hdr, g1, g2)[1])
+        # si las dos primeras lecturas no tienen forma de baliza, no merece seguir
+        if i == 1 and not any(PREFIJOS.match(x) for x in lecturas):
+            break
+    buenas = [x for x in lecturas if PREFIJOS.match(x)]
+    campos = acordar(buenas, len(CONFIGS)) if len(buenas) >= 3 else []
+    if len(campos) < 3:
+        return None, ""
+    ef = buscar_cabecera(entradas[0], t - VENTANA[0], t + VENTANA[1], fo, pl_falsa)
+    falso = ef["puntaje"] if ef else 0.0
+    if e["puntaje"] < MARGEN_FALSO * falso:
+        return None, f"KOSTKA señal débil: ráfaga {T:.1f} s descartada (el indicativo falso puntúa {falso:.0f} frente a {e['puntaje']:.0f})"
+    t_cab = inicio + e["t0"] + (e["p"] * SPS + e["fase"]) / (FS * UP)
+    r = {"t": float(t_cab), "tipo": campos[0]["valor"], "campos": campos, "texto": ",".join(c["valor"] for c in campos),
+         "puntaje_cabecera": round(e["puntaje"], 1), "puntaje_indicativo_falso": round(falso, 1), "puntaje_rafaga": round(punt),
+         "lecturas": lecturas}
+    return r, f"KOSTKA señal débil: ráfaga {t_cab:.1f} s -> {r['texto']}  (sin CRC verificado)"
+
+
 def buscar(z, fd=None, log=print, progreso=lambda p: None):
     """z = IQ complejo a 48 kS/s centrado en el satelite. fd = Doppler corregido por muestra (Hz) o None si no se corrigio.
     Devuelve {rafagas:[...], descartadas:int, candidatas:int, coherencia:[...], limpieza:bool}."""
@@ -318,44 +348,23 @@ def buscar(z, fd=None, log=print, progreso=lambda p: None):
     cand = detectar_rafagas(zl)
     log(f"KOSTKA señal débil: {len(cand)} ráfaga(s) candidata(s) de 9600 Bd")
     progreso(0.08)
-    entradas = [zl.astype(np.complex128), None]
+    entera = zl.astype(np.complex128)
+    entradas = [entera, fftconvolve(entera, firwin(255, 6500, fs=FS), "same")]
     pl = _bits(bytes_cabecera(), 24); pl_falsa = _bits(bytes_cabecera(INDICATIVO_FALSO), 24); hdr = bytes_cabecera()
-    rafagas, descartadas = [], 0
-    for num, (T, punt, fo) in enumerate(sorted(cand)):
-        base = 0.08 + 0.92 * num / max(1, len(cand)); tramo = 0.92 / max(1, len(cand))
-        progreso(base)
+    tareas = []
+    for T, punt, fo in sorted(cand):
         if T < 0.2 or T * FS > len(z) - int(0.4 * FS):
             continue
-        e = buscar_cabecera(entradas[0], T - VENTANA[0], T + VENTANA[1], fo, pl)
-        if not e or e["puntaje"] < UMBRAL_CABECERA:
+        a = max(0, int(T) - 3)                             # segundos enteros: los tiempos se restan sin redondeos
+        tareas.append(([x[a * FS:(int(T) + 4) * FS] for x in entradas], a, T, punt, fo, pl, pl_falsa, hdr))
+    rafagas, descartadas = [], 0
+    for num, (r, mensaje) in enumerate(paralelo.repartir(_una_rafaga, tareas)):
+        progreso(0.08 + 0.92 * (num + 1) / max(1, len(tareas)))
+        if mensaje:
+            log(mensaje)
+        if r:
+            rafagas.append(r)
+        else:
             descartadas += 1
-            continue
-        if entradas[1] is None:
-            entradas[1] = fftconvolve(entradas[0], firwin(255, 6500, fs=FS), "same")
-        lecturas = []
-        for i, (g1, g2, ddf, filtro) in enumerate(CONFIGS):
-            pre = _preparar(entradas[filtro], e, pl, ddf)
-            lecturas.append(decodificar_secuencia(pre, hdr, g1, g2)[1])
-            progreso(base + tramo * (0.3 + 0.6 * (i + 1) / len(CONFIGS)))
-            # si las dos primeras lecturas no tienen forma de baliza, no merece seguir
-            if i == 1 and not any(PREFIJOS.match(t) for t in lecturas):
-                break
-        buenas = [t for t in lecturas if PREFIJOS.match(t)]
-        campos = acordar(buenas, len(CONFIGS)) if len(buenas) >= 3 else []
-        if len(campos) < 3:
-            descartadas += 1
-            continue
-        ef = buscar_cabecera(entradas[0], T - VENTANA[0], T + VENTANA[1], fo, pl_falsa)
-        falso = ef["puntaje"] if ef else 0.0
-        if e["puntaje"] < MARGEN_FALSO * falso:
-            log(f"KOSTKA señal débil: ráfaga {T:.1f} s descartada (el indicativo falso puntúa {falso:.0f} frente a {e['puntaje']:.0f})")
-            descartadas += 1
-            continue
-        t_cab = e["t0"] + (e["p"] * SPS + e["fase"]) / (FS * UP)
-        r = {"t": float(t_cab), "tipo": campos[0]["valor"], "campos": campos, "texto": ",".join(c["valor"] for c in campos),
-             "puntaje_cabecera": round(e["puntaje"], 1), "puntaje_indicativo_falso": round(falso, 1), "puntaje_rafaga": round(punt),
-             "lecturas": lecturas}
-        rafagas.append(r)
-        log(f"KOSTKA señal débil: ráfaga {t_cab:.1f} s -> {r['texto']}  (sin CRC verificado)")
     progreso(1.0)
     return {"rafagas": rafagas, "candidatas": len(cand), "descartadas": descartadas, "coherencia": coherencia_contadores(rafagas), "limpieza": fd is not None}

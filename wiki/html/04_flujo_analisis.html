@@ -167,7 +167,7 @@
 <tr>
 <td>1b</td>
 <td>Barrido FSK/GFSK de 1200 a 9600 baudios</td>
-<td>Satélite sin perfil, sin tramas y sin SSTV. Puede tardar hasta 45 min</td>
+<td>Satélite sin perfil ni decodificador propio, sin tramas y sin SSTV. Puede tardar hasta 45 min</td>
 </tr>
 <tr>
 <td>2</td>
@@ -186,6 +186,8 @@
 </tr>
 </tbody>
 </table>
+<p>El barrido no se hace en los satélites que ya tienen decodificador propio en la app (KOSTKA, AO-73, T.MicroSat, OptiSat y los demás): antes alargaba cada pase sin aportar nada.</p>
+<p>Cuando el paso 1 saca tramas, <code>universal.ubicar</code> vuelve a pasar trozos cortos de la grabación por el mismo decodificador para saber en qué segundo sonó cada una. Así el video del mensaje y el de los datos usan la ráfaga correcta y no salen mudos. Si al terminar hay datos, <code>analyze.py</code> genera también su paquete de Instagram.</p>
 <p>Solo se admiten tramas de formatos con CRC o Reed-Solomon. gr_satellites no siempre saca las mismas tramas de una misma grabación, así que el paso 1 la repite entre 6 y 12 veces con pequeños desfases y junta las tramas distintas; en señales al límite el total aún puede variar en una.</p>
 <p>La SSTV se busca en cualquier satélite (salvo Meteor), con ayuda de la I/Q si existe.</p>
 <p><strong>Límites.</strong> La imagen SSDV leída directamente de la señal, sin tramas, solo está para KOSTKA. La telemetría traducida sigue siendo propia de cada satélite: en los demás los bytes se muestran en crudo.</p>

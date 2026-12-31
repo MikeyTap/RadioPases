@@ -21,16 +21,16 @@ Suma entre pases cercanos los trozos de las imágenes que no caben en un pase. *
 
 ## `radiopases/analyze.py`
 
-Orquesta el análisis de una grabación y guarda los resultados. *(935 líneas)*
+Orquesta el análisis de una grabación y guarda los resultados. *(946 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `_rel(p)` (18) | Convierte una ruta en relativa a la carpeta de datos, con barras /. |
 | `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (22) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
 | `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (44) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
-| `_resumen(r, p)` (759) | Arma el resumen en Markdown. |
-| `_registrar(r, loc0, utc0)` (914) | Añade o reemplaza la fila de la captura en el registro CSV. |
-| `listar()` (926) | Lee todas las capturas para el diario. |
+| `_resumen(r, p)` (770) | Arma el resumen en Markdown. |
+| `_registrar(r, loc0, utc0)` (925) | Añade o reemplaza la fila de la captura en el registro CSV. |
+| `listar()` (937) | Lee todas las capturas para el diario. |
 
 ## `radiopases/arica2.py`
 
@@ -474,26 +474,27 @@ Baliza CW, AX.25 G3RUH 9600 y telemetría de KOSTKA. *(463 líneas)*
 
 ## `radiopases/kostka_debil.py`
 
-Lectura de balizas 9600 de KOSTKA con señal débil. *(361 líneas)*
+Lectura de balizas 9600 de KOSTKA con señal débil. *(370 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `_pulso()` (41) | Pulso principal de Laurent de GMSK. |
-| `_secuencia()` (54) | Secuencia del scrambler y su FFT, en caché. |
-| `_dir(call, byte_final)` (66) | Codifica una dirección AX.25. |
-| `bytes_cabecera(src='OK0KST', dst='CQ')` (70) | Cabecera esperada de la baliza. |
-| `_bits(datos, banderas)` (74) | Bits con relleno, precedidos de banderas. |
-| `_canal(bits)` (84) | Aplica NRZI, scrambler y la conversión MSK a una plantilla. |
-| `limpiar(z, fd, umbral=2.0)` (95) | Atenúa interferencias fijas en tierra. |
-| `detectar_rafagas(z, ventana=0.16, salto=0.02)` (113) | Busca ráfagas GMSK por las dos líneas de la señal al cuadrado. |
-| `_simbolos(z, t0, t1, fo, fase, pulso=None)` (138) | Muestrea símbolos con el filtro adaptado. |
-| `buscar_cabecera(z, t0, t1, fo, plantilla, fases=range(0, 20, 5), pols=(1, -1), bloque=32)` (146) | Correlación coherente con la cabecera en todos los estados. |
-| `_preparar(z, e, plantilla, ddf=0.0, pulso=None)` (169) | Ajusta frecuencia, fase y amplitud, y fija el estado inicial. |
-| `_paso(S, y, s2, g1, g2, bits, mask)` (196) | Avanza un bit en todos los caminos de la búsqueda. |
-| `decodificar_secuencia(pre, hdr, g1=0.015, g2=0.0001, ancho=3500, maxlen=130, final=1200)` (224) | Búsqueda en haz del texto. |
-| `acordar(textos, total=None)` (262) | Acuerdo campo a campo con nivel de confianza. |
-| `coherencia_contadores(rafagas, tolerancia=2.0)` (292) | Compara contadores de balizas U con el tiempo grabado. |
-| `buscar(z, fd=None, log=print, progreso=lambda p: None)` (307) | Flujo completo de señal débil. |
+| `_pulso()` (42) | Pulso principal de Laurent de GMSK. |
+| `_secuencia()` (55) | Secuencia del scrambler y su FFT, en caché. |
+| `_dir(call, byte_final)` (67) | Codifica una dirección AX.25. |
+| `bytes_cabecera(src='OK0KST', dst='CQ')` (71) | Cabecera esperada de la baliza. |
+| `_bits(datos, banderas)` (75) | Bits con relleno, precedidos de banderas. |
+| `_canal(bits)` (85) | Aplica NRZI, scrambler y la conversión MSK a una plantilla. |
+| `limpiar(z, fd, umbral=2.0)` (96) | Atenúa interferencias fijas en tierra. |
+| `detectar_rafagas(z, ventana=0.16, salto=0.02)` (114) | Busca ráfagas GMSK por las dos líneas de la señal al cuadrado. |
+| `_simbolos(z, t0, t1, fo, fase, pulso=None)` (139) | Muestrea símbolos con el filtro adaptado. |
+| `buscar_cabecera(z, t0, t1, fo, plantilla, fases=range(0, 20, 5), pols=(1, -1), bloque=32)` (147) | Correlación coherente con la cabecera en todos los estados. |
+| `_preparar(z, e, plantilla, ddf=0.0, pulso=None)` (170) | Ajusta frecuencia, fase y amplitud, y fija el estado inicial. |
+| `_paso(S, y, s2, g1, g2, bits, mask)` (197) | Avanza un bit en todos los caminos de la búsqueda. |
+| `decodificar_secuencia(pre, hdr, g1=0.015, g2=0.0001, ancho=3500, maxlen=130, final=1200)` (225) | Búsqueda en haz del texto. |
+| `acordar(textos, total=None)` (263) | Acuerdo campo a campo con nivel de confianza. |
+| `coherencia_contadores(rafagas, tolerancia=2.0)` (293) | Compara contadores de balizas U con el tiempo grabado. |
+| `_una_rafaga(entradas, inicio, T, punt, fo, pl, pl_falsa, hdr)` (308) | Lee una ráfaga candidata a partir de su propio trozo de IQ. |
+| `buscar(z, fd=None, log=print, progreso=lambda p: None)` (337) | Flujo completo de señal débil. |
 
 ## `radiopases/kostka_imagen.py`
 
@@ -730,6 +731,14 @@ Baliza CW con telemetría de FO-126 (OrigamiSat-2) desde la IQ. *(266 líneas)*
 | `tramas_de(segmentos, inicio_utc=None)` (202) | Acepta las tramas con encabezado u hora coherente. |
 | `analizar(num, ruta_iq, utc0, carpeta, log=print, progreso=lambda p: None)` (224) | Flujo completo de FO-126 y archivos de salida. |
 
+## `radiopases/paralelo.py`
+
+Reparto de trabajos lentos entre varios núcleos. *(28 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `repartir(funcion, tareas)` (15) | Ejecuta una función sobre muchas tareas en varios procesos y entrega los resultados en orden. |
+
 ## `radiopases/patrones.py`
 
 Búsqueda estadística de campos, textos escondidos y fotos en las tramas. *(460 líneas)*
@@ -767,36 +776,40 @@ Perfiles de gr_satellites que la versión instalada no trae (Geoscan 1 a 6, CANV
 
 ## `radiopases/plantilla.py`
 
-Diseño único de las publicaciones de Instagram. *(200 líneas)*
+Diseño único de las publicaciones de Instagram. *(255 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `fnt(s, b=False)` (26) | Fuente del tamaño pedido. |
-| `texto_ajustado(d, xy, texto, tam, color, ancho=W - 120, negrita=False, anchor='la')` (33) | Escribe una línea y reduce la letra hasta que quepa. |
-| `lugar(perfil)` (40) | Ciudad y locator de 4 caracteres. |
-| `firma(perfil)` (45) | Indicativo, ciudad y locator de 4 caracteres. |
-| `radio(r)` (49) | Radio de la captura, sin el modo. |
-| `antena(r)` (53) | Antena de la captura, si está descrita. |
-| `equipo(r)` (59) | Radio y antena. |
-| `con_que(r)` (63) | Frase según se recibiera con SDR o con radio de mano. |
-| `fecha(r, seg=0.0)` (67) | Fecha local, sin hora. |
-| `mhz(f)` (71) | Frecuencia con coma decimal. |
-| `pantalla(perfil, r, nombre, que, tecnica, explica='', nota='', visual=None, ajuste='estirar', caja=CAJA_VISUAL)` (75) | La pantalla estándar: nombre, qué es, línea técnica, señal, nota y firma. |
-| `pon(b, visual, caja=CAJA_VISUAL, ajuste='estirar')` (92) | Coloca una imagen en el recuadro de la señal. |
-| `espectrograma(x, fs, fmin=0.0, fmax=2000.0, nperseg=2048, piso=30)` (104) | Espectrograma de un audio como imagen. |
-| `ejes(b, fmin, fmax, caja=CAJA_VISUAL)` (111) | Escribe las frecuencias sobre el espectrograma. |
-| `revelado(im, parte)` (117) | Imagen en penumbra que se va descubriendo. |
-| `pantalla_cw(perfil, r, nombre, clip, fs, tono=None, nota='Señal real: solo filtrada y nivelada.', que='')` (125) | La pantalla estándar de una baliza CW. |
-| `cursor(b, parte, caja=CAJA_VISUAL)` (137) | Copia con el cursor en la posición pedida. |
-| `video(salida, cuadro, dur, audio, fps=FPS)` (144) | Une los cuadros con el audio en un MP4 sin metadatos. |
-| `lamina(perfil, nombre, titulo, sub='', color=ORO, k=None, n=None)` (159) | Base de una lámina de carrusel, con cabecera y firma. |
-| `texto(perfil, gancho, parrafos, frecuencia, satelite, extra='')` (174) | Texto de la publicación con frecuencia, firma y 5 etiquetas. |
-| `fila(d, y, titulo, detalle)` (184) | Recuadro con título y detalle. |
-| `foto(b, y, ruta, alto=330, ancho=900)` (191) | Pega una foto centrada y acreditada. |
+| `fnt(s, b=False)` (28) | Fuente del tamaño pedido. |
+| `con_pase(funcion)` (39) | Decorador que deja a mano la captura de cada publicación. |
+| `geometria(r=None)` (51) | Altura máxima, distancia mínima, rumbo y dificultad del pase, redondeados. |
+| `linea_pase(r=None)` (68) | Línea corta del pase para láminas y tarjetas. |
+| `texto_pase(r=None)` (74) | Frase del pase para el texto de Instagram. |
+| `texto_ajustado(d, xy, texto, tam, color, ancho=W - 120, negrita=False, anchor='la')` (84) | Escribe una línea y reduce la letra hasta que quepa. |
+| `lugar(perfil)` (91) | Ciudad y locator de 4 caracteres. |
+| `firma(perfil)` (96) | Indicativo, ciudad y locator de 4 caracteres. |
+| `radio(r)` (100) | Radio de la captura, sin el modo. |
+| `antena(r)` (104) | Antena de la captura, si está descrita. |
+| `equipo(r)` (110) | Radio y antena. |
+| `con_que(r)` (114) | Frase según se recibiera con SDR o con radio de mano. |
+| `fecha(r, seg=0.0)` (118) | Fecha local, sin hora. |
+| `mhz(f)` (122) | Frecuencia con coma decimal. |
+| `pantalla(perfil, r, nombre, que, tecnica, explica='', nota='', visual=None, ajuste='estirar', caja=CAJA_VISUAL)` (126) | La pantalla estándar: nombre, qué es, línea técnica, señal, nota y firma. |
+| `pon(b, visual, caja=CAJA_VISUAL, ajuste='estirar')` (144) | Coloca una imagen en el recuadro de la señal. |
+| `espectrograma(x, fs, fmin=0.0, fmax=2000.0, nperseg=2048, piso=30)` (156) | Espectrograma de un audio como imagen. |
+| `ejes(b, fmin, fmax, caja=CAJA_VISUAL)` (163) | Escribe las frecuencias sobre el espectrograma. |
+| `revelado(im, parte)` (169) | Imagen en penumbra que se va descubriendo. |
+| `pantalla_cw(perfil, r, nombre, clip, fs, tono=None, nota='Señal real: solo filtrada y nivelada.', que='')` (177) | La pantalla estándar de una baliza CW. |
+| `cursor(b, parte, caja=CAJA_VISUAL)` (189) | Copia con el cursor en la posición pedida. |
+| `video(salida, cuadro, dur, audio, fps=FPS)` (196) | Une los cuadros con el audio en un MP4 sin metadatos. |
+| `lamina(perfil, nombre, titulo, sub='', color=ORO, k=None, n=None)` (211) | Base de una lámina de carrusel, con cabecera y firma. |
+| `texto(perfil, gancho, parrafos, frecuencia, satelite, extra='')` (227) | Texto de la publicación con frecuencia, firma y 5 etiquetas. |
+| `fila(d, y, titulo, detalle)` (239) | Recuadro con título y detalle. |
+| `foto(b, y, ruta, alto=330, ancho=900)` (246) | Pega una foto centrada y acreditada. |
 
 ## `radiopases/publicar_camsat.py`
 
-Publicación de Instagram de CAS-2T: carrusel, video y texto. *(145 líneas)*
+Publicación de Instagram de CAS-2T: carrusel, video y texto. *(146 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -806,11 +819,11 @@ Publicación de Instagram de CAS-2T: carrusel, video y texto. *(145 líneas)*
 | `tarjeta_satelite(nombre, ind, lugar, foto, orbita)` (53) | Tarjeta pública del satélite. |
 | `conclusion(nombre, n, repetidos, ind, lugar)` (65) | Diapositiva de conclusión. |
 | `texto(nombre, fecha, n, repetidos, consenso, ind, lugar)` (80) | Texto de Instagram. |
-| `publicar_camsat(cid)` (88) | Crea el paquete de publicación de CAS-2T. |
+| `publicar_camsat(cid)` (89) | Crea el paquete de publicación de CAS-2T. |
 
 ## `radiopases/publicar_canvas.py`
 
-Publicación de Instagram de CANVAS: carrusel, video y texto. *(173 líneas)*
+Publicación de Instagram de CANVAS: carrusel, video y texto. *(174 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -819,11 +832,11 @@ Publicación de Instagram de CANVAS: carrusel, video y texto. *(173 líneas)*
 | `diapositivas(perfil, cv, foto, orbita, sonido, fecha)` (48) | Arma las diapositivas en orden. |
 | `texto(perfil, cv, fecha, freq)` (104) | Texto de Instagram. |
 | `_sonido(x, segundos, fs=48000)` (113) | Junta las ráfagas reales para el video. |
-| `publicar_canvas(cid)` (127) | Crea el paquete de publicación de CANVAS. |
+| `publicar_canvas(cid)` (128) | Crea el paquete de publicación de CANVAS. |
 
 ## `radiopases/publicar_datos.py`
 
-Publicación de Instagram para pases que solo traen datos. *(508 líneas)*
+Publicación de Instagram para pases que solo traen datos. *(509 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -845,17 +858,17 @@ Publicación de Instagram para pases que solo traen datos. *(508 líneas)*
 | `carrusel(r, R, perfil, nombre, foto, hora)` (285) | Genera el informe de telemetría en imágenes para un carrusel. |
 | `_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=())` (351) | Arma el video con las ráfagas, una escena por subsistema y el cierre. |
 | `texto_publicacion(r, R, perfil, nombre, hora, con_video)` (410) | Redacta el texto de Instagram. |
-| `publicar_datos(cid, n=1, correo_op='')` (445) | Crea la tarjeta, el video y el texto de los datos de un pase. |
+| `publicar_datos(cid, n=1, correo_op='')` (446) | Crea la tarjeta, el video y el texto de los datos de un pase. |
 
 ## `radiopases/publicar_fm.py`
 
-Publicación de Instagram de un pase por un repetidor FM. *(130 líneas)*
+Publicación de Instagram de un pase por un repetidor FM. *(132 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `hay_voces(r)` (21) | Dice si hay voces suficientes para publicar. |
-| `paquete(r, log=print)` (27) | Crea el video, las láminas y el texto. |
-| `publicar_fm(cid)` (129) | Crea el paquete de una captura. |
+| `paquete(r, log=print)` (28) | Crea el video, las láminas y el texto. |
+| `publicar_fm(cid)` (131) | Crea el paquete de una captura. |
 
 ## `radiopases/publicar_geoscan.py`
 
@@ -867,7 +880,7 @@ Carrusel de Instagram de un pase Geoscan. *(89 líneas)*
 
 ## `radiopases/publicar_marina.py`
 
-Publicaciones de Instagram de la imagen y de los mensajes de MARINA. *(335 líneas)*
+Publicaciones de Instagram de la imagen y de los mensajes de MARINA. *(339 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -875,18 +888,18 @@ Publicaciones de Instagram de la imagen y de los mensajes de MARINA. *(335 líne
 | `hay_imagen(r)` (33) | Dice si hay imagen suficiente para publicar. |
 | `_wav(destino, y)` (37) | Escribe el audio del video. |
 | `_sonido(r, destino, dur=DUR, solo_imagen=True)` (45) | Sonido de los paquetes recibidos. |
-| `paquete(r, log=print)` (70) | Crea el video, las láminas y el texto. |
-| `_mensajes(r)` (173) | Textos para personas entre los paquetes. |
-| `hay_mensaje(r)` (177) | Dice si hay mensaje que publicar. |
-| `_renglones(dr, texto, tam, ancho=940)` (181) | Parte el mensaje en renglones. |
-| `_escribir(dr, texto, y, tam, color, n=None, negrita=True, cx=540)` (198) | Escribe el mensaje centrado. |
-| `paquete_mensaje(r, log=print)` (209) | Video, láminas y texto de un mensaje. |
-| `publicar_marina(cid)` (330) | Crea el paquete de una captura. |
-| `publicar_marina_mensaje(cid)` (334) | Crea el paquete del mensaje de una captura. |
+| `paquete(r, log=print)` (71) | Crea el video, las láminas y el texto. |
+| `_mensajes(r)` (174) | Textos para personas entre los paquetes. |
+| `hay_mensaje(r)` (178) | Dice si hay mensaje que publicar. |
+| `_renglones(dr, texto, tam, ancho=940)` (182) | Parte el mensaje en renglones. |
+| `_escribir(dr, texto, y, tam, color, n=None, negrita=True, cx=540)` (199) | Escribe el mensaje centrado. |
+| `paquete_mensaje(r, log=print)` (211) | Video, láminas y texto de un mensaje. |
+| `publicar_marina(cid)` (333) | Crea el paquete de una captura. |
+| `publicar_marina_mensaje(cid)` (338) | Crea el paquete del mensaje de una captura. |
 
 ## `radiopases/publicar_meteor.py`
 
-Publicación de Instagram de una imagen LRPT de Meteor. *(157 líneas)*
+Publicación de Instagram de una imagen LRPT de Meteor. *(159 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -894,12 +907,12 @@ Publicación de Instagram de una imagen LRPT de Meteor. *(157 líneas)*
 | `_imagen(r)` (31) | Abre la imagen decodificada. |
 | `hay_imagen(r)` (39) | Dice si hay imagen suficiente para publicar. |
 | `_sonido(r, destino)` (44) | Saca de la IQ un trozo audible de la señal. |
-| `paquete(r, log=print)` (66) | Crea el video, las láminas y el texto. |
-| `publicar_meteor(cid)` (156) | Crea el paquete de una captura. |
+| `paquete(r, log=print)` (67) | Crea el video, las láminas y el texto. |
+| `publicar_meteor(cid)` (158) | Crea el paquete de una captura. |
 
 ## `radiopases/publicar_origami.py`
 
-Publicaciones de Instagram de FO-126: CW, telemetría y conjunta. *(256 líneas)*
+Publicaciones de Instagram de FO-126: CW, telemetría y conjunta. *(257 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -918,11 +931,11 @@ Publicaciones de Instagram de FO-126: CW, telemetría y conjunta. *(256 líneas)
 | `_texto_visto(palabras, t0, t)` (143) | Indicativo y avance según suena, sin mostrar bytes. |
 | `_video(salida, wav, dur, cuadro)` (153) | Codifica un video con ffmpeg. |
 | `textos(nombre, freq, vals, n, fecha, ind, lugar)` (164) | Los tres textos de Instagram. |
-| `publicar_origami(cid)` (177) | Crea las tres publicaciones de FO-126. |
+| `publicar_origami(cid)` (178) | Crea las tres publicaciones de FO-126. |
 
 ## `radiopases/publicar_so127.py`
 
-Publicación de Instagram de SO-127: carrusel, video y texto. *(342 líneas)*
+Publicación de Instagram de SO-127: carrusel, video y texto. *(343 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -937,11 +950,11 @@ Publicación de Instagram de SO-127: carrusel, video y texto. *(342 líneas)*
 | `diapositivas(o, paquetes, imagen, foto, iq, orbita, ind, lugar, fecha)` (103) | Arma las diapositivas en orden. |
 | `texto(o, n_bloques, fecha, freq, ind, lugar, nombre, id0)` (232) | Texto de Instagram. |
 | `_video(salida, wav, laminas, paquetes, o, x, total_bloques, gancho=None)` (250) | Video con las diapositivas y el sonido real. |
-| `publicar_so127(cid)` (300) | Crea el paquete de publicación de SO-127. |
+| `publicar_so127(cid)` (301) | Crea el paquete de publicación de SO-127. |
 
 ## `radiopases/publicar_texto.py`
 
-Publicación de Instagram de un mensaje de texto recibido. *(246 líneas)*
+Publicación de Instagram de un mensaje de texto recibido. *(248 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -952,12 +965,12 @@ Publicación de Instagram de un mensaje de texto recibido. *(246 líneas)*
 | `_rafaga(r, segundo)` (62) | Sonido real del paquete del mensaje. |
 | `_baliza(r)` (89) | La baliza Morse real del pase a tono fijo, para que el video no quede mudo. |
 | `_dibujo_rafaga(r, segundo)` (102) | Espectrograma de la ráfaga del mensaje. |
-| `paquete(r, nota='', log=print)` (117) | Crea el video, las láminas y el texto. |
-| `publicar_texto(cid)` (245) | Crea el paquete de una captura. |
+| `paquete(r, nota='', log=print)` (118) | Crea el video, las láminas y el texto. |
+| `publicar_texto(cid)` (247) | Crea el paquete de una captura. |
 
 ## `radiopases/publicar_voz.py`
 
-Paquete de Instagram cuando un análisis recupera voz digital CODEC2. *(264 líneas)*
+Paquete de Instagram cuando un análisis recupera voz digital CODEC2. *(266 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -967,26 +980,26 @@ Paquete de Instagram cuando un análisis recupera voz digital CODEC2. *(264 lín
 | `escena_quijote(w, h)` (72) | Ilustración propia de molinos y satélite. |
 | `_leer_voz(ruta)` (111) | Filtra y nivela la voz. |
 | `_tonos(carpeta_audio, inicio, sep)` (120) | Recorta los dos tonos de la señal desde la IQ. |
-| `paquete(r, log=print)` (138) | Crea el video, la portada, el carrusel y el texto. |
-| `publicar_voz(cid)` (263) | Crea el paquete de voz de una captura. |
+| `paquete(r, log=print)` (139) | Crea el video, la portada, el carrusel y el texto. |
+| `publicar_voz(cid)` (265) | Crea el paquete de voz de una captura. |
 
 ## `radiopases/publish.py`
 
-Paquetes para publicar o reportar. *(368 líneas)*
+Paquetes para publicar o reportar. *(373 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
 | `_cargar(cid)` (16) | Lee el resultado de una captura. |
 | `_sha(carpeta)` (20) | Escribe las sumas SHA-256 del paquete. |
 | `_fmt_utc(iso)` (28) | Formatea una hora. |
-| `publicar_sstv(cid, n=1, correo_op='')` (32) | Paquete de una imagen SSTV. |
-| `_ariss(P, r, s, perfil, loc)` (77) | Texto con los campos del formulario de ARISS. |
-| `_comunidad(P, r, s, perfil, loc, correo_op)` (102) | Reporte de recepción para compartir. |
-| `publicar_cw(cid, correo_op='')` (121) | Paquete de CW de tono fijo. |
-| `publicar_melodia(cid, n=1, correo_op='')` (158) | Paquete de una melodía. |
-| `publicar_cw_deriva(cid, n=1, correo_op='')` (194) | Paquete de CW con deriva. |
-| `_escenas_pase(r)` (233) | Elige las escenas del video del pase. |
-| `publicar_pase(cid, n=1, correo_op='')` (288) | Un solo video con todos los hallazgos publicables. |
+| `publicar_sstv(cid, n=1, correo_op='')` (33) | Paquete de una imagen SSTV. |
+| `_ariss(P, r, s, perfil, loc)` (78) | Texto con los campos del formulario de ARISS. |
+| `_comunidad(P, r, s, perfil, loc, correo_op)` (103) | Reporte de recepción para compartir. |
+| `publicar_cw(cid, correo_op='')` (123) | Paquete de CW de tono fijo. |
+| `publicar_melodia(cid, n=1, correo_op='')` (161) | Paquete de una melodía. |
+| `publicar_cw_deriva(cid, n=1, correo_op='')` (198) | Paquete de CW con deriva. |
+| `_escenas_pase(r)` (237) | Elige las escenas del video del pase. |
+| `publicar_pase(cid, n=1, correo_op='')` (293) | Un solo video con todos los hallazgos publicables. |
 
 ## `radiopases/rs_ccsds.py`
 
@@ -1118,7 +1131,7 @@ Voz CODEC2 700C de SO-127. *(56 líneas)*
 
 ## `radiopases/ssdv.py`
 
-Imágenes SSDV con Reed-Solomon y CRC32, para cualquier satélite. *(357 líneas)*
+Imágenes SSDV con Reed-Solomon y CRC32, para cualquier satélite. *(369 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -1136,10 +1149,12 @@ Imágenes SSDV con Reed-Solomon y CRC32, para cualquier satélite. *(357 líneas
 | `_verificar(p)` (131) | Cabecera y CRC32 correctos. |
 | `_corregir(p, conf, borrados=(0, 6, 12, 18, 24, 28, 31))` (136) | Reed-Solomon con borrados, validado con CRC32. |
 | `_recuperar(z, ini, fijo, f)` (152) | Demodulación a fondo de un paquete. |
-| `buscar_paquetes(z, f, log=print, progreso=lambda p: None, nombre='SSDV')` (207) | Todos los paquetes de imagen de un pase. |
-| `en_tramas(tramas)` (251) | Paquetes SSDV dentro de tramas ya comprobadas. |
-| `armar(paquetes)` (266) | Reconstruye la imagen; lo que falta queda gris. |
-| `guardar(paquetes, detectados, carpeta, rel, log=print, nombre='SSDV', etiqueta='imagen')` (319) | Guarda las imágenes armadas y su resumen. |
+| `_de_bloque(x, f)` (207) | Busca cabeceras de paquete en un bloque de señal. |
+| `_tarea(z, ini, fijo, f)` (211) | Recorta la señal que necesita un paquete para enviarla a un proceso. |
+| `buscar_paquetes(z, f, log=print, progreso=lambda p: None, nombre='SSDV')` (217) | Todos los paquetes de imagen de un pase. |
+| `en_tramas(tramas)` (263) | Paquetes SSDV dentro de tramas ya comprobadas. |
+| `armar(paquetes)` (278) | Reconstruye la imagen; lo que falta queda gris. |
+| `guardar(paquetes, detectados, carpeta, rel, log=print, nombre='SSDV', etiqueta='imagen')` (331) | Guarda las imágenes armadas y su resumen. |
 
 ## `radiopases/sstv.py`
 
@@ -1230,16 +1245,19 @@ Tramas de T.MicroSat-1 y T.MicroSat-2. *(272 líneas)*
 
 ## `radiopases/universal.py`
 
-Motor general: lo que se intenta con la I/Q de cualquier satélite. *(211 líneas)*
+Motor general: lo que se intenta con la I/Q de cualquier satélite. *(263 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `_perfiles_ciegos(carpeta, f_hz)` (24) | Perfiles para satélites sin perfil propio. |
-| `_con_senal(z, pares)` (42) | Deja las velocidades en las que hay ráfagas. |
-| `del_satelite(ruta_iq, norad, log=print)` (60) | Decodifica la I/Q con el perfil del satélite, varias veces. |
-| `_con_sentido(segundo, palabras)` (89) | Descarta lecturas Morse que son ruido. |
-| `morse(z)` (99) | Baliza Morse leída desde la I/Q. |
-| `analizar(res, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, res_dir, rel, rx=None, log=print, progreso=lambda p: None)` (123) | Completa el resultado con lo que encuentre el motor general. |
+| `_perfiles_ciegos(carpeta, f_hz)` (28) | Perfiles para satélites sin perfil propio. |
+| `_con_senal(z, pares)` (46) | Deja las velocidades en las que hay ráfagas. |
+| `_perfiles_del_satelite(norad)` (64) | Perfiles de gr_satellites que sirven para ese número de catálogo. |
+| `_correr_iq(pf, ruta_iq, desfase=0)` (72) | Pasa una I/Q por un perfil de gr_satellites y devuelve sus tramas. |
+| `ubicar(ruta_iq, norad, tramas, log=print, rafagas=8, ventana=4, paso=3)` (78) | Averigua en qué segundo de la grabación sonó cada trama. |
+| `del_satelite(ruta_iq, norad, log=print)` (117) | Decodifica la I/Q con el perfil del satélite, varias veces. |
+| `_con_sentido(segundo, palabras)` (140) | Descarta lecturas Morse que son ruido. |
+| `morse(z)` (150) | Baliza Morse leída desde la I/Q. |
+| `analizar(res, ruta_iq, utc0, tle, perfil, f_sintonia, f_sat, res_dir, rel, rx=None, log=print, progreso=lambda p: None, propio=False)` (174) | Completa el resultado con lo que encuentre el motor general. |
 
 ## `radiopases/usp.py`
 

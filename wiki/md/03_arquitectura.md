@@ -44,6 +44,7 @@ El diagrama resume las llamadas principales. `config`, `audio` y `sat` también 
 | `funcube.py` | AO-73 / FUNcube-1. |
 | `tmicrosat.py` | T.MicroSat-1 y T.MicroSat-2: tramas y audio demodulado del IQ. |
 | `informe.py` · `correo.py` · `contactos.py` | Informe PDF, borrador de correo y directorio de contactos. |
+| `paralelo.py` | Reparte entre varios núcleos los trabajos lentos formados por piezas independientes (hasta 8 procesos, dejando 2 libres). |
 | `publish.py` · `ficha.py` | Paquetes para redes y reportes; imagen informativa del satélite. |
 
 ## Programas y bibliotecas externos

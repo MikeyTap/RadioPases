@@ -24,6 +24,7 @@ def hay_voces(r):
     return bool(a and d.get("n_voces", 0) >= MIN_VOCES and d.get("segundos_voz", 0) >= MIN_SEGUNDOS and (C.DATOS / a).is_file())
 
 
+@T.con_pase
 def paquete(r, log=print):
     """Crea el paquete y devuelve su carpeta relativa a datos/."""
     d = r.get("voz_fm") or {}
@@ -126,5 +127,6 @@ def paquete(r, log=print):
     return str(P.relative_to(C.DATOS)).replace("\\", "/")
 
 
+@T.con_pase
 def publicar_fm(cid):
     return paquete(_cargar(cid))

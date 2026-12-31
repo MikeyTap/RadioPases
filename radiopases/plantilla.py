@@ -9,6 +9,8 @@ nota honesta de lo que se le hizo al audio o a la imagen, y la firma.
 
 Privacidad: la firma es «indicativo · ciudad · locator de 4 caracteres». No se escriben horas del pase, elevacion,
 distancia ni Doppler."""
+import contextvars
+import functools
 import datetime as dt, re
 import subprocess
 from pathlib import Path
@@ -28,6 +30,55 @@ def fnt(s, b=False):
         try: return ImageFont.truetype(n, s)
         except Exception: pass
     return ImageFont.load_default()
+
+
+_PASE = contextvars.ContextVar("pase", default=None)      # la captura que se está publicando
+_PUNTOS = ("N", "NE", "E", "SE", "S", "SO", "O", "NO")
+
+
+def con_pase(funcion):
+    """Decorador de las publicaciones: deja a mano la captura (dict o id) para que láminas y texto digan cómo fue el pase."""
+    @functools.wraps(funcion)
+    def envuelta(captura, *a, **k):
+        marca = _PASE.set(captura if isinstance(captura, dict) else C.leer_captura(captura))
+        try:
+            return funcion(captura, *a, **k)
+        finally:
+            _PASE.reset(marca)
+    return envuelta
+
+
+def geometria(r=None):
+    """Altura máxima, distancia mínima y rumbo del satélite durante la grabación, o None si no hay órbita.
+    Va redondeado a propósito (grados, 50 km, ocho rumbos) para que no sirva para ubicar la estación."""
+    orbita = ((r or _PASE.get()) or {}).get("orbita") or []
+    if not orbita:
+        return None
+    alto = max(orbita, key=lambda p: p["elev"])
+    rumbos = []
+    for p in (orbita[0], alto, orbita[-1]):
+        punto = _PUNTOS[int((p["az"] + 22.5) // 45) % 8]
+        if not rumbos or rumbos[-1] != punto:
+            rumbos.append(punto)
+    elev = max(0, round(alto["elev"]))
+    return {"elev": elev, "dist_km": 50 * round(min(p["dist_km"] for p in orbita) / 50), "rumbo": " → ".join(rumbos),
+            "dificultad": "difícil" if elev < 15 else "intermedia" if elev < 35 else "favorable"}
+
+
+def linea_pase(r=None):
+    """La línea corta para láminas y tarjetas."""
+    g = geometria(r)
+    return f"Captura {g['dificultad']} · hasta {g['elev']}° de altura · a {g['dist_km']} km · {g['rumbo']}" if g else ""
+
+
+def texto_pase(r=None):
+    """La frase para el texto de Instagram."""
+    g = geometria(r)
+    if not g:
+        return ""
+    por = {"difícil": "bajo sobre el horizonte y lejos", "intermedia": "a media altura", "favorable": "alto y cerca"}[g["dificultad"]]
+    return (f"📐 Captura {g['dificultad']} ({por}): el satélite llegó a {g['elev']}° sobre el horizonte, "
+            f"a unos {g['dist_km']} km en su punto más cercano, rumbo {g['rumbo']}.")
 
 
 def texto_ajustado(d, xy, texto, tam, color, ancho=W - 120, negrita=False, anchor="la"):
@@ -86,6 +137,7 @@ def pantalla(perfil, r, nombre, que, tecnica, explica="", nota="", visual=None, 
         texto_ajustado(d, (60, 1030), nota, 28, (210, 210, 215))
     texto_ajustado(d, (60, 1085), firma(perfil), 42, ORO)
     texto_ajustado(d, (60, 1148), equipo(r), 28, GRIS)
+    texto_ajustado(d, (60, 1196), linea_pase(r), 27, TXT)
     return b
 
 
@@ -168,6 +220,7 @@ def lamina(perfil, nombre, titulo, sub="", color=ORO, k=None, n=None):
     texto_ajustado(d, (60, 1308), firma(perfil), 26, ORO, ancho=800, anchor="lm")
     if k and n:
         d.text((W - 60, 1308), f"{k} / {n}", font=fnt(24), fill=GRIS, anchor="rm")
+    texto_ajustado(d, (60, 1336), linea_pase(), 21, GRIS, anchor="lm")
     return b, d
 
 
@@ -177,6 +230,8 @@ def texto(perfil, gancho, parrafos, frecuencia, satelite, extra=""):
     for p in parrafos:
         if p:
             L += [p, ""]
+    if texto_pase():
+        L += [texto_pase(), ""]
     L += [f"📻 {mhz(frecuencia)} · {extra or 'análisis con software propio en Python'}", "", f"73 de {firma(perfil)}", "", C.hashtags(satelite)]
     return "\n".join(L) + "\n"
 

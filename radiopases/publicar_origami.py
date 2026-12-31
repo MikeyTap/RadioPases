@@ -163,7 +163,7 @@ def _video(salida, wav, dur, cuadro):
 
 def textos(nombre, freq, vals, n, fecha, ind, lugar):
     """{'cw': ..., 'telemetria': ..., 'conjunto': ...} con 5 hashtags cada uno."""
-    pie = ["", f"📻 {T.mhz(freq)} · CW", "", "73 de " + " · ".join(x for x in (ind, lugar) if x), "", C.hashtags(nombre)]
+    pie = ["", *([T.texto_pase(), ""] if T.texto_pase() else []), f"📻 {T.mhz(freq)} · CW", "", "73 de " + " · ".join(x for x in (ind, lugar) if x), "", C.hashtags(nombre)]
     datos = [f"• {k}: {v}" for k, v in vals]
     cw = [f"🛰️ Morse desde el espacio: así suena {nombre}", "",
           f"El {fecha} capté su baliza CW. El satélite se presenta como {INDICATIVO} y luego envía sus datos letra por letra.", "",
@@ -174,6 +174,7 @@ def textos(nombre, freq, vals, n, fecha, ind, lugar):
     return {k: "\n".join(v + pie) + "\n" for k, v in (("cw", cw), ("telemetria", tm), ("conjunto", junto))}
 
 
+@T.con_pase
 def publicar_origami(cid):
     r = _cargar(cid); o = r.get("origami") or {}
     if not o.get("n_tramas"):

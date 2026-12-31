@@ -55,7 +55,7 @@ Todo se probó contra un servidor temporal con datos de ejemplo (ver [Pruebas](2
 
 La regla que se busca es: **hacia fuera, solo el locator de 4 caracteres (por ejemplo, JJ00), sin coordenadas**.
 
-El informe y el correo la cumplen para el locator y, por defecto, no dicen la elevación. El resto de salidas necesita revisión:
+El informe y el correo la cumplen para el locator y, por defecto, no dicen la elevación. Las publicaciones de Instagram **sí** dicen la altura máxima, la distancia mínima (a 50 km) y el rumbo (ocho puntos) del pase, sin la hora exacta. El resto de salidas necesita revisión:
 
 | N.º | Salida | Qué lleva |
 |---|---|---|

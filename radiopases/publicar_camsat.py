@@ -82,9 +82,10 @@ def texto(nombre, fecha, n, repetidos, consenso, ind, lugar):
                       f"CubeSat chino de CAMSAT, en órbita desde 2016. El {fecha} capté su baliza: identifiqué {n} transmisiones. La trama empieza con CAS2T y termina con CAMSAT.", "",
                       "Desliza: quién es, qué envió, su tarjeta y mi conclusión 👉", "",
                       " ".join(_legibles(consenso)), "", f"{repetidos} de 13 grupos se repiten. ⚠️ {NOTA}", "",
-                      "📻 435,710 MHz · CW", "", "73 de " + " · ".join(x for x in (ind, lugar) if x), "", C.hashtags(nombre)]) + "\n"
+                      *([T.texto_pase(), ""] if T.texto_pase() else []), "📻 435,710 MHz · CW", "", "73 de " + " · ".join(x for x in (ind, lugar) if x), "", C.hashtags(nombre)]) + "\n"
 
 
+@T.con_pase
 def publicar_camsat(cid):
     r = _cargar(cid); o = r.get("camsat") or {}
     if not o.get("n_tramas"):

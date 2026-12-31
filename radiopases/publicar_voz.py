@@ -135,6 +135,7 @@ def _tonos(carpeta_audio, inicio, sep):
     return y
 
 
+@T.con_pase
 def paquete(r, log=print):
     """Crea el paquete y devuelve su carpeta relativa a datos/."""
     d = fuente(r)
@@ -260,5 +261,6 @@ def paquete(r, log=print):
     return str(P.relative_to(C.DATOS)).replace("\\", "/")
 
 
+@T.con_pase
 def publicar_voz(cid):
     return paquete(_cargar(cid))

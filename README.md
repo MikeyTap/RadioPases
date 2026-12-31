@@ -56,7 +56,7 @@ Cómo obtener la IQ depende de tu programa de SDR: graba la banda base y, si sal
 
 ## Privacidad
 
-- **Las publicaciones muestran tu ciudad y locator de 4 caracteres; el espectrograma del análisis puede mostrar la hora y la elevación.** Las publicaciones y la ficha no llevan hora, elevación ni distancia, pero algunos archivos privados del paquete sí. Ver [Seguridad y privacidad](wiki/md/19_seguridad_privacidad.md).
+- **Las publicaciones muestran tu ciudad y locator de 4 caracteres; el espectrograma del análisis puede mostrar la hora y la elevación.** Las publicaciones de Instagram dicen la altura máxima, la distancia mínima (redondeada a 50 km) y el rumbo (ocho puntos) del pase, para mostrar lo difícil que fue; no llevan la hora. Algunos archivos privados del paquete sí llevan datos exactos. Ver [Seguridad y privacidad](wiki/md/19_seguridad_privacidad.md).
 - El informe PDF y el borrador de correo usan un locator de 4 caracteres.
 - No subas a internet grabaciones, `pass.json`, `timeline.csv` ni la carpeta `datos/`.
 - La app es para un solo equipo: solo escucha en `127.0.0.1`. No la expongas a la red.

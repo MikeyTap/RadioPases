@@ -124,6 +124,7 @@ def _sonido(x, segundos, fs=48000):
     return y * 0.6 / (np.percentile(np.abs(y), 99.5) + 1e-9)
 
 
+@T.con_pase
 def publicar_canvas(cid):
     r = _cargar(cid)
     cv = r.get("canvas") or {}

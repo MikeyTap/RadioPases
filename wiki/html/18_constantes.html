@@ -1103,87 +1103,87 @@
 <tbody>
 <tr>
 <td><code>FS</code></td>
-<td>23</td>
+<td>24</td>
 <td><code>48000</code></td>
 </tr>
 <tr>
 <td><code>BAUD</code></td>
-<td>23</td>
+<td>24</td>
 <td><code>9600</code></td>
 </tr>
 <tr>
 <td><code>UP</code></td>
-<td>23</td>
+<td>24</td>
 <td><code>4</code></td>
 </tr>
 <tr>
 <td><code>SPS</code></td>
-<td>23</td>
+<td>24</td>
 <td><code>FS * UP // BAUD</code></td>
 </tr>
 <tr>
 <td><code>PER</code></td>
-<td>24</td>
+<td>25</td>
 <td><code>2 ** 17 - 1</code></td>
 </tr>
 <tr>
 <td><code>NFFT</code></td>
-<td>24</td>
+<td>25</td>
 <td><code>1 &lt;&lt; 17</code></td>
 </tr>
 <tr>
 <td><code>MAX_CANDIDATAS</code></td>
-<td>25</td>
+<td>26</td>
 <td><code>14</code></td>
 </tr>
 <tr>
 <td><code>UMBRAL_RAFAGA</code></td>
-<td>26</td>
+<td>27</td>
 <td><code>75</code></td>
 </tr>
 <tr>
 <td><code>UMBRAL_CABECERA</code></td>
-<td>27</td>
+<td>28</td>
 <td><code>35</code></td>
 </tr>
 <tr>
 <td><code>MARGEN_FALSO</code></td>
-<td>28</td>
+<td>29</td>
 <td><code>1.15</code></td>
 </tr>
 <tr>
 <td><code>INDICATIVO_FALSO</code></td>
-<td>29</td>
+<td>30</td>
 <td><code>&quot;OK9ZZZ&quot;</code></td>
 </tr>
 <tr>
 <td><code>VENTANA</code></td>
-<td>30</td>
+<td>31</td>
 <td><code>(0.09, 0.075)</code></td>
 </tr>
 <tr>
 <td><code>PREFIJOS</code></td>
-<td>31</td>
+<td>32</td>
 <td><code>re.compile(r&quot;^(U,\d{3,},\d{3,},\d&#124;(OBC&#124;EPS&#124;SOL),-?\d+,-?\d+)&quot;)</code></td>
 </tr>
 <tr>
 <td><code>CONFIGS</code></td>
-<td>33</td>
+<td>34</td>
 <td><code>[(0.015, 0.0001, 0.0, 0), (0.03, 0.0004, 0.0, 0), (0.0, 0.0, 0.0, 0), (0.03, 0.0004, 1.5, 1), (0.015, 0.000…</code></td>
 </tr>
 <tr>
 <td><code>ALFA</code></td>
-<td>35</td>
+<td>36</td>
 <td><code>&quot;0123456789,ABCDEFGHIJKLMNOPQRSTUVWXYZ- .\r\n&quot;</code></td>
 </tr>
 <tr>
 <td><code>_PRIOR</code></td>
-<td>36</td>
+<td>37</td>
 <td><code>np.log(np.r_[np.full(10, 0.070), [0.22], np.full(29, 0.08 / 29), 0.0015, 0.0015]).astype(np.float32)</code></td>
 </tr>
 <tr>
 <td><code>_CODES</code></td>
-<td>37</td>
+<td>38</td>
 <td><code>np.array([ord(c) for c in ALFA], np.int64)</code></td>
 </tr>
 </tbody>
@@ -1746,6 +1746,23 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopasesparalelopy"><code>radiopases/paralelo.py</code></h2>
+<table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Línea</th>
+<th>Valor en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NUCLEOS</code></td>
+<td>12</td>
+<td><code>max(1, min(8, (os.cpu_count() or 2) - 2))</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopasespatronespy"><code>radiopases/patrones.py</code></h2>
 <table>
 <thead>
@@ -1832,53 +1849,63 @@
 <tbody>
 <tr>
 <td><code>W</code></td>
-<td>21</td>
+<td>23</td>
 <td><code>1080</code></td>
 </tr>
 <tr>
 <td><code>H</code></td>
-<td>21</td>
+<td>23</td>
 <td><code>1350</code></td>
 </tr>
 <tr>
 <td><code>FPS</code></td>
-<td>21</td>
+<td>23</td>
 <td><code>25</code></td>
 </tr>
 <tr>
 <td><code>BG</code></td>
-<td>22</td>
+<td>24</td>
 <td><code>(14, 12, 18)</code></td>
 </tr>
 <tr>
 <td><code>ORO</code></td>
-<td>22</td>
+<td>24</td>
 <td><code>(255, 214, 120)</code></td>
 </tr>
 <tr>
 <td><code>TXT</code></td>
-<td>22</td>
+<td>24</td>
 <td><code>(235, 235, 235)</code></td>
 </tr>
 <tr>
 <td><code>GRIS</code></td>
-<td>22</td>
+<td>24</td>
 <td><code>(180, 180, 190)</code></td>
 </tr>
 <tr>
 <td><code>CURSOR</code></td>
-<td>22</td>
+<td>24</td>
 <td><code>(120, 255, 160)</code></td>
 </tr>
 <tr>
 <td><code>CAJA</code></td>
-<td>22</td>
+<td>24</td>
 <td><code>(30, 27, 38)</code></td>
 </tr>
 <tr>
 <td><code>CAJA_VISUAL</code></td>
-<td>23</td>
+<td>25</td>
 <td><code>(60, 340, 1020, 1000)</code></td>
+</tr>
+<tr>
+<td><code>_PASE</code></td>
+<td>35</td>
+<td><code>contextvars.ContextVar(&quot;pase&quot;, default=None)</code></td>
+</tr>
+<tr>
+<td><code>_PUNTOS</code></td>
+<td>36</td>
+<td><code>(&quot;N&quot;, &quot;NE&quot;, &quot;E&quot;, &quot;SE&quot;, &quot;S&quot;, &quot;SO&quot;, &quot;O&quot;, &quot;NO&quot;)</code></td>
 </tr>
 </tbody>
 </table>
@@ -2880,37 +2907,37 @@
 <tbody>
 <tr>
 <td><code>FS</code></td>
-<td>16</td>
+<td>20</td>
 <td><code>48000</code></td>
 </tr>
 <tr>
 <td><code>MODOS</code></td>
-<td>18</td>
+<td>22</td>
 <td><code>[(9600, 2400, (&quot;AX.25 G3RUH&quot;, &quot;AX.25&quot;, &quot;AX100 ASM+Golay&quot;, &quot;USP&quot;)), (9600, 4800, (&quot;GEOSCAN&quot;,)), (4800, 1200,…</code></td>
 </tr>
 <tr>
 <td><code>DEDICADOS_CW</code></td>
-<td>21</td>
+<td>25</td>
 <td><code>(&quot;kostka&quot;, &quot;marina&quot;, &quot;arica2&quot;, &quot;camsat&quot;, &quot;origami&quot;)</code></td>
 </tr>
 <tr>
 <td><code>CON_COMPROBACION</code></td>
-<td>54</td>
+<td>58</td>
 <td><code>(&quot;AX.25&quot;, &quot;AX100&quot;, &quot;CCSDS&quot;, &quot;USP&quot;, &quot;GEOSCAN&quot;, &quot;Mobitex&quot;, &quot;AO-40&quot;, &quot;AALTO&quot;, &quot;NGHam&quot;, &quot;Reed Solomon&quot;)</code></td>
 </tr>
 <tr>
 <td><code>PASADAS_MIN</code></td>
-<td>56</td>
+<td>60</td>
 <td><code>6</code></td>
 </tr>
 <tr>
 <td><code>PASADAS_MAX</code></td>
-<td>56</td>
+<td>60</td>
 <td><code>12</code></td>
 </tr>
 <tr>
 <td><code>DESFASES</code></td>
-<td>57</td>
+<td>61</td>
 <td><code>(0, 3000, -3000, 1500, -1500, 4500)</code></td>
 </tr>
 </tbody>

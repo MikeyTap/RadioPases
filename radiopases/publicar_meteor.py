@@ -63,6 +63,7 @@ def _sonido(r, destino):
         s.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes())
 
 
+@T.con_pase
 def paquete(r, log=print):
     """Crea el paquete y devuelve su carpeta relativa a datos/."""
     img = _imagen(r)
@@ -153,5 +154,6 @@ def paquete(r, log=print):
     return str(P.relative_to(C.DATOS)).replace("\\", "/")
 
 
+@T.con_pase
 def publicar_meteor(cid):
     return paquete(_cargar(cid))

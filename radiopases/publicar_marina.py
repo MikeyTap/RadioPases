@@ -67,6 +67,7 @@ def _sonido(r, destino, dur=DUR, solo_imagen=True):
     _wav(destino, y)
 
 
+@T.con_pase
 def paquete(r, log=print):
     """Crea el paquete y devuelve su carpeta relativa a datos/."""
     d = _imagen(r)
@@ -206,6 +207,7 @@ def _escribir(dr, texto, y, tam, color, n=None, negrita=True, cx=540):
     return y
 
 
+@T.con_pase
 def paquete_mensaje(r, log=print):
     """Paquete de Instagram de un mensaje de texto enviado por MARINA; devuelve su carpeta relativa a datos/."""
     mensajes = _mensajes(r)
@@ -327,9 +329,11 @@ def paquete_mensaje(r, log=print):
     return str(P.relative_to(C.DATOS)).replace("\\", "/")
 
 
+@T.con_pase
 def publicar_marina(cid):
     return paquete(_cargar(cid))
 
 
+@T.con_pase
 def publicar_marina_mensaje(cid):
     return paquete_mensaje(_cargar(cid))

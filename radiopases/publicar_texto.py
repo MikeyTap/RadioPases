@@ -114,6 +114,7 @@ def _dibujo_rafaga(r, segundo):
     return T.espectrograma(x / (np.max(np.abs(x)) + 1e-9), FS, 1000, 15000, 512).resize((960, 560))
 
 
+@T.con_pase
 def paquete(r, nota="", log=print):
     """Crea el paquete y devuelve su carpeta relativa a datos/. nota = frase extra que escribes tú (opcional)."""
     lista = [m for m in r.get("mensajes") or mensajes.buscar(r) if not m["terceros"]] or r.get("mensajes") or []
@@ -242,5 +243,6 @@ def paquete(r, nota="", log=print):
     return str(P.relative_to(C.DATOS)).replace("\\", "/")
 
 
+@T.con_pase
 def publicar_texto(cid):
     return paquete(_cargar(cid))

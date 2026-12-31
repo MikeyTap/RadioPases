@@ -243,7 +243,7 @@ def texto(o, n_bloques, fecha, freq, ind, lugar, nombre, id0):
         L += [f"✅ {o['n_paquetes']} paquete{'s' if o['n_paquetes'] != 1 else ''} de imagen con CRC32 correcto",
               f"🧩 {n_bloques} de {o['mcus_total']} bloques: la imagen está incompleta" + (" (AMSAT-EA indica que el identificador 0 puede ser su imagen interna de respaldo)" if id0 else "")]
     L += ["", "Desliza: quién es, qué datos recibí, su ficha y mi conclusión 👉", "",
-          f"📻 {T.mhz(freq)} · FSK {o.get('bd', 800)} bps", "", "73 de " + " · ".join(x for x in (ind, lugar) if x), "", C.hashtags(nombre)]
+          *([T.texto_pase(), ""] if T.texto_pase() else []), f"📻 {T.mhz(freq)} · FSK {o.get('bd', 800)} bps", "", "73 de " + " · ".join(x for x in (ind, lugar) if x), "", C.hashtags(nombre)]
     return "\n".join(L) + "\n"
 
 
@@ -297,6 +297,7 @@ def _video(salida, wav, laminas, paquetes, o, x, total_bloques, gancho=None):
         raise ValueError("ffmpeg no pudo crear el video.")
 
 
+@T.con_pase
 def publicar_so127(cid):
     r = _cargar(cid); o = r.get("so127") or {}
     if not (o.get("n_paquetes") or o.get("n_tm") or o.get("voz")):

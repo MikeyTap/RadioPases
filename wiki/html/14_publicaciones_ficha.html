@@ -4,7 +4,7 @@
 <h2 id="un-solo-diseno">Un solo diseño</h2>
 <p>Todas las publicaciones salen de <code>plantilla.py</code>: nombre del satélite, qué se recibió, frecuencia y fecha, la imagen o la señal con un cursor, una nota de lo que se le hizo y la firma «indicativo · ciudad · locator de 4 caracteres».</p>
 <blockquote>
-<p><strong>Privacidad.</strong> Las imágenes, los videos, los textos de Instagram y la ficha <strong>no llevan hora del pase, elevación, distancia ni Doppler</strong>. Otros archivos del paquete son <strong>privados</strong> y sí los pueden llevar:</p>
+<p><strong>Privacidad.</strong> Las imágenes, los videos y los textos de Instagram <strong>no llevan la hora del pase ni el Doppler</strong>. Sí dicen la altura máxima, la distancia mínima y el rumbo, redondeados (ver abajo); la ficha no los lleva. Otros archivos del paquete son <strong>privados</strong> y sí los pueden llevar:</p>
 <table>
 <thead>
 <tr>
@@ -28,6 +28,35 @@
 </tbody>
 </table>
 </blockquote>
+<h2 id="que-tan-dificil-fue-el-pase">Qué tan difícil fue el pase</h2>
+<p>Láminas, tarjetas, videos y textos de Instagram dicen cómo pasó el satélite durante la grabación, para mostrar lo fácil o difícil de la captura:</p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Cómo se muestra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Altura máxima sobre el horizonte</td>
+<td>En grados enteros</td>
+</tr>
+<tr>
+<td>Distancia mínima</td>
+<td>Redondeada a 50 km</td>
+</tr>
+<tr>
+<td>Rumbo al empezar, en el punto más alto y al terminar</td>
+<td>Ocho puntos cardinales (N, NE, E…)</td>
+</tr>
+<tr>
+<td>Dificultad</td>
+<td>Difícil por debajo de 15°, intermedia de 15° a 34°, favorable desde 35°</td>
+</tr>
+</tbody>
+</table>
+<p>Lo calcula <code>plantilla.geometria</code> con la órbita guardada en <code>resultado.json</code>. El decorador <code>plantilla.con_pase</code> deja a mano la captura en cada publicación; si no hay órbita, no se escribe nada. El redondeo reduce la precisión, pero <strong>estos datos dan una idea de la zona desde donde se recibió</strong>: si eso te preocupa, recorta la línea antes de publicar. Los paquetes generados antes de este cambio no lo muestran hasta que se vuelven a generar.</p>
 <h2 id="tipos-de-paquete">Tipos de paquete</h2>
 <table>
 <thead>

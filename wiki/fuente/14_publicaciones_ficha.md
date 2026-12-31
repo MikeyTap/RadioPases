@@ -7,13 +7,26 @@
 
 Todas las publicaciones salen de `plantilla.py`: nombre del satélite, qué se recibió, frecuencia y fecha, la imagen o la señal con un cursor, una nota de lo que se le hizo y la firma «indicativo · ciudad · locator de 4 caracteres».
 
-> **Privacidad.** Las imágenes, los videos, los textos de Instagram y la ficha **no llevan hora del pase, elevación, distancia ni Doppler**. Otros archivos del paquete son **privados** y sí los pueden llevar:
+> **Privacidad.** Las imágenes, los videos y los textos de Instagram **no llevan la hora del pase ni el Doppler**. Sí dicen la altura máxima, la distancia mínima y el rumbo, redondeados (ver abajo); la ficha no los lleva. Otros archivos del paquete son **privados** y sí los pueden llevar:
 >
 > | Archivo | Qué lleva |
 > |---|---|
 > | Formulario de ARISS (SSTV de la ISS) | Hora, elevación, distancia, altitud, nombre y correo |
 > | `05_datos/` de SSTV (informe y reporte para la comunidad) | Hora y elevación |
 > | Borrador de correo del paquete CW | Hora, elevación y nombre |
+
+## Qué tan difícil fue el pase
+
+Láminas, tarjetas, videos y textos de Instagram dicen cómo pasó el satélite durante la grabación, para mostrar lo fácil o difícil de la captura:
+
+| Dato | Cómo se muestra |
+|---|---|
+| Altura máxima sobre el horizonte | En grados enteros |
+| Distancia mínima | Redondeada a 50 km |
+| Rumbo al empezar, en el punto más alto y al terminar | Ocho puntos cardinales (N, NE, E…) |
+| Dificultad | Difícil por debajo de 15°, intermedia de 15° a 34°, favorable desde 35° |
+
+Lo calcula `plantilla.geometria` con la órbita guardada en `resultado.json`. El decorador `plantilla.con_pase` deja a mano la captura en cada publicación; si no hay órbita, no se escribe nada. El redondeo reduce la precisión, pero **estos datos dan una idea de la zona desde donde se recibió**: si eso te preocupa, recorta la línea antes de publicar. Los paquetes generados antes de este cambio no lo muestran hasta que se vuelven a generar.
 
 ## Tipos de paquete
 

@@ -73,10 +73,10 @@ def resumen(r):
     if fc.get("n_tramas"):
         return {"titular": f"{fc['n_tramas']} tramas de telemetría recibidas", "estado": "Aceptadas por la corrección Reed-Solomon", "verificado": True,
                 "modo": "BPSK 1200 FUNcube", "tiempos": [], "valores": [], "notas": []}
-    for clave in ("tmicrosat", "geoscan", "nightjar", "cubebel", "iqfsk", "ootb", "uvsq"):
+    for clave in ("tmicrosat", "geoscan", "nightjar", "cubebel", "iqfsk", "ootb", "uvsq", "grsat"):
         d = r.get(clave) or {}
         if d.get("n_tramas"):
-            modo = d.get("modo") or "GFSK 9600"
+            modo = d.get("modo") or (d.get("tramas") or [{}])[0].get("modo") or "GFSK 9600"
             tm = d.get("telemetria"); tm = tm if isinstance(tm, dict) else {}   # en Geoscan es una lista de campos por trama
             v = [("Registros de telemetría", f"{tm['n_completos']} completos de {len(tm['registros'])}, {len(tm['ids'])} tipos")] if tm.get("registros") else []
             if clave == "geoscan" and isinstance(d.get("telemetria"), list):   # lo mas visible de las balizas, para la tarjeta
@@ -92,9 +92,9 @@ def resumen(r):
             sueltas = []                                    # una sola vez cada rafaga aunque traiga varios paquetes
             for s in sorted(t["segundo"] if isinstance(t.get("segundo"), (int, float)) else _seg(r, t["utc"])
                             for t in d.get("tramas", []) if t.get("utc") or isinstance(t.get("segundo"), (int, float))):
-                if clave != "nightjar" or not sueltas or s - sueltas[-1] > ANTES + DESPUES:
+                if clave not in ("nightjar", "grsat") or not sueltas or s - sueltas[-1] > ANTES + DESPUES:
                     sueltas.append(s)
-            return {"titular": f"{d['n_tramas']} paquetes de datos recibidos", "estado": "CRC correcto tras corregir bits dudosos" if d.get("corregidas") else "Todos pasan la comprobación CRC", "verificado": True,
+            return {"titular": f"{d['n_tramas']} paquetes de datos recibidos", "estado": "Comprobadas con CRC o Reed-Solomon" if clave == "grsat" else "CRC correcto tras corregir bits dudosos" if d.get("corregidas") else "Todos pasan la comprobación CRC", "verificado": True,
                     "modo": modo.split(",")[0], "tiempos": sueltas, "valores": v, "notas": []}
     hd = r.get("hades") or {}
     if hd.get("n_tm"):
@@ -429,7 +429,7 @@ def texto_publicacion(r, R, perfil, nombre, hora, con_video):
             L += [""] + [f"🕒 {n}." for n in R["notas"]]
         if con_video:
             L += ["", "🔊 En el video suenan las ráfagas de datos, una tras otra, como llegaron al receptor. Solo están recortadas, filtradas y niveladas; no hay sonidos añadidos."]
-        L += ["", f"📻 {T.mhz(r['freq_mhz'])} · {R['modo']}", "", f"73 de {T.firma(perfil)}", "", C.hashtags(nombre)]
+        L += ["", *([T.texto_pase(), ""] if T.texto_pase() else []), f"📻 {T.mhz(r['freq_mhz'])} · {R['modo']}", "", f"73 de {T.firma(perfil)}", "", C.hashtags(nombre)]
         return "\n".join(L) + "\n"
 
     if not r.get("kostka"):
@@ -442,6 +442,7 @@ def texto_publicacion(r, R, perfil, nombre, hora, con_video):
     return texto
 
 
+@T.con_pase
 def publicar_datos(cid, n=1, correo_op=""):
     r = _cargar(cid); perfil = C.cargar_perfil(); R = resumen(r)
     if not R:

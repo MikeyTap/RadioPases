@@ -29,6 +29,7 @@ def _fmt_utc(iso):
     return dt.datetime.fromisoformat(iso).strftime("%H:%M:%S")
 
 
+@T.con_pase
 def publicar_sstv(cid, n=1, correo_op=""):
     r = _cargar(cid); perfil = C.cargar_perfil(); s = next((q for q in r["sstv"] if q["n"] == n), None)
     if not s:
@@ -118,6 +119,7 @@ Audio (FLAC) and SHA-256 sums attached.
     (P / "05_datos" / "reporte_comunidad.md").write_text(t, encoding="utf-8")
 
 
+@T.con_pase
 def publicar_cw(cid, correo_op=""):
     r = _cargar(cid); perfil = C.cargar_perfil(); a = r["cw"]["analisis"]
     if not a:
@@ -155,6 +157,7 @@ Hola, soy {perfil.get('nombre') or '[TU NOMBRE]'} ({ind}, {grid}). Recibi lo que
     return str(P.relative_to(C.DATOS)).replace("\\", "/")
 
 
+@T.con_pase
 def publicar_melodia(cid, n=1, correo_op=""):
     """Tarjeta + video (espectrograma con cursor) + texto para una melodia de baliza."""
     import wave
@@ -191,6 +194,7 @@ def publicar_melodia(cid, n=1, correo_op=""):
     return str(P.relative_to(C.DATOS)).replace("\\", "/")
 
 
+@T.con_pase
 def publicar_cw_deriva(cid, n=1, correo_op=""):
     """Tarjeta + video (espectrograma original con la rampa del tono y cursor; audio a tono fijo) + texto para una baliza CW con deriva."""
     import shutil, wave
@@ -285,6 +289,7 @@ def _escenas_pase(r):
     return out
 
 
+@T.con_pase
 def publicar_pase(cid, n=1, correo_op=""):
     """UN SOLO video para Instagram con todo lo hallado en el audio + imagen informativa del satelite (con foto) + texto."""
     import shutil
@@ -361,7 +366,7 @@ def publicar_pase(cid, n=1, correo_op=""):
               for c, t, u in (("uptime_min", "Tiempo encendido", " min"), ("reinicios", "Reinicios del radio", ""), ("temp_mcu_c", "Temperatura del microcontrolador", " °C"), ("temp_pa_c", "Temperatura del amplificador", " °C")) if c in km["campos"]]
     if sin_dig: L += ["", "❌ No encontré tramas digitales fiables en este audio."]
     L += ["", "📊 La imagen informativa trae la foto del satélite, su órbita y lo que transmite.", "",
-          f"📻 {T.mhz(r['freq_mhz'])} · análisis con software propio en Python. Audio: solo recorte, filtro, cambio de frecuencia del tono y nivel; nada sintetizado.", "", f"73 de {T.firma(perfil)}", "",
+          *([T.texto_pase(), ""] if T.texto_pase() else []), f"📻 {T.mhz(r['freq_mhz'])} · análisis con software propio en Python. Audio: solo recorte, filtro, cambio de frecuencia del tono y nivel; nada sintetizado.", "", f"73 de {T.firma(perfil)}", "",
           C.hashtags(r['nombre'])]
     (P / "03_instagram" / "texto_publicacion_instagram.txt").write_text("\n".join(L) + "\n\nANTES DE PUBLICAR: las lecturas de morse son automáticas y tentativas; verifícalas de oído.\n", encoding="utf-8")
     _sha(P)

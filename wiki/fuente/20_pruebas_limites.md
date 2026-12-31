@@ -79,7 +79,7 @@ El control **invertido en el tiempo** conserva el espectro y la potencia de la g
 | Hora | Depende del reloj del equipo que grabó |
 | Órbita | Depende de la antigüedad del TLE; la ficha y los pases usan solo las referencias de la app |
 | GPS de T.MicroSat-1 | Un bloque que difiere 50 km o más se omite sin avisar |
-| Rendimiento | AO-73 tarda unos minutos; T.MicroSat, unos 20 a 40; OptiSat tardó unos 32 con otros dos análisis a la vez; la señal débil de KOSTKA, de 5 a 15 |
+| Rendimiento | AO-73 tarda unos minutos; T.MicroSat, unos 20 a 40; OptiSat tardó unos 32 con otros dos análisis a la vez; KOSTKA completo, unos 10 con imagen y señal débil (12 hilos) |
 | Trabajos | No se pueden cancelar ni sobreviven al cierre de la app |
 
 ## Comportamientos conocidos que conviene recordar

@@ -21,6 +21,7 @@ MODULOS = {
     "funcube": "Telemetría de AO-73 / FUNcube-1.",
     "informe": "Informe de recepción en HTML y PDF.",
     "kostka": "Baliza CW, AX.25 G3RUH 9600 y telemetría de KOSTKA.",
+    "paralelo": "Reparto de trabajos lentos entre varios núcleos.",
     "kostka_debil": "Lectura de balizas 9600 de KOSTKA con señal débil.",
     "kostka_imagen": "Imágenes SSDV de KOSTKA (formato propio sobre el lector SSDV común).",
     "comun": "Piezas que usan varios decodificadores.",
@@ -884,4 +885,11 @@ for _m, _fs in _NUEVAS.items():
 _D["acumula"] = {"_captura": "Captura a la que pertenece una carpeta de resultados.", "_dia": "Fecha de una captura.",
                  "sumar": "Une los trozos de una imagen con los de pases cercanos que coinciden."}
 _D["so127"]["sumar_imagen"] = "Completa la imagen SSDV con pases cercanos."
+_D["paralelo"] = {"repartir": "Ejecuta una función sobre muchas tareas en varios procesos y entrega los resultados en orden."}
+_D.setdefault("plantilla", {}).update({"con_pase": "Decorador que deja a mano la captura de cada publicación.",
+    "geometria": "Altura máxima, distancia mínima, rumbo y dificultad del pase, redondeados.", "linea_pase": "Línea corta del pase para láminas y tarjetas.", "texto_pase": "Frase del pase para el texto de Instagram."})
+_D["kostka_debil"]["_una_rafaga"] = "Lee una ráfaga candidata a partir de su propio trozo de IQ."
+_D["ssdv"].update({"_de_bloque": "Busca cabeceras de paquete en un bloque de señal.", "_tarea": "Recorta la señal que necesita un paquete para enviarla a un proceso."})
+_D["universal"].update({"_perfiles_del_satelite": "Perfiles de gr_satellites que sirven para ese número de catálogo.", "_correr_iq": "Pasa una I/Q por un perfil de gr_satellites y devuelve sus tramas.",
+    "ubicar": "Averigua en qué segundo de la grabación sonó cada trama."})
 DESCRIPCIONES = {f"{m}.{f}": d for m, fs in _D.items() for f, d in fs.items()}

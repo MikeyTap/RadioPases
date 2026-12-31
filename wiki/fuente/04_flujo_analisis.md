@@ -110,10 +110,14 @@ La regla 5 solo se aplica cuando el decodificador de AO-73, T.MicroSat-1 u OptiS
 | Paso | Qué intenta | Cuándo |
 |---|---|---|
 | 1 | El perfil del satélite en gr_satellites, directamente sobre la I/Q (vale para BPSK) | Nadie sacó tramas y gr_satellites conoce el NORAD |
-| 1b | Barrido FSK/GFSK de 1200 a 9600 baudios | Satélite sin perfil, sin tramas y sin SSTV. Puede tardar hasta 45 min |
+| 1b | Barrido FSK/GFSK de 1200 a 9600 baudios | Satélite sin perfil ni decodificador propio, sin tramas y sin SSTV. Puede tardar hasta 45 min |
 | 2 | Imagen SSDV dentro de las tramas (paquetes de 256 o 196 bytes, cualquier indicativo) y fragmentos «IMG» | Siempre que haya tramas |
 | 3 | Baliza Morse leída desde la I/Q (lectura tentativa, sin comprobación) | Sin tramas ni SSTV |
 | 4 | Voces de repetidor FM | Sin ningún otro resultado |
+
+El barrido no se hace en los satélites que ya tienen decodificador propio en la app (KOSTKA, AO-73, T.MicroSat, OptiSat y los demás): antes alargaba cada pase sin aportar nada.
+
+Cuando el paso 1 saca tramas, `universal.ubicar` vuelve a pasar trozos cortos de la grabación por el mismo decodificador para saber en qué segundo sonó cada una. Así el video del mensaje y el de los datos usan la ráfaga correcta y no salen mudos. Si al terminar hay datos, `analyze.py` genera también su paquete de Instagram.
 
 Solo se admiten tramas de formatos con CRC o Reed-Solomon. gr_satellites no siempre saca las mismas tramas de una misma grabación, así que el paso 1 la repite entre 6 y 12 veces con pequeños desfases y junta las tramas distintas; en señales al límite el total aún puede variar en una.
 

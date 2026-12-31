@@ -293,23 +293,23 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 23 | <code>48000</code> |
-| `BAUD` | 23 | <code>9600</code> |
-| `UP` | 23 | <code>4</code> |
-| `SPS` | 23 | <code>FS * UP // BAUD</code> |
-| `PER` | 24 | <code>2 ** 17 - 1</code> |
-| `NFFT` | 24 | <code>1 &lt;&lt; 17</code> |
-| `MAX_CANDIDATAS` | 25 | <code>14</code> |
-| `UMBRAL_RAFAGA` | 26 | <code>75</code> |
-| `UMBRAL_CABECERA` | 27 | <code>35</code> |
-| `MARGEN_FALSO` | 28 | <code>1.15</code> |
-| `INDICATIVO_FALSO` | 29 | <code>&quot;OK9ZZZ&quot;</code> |
-| `VENTANA` | 30 | <code>(0.09, 0.075)</code> |
-| `PREFIJOS` | 31 | <code>re.compile(r&quot;^(U,\d{3,},\d{3,},\d&#124;(OBC&#124;EPS&#124;SOL),-?\d+,-?\d+)&quot;)</code> |
-| `CONFIGS` | 33 | <code>[(0.015, 0.0001, 0.0, 0), (0.03, 0.0004, 0.0, 0), (0.0, 0.0, 0.0, 0), (0.03, 0.0004, 1.5, 1), (0.015, 0.000…</code> |
-| `ALFA` | 35 | <code>&quot;0123456789,ABCDEFGHIJKLMNOPQRSTUVWXYZ- .\r\n&quot;</code> |
-| `_PRIOR` | 36 | <code>np.log(np.r_[np.full(10, 0.070), [0.22], np.full(29, 0.08 / 29), 0.0015, 0.0015]).astype(np.float32)</code> |
-| `_CODES` | 37 | <code>np.array([ord(c) for c in ALFA], np.int64)</code> |
+| `FS` | 24 | <code>48000</code> |
+| `BAUD` | 24 | <code>9600</code> |
+| `UP` | 24 | <code>4</code> |
+| `SPS` | 24 | <code>FS * UP // BAUD</code> |
+| `PER` | 25 | <code>2 ** 17 - 1</code> |
+| `NFFT` | 25 | <code>1 &lt;&lt; 17</code> |
+| `MAX_CANDIDATAS` | 26 | <code>14</code> |
+| `UMBRAL_RAFAGA` | 27 | <code>75</code> |
+| `UMBRAL_CABECERA` | 28 | <code>35</code> |
+| `MARGEN_FALSO` | 29 | <code>1.15</code> |
+| `INDICATIVO_FALSO` | 30 | <code>&quot;OK9ZZZ&quot;</code> |
+| `VENTANA` | 31 | <code>(0.09, 0.075)</code> |
+| `PREFIJOS` | 32 | <code>re.compile(r&quot;^(U,\d{3,},\d{3,},\d&#124;(OBC&#124;EPS&#124;SOL),-?\d+,-?\d+)&quot;)</code> |
+| `CONFIGS` | 34 | <code>[(0.015, 0.0001, 0.0, 0), (0.03, 0.0004, 0.0, 0), (0.0, 0.0, 0.0, 0), (0.03, 0.0004, 1.5, 1), (0.015, 0.000…</code> |
+| `ALFA` | 36 | <code>&quot;0123456789,ABCDEFGHIJKLMNOPQRSTUVWXYZ- .\r\n&quot;</code> |
+| `_PRIOR` | 37 | <code>np.log(np.r_[np.full(10, 0.070), [0.22], np.full(29, 0.08 / 29), 0.0015, 0.0015]).astype(np.float32)</code> |
+| `_CODES` | 38 | <code>np.array([ord(c) for c in ALFA], np.int64)</code> |
 
 ## `radiopases/kostka_imagen.py`
 
@@ -459,6 +459,12 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `TOL_HORA_S` | 27 | <code>120</code> |
 | `MORSE` | 28 | <code>{&#x27;.-&#x27;: &#x27;A&#x27;, &#x27;-...&#x27;: &#x27;B&#x27;, &#x27;-.-.&#x27;: &#x27;C&#x27;, &#x27;-..&#x27;: &#x27;D&#x27;, &#x27;.&#x27;: &#x27;E&#x27;, &#x27;..-.&#x27;: &#x27;F&#x27;, &#x27;--.&#x27;: &#x27;G&#x27;, &#x27;....&#x27;: &#x27;H&#x27;, &#x27;..&#x27;: &#x27;I&#x27;…</code> |
 
+## `radiopases/paralelo.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `NUCLEOS` | 12 | <code>max(1, min(8, (os.cpu_count() or 2) - 2))</code> |
+
 ## `radiopases/patrones.py`
 
 | Constante | Línea | Valor en el código |
@@ -483,16 +489,18 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `W` | 21 | <code>1080</code> |
-| `H` | 21 | <code>1350</code> |
-| `FPS` | 21 | <code>25</code> |
-| `BG` | 22 | <code>(14, 12, 18)</code> |
-| `ORO` | 22 | <code>(255, 214, 120)</code> |
-| `TXT` | 22 | <code>(235, 235, 235)</code> |
-| `GRIS` | 22 | <code>(180, 180, 190)</code> |
-| `CURSOR` | 22 | <code>(120, 255, 160)</code> |
-| `CAJA` | 22 | <code>(30, 27, 38)</code> |
-| `CAJA_VISUAL` | 23 | <code>(60, 340, 1020, 1000)</code> |
+| `W` | 23 | <code>1080</code> |
+| `H` | 23 | <code>1350</code> |
+| `FPS` | 23 | <code>25</code> |
+| `BG` | 24 | <code>(14, 12, 18)</code> |
+| `ORO` | 24 | <code>(255, 214, 120)</code> |
+| `TXT` | 24 | <code>(235, 235, 235)</code> |
+| `GRIS` | 24 | <code>(180, 180, 190)</code> |
+| `CURSOR` | 24 | <code>(120, 255, 160)</code> |
+| `CAJA` | 24 | <code>(30, 27, 38)</code> |
+| `CAJA_VISUAL` | 25 | <code>(60, 340, 1020, 1000)</code> |
+| `_PASE` | 35 | <code>contextvars.ContextVar(&quot;pase&quot;, default=None)</code> |
+| `_PUNTOS` | 36 | <code>(&quot;N&quot;, &quot;NE&quot;, &quot;E&quot;, &quot;SE&quot;, &quot;S&quot;, &quot;SO&quot;, &quot;O&quot;, &quot;NO&quot;)</code> |
 
 ## `radiopases/publicar_camsat.py`
 
@@ -755,13 +763,13 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `FS` | 16 | <code>48000</code> |
-| `MODOS` | 18 | <code>[(9600, 2400, (&quot;AX.25 G3RUH&quot;, &quot;AX.25&quot;, &quot;AX100 ASM+Golay&quot;, &quot;USP&quot;)), (9600, 4800, (&quot;GEOSCAN&quot;,)), (4800, 1200,…</code> |
-| `DEDICADOS_CW` | 21 | <code>(&quot;kostka&quot;, &quot;marina&quot;, &quot;arica2&quot;, &quot;camsat&quot;, &quot;origami&quot;)</code> |
-| `CON_COMPROBACION` | 54 | <code>(&quot;AX.25&quot;, &quot;AX100&quot;, &quot;CCSDS&quot;, &quot;USP&quot;, &quot;GEOSCAN&quot;, &quot;Mobitex&quot;, &quot;AO-40&quot;, &quot;AALTO&quot;, &quot;NGHam&quot;, &quot;Reed Solomon&quot;)</code> |
-| `PASADAS_MIN` | 56 | <code>6</code> |
-| `PASADAS_MAX` | 56 | <code>12</code> |
-| `DESFASES` | 57 | <code>(0, 3000, -3000, 1500, -1500, 4500)</code> |
+| `FS` | 20 | <code>48000</code> |
+| `MODOS` | 22 | <code>[(9600, 2400, (&quot;AX.25 G3RUH&quot;, &quot;AX.25&quot;, &quot;AX100 ASM+Golay&quot;, &quot;USP&quot;)), (9600, 4800, (&quot;GEOSCAN&quot;,)), (4800, 1200,…</code> |
+| `DEDICADOS_CW` | 25 | <code>(&quot;kostka&quot;, &quot;marina&quot;, &quot;arica2&quot;, &quot;camsat&quot;, &quot;origami&quot;)</code> |
+| `CON_COMPROBACION` | 58 | <code>(&quot;AX.25&quot;, &quot;AX100&quot;, &quot;CCSDS&quot;, &quot;USP&quot;, &quot;GEOSCAN&quot;, &quot;Mobitex&quot;, &quot;AO-40&quot;, &quot;AALTO&quot;, &quot;NGHam&quot;, &quot;Reed Solomon&quot;)</code> |
+| `PASADAS_MIN` | 60 | <code>6</code> |
+| `PASADAS_MAX` | 60 | <code>12</code> |
+| `DESFASES` | 61 | <code>(0, 3000, -3000, 1500, -1500, 4500)</code> |
 
 ## `radiopases/usp.py`
 
