@@ -9,7 +9,7 @@ import csv
 import datetime as dt
 import numpy as np
 from scipy.signal import firwin, fftconvolve
-from . import config as C, digital, geoscan_debil, geoscan_foto, geoscan_tm as TM, iq_generico as IQG, perfiles as P, sat
+from . import acumula, config as C, digital, geoscan_debil, geoscan_foto, geoscan_tm as TM, iq_generico as IQG, perfiles as P, sat
 from .audio import leer_iq
 
 FS = 48000
@@ -157,6 +157,27 @@ def armar_fotos(tramas):
             nec = range(0, largo, TROZO)
             fotos.append({"jpg": bytes(raw[:largo]), "trozos": v, "faltan": [p for p in nec if p not in v], "total": len(nec), "con_final": fin >= 0})
     return fotos
+
+
+def sumar_fotos(out, unicas, carpeta, base):
+    """Fotos de las que este pase trajo trozos, completadas con pases cercanos. Van aparte, en fotos_sumadas."""
+    mios = {}
+    for d in unicas:
+        t = _trozo(d)
+        if t:
+            mios.setdefault(t[0], {})[t[1]] = bytes(d)
+    k = 0
+    for clave, trozos in mios.items():
+        todos, pases = acumula.sumar(carpeta, f"geoscan:{clave.hex()}", trozos)
+        if pases < 2:
+            continue
+        for foto in armar_fotos([(d, None) for d in todos.values()]):
+            k += 1
+            carpeta.mkdir(parents=True, exist_ok=True)
+            jpg = carpeta / f"{base}_foto_sumada{k}.jpg"; jpg.write_bytes(foto["jpg"])
+            out.setdefault("archivos", {})[f"sumada{k}"] = jpg
+            out.setdefault("fotos_sumadas", []).append({"archivo": f"sumada{k}", "pases": pases, "trozos": foto["total"] - len(foto["faltan"]),
+                                                        "total": foto["total"], "completa": not foto["faltan"] and foto["con_final"]})
 
 
 def recuperar_trozos(z, perfil, unicas, tmp, segundos, log=print, max_pruebas=150):
@@ -332,7 +353,8 @@ def analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=Non
             out["archivos"][f"foto{k}"] = jpg
             out.setdefault("fotos", []).append({"archivo": f"foto{k}", "trozos": foto["total"] - len(foto["faltan"]), "total": foto["total"],
                                                 "completa": not foto["faltan"] and foto["con_final"], "bytes": len(foto["jpg"])})
-        if out.get("fotos") and out.pop("foto_en_curso", None):    # ya hay imagen: no se avisa de una en camino
+        sumar_fotos(out, unicas, carpeta, base)
+        if (out.get("fotos") or out.get("fotos_sumadas")) and out.pop("foto_en_curso", None):    # ya hay imagen: no se avisa de una en camino
             out["avisos"] = [x for x in out["avisos"] if "tandas de foto" not in x]
         if out.get("fotos") or out.get("foto_en_curso"):
             for s in (out.get("censo") or {}).get("series", []):

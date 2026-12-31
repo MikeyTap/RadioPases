@@ -383,7 +383,7 @@ Además de telemetría, MARINA puede enviar textos para personas. Por ejemplo, e
 - Un paquete se trata como **mensaje** si no es una línea de telemetría ni una dirección web y está formado sobre todo por palabras.
 - Al analizar se crea solo un paquete de Instagram: video, portada, carrusel y texto. También hay un botón en el panel de MARINA para repetirlo.
 - La traducción solo aparece para los mensajes cuya traducción ya está revisada en el programa; la app no traduce sola.
-- Si hay fragmentos de imagen guardados con al menos 24 filas legibles, se incluyen como «sumando pases».
+- Si el pase trajo fragmentos de una imagen y con lo guardado hay al menos 24 filas legibles, se incluye como «sumando pases».
 
 ### Pitidos y cascada
 

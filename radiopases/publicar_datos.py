@@ -197,10 +197,13 @@ def _centro(d, y, texto, tam, color, negrita=False, x=W // 2, ancho=W - 110):
 def foto_recibida(r):
     """(imagen para mostrar, nota) con la primera foto armada de las tramas, o None. Si llego casi negra se aclara y se dice."""
     g = r.get("geoscan") or {}
-    if not g.get("fotos"):
+    lista = g.get("fotos_sumadas") or g.get("fotos")
+    if not lista:
         return None
-    f = g["fotos"][0]; im = Image.open(C.DATOS / g["archivos"][f["archivo"]]).convert("RGB")
+    f = lista[0]; im = Image.open(C.DATOS / g["archivos"][f["archivo"]]).convert("RGB")
     llego = "completa" if f["completa"] else f"incompleta: {f['trozos']} de {f['total']} trozos"
+    if f.get("pases"):
+        llego += f" · sumando {f['pases']} pases"
     if np.asarray(im).mean() < 40:
         return im.point(lambda v: min(255, v * 5)), f"Foto {llego}. Llegó casi negra: aquí está aclarada 5 veces."
     return im, f"Foto {llego}, tal como llegó del satélite."

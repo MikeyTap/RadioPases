@@ -9,9 +9,19 @@ Punto de arranque: prepara la consola y abre el servidor. *(12 líneas)*
 | Función (línea) | Qué hace |
 |---|---|
 
+## `radiopases/acumula.py`
+
+Suma entre pases cercanos los trozos de las imágenes que no caben en un pase. *(54 líneas)*
+
+| Función (línea) | Qué hace |
+|---|---|
+| `_captura(carpeta)` (18) | Captura a la que pertenece una carpeta de resultados. |
+| `_dia(cid)` (26) | Fecha de una captura. |
+| `sumar(carpeta, clave, trozos)` (30) | Une los trozos de una imagen con los de pases cercanos que coinciden. |
+
 ## `radiopases/analyze.py`
 
-Orquesta el análisis de una grabación y guarda los resultados. *(933 líneas)*
+Orquesta el análisis de una grabación y guarda los resultados. *(935 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -19,8 +29,8 @@ Orquesta el análisis de una grabación y guarda los resultados. *(933 líneas)*
 | `_espectrograma(x, ruta, titulo, tabla, f_sat, f_sint, tle, utc0, perfil, cortes, sstv_t, cw_f)` (22) | Dibuja los cuatro paneles: audio, elevación, desfase y planitud. |
 | `analizar(ruta_audio, norad, freq_mhz, nombre=None, inicio_local=None, cw_freq=None, digital_on=False, log=print, progreso=lambda p, m='': None, inicio_zona='local')` (44) | Flujo completo: hora, TLE, órbita, decodificadores, figuras, veredicto y archivos. |
 | `_resumen(r, p)` (759) | Arma el resumen en Markdown. |
-| `_registrar(r, loc0, utc0)` (912) | Añade o reemplaza la fila de la captura en el registro CSV. |
-| `listar()` (924) | Lee todas las capturas para el diario. |
+| `_registrar(r, loc0, utc0)` (914) | Añade o reemplaza la fila de la captura en el registro CSV. |
+| `listar()` (926) | Lee todas las capturas para el diario. |
 
 ## `radiopases/arica2.py`
 
@@ -288,7 +298,7 @@ Telemetría de AO-73 / FUNcube-1. *(351 líneas)*
 
 ## `radiopases/geoscan.py`
 
-Paquetes con trama Geoscan (RTU MIREA1). *(350 líneas)*
+Paquetes con trama Geoscan (RTU MIREA1). *(372 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -300,9 +310,10 @@ Paquetes con trama Geoscan (RTU MIREA1). *(350 líneas)*
 | `censo(z, tramas, minimo=0.55)` (75) | Cuenta las transmisiones oídas, aunque no pasen el CRC, comparando la cabecera con la de las comprobadas. |
 | `_trozo(d)` (125) | Lee un trozo de foto dentro de una trama. |
 | `armar_fotos(tramas)` (134) | Arma las fotos con los trozos recibidos. |
-| `recuperar_trozos(z, perfil, unicas, tmp, segundos, log=print, max_pruebas=150)` (162) | Busca en la grabación los trozos que faltan. |
-| `resumen_telemetria(tele)` (209) | Rango de cada medida de las balizas del pase, para el panel y la publicación. |
-| `analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (230) | Flujo completo Geoscan y archivos de salida. |
+| `sumar_fotos(out, unicas, carpeta, base)` (162) | Completa con pases cercanos las fotos de las que este pase trajo trozos. |
+| `recuperar_trozos(z, perfil, unicas, tmp, segundos, log=print, max_pruebas=150)` (183) | Busca en la grabación los trozos que faltan. |
+| `resumen_telemetria(tele)` (230) | Rango de cada medida de las balizas del pase, para el panel y la publicación. |
+| `analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)` (251) | Flujo completo Geoscan y archivos de salida. |
 
 ## `radiopases/geoscan_debil.py`
 
@@ -494,7 +505,7 @@ Imágenes SSDV de KOSTKA (formato propio sobre el lector SSDV común). *(17 lín
 
 ## `radiopases/kostka_pase.py`
 
-Análisis completo de un pase de KOSTKA y su reporte. *(324 líneas)*
+Análisis completo de un pase de KOSTKA y su reporte. *(326 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -507,11 +518,11 @@ Análisis completo de un pase de KOSTKA y su reporte. *(324 líneas)*
 | `_imagenes(k)` (142) | Imágenes recibidas en el resultado. |
 | `veredicto(k)` (146) | Frase de veredicto para KOSTKA, o nada. |
 | `resumen_md(k)` (160) | Sección de KOSTKA del resumen. |
-| `resumen_debil(k)` (184) | Sección de señal débil del resumen. |
-| `_ordenados(m)` (202) | Campos CW en el orden U, R, T, P. |
-| `_confianza(m, c)` (206) | Describe el respaldo de un campo CW. |
-| `_kiss(tramas)` (216) | Codifica tramas en formato KISS. |
-| `crear_reporte(res, destino)` (224) | Carpeta y ZIP del reporte para el equipo. |
+| `resumen_debil(k)` (186) | Sección de señal débil del resumen. |
+| `_ordenados(m)` (204) | Campos CW en el orden U, R, T, P. |
+| `_confianza(m, c)` (208) | Describe el respaldo de un campo CW. |
+| `_kiss(tramas)` (218) | Codifica tramas en formato KISS. |
+| `crear_reporte(res, destino)` (226) | Carpeta y ZIP del reporte para el equipo. |
 
 ## `radiopases/kostka_tm.py`
 
@@ -606,7 +617,7 @@ Pitidos limpios y cascada de la baliza Morse de MARINA para las publicaciones. *
 
 ## `radiopases/marina_imagen.py`
 
-Arma la imagen de MARINA con los fragmentos de uno o varios pases. *(193 líneas)*
+Arma la imagen de MARINA con los fragmentos de uno o varios pases. *(196 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -617,7 +628,7 @@ Arma la imagen de MARINA con los fragmentos de uno o varios pases. *(193 líneas
 | `_filas_png(datos)` (75) | Dibuja las filas legibles de un PNG cortado. |
 | `dibujar(partes, total)` (132) | Imagen completa o parcial. |
 | `armar(textos, carpeta)` (157) | Flujo completo para un pase. |
-| `guardada(carpeta)` (177) | La imagen más leída de los fragmentos ya guardados. |
+| `guardada(carpeta, solo)` (177) | La imagen más leída entre las que este pase trajo, con lo guardado. |
 
 ## `radiopases/melodia.py`
 
@@ -721,29 +732,29 @@ Baliza CW con telemetría de FO-126 (OrigamiSat-2) desde la IQ. *(266 líneas)*
 
 ## `radiopases/patrones.py`
 
-Búsqueda estadística de campos, textos escondidos y fotos en las tramas. *(476 líneas)*
+Búsqueda estadística de campos, textos escondidos y fotos en las tramas. *(460 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
-| `tramas_de(res)` (39) | Tramas comprobadas de un resultado. |
-| `reunir(res, historial=True)` (61) | Suma las tramas de pases anteriores del satélite. |
-| `grupos(tramas)` (85) | Separa las tramas por clase. |
-| `_crc16(d, poli, ini, reflejado, final=0)` (95) | CRC de 16 bits. |
-| `sumas_finales(datos)` (121) | Comprobaciones que cuadran en todas las tramas. |
-| `campos(tramas)` (139) | Deduce qué es cada tramo de bytes. |
-| `_modelo()` (234) | Modelo de pares de letras. |
-| `evidencia(texto)` (250) | Cuánto se parece a lenguaje. |
-| `_cuentas(letras)` (263) | Veces que sale cada letra. |
-| `_prbs(n, taps, estado, ancho)` (267) | Secuencia de un aleatorizador. |
-| `transformaciones(d)` (281) | Maneras sencillas de esconder texto. |
-| `_envueltos(d)` (305) | Textos en Base64, hexadecimal o compresión. |
-| `_hallazgos(datos)` (321) | Textos candidatos de unas tramas. |
-| `_parecidos(a, b)` (340) | Dice si dos textos son el mismo. |
-| `textos_ocultos(datos, controles=CONTROLES)` (347) | Textos que superan lo que da el azar. |
-| `archivos_dentro(tramas, carpeta=None)` (371) | Fotos y archivos dentro de los datos. |
-| `mapa(tramas, ruta)` (421) | Imagen de los bytes de todas las tramas. |
-| `analizar(res, carpeta=None, historial=True, log=print)` (437) | Toda la búsqueda para un pase. |
-| `informe(p, nombre)` (463) | Resultado en Markdown. |
+| `tramas_de(res)` (37) | Tramas comprobadas de un resultado. |
+| `reunir(res)` (59) | Tramas del pase analizado, en orden y sin repetir. |
+| `grupos(tramas)` (69) | Separa las tramas por clase. |
+| `_crc16(d, poli, ini, reflejado, final=0)` (79) | CRC de 16 bits. |
+| `sumas_finales(datos)` (105) | Comprobaciones que cuadran en todas las tramas. |
+| `campos(tramas)` (123) | Deduce qué es cada tramo de bytes. |
+| `_modelo()` (218) | Modelo de pares de letras. |
+| `evidencia(texto)` (234) | Cuánto se parece a lenguaje. |
+| `_cuentas(letras)` (247) | Veces que sale cada letra. |
+| `_prbs(n, taps, estado, ancho)` (251) | Secuencia de un aleatorizador. |
+| `transformaciones(d)` (265) | Maneras sencillas de esconder texto. |
+| `_envueltos(d)` (289) | Textos en Base64, hexadecimal o compresión. |
+| `_hallazgos(datos)` (305) | Textos candidatos de unas tramas. |
+| `_parecidos(a, b)` (324) | Dice si dos textos son el mismo. |
+| `textos_ocultos(datos, controles=CONTROLES)` (331) | Textos que superan lo que da el azar. |
+| `archivos_dentro(tramas, carpeta=None)` (355) | Fotos y archivos dentro de los datos. |
+| `mapa(tramas, ruta)` (405) | Imagen de los bytes de todas las tramas. |
+| `analizar(res, carpeta=None, log=print)` (421) | Toda la búsqueda para un pase. |
+| `informe(p, nombre)` (447) | Resultado en Markdown. |
 
 ## `radiopases/perfiles.py`
 
@@ -812,7 +823,7 @@ Publicación de Instagram de CANVAS: carrusel, video y texto. *(173 líneas)*
 
 ## `radiopases/publicar_datos.py`
 
-Publicación de Instagram para pases que solo traen datos. *(505 líneas)*
+Publicación de Instagram para pases que solo traen datos. *(508 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -827,14 +838,14 @@ Publicación de Instagram para pases que solo traen datos. *(505 líneas)*
 | `_panel(senal, es_iq, t, ancho, alto)` (178) | Espectrograma de una sola ráfaga. |
 | `_centro(d, y, texto, tam, color, negrita=False, x=W // 2, ancho=W - 110)` (190) | Escribe texto centrado que quepa en su espacio. |
 | `foto_recibida(r)` (197) | Foto armada de las tramas, aclarada si llegó casi negra. |
-| `_tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido=None)` (209) | Dibuja la tarjeta de 1080 por 1350. |
-| `_sonido(sonido, tiempos)` (235) | Une las ráfagas del audio real, filtradas y niveladas. |
-| `_txt(d, x, y, texto, tam, color, ancho, negrita=False, anchor='la')` (252) | Escribe un texto reduciendo la letra hasta que quepa. |
-| `_escena(R, esc, k, n_esc, filas, omit, panel, nombre, perfil)` (259) | Dibuja la escena del video de un subsistema. |
-| `carrusel(r, R, perfil, nombre, foto, hora)` (282) | Genera el informe de telemetría en imágenes para un carrusel. |
-| `_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=())` (348) | Arma el video con las ráfagas, una escena por subsistema y el cierre. |
-| `texto_publicacion(r, R, perfil, nombre, hora, con_video)` (407) | Redacta el texto de Instagram. |
-| `publicar_datos(cid, n=1, correo_op='')` (442) | Crea la tarjeta, el video y el texto de los datos de un pase. |
+| `_tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido=None)` (212) | Dibuja la tarjeta de 1080 por 1350. |
+| `_sonido(sonido, tiempos)` (238) | Une las ráfagas del audio real, filtradas y niveladas. |
+| `_txt(d, x, y, texto, tam, color, ancho, negrita=False, anchor='la')` (255) | Escribe un texto reduciendo la letra hasta que quepa. |
+| `_escena(R, esc, k, n_esc, filas, omit, panel, nombre, perfil)` (262) | Dibuja la escena del video de un subsistema. |
+| `carrusel(r, R, perfil, nombre, foto, hora)` (285) | Genera el informe de telemetría en imágenes para un carrusel. |
+| `_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=())` (351) | Arma el video con las ráfagas, una escena por subsistema y el cierre. |
+| `texto_publicacion(r, R, perfil, nombre, hora, con_video)` (410) | Redacta el texto de Instagram. |
+| `publicar_datos(cid, n=1, correo_op='')` (445) | Crea la tarjeta, el video y el texto de los datos de un pase. |
 
 ## `radiopases/publicar_fm.py`
 
@@ -1045,7 +1056,7 @@ Servidor local y API. *(314 líneas)*
 
 ## `radiopases/so127.py`
 
-Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK de 800 y 200 baudios desde la IQ. *(624 líneas)*
+Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK de 800 y 200 baudios desde la IQ. *(639 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|
@@ -1078,7 +1089,8 @@ Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK de 800 y 200 baudios desd
 | `_ext(v, n)` (476) | Extiende el signo de un valor JPEG de n bits. |
 | `_mcus_de(p, HT)` (480) | Decodifica los macrobloques de un paquete SSDV. |
 | `imagen(paquetes)` (510) | Arma la imagen parcial 320x240 con los paquetes válidos. |
-| `analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)` (535) | Flujo completo de SO-127 y archivos de salida. |
+| `sumar_imagen(out, orden, carpeta)` (535) | Completa la imagen SSDV con pases cercanos. |
+| `analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)` (549) | Flujo completo de SO-127 y archivos de salida. |
 
 ## `radiopases/so127_tm.py`
 
@@ -1106,7 +1118,7 @@ Voz CODEC2 700C de SO-127. *(56 líneas)*
 
 ## `radiopases/ssdv.py`
 
-Imágenes SSDV con Reed-Solomon y CRC32, para cualquier satélite. *(344 líneas)*
+Imágenes SSDV con Reed-Solomon y CRC32, para cualquier satélite. *(357 líneas)*
 
 | Función (línea) | Qué hace |
 |---|---|

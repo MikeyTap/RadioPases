@@ -174,15 +174,18 @@ def armar(textos, carpeta):
     return out, avisos
 
 
-def guardada(carpeta):
-    """La imagen más leída de las ya guardadas (aunque este pase no haya traído fragmentos), o None."""
+def guardada(carpeta, solo):
+    """La imagen más leída entre las que este pase trajo (solo = sus identificadores), con lo guardado. None si no trajo ninguna."""
     try:
         alm = json.loads(_almacen().read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
     mejor = None
     for clave, frags in alm.items():
-        total = int(clave.split("_")[1])
+        iden, total = clave.split("_")
+        if iden not in solo:
+            continue
+        total = int(total)
         r = dibujar({int(n): base64.b64decode(v[1]) for n, v in frags.items()}, total)
         if r and (mejor is None or (r[1] or 0) > mejor["filas"]):
             im, filas, alto, completa = r

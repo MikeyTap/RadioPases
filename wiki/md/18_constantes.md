@@ -4,6 +4,12 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 > Muchos umbrales **no son constantes con nombre**: están escritos dentro de las funciones. Se explican en las páginas de cada algoritmo. Antes de cambiar uno, vuelve a ejecutar las [pruebas y controles](20_pruebas_limites.md): varios se ajustaron contra ruido y contra grabaciones reales.
 
+## `radiopases/acumula.py`
+
+| Constante | Línea | Valor en el código |
+|---|---|---|
+| `DIAS` | 15 | <code>7</code> |
+
 ## `radiopases/analyze.py`
 
 | Constante | Línea | Valor en el código |
@@ -457,14 +463,13 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 
 | Constante | Línea | Valor en el código |
 |---|---|---|
-| `MAX_PASES` | 28 | <code>40</code> |
-| `MIN_TRAMAS` | 29 | <code>6</code> |
-| `PISO` | 30 | <code>10.0</code> |
-| `CONTROLES` | 31 | <code>3</code> |
-| `CANDIDATO` | 32 | <code>re.compile(rb&quot;[A-Za-z][A-Za-z ,.&#x27;!?:-]{8,}[A-Za-z.!?]&quot;)</code> |
-| `FIRMAS` | 33 | <code>{&quot;JPEG&quot;: b&quot;\xff\xd8\xff&quot;, &quot;PNG&quot;: b&quot;\x89PNG\r\n\x1a\n&quot;, &quot;GIF&quot;: b&quot;GIF89a&quot;, &quot;WEBP&quot;: b&quot;WEBPVP8&quot;, &quot;GZIP&quot;: b&quot;\x1f…</code> |
-| `_ALFA` | 35 | <code>&quot;abcdefghijklmnopqrstuvwxyz &quot;</code> |
-| `SUMAS` | 109 | <code>{ &quot;suma de 8 bits&quot;: (1, &quot;big&quot;, lambda d: sum(d) &amp; 255), &quot;XOR de 8 bits&quot;: (1, &quot;big&quot;, lambda d: int(np.bitwis…</code> |
+| `MIN_TRAMAS` | 27 | <code>6</code> |
+| `PISO` | 28 | <code>10.0</code> |
+| `CONTROLES` | 29 | <code>3</code> |
+| `CANDIDATO` | 30 | <code>re.compile(rb&quot;[A-Za-z][A-Za-z ,.&#x27;!?:-]{8,}[A-Za-z.!?]&quot;)</code> |
+| `FIRMAS` | 31 | <code>{&quot;JPEG&quot;: b&quot;\xff\xd8\xff&quot;, &quot;PNG&quot;: b&quot;\x89PNG\r\n\x1a\n&quot;, &quot;GIF&quot;: b&quot;GIF89a&quot;, &quot;WEBP&quot;: b&quot;WEBPVP8&quot;, &quot;GZIP&quot;: b&quot;\x1f…</code> |
+| `_ALFA` | 33 | <code>&quot;abcdefghijklmnopqrstuvwxyz &quot;</code> |
+| `SUMAS` | 93 | <code>{ &quot;suma de 8 bits&quot;: (1, &quot;big&quot;, lambda d: sum(d) &amp; 255), &quot;XOR de 8 bits&quot;: (1, &quot;big&quot;, lambda d: int(np.bitwis…</code> |
 
 ## `radiopases/perfiles.py`
 
@@ -522,11 +527,11 @@ Constantes definidas en mayúsculas al nivel de cada módulo, copiadas del códi
 | `ANTES` | 25 | <code>0.45</code> |
 | `DESPUES` | 25 | <code>0.75</code> |
 | `MAX_RAFAGAS` | 26 | <code>8</code> |
-| `COLOR_SUB` | 246 | <code>{&quot;U&quot;: (56, 189, 248), &quot;MRG&quot;: (56, 189, 248), &quot;OBC&quot;: (167, 139, 250), &quot;EPS&quot;: (250, 204, 21), &quot;SOL&quot;: (251, 14…</code> |
-| `FILA` | 247 | <code>(22, 20, 30)</code> |
-| `FPS` | 248 | <code>25</code> |
-| `T_FILA0` | 249 | <code>0.3</code> |
-| `T_FILA` | 249 | <code>0.2</code> |
+| `COLOR_SUB` | 249 | <code>{&quot;U&quot;: (56, 189, 248), &quot;MRG&quot;: (56, 189, 248), &quot;OBC&quot;: (167, 139, 250), &quot;EPS&quot;: (250, 204, 21), &quot;SOL&quot;: (251, 14…</code> |
+| `FILA` | 250 | <code>(22, 20, 30)</code> |
+| `FPS` | 251 | <code>25</code> |
+| `T_FILA0` | 252 | <code>0.3</code> |
+| `T_FILA` | 252 | <code>0.2</code> |
 
 ## `radiopases/publicar_fm.py`
 

@@ -3,7 +3,7 @@
 # Software libre sin garantía. Conserva la atribución de origen: ver NOTICE y LICENSE.
 """Búsqueda estadística en las tramas comprobadas de cualquier satélite: campos, textos escondidos y archivos.
 
-Junta las tramas de este pase y las de pases anteriores del mismo satélite (cuantas más, más fiable) y busca:
+Usa solo las tramas del pase analizado (nada de otros pases) y busca:
 - qué es cada byte: fijo, contador, reloj, suma de comprobación, texto, pocos estados, medida que varía o aleatorio;
 - texto escondido tras transformaciones simples (XOR, inversión, rotación de letras, bits corridos, Base64...);
 - archivos dentro de los datos (fotos JPEG o PNG, comprimidos) y un mapa de bytes para ver patrones a ojo.
@@ -12,7 +12,6 @@ import base64
 import binascii
 import datetime as dt
 import io
-import json
 import math
 import re
 import zlib
@@ -25,7 +24,6 @@ from PIL import Image, ImageFile
 
 from . import config as C, geoscan, mensajes
 
-MAX_PASES = 40                      # pases anteriores del mismo satélite que se suman
 MIN_TRAMAS = 6                      # con menos no se puede decir nada de un campo
 PISO = 10.0                         # evidencia mínima (en nats) para hablar de texto
 CONTROLES = 3                       # veces que se repite la búsqueda sobre los datos desordenados
@@ -58,28 +56,14 @@ def tramas_de(res):
     return out
 
 
-def reunir(res, historial=True):
-    """Tramas de este pase más las guardadas del mismo satélite, ordenadas en el tiempo y sin repetir."""
-    todas, pases = tramas_de(res), 1 if tramas_de(res) else 0
-    if historial:
-        otros = sorted((p for p in C.CAPTURAS.glob("*/resultado.json") if p.parent.name != res.get("id")), reverse=True)
-        for p in otros:
-            if pases >= MAX_PASES:
-                break
-            try:
-                r = json.loads(p.read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                continue
-            if r.get("norad") == res.get("norad"):
-                nuevas = tramas_de(r)
-                todas += nuevas
-                pases += bool(nuevas)
+def reunir(res):
+    """Tramas de este pase, ordenadas en el tiempo y sin repetir."""
     vistas, unicas = set(), []
-    for t, d, s in sorted(todas, key=lambda x: x[0]):
+    for t, d, s in sorted(tramas_de(res), key=lambda x: x[0]):
         if (round(t), d) not in vistas:
             vistas.add((round(t), d))
             unicas.append((t, d, s))
-    return unicas, pases
+    return unicas
 
 
 def grupos(tramas):
@@ -434,18 +418,18 @@ def mapa(tramas, ruta):
 
 
 # ---------------------------------------------------------------- todo junto
-def analizar(res, carpeta=None, historial=True, log=print):
-    """Busca en las tramas del satélite de este resultado. None si no hay tramas propias en este pase."""
+def analizar(res, carpeta=None, log=print):
+    """Busca en las tramas de este pase. None si no hay tramas propias."""
     if not tramas_de(res):
         return None
-    tramas, pases = reunir(res, historial)
+    tramas = reunir(res)
     datos = [d for _, d, _ in tramas]
     ocultos, umbral = textos_ocultos(datos)
     for d in dict.fromkeys(datos):                           # los mensajes a la vista, aunque sean cortos
         t = mensajes.extraer(d)
         if t and not any(_parecidos(t, x["texto"]) for x in ocultos):
             ocultos.append({"texto": t, "como": "tal cual", "evidencia": round(evidencia(t), 1), "oculto": False})
-    out = {"n_tramas": len(tramas), "n_distintas": len(set(datos)), "n_pases": pases, "umbral": umbral, "textos": ocultos,
+    out = {"n_tramas": len(tramas), "n_distintas": len(set(datos)), "umbral": umbral, "textos": ocultos,
            "ocultos": sum(x["oculto"] for x in ocultos), "grupos": [], "archivos": []}
     propios = [(t, d) for t, d, _ in tramas]
     out["archivos"] = archivos_dentro(propios, carpeta)
@@ -456,14 +440,14 @@ def analizar(res, carpeta=None, historial=True, log=print):
         if carpeta and len(g) >= MIN_TRAMAS:
             item["mapa"] = mapa(g, carpeta / f"mapa_{k}_{seccion}_{largo}B.png")
         out["grupos"].append(item)
-    log(f"Patrones: {out['n_tramas']} tramas de {pases} pase(s); {out['ocultos']} texto(s) escondido(s), {len(out['archivos'])} archivo(s)")
+    log(f"Patrones: {out['n_tramas']} tramas de este pase; {out['ocultos']} texto(s) escondido(s), {len(out['archivos'])} archivo(s)")
     return out
 
 
 def informe(p, nombre):
     """El resultado, en Markdown."""
     L = [f"# Patrones en la telemetría de {nombre}", "",
-         f"{p['n_tramas']} tramas comprobadas ({p['n_distintas']} distintas) de {p['n_pases']} pase(s).", "", "## Texto"]
+         f"{p['n_tramas']} tramas comprobadas ({p['n_distintas']} distintas) de este pase.", "", "## Texto"]
     L += [f"- {'**Escondido** (' + x['como'] + ', evidencia ' + str(x['evidencia']) + ')' if x['oculto'] else 'A la vista'}: `{" ".join(x['texto'].split())}`" for x in p["textos"]] or \
          [f"- Ninguno supera lo que da el azar (umbral {p['umbral']})."]
     L += ["", "## Archivos dentro de los datos"]

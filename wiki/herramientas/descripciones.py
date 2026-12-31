@@ -64,6 +64,7 @@ MODULOS = {
     "marina": "Baliza en Morse y telemetría AX.25 de MARINA desde la IQ.",
     "voz_fm": "Voces de un repetidor FM, sin ruido, desde la IQ.",
     "marina_imagen": "Arma la imagen de MARINA con los fragmentos de uno o varios pases.",
+    "acumula": "Suma entre pases cercanos los trozos de las imágenes que no caben en un pase.",
     "publicar_marina": "Publicaciones de Instagram de la imagen y de los mensajes de MARINA.",
     "marina_cw": "Pitidos limpios y cascada de la baliza Morse de MARINA para las publicaciones.",
     "publicar_meteor": "Publicación de Instagram de una imagen LRPT de Meteor.",
@@ -441,7 +442,7 @@ _D = {
         "clasificar": "Clase según la fracción de líneas claras.",
     },
     "geoscan": {
-        "_trozo": "Lee un trozo de foto dentro de una trama.", "armar_fotos": "Arma las fotos con los trozos recibidos.", "recuperar_trozos": "Busca en la grabación los trozos que faltan.",
+        "_trozo": "Lee un trozo de foto dentro de una trama.", "sumar_fotos": "Completa con pases cercanos las fotos de las que este pase trajo trozos.", "armar_fotos": "Arma las fotos con los trozos recibidos.", "recuperar_trozos": "Busca en la grabación los trozos que faltan.",
         "es_geoscan": "Reconoce un satélite con trama Geoscan por NORAD o nombre.",
         "_pn9": "Secuencia PN9 con la que se mezclan los datos de la trama Geoscan.",
         "ubicar": "Localiza en la IQ el segundo en que sonó cada trama, comparándola con la señal que debió producir.",
@@ -660,7 +661,7 @@ _D = {
 _NUEVAS = {
     "patrones": {
         "tramas_de": "Tramas comprobadas de un resultado.",
-        "reunir": "Suma las tramas de pases anteriores del satélite.",
+        "reunir": "Tramas del pase analizado, en orden y sin repetir.",
         "grupos": "Separa las tramas por clase.",
         "_crc16": "CRC de 16 bits.",
         "sumas_finales": "Comprobaciones que cuadran en todas las tramas.",
@@ -817,7 +818,7 @@ _NUEVAS = {
                "reducir_ruido": "Resta el ruido de fondo (Ephraim-Malah).", "medir_voz": "Mide si el tramo tiene tono de voz.", "nivelar": "Iguala el volumen de cada intervención.",
                "_guardar": "Escribe el WAV.", "analizar": "Junta las voces limpias y la lista de transmisiones."},
     "marina_cw": {"_sin_portadora": "Desplaza la portadora.", "baliza": "Pitidos y cascada de la baliza más fuerte.", "cascada": "Recorte fijo o móvil de la cascada.", "poner": "Coloca la cascada con su rótulo."},
-    "marina_imagen": {"_almacen": "Ruta del archivo de fragmentos guardados.", "leer_fragmento": "Valida una línea IMG.", "guardar": "Suma los fragmentos a los ya guardados.", "_seguidos": "Une los fragmentos desde el primero hasta el primer hueco.", "_filas_png": "Dibuja las filas legibles de un PNG cortado.", "dibujar": "Imagen completa o parcial.", "armar": "Flujo completo para un pase.", "guardada": "La imagen más leída de los fragmentos ya guardados."},
+    "marina_imagen": {"_almacen": "Ruta del archivo de fragmentos guardados.", "leer_fragmento": "Valida una línea IMG.", "guardar": "Suma los fragmentos a los ya guardados.", "_seguidos": "Une los fragmentos desde el primero hasta el primer hueco.", "_filas_png": "Dibuja las filas legibles de un PNG cortado.", "dibujar": "Imagen completa o parcial.", "armar": "Flujo completo para un pase.", "guardada": "La imagen más leída entre las que este pase trajo, con lo guardado."},
     "publicar_marina": {"_imagen": "Elige la imagen con más filas.", "hay_imagen": "Dice si hay imagen suficiente para publicar.", "_wav": "Escribe el audio del video.", "_sonido": "Sonido de los paquetes recibidos.", "_mensajes": "Textos para personas entre los paquetes.", "hay_mensaje": "Dice si hay mensaje que publicar.", "_renglones": "Parte el mensaje en renglones.", "_escribir": "Escribe el mensaje centrado.", "paquete_mensaje": "Video, láminas y texto de un mensaje.", "publicar_marina_mensaje": "Crea el paquete del mensaje de una captura.", "paquete": "Crea el video, las láminas y el texto.", "publicar_marina": "Crea el paquete de una captura."},
     "publicar_meteor": {"_bloque": "Recorta el tramo continuo de imagen más alto.", "_imagen": "Abre la imagen decodificada.", "hay_imagen": "Dice si hay imagen suficiente para publicar.", "_sonido": "Saca de la IQ un trozo audible de la señal.", "paquete": "Crea el video, las láminas y el texto.", "publicar_meteor": "Crea el paquete de una captura."},
     "publicar_fm": {"hay_voces": "Dice si hay voces suficientes para publicar.", "paquete": "Crea el video, las láminas y el texto.", "publicar_fm": "Crea el paquete de una captura."},
@@ -880,4 +881,7 @@ _NUEVAS = {
 _NUEVAS["server"] = {**_NUEVAS.get("server", {}), "Servidor": "Servidor HTTP que no comparte puerto con otra copia en Windows."}
 for _m, _fs in _NUEVAS.items():
     _D.setdefault(_m, {}).update(_fs)
+_D["acumula"] = {"_captura": "Captura a la que pertenece una carpeta de resultados.", "_dia": "Fecha de una captura.",
+                 "sumar": "Une los trozos de una imagen con los de pases cercanos que coinciden."}
+_D["so127"]["sumar_imagen"] = "Completa la imagen SSDV con pases cercanos."
 DESCRIPCIONES = {f"{m}.{f}": d for m, fs in _D.items() for f, d in fs.items()}

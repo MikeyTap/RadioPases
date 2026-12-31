@@ -176,6 +176,8 @@ def resumen_md(k):
     for i in _imagenes(k):
         L.append(f"- Imagen SSDV n.º {i['id']} ({i['ancho']}×{i['alto']}) · {i['utc'][11:19]} UTC · {i['paquetes']} paquete(s) con CRC32 · "
                  f"{i['bloques']} de {i['total']} bloques · `{i['archivo']}` (lo gris no llegó)")
+        if i.get("sumada"):
+            s = i["sumada"]; L.append(f"  - Sumando {s['pases']} pases: {s['paquetes']} paquetes, {s['bloques']} de {s['total']} bloques · `{s['archivo']}`")
     L += resumen_debil(k)
     L += [f"- ⚠ {a}" for a in k["avisos"]]
     return L

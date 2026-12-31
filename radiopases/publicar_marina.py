@@ -230,7 +230,7 @@ def paquete_mensaje(r, log=print):
         _wav(sonido, baliza[0])
     else:
         _sonido(r, sonido, DUR_MENSAJE, solo_imagen=False)
-    sello = marina_imagen.guardada(au)
+    sello = marina_imagen.guardada(au, {d["id"] for d in (r.get("marina") or {}).get("imagenes") or []})    # nunca de otro pase
     grande = None
     if sello and (sello["completa"] or sello["filas"] >= MIN_FILAS):
         im = Image.open(sello["archivo"]).convert("RGB")

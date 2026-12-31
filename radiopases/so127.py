@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 from scipy.signal import fftconvolve, welch
 from scipy.ndimage import uniform_filter1d
-from . import config as C, rs_ccsds, so127_tm as TM, so127_voz as VOZ, publicar_voz
+from . import acumula, config as C, rs_ccsds, so127_tm as TM, so127_voz as VOZ, publicar_voz
 from .audio import leer_iq
 
 FS = 48000
@@ -532,6 +532,20 @@ def imagen(paquetes):
     return np.clip(rgb, 0, 255).astype(np.uint8), len(hechos)
 
 
+def sumar_imagen(out, orden, carpeta):
+    """La misma imagen SSDV completada con pases cercanos; va aparte, en out["sumada"]."""
+    from PIL import Image
+    mios = {int.from_bytes(p[7:9], "big"): bytes(p) for p in orden}
+    todos, pases = acumula.sumar(carpeta, f"so127:{orden[0][:7].hex()}", mios)
+    if pases < 2:
+        return
+    rgb, nm = imagen([todos[n] for n in sorted(todos)])
+    ruta = carpeta / "imagen_ssdv_sumada.png"
+    Image.fromarray(rgb).resize((ANCHO * 2, ALTO * 2), Image.NEAREST).save(ruta)
+    out["archivos"]["imagen_sumada"] = ruta
+    out["sumada"] = {"pases": pases, "paquetes": len(todos), "bloques": nm}
+
+
 def analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None):
     info = SATELITES[num]; nom = info["nombre"]
     out = {"nombre": nom, "modo": "FSK 800 Bd: imagen, telemetría y voz", "n_paquetes": 0, "n_mcus": 0, "mcus_total": (ANCHO // 16) * (ALTO // 16), "paquetes": [],
@@ -577,6 +591,7 @@ def analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None):
         Image.fromarray(rgb).resize((ANCHO * 2, ALTO * 2), Image.NEAREST).save(carpeta / "imagen_ssdv_parcial.png")
         out["n_paquetes"] = len(orden); out["n_mcus"] = nm; out["n_con_rs"] = sum(r["ssdv"][p][1] > 0 for p in orden)
         out["archivos"]["imagen"] = carpeta / "imagen_ssdv_parcial.png"
+        sumar_imagen(out, orden, carpeta)
         out["avisos"].append(f"{nom}: imagen SSDV con {nm} de {out['mcus_total']} bloques. La calidad de cuantización se supuso máxima (color y brillo pueden variar). "
                              f"{out['n_con_rs']} paquete(s) se recuperaron con Reed-Solomon (además del CRC32)."
                              + (f" Hay {len(r['ssdv']) - len(orden)} paquete(s) de otra imagen que no se dibujan." if len(r["ssdv"]) > len(orden) else ""))

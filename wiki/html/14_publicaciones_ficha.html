@@ -103,7 +103,7 @@ en la pantalla del pase y en el resumen, y deja listo el paquete de Instagram. N
 <li>Lo que llega por un repetidor lo escribió otra estación: se muestra, pero el paquete solo se crea si lo pides.</li>
 </ul>
 <h2 id="patrones-y-textos-escondidos-patronespy">Patrones y textos escondidos (<code>patrones.py</code>)</h2>
-<p>Con las tramas comprobadas de cualquier satélite, sumando las de sus pases anteriores, la app busca:</p>
+<p>Con las tramas comprobadas del pase analizado (nada de otros pases), la app busca:</p>
 <ul>
 <li><strong>Qué es cada byte:</strong> fijo, contador, reloj, suma de comprobación, texto, pocos estados, medida que varía o aleatorio.</li>
 <li><strong>Texto escondido</strong> tras XOR, inversión, letras rotadas, bits corridos, aleatorizadores, Base64 o compresión. Un texto solo
@@ -111,4 +111,13 @@ en la pantalla del pase y en el resumen, y deja listo el paquete de Instagram. N
 <li><strong>Fotos y archivos</strong> dentro de las tramas, también las fotos Geoscan repartidas en trozos.</li>
 <li>Un <strong>mapa de bytes</strong> (una fila por trama) para ver los patrones a ojo.</li>
 </ul>
-<p>No rompe cifrados: un mensaje cifrado con clave se ve como bytes aleatorios. Lo que dice «parece» es una deducción.</p><div class="pie"><a href="13_informe_correo_contactos.html">← Informe, correo y contactos</a><a href="15_servidor_api_web.html">Servidor, API e interfaz web →</a></div></main><script src="indice.js"></script></body></html>
+<p>No rompe cifrados: un mensaje cifrado con clave se ve como bytes aleatorios. Lo que dice «parece» es una deducción.</p>
+<h2 id="imagenes-que-llegan-a-trozos-acumulapy">Imágenes que llegan a trozos (<code>acumula.py</code>)</h2>
+<p>Una imagen SSDV o una foto Geoscan casi nunca cabe en un solo pase. La app la completa así:</p>
+<ul>
+<li>Solo suma si el pase analizado trajo trozos de esa imagen.</li>
+<li>Solo con pases del mismo satélite, a menos de 7 días entre sí, cuyos trozos repetidos sean idénticos.</li>
+<li>La imagen sumada sale <strong>aparte</strong>, rotulada «Sumando N pases»; la del pase solo no cambia.</li>
+<li>Los trozos se guardan en <code>datos/imagenes_trozos.json</code>, por captura: reanalizar no duplica nada.</li>
+</ul>
+<p>Si dos pases no comparten ningún trozo, no hay forma de comprobar que sea la misma imagen: se confía en el identificador y la fecha. MARINA usa su propio almacén (<code>marina_imagen.py</code>).</p><div class="pie"><a href="13_informe_correo_contactos.html">← Informe, correo y contactos</a><a href="15_servidor_api_web.html">Servidor, API e interfaz web →</a></div></main><script src="indice.js"></script></body></html>

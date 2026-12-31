@@ -893,6 +893,8 @@ def _resumen(r, p):
     if (r.get("ssdv") or {}).get("imagenes"):
         L += ["", "## Imágenes SSDV (CRC32 correcto)"]
         L += [f"- {i['indicativo']} · imagen {i['id']}: {i['paquetes']} paquetes, {i['bloques']} de {i['total']} bloques · `{Path(i['archivo']).name}`" for i in r["ssdv"]["imagenes"]]
+        L += [f"  - Imagen {i['id']} sumando {i['sumada']['pases']} pases: {i['sumada']['bloques']} de {i['sumada']['total']} bloques · `{Path(i['sumada']['archivo']).name}`"
+              for i in r["ssdv"]["imagenes"] if i.get("sumada")]
     if r.get("cw_iq"):
         L += ["", "## Baliza Morse leída desde la I/Q (lectura TENTATIVA, sin suma de comprobación)"]
         L += [f"- Segundo {g['segundo']}: `{g['texto']}`" for g in r["cw_iq"]["lecturas"]]

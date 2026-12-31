@@ -100,7 +100,7 @@ en la pantalla del pase y en el resumen, y deja listo el paquete de Instagram. N
 
 ## Patrones y textos escondidos (`patrones.py`)
 
-Con las tramas comprobadas de cualquier satélite, sumando las de sus pases anteriores, la app busca:
+Con las tramas comprobadas del pase analizado (nada de otros pases), la app busca:
 
 - **Qué es cada byte:** fijo, contador, reloj, suma de comprobación, texto, pocos estados, medida que varía o aleatorio.
 - **Texto escondido** tras XOR, inversión, letras rotadas, bits corridos, aleatorizadores, Base64 o compresión. Un texto solo
@@ -109,4 +109,15 @@ Con las tramas comprobadas de cualquier satélite, sumando las de sus pases ante
 - Un **mapa de bytes** (una fila por trama) para ver los patrones a ojo.
 
 No rompe cifrados: un mensaje cifrado con clave se ve como bytes aleatorios. Lo que dice «parece» es una deducción.
+
+## Imágenes que llegan a trozos (`acumula.py`)
+
+Una imagen SSDV o una foto Geoscan casi nunca cabe en un solo pase. La app la completa así:
+
+- Solo suma si el pase analizado trajo trozos de esa imagen.
+- Solo con pases del mismo satélite, a menos de 7 días entre sí, cuyos trozos repetidos sean idénticos.
+- La imagen sumada sale **aparte**, rotulada «Sumando N pases»; la del pase solo no cambia.
+- Los trozos se guardan en `datos/imagenes_trozos.json`, por captura: reanalizar no duplica nada.
+
+Si dos pases no comparten ningún trozo, no hay forma de comprobar que sea la misma imagen: se confía en el identificador y la fecha. MARINA usa su propio almacén (`marina_imagen.py`).
 

@@ -10,7 +10,7 @@ import collections, zlib
 from pathlib import Path
 import numpy as np
 from scipy.signal import fftconvolve, firwin, resample_poly
-from . import rs_ccsds
+from . import acumula, rs_ccsds
 
 FS, U = 48000, 4
 FU = FS * U
@@ -335,10 +335,23 @@ def guardar(paquetes, detectados, carpeta, rel, log=print, nombre="SSDV", etique
         except (ValueError, KeyError, IndexError):
             log(f"{nombre}: imagen {img}: los paquetes se guardaron pero no se pudieron dibujar")
             continue
+        def dibujo(matriz, destino):
+            Image.fromarray(matriz).resize((matriz.shape[1] * 3, matriz.shape[0] * 3), Image.NEAREST).save(destino)
+            return rel(destino)
         ruta = carpeta / f"{etiqueta}_{img:02d}.png"
-        Image.fromarray(rgb).resize((rgb.shape[1] * 3, rgb.shape[0] * 3), Image.NEAREST).save(ruta)
+        dibujo(rgb, ruta)
+        uno = next(iter(ps.values()))[0]
+        todos, pases = acumula.sumar(carpeta, f"ssdv:{indicativo(uno[:6])}:{img}:{uno[9]}x{uno[10]}", {n: v[0] for n, v in ps.items()})
+        sumada = None
+        if pases > 1:                                     # la imagen se completa con pases cercanos, rotulado
+            try:
+                rgb2, b2, t2 = armar(todos)
+                sumada = {"pases": pases, "paquetes": len(todos), "bloques": b2, "total": t2,
+                          "archivo": dibujo(rgb2, carpeta / f"{etiqueta}_{img:02d}_sumada.png")}
+            except (ValueError, KeyError, IndexError):
+                pass
         imagenes.append({"id": img, "indicativo": indicativo(next(iter(ps.values()))[0][:6]), "ancho": rgb.shape[1], "alto": rgb.shape[0],
                          "paquetes": len(ps), "numeros": sorted(ps), "con_rs": sum(v[2] > 0 for v in ps.values()), "bloques": bloques,
-                         "total": total, "segundo": min(v[1] for v in ps.values()), "archivo": rel(ruta)})
+                         "total": total, "segundo": min(v[1] for v in ps.values()), "archivo": rel(ruta), **({"sumada": sumada} if sumada else {})})
     log(f"{nombre}: {sum(i['paquetes'] for i in imagenes)} de {max(detectados, len(paquetes))} paquetes con CRC32 correcto")
     return {"imagenes": imagenes, "detectados": max(detectados, len(paquetes))}

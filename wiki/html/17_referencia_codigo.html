@@ -17,8 +17,32 @@
 </tr>
 </tbody>
 </table>
+<h2 id="radiopasesacumulapy"><code>radiopases/acumula.py</code></h2>
+<p>Suma entre pases cercanos los trozos de las imágenes que no caben en un pase. <em>(54 líneas)</em></p>
+<table>
+<thead>
+<tr>
+<th>Función (línea)</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_captura(carpeta)</code> (18)</td>
+<td>Captura a la que pertenece una carpeta de resultados.</td>
+</tr>
+<tr>
+<td><code>_dia(cid)</code> (26)</td>
+<td>Fecha de una captura.</td>
+</tr>
+<tr>
+<td><code>sumar(carpeta, clave, trozos)</code> (30)</td>
+<td>Une los trozos de una imagen con los de pases cercanos que coinciden.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="radiopasesanalyzepy"><code>radiopases/analyze.py</code></h2>
-<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(933 líneas)</em></p>
+<p>Orquesta el análisis de una grabación y guarda los resultados. <em>(935 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -44,11 +68,11 @@
 <td>Arma el resumen en Markdown.</td>
 </tr>
 <tr>
-<td><code>_registrar(r, loc0, utc0)</code> (912)</td>
+<td><code>_registrar(r, loc0, utc0)</code> (914)</td>
 <td>Añade o reemplaza la fila de la captura en el registro CSV.</td>
 </tr>
 <tr>
-<td><code>listar()</code> (924)</td>
+<td><code>listar()</code> (926)</td>
 <td>Lee todas las capturas para el diario.</td>
 </tr>
 </tbody>
@@ -854,7 +878,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesgeoscanpy"><code>radiopases/geoscan.py</code></h2>
-<p>Paquetes con trama Geoscan (RTU MIREA1). <em>(350 líneas)</em></p>
+<p>Paquetes con trama Geoscan (RTU MIREA1). <em>(372 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -896,15 +920,19 @@
 <td>Arma las fotos con los trozos recibidos.</td>
 </tr>
 <tr>
-<td><code>recuperar_trozos(z, perfil, unicas, tmp, segundos, log=print, max_pruebas=150)</code> (162)</td>
+<td><code>sumar_fotos(out, unicas, carpeta, base)</code> (162)</td>
+<td>Completa con pases cercanos las fotos de las que este pase trajo trozos.</td>
+</tr>
+<tr>
+<td><code>recuperar_trozos(z, perfil, unicas, tmp, segundos, log=print, max_pruebas=150)</code> (183)</td>
 <td>Busca en la grabación los trozos que faltan.</td>
 </tr>
 <tr>
-<td><code>resumen_telemetria(tele)</code> (209)</td>
+<td><code>resumen_telemetria(tele)</code> (230)</td>
 <td>Rango de cada medida de las balizas del pase, para el panel y la publicación.</td>
 </tr>
 <tr>
-<td><code>analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (230)</td>
+<td><code>analizar(num, ruta_iq, audio, utc0, tle, perfil, f_sintonia, carpeta, rx=None, log=print, progreso=lambda p: None)</code> (251)</td>
 <td>Flujo completo Geoscan y archivos de salida.</td>
 </tr>
 </tbody>
@@ -1486,7 +1514,7 @@
 </tbody>
 </table>
 <h2 id="radiopaseskostka_pasepy"><code>radiopases/kostka_pase.py</code></h2>
-<p>Análisis completo de un pase de KOSTKA y su reporte. <em>(324 líneas)</em></p>
+<p>Análisis completo de un pase de KOSTKA y su reporte. <em>(326 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -1532,23 +1560,23 @@
 <td>Sección de KOSTKA del resumen.</td>
 </tr>
 <tr>
-<td><code>resumen_debil(k)</code> (184)</td>
+<td><code>resumen_debil(k)</code> (186)</td>
 <td>Sección de señal débil del resumen.</td>
 </tr>
 <tr>
-<td><code>_ordenados(m)</code> (202)</td>
+<td><code>_ordenados(m)</code> (204)</td>
 <td>Campos CW en el orden U, R, T, P.</td>
 </tr>
 <tr>
-<td><code>_confianza(m, c)</code> (206)</td>
+<td><code>_confianza(m, c)</code> (208)</td>
 <td>Describe el respaldo de un campo CW.</td>
 </tr>
 <tr>
-<td><code>_kiss(tramas)</code> (216)</td>
+<td><code>_kiss(tramas)</code> (218)</td>
 <td>Codifica tramas en formato KISS.</td>
 </tr>
 <tr>
-<td><code>crear_reporte(res, destino)</code> (224)</td>
+<td><code>crear_reporte(res, destino)</code> (226)</td>
 <td>Carpeta y ZIP del reporte para el equipo.</td>
 </tr>
 </tbody>
@@ -1854,7 +1882,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesmarina_imagenpy"><code>radiopases/marina_imagen.py</code></h2>
-<p>Arma la imagen de MARINA con los fragmentos de uno o varios pases. <em>(193 líneas)</em></p>
+<p>Arma la imagen de MARINA con los fragmentos de uno o varios pases. <em>(196 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -1892,8 +1920,8 @@
 <td>Flujo completo para un pase.</td>
 </tr>
 <tr>
-<td><code>guardada(carpeta)</code> (177)</td>
-<td>La imagen más leída de los fragmentos ya guardados.</td>
+<td><code>guardada(carpeta, solo)</code> (177)</td>
+<td>La imagen más leída entre las que este pase trajo, con lo guardado.</td>
 </tr>
 </tbody>
 </table>
@@ -2186,7 +2214,7 @@
 </tbody>
 </table>
 <h2 id="radiopasespatronespy"><code>radiopases/patrones.py</code></h2>
-<p>Búsqueda estadística de campos, textos escondidos y fotos en las tramas. <em>(476 líneas)</em></p>
+<p>Búsqueda estadística de campos, textos escondidos y fotos en las tramas. <em>(460 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2196,79 +2224,79 @@
 </thead>
 <tbody>
 <tr>
-<td><code>tramas_de(res)</code> (39)</td>
+<td><code>tramas_de(res)</code> (37)</td>
 <td>Tramas comprobadas de un resultado.</td>
 </tr>
 <tr>
-<td><code>reunir(res, historial=True)</code> (61)</td>
-<td>Suma las tramas de pases anteriores del satélite.</td>
+<td><code>reunir(res)</code> (59)</td>
+<td>Tramas del pase analizado, en orden y sin repetir.</td>
 </tr>
 <tr>
-<td><code>grupos(tramas)</code> (85)</td>
+<td><code>grupos(tramas)</code> (69)</td>
 <td>Separa las tramas por clase.</td>
 </tr>
 <tr>
-<td><code>_crc16(d, poli, ini, reflejado, final=0)</code> (95)</td>
+<td><code>_crc16(d, poli, ini, reflejado, final=0)</code> (79)</td>
 <td>CRC de 16 bits.</td>
 </tr>
 <tr>
-<td><code>sumas_finales(datos)</code> (121)</td>
+<td><code>sumas_finales(datos)</code> (105)</td>
 <td>Comprobaciones que cuadran en todas las tramas.</td>
 </tr>
 <tr>
-<td><code>campos(tramas)</code> (139)</td>
+<td><code>campos(tramas)</code> (123)</td>
 <td>Deduce qué es cada tramo de bytes.</td>
 </tr>
 <tr>
-<td><code>_modelo()</code> (234)</td>
+<td><code>_modelo()</code> (218)</td>
 <td>Modelo de pares de letras.</td>
 </tr>
 <tr>
-<td><code>evidencia(texto)</code> (250)</td>
+<td><code>evidencia(texto)</code> (234)</td>
 <td>Cuánto se parece a lenguaje.</td>
 </tr>
 <tr>
-<td><code>_cuentas(letras)</code> (263)</td>
+<td><code>_cuentas(letras)</code> (247)</td>
 <td>Veces que sale cada letra.</td>
 </tr>
 <tr>
-<td><code>_prbs(n, taps, estado, ancho)</code> (267)</td>
+<td><code>_prbs(n, taps, estado, ancho)</code> (251)</td>
 <td>Secuencia de un aleatorizador.</td>
 </tr>
 <tr>
-<td><code>transformaciones(d)</code> (281)</td>
+<td><code>transformaciones(d)</code> (265)</td>
 <td>Maneras sencillas de esconder texto.</td>
 </tr>
 <tr>
-<td><code>_envueltos(d)</code> (305)</td>
+<td><code>_envueltos(d)</code> (289)</td>
 <td>Textos en Base64, hexadecimal o compresión.</td>
 </tr>
 <tr>
-<td><code>_hallazgos(datos)</code> (321)</td>
+<td><code>_hallazgos(datos)</code> (305)</td>
 <td>Textos candidatos de unas tramas.</td>
 </tr>
 <tr>
-<td><code>_parecidos(a, b)</code> (340)</td>
+<td><code>_parecidos(a, b)</code> (324)</td>
 <td>Dice si dos textos son el mismo.</td>
 </tr>
 <tr>
-<td><code>textos_ocultos(datos, controles=CONTROLES)</code> (347)</td>
+<td><code>textos_ocultos(datos, controles=CONTROLES)</code> (331)</td>
 <td>Textos que superan lo que da el azar.</td>
 </tr>
 <tr>
-<td><code>archivos_dentro(tramas, carpeta=None)</code> (371)</td>
+<td><code>archivos_dentro(tramas, carpeta=None)</code> (355)</td>
 <td>Fotos y archivos dentro de los datos.</td>
 </tr>
 <tr>
-<td><code>mapa(tramas, ruta)</code> (421)</td>
+<td><code>mapa(tramas, ruta)</code> (405)</td>
 <td>Imagen de los bytes de todas las tramas.</td>
 </tr>
 <tr>
-<td><code>analizar(res, carpeta=None, historial=True, log=print)</code> (437)</td>
+<td><code>analizar(res, carpeta=None, log=print)</code> (421)</td>
 <td>Toda la búsqueda para un pase.</td>
 </tr>
 <tr>
-<td><code>informe(p, nombre)</code> (463)</td>
+<td><code>informe(p, nombre)</code> (447)</td>
 <td>Resultado en Markdown.</td>
 </tr>
 </tbody>
@@ -2470,7 +2498,7 @@
 </tbody>
 </table>
 <h2 id="radiopasespublicar_datospy"><code>radiopases/publicar_datos.py</code></h2>
-<p>Publicación de Instagram para pases que solo traen datos. <em>(505 líneas)</em></p>
+<p>Publicación de Instagram para pases que solo traen datos. <em>(508 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -2524,35 +2552,35 @@
 <td>Foto armada de las tramas, aclarada si llegó casi negra.</td>
 </tr>
 <tr>
-<td><code>_tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido=None)</code> (209)</td>
+<td><code>_tarjeta(r, R, perfil, nombre, tiempos, senal, es_iq, foto, hora, sonido=None)</code> (212)</td>
 <td>Dibuja la tarjeta de 1080 por 1350.</td>
 </tr>
 <tr>
-<td><code>_sonido(sonido, tiempos)</code> (235)</td>
+<td><code>_sonido(sonido, tiempos)</code> (238)</td>
 <td>Une las ráfagas del audio real, filtradas y niveladas.</td>
 </tr>
 <tr>
-<td><code>_txt(d, x, y, texto, tam, color, ancho, negrita=False, anchor='la')</code> (252)</td>
+<td><code>_txt(d, x, y, texto, tam, color, ancho, negrita=False, anchor='la')</code> (255)</td>
 <td>Escribe un texto reduciendo la letra hasta que quepa.</td>
 </tr>
 <tr>
-<td><code>_escena(R, esc, k, n_esc, filas, omit, panel, nombre, perfil)</code> (259)</td>
+<td><code>_escena(R, esc, k, n_esc, filas, omit, panel, nombre, perfil)</code> (262)</td>
 <td>Dibuja la escena del video de un subsistema.</td>
 </tr>
 <tr>
-<td><code>carrusel(r, R, perfil, nombre, foto, hora)</code> (282)</td>
+<td><code>carrusel(r, R, perfil, nombre, foto, hora)</code> (285)</td>
 <td>Genera el informe de telemetría en imágenes para un carrusel.</td>
 </tr>
 <tr>
-<td><code>_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=())</code> (348)</td>
+<td><code>_video(P, base, wav_burst, y, tarjeta, cajas, tiempos, esc, omit, r, R, perfil, nombre, senal, es_iq, sonido, ini, fichas=())</code> (351)</td>
 <td>Arma el video con las ráfagas, una escena por subsistema y el cierre.</td>
 </tr>
 <tr>
-<td><code>texto_publicacion(r, R, perfil, nombre, hora, con_video)</code> (407)</td>
+<td><code>texto_publicacion(r, R, perfil, nombre, hora, con_video)</code> (410)</td>
 <td>Redacta el texto de Instagram.</td>
 </tr>
 <tr>
-<td><code>publicar_datos(cid, n=1, correo_op='')</code> (442)</td>
+<td><code>publicar_datos(cid, n=1, correo_op='')</code> (445)</td>
 <td>Crea la tarjeta, el video y el texto de los datos de un pase.</td>
 </tr>
 </tbody>
@@ -3194,7 +3222,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesso127py"><code>radiopases/so127.py</code></h2>
-<p>Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK de 800 y 200 baudios desde la IQ. <em>(624 líneas)</em></p>
+<p>Imagen, telemetría y voz de SO-127 (HADES-SA) por FSK de 800 y 200 baudios desde la IQ. <em>(639 líneas)</em></p>
 <table>
 <thead>
 <tr>
@@ -3320,7 +3348,11 @@
 <td>Arma la imagen parcial 320x240 con los paquetes válidos.</td>
 </tr>
 <tr>
-<td><code>analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (535)</td>
+<td><code>sumar_imagen(out, orden, carpeta)</code> (535)</td>
+<td>Completa la imagen SSDV con pases cercanos.</td>
+</tr>
+<tr>
+<td><code>analizar(num, ruta_iq, carpeta, log=print, progreso=lambda p: None)</code> (549)</td>
 <td>Flujo completo de SO-127 y archivos de salida.</td>
 </tr>
 </tbody>
@@ -3390,7 +3422,7 @@
 </tbody>
 </table>
 <h2 id="radiopasesssdvpy"><code>radiopases/ssdv.py</code></h2>
-<p>Imágenes SSDV con Reed-Solomon y CRC32, para cualquier satélite. <em>(344 líneas)</em></p>
+<p>Imágenes SSDV con Reed-Solomon y CRC32, para cualquier satélite. <em>(357 líneas)</em></p>
 <table>
 <thead>
 <tr>
